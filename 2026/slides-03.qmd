@@ -1,0 +1,23 @@
+---
+title: "Diseño y jerarquía visual"
+subtitle: "03 · Dos lecturas de los mismos países · Diplomado en Data Science UC · 2026"
+---
+
+## ¿Qué debería ver primero la audiencia?
+
+Abrir la App 02 con todos los continentes. Dar diez segundos para localizar un país con esperanza de vida alta. Repetir con la pregunta «¿qué países tienen un ingreso parecido al suyo?».
+
+## Dos composiciones para discutir
+
+| Si la primera pregunta es… | Dar más espacio a… | Usar como detalle… |
+|---|---|---|
+| ¿Cómo se relacionan ingreso y esperanza de vida? | Dispersión con ejes y unidades | Nombre del país en el tooltip |
+| ¿Cuáles encabezan el continente seleccionado? | Tabla ordenada con valores en años | Dispersión para situarlos entre sus pares |
+
+## Una decisión de color
+
+Si el continente ya se reconoce por el color, mantener ese significado entre vistas. Para destacar un país, probar primero con una etiqueta o un borde.
+
+::: {.notes}
+Alternar las dos composiciones al mismo tamaño. Preguntar por chat cuál permite responder antes cada pregunta.
+:::

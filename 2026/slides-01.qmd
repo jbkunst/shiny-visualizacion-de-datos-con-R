@@ -1,0 +1,104 @@
+---
+title: "Del script a Shiny"
+subtitle: "01 · Pasajeros aéreos · Diplomado en Data Science UC · 2026"
+filters: [shinylive]
+---
+
+## ¿Qué podría elegir quien mira el gráfico?
+
+Abre [CensoLab](https://censolab.cl/) y observa qué cambia al seleccionar un territorio. En nuestra primera app la elección será cuántos meses ver de una serie.
+
+## ¿Cuánto de la historia mostramos?
+
+```{r}
+#| fig-width: 9
+#| fig-height: 3
+par(mfrow = c(1, 2))
+for (meses in c(48, 144)) {
+  serie <- window(AirPassengers, end = time(AirPassengers)[meses])
+  plot(serie, col = "steelblue", main = paste(meses, "meses"),
+       xlab = "Año", ylab = "Pasajeros (miles)", lwd = 2)
+}
+```
+
+## ¿Qué pasa si solo cambiamos el color?
+
+```{r}
+#| fig-width: 9
+#| fig-height: 3
+par(mfrow = c(1, 2))
+for (color in c("steelblue", "coral3")) {
+  plot(AirPassengers, col = color, lwd = 2,
+       xlab = "Año", ylab = "Pasajeros (miles)")
+}
+```
+
+¿Cómo dejamos ambas decisiones en manos de quien abre la página?
+
+## App 01 · Prueba los tres controles
+
+```{shinylive-r}
+#| standalone: true
+#| components: [viewer]
+#| viewerHeight: 460
+library(shiny)
+library(bslib)
+
+ui <- page_sidebar(
+  sidebar = sidebar(
+    sliderInput("meses", "Meses visibles", 12, 144, 48, step = 12),
+    selectInput("color", "Color", c("Azul" = "steelblue", "Coral" = "coral3")),
+    checkboxInput("log", "Escala logarítmica", FALSE)
+  ),
+  card(plotOutput("serie"))
+)
+
+server <- function(input, output, session) {
+  output$serie <- renderPlot({
+    serie <- window(AirPassengers, end = time(AirPassengers)[input$meses])
+    plot(serie, col = input$color, log = if (input$log) "y" else "",
+         lwd = 2, xlab = "Año", ylab = "Pasajeros (miles)")
+  })
+}
+
+shinyApp(ui, server)
+```
+
+## La interfaz, caja por caja
+
+::: {.columns}
+::: {.column width="50%"}
+```r
+page_sidebar(
+  sidebar = sidebar(
+    sliderInput(...),
+    selectInput(...),
+    checkboxInput(...)
+  ),
+  card(plotOutput("serie"))
+)
+```
+:::
+::: {.column width="50%"}
+<div style="border:2px solid #256c70;padding:0.5em">Página<div style="display:flex;gap:0.4em;font-size:0.72em"><div style="background:#dcece9;padding:0.5em">Sidebar<hr>Meses<br>Color<br>Escala</div><div style="border:1px solid #256c70;padding:0.5em;flex:1">Tarjeta<hr>Gráfico de pasajeros</div></div></div>
+:::
+:::
+
+## Del control al gráfico
+
+```{r}
+#| echo: false
+#| results: asis
+source("assets/code-block.R")
+code_block("apps/01-airpassengers/app.R", c(
+  "6-8" = "Cada control entrega un valor identificado por su nombre.",
+  "10" = "La tarjeta reserva un espacio llamado serie.",
+  "14-18" = "El servidor lee los inputs y dibuja en ese espacio."
+), single_copy = FALSE)
+```
+
+## Antes de mover el control
+
+Si cambiamos de azul a coral, ¿vuelve a ejecutarse la selección de meses?
+
+Sí. Ambas instrucciones están dentro del mismo `renderPlot()`. En la siguiente app separaremos el filtro cuando dos salidas lo necesiten.

@@ -1,0 +1,8 @@
+.reveal { --r-heading-color: #113e46; --r-link-color: #12686e; }
+.reveal h1, .reveal h2 { text-transform: none; }
+.reveal #title-slide { text-align: left; }
+.reveal #title-slide h1 { font-size: 1.75em; max-width: 70%; }
+.reveal #title-slide .subtitle { color: #256c70; font-size: .78em; }
+.reveal #title-slide::before { content: ""; display: block; width: 6em; height: 3.4em; border: 2px solid #23565e; border-top-width: .35em; border-radius: .16em; margin-bottom: .7em; background: linear-gradient(90deg,#c5e2df 27%,transparent 27%), linear-gradient(155deg,transparent 63%,#df815e 64% 66%,transparent 67%); }
+.reveal pre { font-size: .62em; }
+.reveal .workshop-code { font-size: .55em; }

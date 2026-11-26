@@ -1,0 +1,54 @@
+---
+title: "De la app al dashboard"
+subtitle: "02 · Layouts, temas y países · Diplomado en Data Science UC · 2026"
+---
+
+## La estructura ya está en la App 01
+
+La barra lateral reúne las decisiones del usuario. La tarjeta contiene el resultado. Para agregar una tabla podemos incorporar una segunda tarjeta y mantener los controles en su sitio.
+
+## El tema de la aplicación
+
+```r
+ui <- page_sidebar(
+  theme = bs_theme(bg = "#f5faf9", fg = "#173d43", primary = "#12686e"),
+  sidebar = sidebar(sliderInput("meses", "Meses", 12, 144, 48)),
+  card(highchartOutput("serie"))
+)
+```
+
+Con la versión del taller de highcharter, comparar el gráfico con el tema por defecto y con este tema. Dejar los colores de la serie en automático para observar qué estilos hereda.
+
+## El mismo dato, ahora con tooltip
+
+```r
+output$serie <- renderHighchart({
+  serie <- window(AirPassengers, end = time(AirPassengers)[input$meses])
+  hchart(serie)
+})
+```
+
+Pasar el cursor por un mes para consultar su valor. Se conserva la lógica del slider y cambia la pareja de funciones que muestra el gráfico.
+
+## App 02 · Una pregunta por país
+
+¿Qué países tienen distinta esperanza de vida pese a tener un PIB per cápita parecido?
+
+Cada punto representa un país. El color identifica el continente. El tooltip permite reconocer al país sin llenar la pantalla de etiquetas.
+
+## Un filtro, dos resultados
+
+```{r}
+#| echo: false
+#| results: asis
+source("assets/code-block.R")
+code_block("apps/02-paises/app.R", c(
+ "14-17" = "El filtro devuelve el conjunto de países seleccionado.",
+ "19-26" = "El gráfico compara ingreso y esperanza de vida.",
+ "27-30" = "La tabla recupera cinco países de la misma selección."
+), single_copy = FALSE)
+```
+
+## ¿Cuándo agregaríamos el mapa?
+
+Si la pregunta cambia a «¿dónde están esos países?», el mapa aporta otra lectura. Para construirlo hace falta vincular los nombres del CSV con identificadores geográficos. Conservaremos el filtro por continente para ambas vistas.

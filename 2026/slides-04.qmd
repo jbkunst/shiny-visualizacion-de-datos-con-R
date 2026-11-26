@@ -1,0 +1,32 @@
+---
+title: "Del dashboard al reporte"
+subtitle: "04 · Comunicar resultados con ellmer · Diplomado en Data Science UC · 2026"
+---
+
+## ¿Qué pierde una captura?
+
+Seleccionar un continente y mirar solo la tabla. Al compartirla, el lector necesita saber a qué selección corresponde, qué mide cada cifra y de qué período proceden los datos.
+
+## Una ficha que se entiende sola
+
+```{r}
+paises <- read.csv("apps/02-paises/paises.csv", fileEncoding = "UTF-8")
+europa <- subset(paises, continente == "Europa")
+lider <- europa[which.max(europa$esperanza_de_vida), ]
+```
+
+**Esperanza de vida en Europa · 2007**
+
+Entre los países europeos incluidos, **`r lider$pais`** presenta la mayor esperanza de vida: **`r round(lider$esperanza_de_vida, 1)` años**.
+
+Fuente: Gapminder, selección del taller a partir de `datos::paises`.
+
+## Un borrador con ellmer
+
+```r
+hechos <- sprintf("Europa, 2007. Máximo observado: %s, %.1f años.",
+                  lider$pais, lider$esperanza_de_vida)
+chat$chat(paste("Redacta un titular y una frase usando estos datos:", hechos))
+```
+
+En una demo con un cliente de ellmer configurado, pedir el borrador al pulsar un botón. Revisar país, cifra y alcance contra la tabla antes de compartirlo.
