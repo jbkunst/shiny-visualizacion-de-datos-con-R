@@ -1,6 +1,6 @@
 ---
-title: "Diseño y jerarquía visual"
-subtitle: "03 · Dos lecturas de los mismos países · Diplomado en Data Science UC · 2026"
+title: "Shiny<br>Visualización de datos con R<br>Slide 3"
+subtitle: "Diplomado en Data Science, MatPUC"
 ---
 
 ## ¿Qué debería ver primero la audiencia?

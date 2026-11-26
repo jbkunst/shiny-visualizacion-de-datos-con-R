@@ -1,6 +1,6 @@
 ---
-title: "Del dashboard al reporte"
-subtitle: "04 · Comunicar resultados con ellmer · Diplomado en Data Science UC · 2026"
+title: "Shiny<br>Visualización de datos con R<br>Slide 4"
+subtitle: "Diplomado en Data Science, MatPUC"
 ---
 
 ## ¿Qué pierde una captura?

@@ -1,6 +1,6 @@
 ---
-title: "Del script a Shiny"
-subtitle: "01 · Pasajeros aéreos · Diplomado en Data Science UC · 2026"
+title: "Shiny<br>Visualización de datos con R<br>Slide 1"
+subtitle: "Diplomado en Data Science, MatPUC"
 filters: [shinylive]
 ---
 

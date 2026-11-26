@@ -1,6 +1,6 @@
 ---
-title: "De la app al dashboard"
-subtitle: "02 · Layouts, temas y países · Diplomado en Data Science UC · 2026"
+title: "Shiny<br>Visualización de datos con R<br>Slide 2"
+subtitle: "Diplomado en Data Science, MatPUC"
 ---
 
 ## La estructura ya está en la App 01
