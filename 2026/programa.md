@@ -21,3 +21,23 @@ Comparar dos pantallas con los mismos valores y horizonte. Una destaca la trayec
 ### 4. Del dashboard al reporte con ellmer
 
 Convertir la selección en un reporte con período, horizonte, titular, figura, cifras y fuente. Calcular los valores en R y solicitar un borrador a ellmer mediante un botón. Contrastar las frases con la tabla antes de incorporarlas al reporte.
+
+## Mapa de revisión del material de 2025
+
+| Presentación de origen | Secciones actuales | Tratamiento para 2026 |
+|---|---|---|
+| 1 | Antes de partir, ayuda, por qué Shiny, aplicación web, inspiración | Fusionar logística y ayuda. Mostrar dos apps y la vista previa del caso. |
+| 1 | Repaso de R, estructura de Shiny, primera app | Empezar en consola con AirPassengers en lugar de la simulación normal. Mostrar la estructura después de conocer el script. |
+| 1 | App, layout, elementos, inputs, outputs, recorrido UI–servidor y código resaltado | Conservar el recorrido del horizonte con una sola captura anotada y una demostración en vivo. |
+| 1 | Más ejemplos, más outputs, calculadora y soluciones, reactividad | Dejar los enlaces en referencias, añadir la tabla, retirar la calculadora y plantear qué se recalcula al cambiar el color. |
+| 2 | Layouts, sidebar, navbar, pestañas, acordeón, filas, anchos y altos | Enseñar sidebar y dos composiciones con el mismo gráfico y tabla. Dejar las variantes para consulta. |
+| 2 | Distribuir outputs y solución | Reordenar la UI en vivo manteniendo el servidor. |
+| 2 | HTMLWidgets, ggplot2, plotly y highcharter | Mover autoplot a la primera presentación. Enseñar highcharter con el mismo pronóstico y dejar plotly como alternativa. |
+| 2 | Datos de sismos, DT y leaflet | Aplicar DT al detalle mensual. Conservar el ejemplo geográfico en el archivo 2025. |
+| 2 | Integrar uno y varios widgets, ejercicios y soluciones | Sustituir faithful y las simulaciones por un gráfico y una tabla con el mismo pronóstico reactivo. |
+| 3 | Repaso y ejercicio integrado de inputs, layouts y widgets | Abrir el jueves con la app del martes y comparar dos composiciones del mismo pronóstico. |
+| 3 | Temas, Bootswatch, bs_theme, recursos y thematic | Mostrar un antes y un después. Usar bs_theme para aplicar las decisiones de diseño y dejar thematic como referencia. |
+| 3 | Publicación por IP, shinyapps.io, shinylive y Shiny en Python | Dejar en material de apoyo. Dedicar la clase a audiencia, jerarquía visual, indicadores e incertidumbre. |
+| 4 | Revisar la app, expresiones reactivas, ejemplo mejorado, ejercicio y bindCache | Adelantar la reactividad a la primera clase. Compartir el pronóstico entre dos outputs y dejar la caché como profundización. |
+| 4 | Orden de ejecución | Explicar en contexto qué se ajusta una vez, qué cambia con el horizonte y cuándo se solicita el resumen. |
+| 4 | Extensiones y temas adicionales | Pasar el catálogo a referencias y cerrar con diseño del reporte y una integración demostrada de ellmer. |
