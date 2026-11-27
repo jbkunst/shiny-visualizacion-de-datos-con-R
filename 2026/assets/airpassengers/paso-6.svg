@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 520" role="img" aria-labelledby="title desc">
+<title id="title">De la interfaz al servidor</title><desc id="desc">input$horizonte llega a forecast()</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#126880"/></marker></defs>
+<g font-family="IBM Plex Sans, sans-serif" fill="#203445">
+<rect width="1100" height="520" rx="16" fill="#f7f9fc"/>
+<rect x="40" y="88" width="1020" height="363" rx="12" fill="white" stroke="#a9bac9"/>
+<text x="64" y="121" font-size="22">App 01 · Pasajeros aéreos</text>
+<rect x="62" y="135" width="260" height="288" rx="8" fill="#edf3f8"/>
+<text x="80" y="183" font-size="17">Meses de pronóstico</text>
+<path d="M85 212h210" stroke="#7694a8" stroke-width="4"/><circle cx="85" cy="212" r="7" fill="#126880"/>
+<text x="80" y="239" font-size="15">12</text><text x="279" y="239" font-size="15">24</text>
+<text x="80" y="278" font-size="17">Color</text>
+<rect x="80" y="290" width="220" height="32" rx="5" fill="#fff" stroke="#a9bac9"/><text x="92" y="312" font-size="15">Azul ▾</text>
+<rect x="340" y="135" width="695" height="288" rx="8" fill="white" stroke="#a9bac9"/>
+<text x="365" y="167" font-size="19">Pasajeros y pronóstico</text>
+<path d="M618 197v168h375" stroke="#8ca0b2" fill="none"/>
+<path d="M620 345l20 6 14-19 17 9 14-27 13 22 12-11 10-29 14 23 15-33 15 29 13-47 14 31 13-46 15 28 13-48 14 38 15-58 14 45" stroke="#344c60" fill="none" stroke-width="2"/>
+<path d="M875 266l18-63 18 38 17-51 18 36 19-54 20 25v45l-20-22-19 54-18-36-17 51-18-38-18 30Z" fill="#dcecf6"/>
+<path d="M875 266l18-39 18 38 17-51 18 36 19-54 20 25" stroke="#2e7199" fill="none" stroke-width="3"/>
+<text x="624" y="387" font-size="13">1949</text><text x="843" y="387" font-size="13">1960</text><text x="951" y="387" font-size="13">1961</text>
+<rect x="63" y="154" width="258" height="105" rx="10" fill="none" stroke="#126880" stroke-width="3"/><path d="M 192.0 470 L 192.0 264" stroke="#126880" stroke-width="3" marker-end="url(#arrow)"/><path d="M 313 214 H 458" stroke="#126880" stroke-width="3" marker-end="url(#arrow)"/><rect x="464" y="187" width="134" height="77" rx="8" fill="#e0f2f8" stroke="#126880"/><text x="478" y="222" font-size="17">Servidor</text><text x="478" y="246" font-size="14">forecast()</text>
+<text x="550" y="498" font-size="22" text-anchor="middle" fill="#126880">input$horizonte llega a forecast()</text>
+</g></svg>

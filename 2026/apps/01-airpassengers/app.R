@@ -1,21 +1,31 @@
 library(shiny)
 library(bslib)
+library(forecast)
 
 ui <- page_sidebar(
+  title = "Pasajeros aéreos",
   sidebar = sidebar(
-    sliderInput("meses", "Meses visibles", 12, 144, 48, step = 12),
-    selectInput("color", "Color", c("Azul" = "steelblue", "Coral" = "coral3")),
-    checkboxInput("log", "Escala logarítmica", FALSE)
+    sliderInput("horizonte", "Meses de pronóstico",
+                min = 1, max = 24, value = 12, step = 1, ticks = TRUE),
+    selectInput("color", "Color",
+                c("Azul" = "steelblue", "Coral" = "coral3"))
   ),
-  card(plotOutput("serie"))
+  card(
+    card_header("Pasajeros y pronóstico"),
+    plotOutput("serie")
+  )
 )
 
 server <- function(input, output, session) {
+
   output$serie <- renderPlot({
-    serie <- window(AirPassengers, end = time(AirPassengers)[input$meses])
-    plot(serie, col = input$color, log = if (input$log) "y" else "",
-         lwd = 2, xlab = "Año", ylab = "Pasajeros (miles)")
+
+    pronostico <- forecast(AirPassengers, h = input$horizonte)
+
+    plot(pronostico, fcol = input$color,
+         xlab = "Año", ylab = "Pasajeros (miles)")
   })
+
 }
 
 shinyApp(ui, server)

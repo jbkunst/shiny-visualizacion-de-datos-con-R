@@ -1,104 +1,483 @@
 ---
-title: "Shiny<br>Visualización de datos con R<br>Slide 1"
-subtitle: "Diplomado en Data Science, MatPUC"
-filters: [shinylive]
+title: "Aplicaciones y visualización de datos"
+subtitle: "Interfaz, servidor y primera app"
+revealjs-plugins: [codefrag, codewindow]
 ---
 
-## ¿Qué podría elegir quien mira el gráfico?
-
-Abre [CensoLab](https://censolab.cl/) y observa qué cambia al seleccionar un territorio. En nuestra primera app la elección será cuántos meses ver de una serie.
-
-## ¿Cuánto de la historia mostramos?
-
 ```{r}
-#| fig-width: 9
-#| fig-height: 3
-par(mfrow = c(1, 2))
-for (meses in c(48, 144)) {
-  serie <- window(AirPassengers, end = time(AirPassengers)[meses])
-  plot(serie, col = "steelblue", main = paste(meses, "meses"),
-       xlab = "Año", ylab = "Pasajeros (miles)", lwd = 2)
+#| include: false
+if (.Platform$OS.type == "windows") Sys.setlocale("LC_CTYPE", ".UTF-8")
+source("R/code-block.R", encoding = "UTF-8")
+source("R/flipbook.R", encoding = "UTF-8")
+
+codigo_app <- function(patron, siguientes = 0L) {
+  fuente <- readLines("apps/01-airpassengers/app.R", encoding = "UTF-8")
+  codigo <- htmltools::htmlEscape(fuente)
+  for (i in seq_along(patron)) {
+    linea <- grep(patron[[i]], fuente, fixed = TRUE)
+    stopifnot(length(linea) == 1L)
+    resaltar <- seq.int(linea, linea + siguientes)
+    marca <- if (is.null(names(patron))) "<mark>" else
+      sprintf('<mark class="marca-%s">', names(patron)[[i]])
+    codigo[resaltar] <- paste0(marca, codigo[resaltar], "</mark>")
+  }
+  cat(
+    '::: {.codewindow .r .codewindow-app chrome="none"}',
+    "app.R", "",
+    paste0('<pre class="codigo-app"><code>', paste(codigo, collapse = "\n"), "</code></pre>"),
+    "", ":::", "", sep = "\n"
+  )
 }
 ```
 
-## ¿Qué pasa si solo cambiamos el color?
+## Antes de partir {#antes-de-partir}
+
+::: {.incremental .course-links}
+- [Presentaciones 2026](https://jkunst.com/shiny-visualizacion-de-datos-con-R/2026/) y [código fuente y apps](https://github.com/jbkunst/shiny-visualizacion-de-datos-con-R/tree/main/2026).
+- Asumimos conocimientos básicos de R, paquetes y funciones.
+- Usaremos `dplyr` y `ggplot2` para manipular y visualizar datos.
+- Paquetes para seguir los ejemplos del curso.
+
+  ```r
+  install.packages(c("tidyverse", "shiny", "bslib", "forecast",
+                     "DT", "leaflet", "plotly", "highcharter", "janitor"))
+  ```
+:::
+
+## Ayuda {.course-links}
+
+- [Primeros pasos con Shiny para R](https://shiny.posit.co/r/getstarted/shiny-basics/lesson1/).
+- [Referencia de funciones de Shiny](https://shiny.posit.co/r/reference/shiny/latest/).
+- [Guía y referencia de bslib](https://rstudio.github.io/bslib/).
+- [Mastering Shiny](https://mastering-shiny.org/).
+
+## ¿Por qué Shiny? {#por-que-shiny-1 .contenido-centrado}
+
+::: {.incremental .motivos-shiny}
+- Reutiliza tu código de R o Python en una interfaz interactiva sin escribir una API aparte.
+- Sin cambiar de lenguaje ni stack. Sigues usando R/Python — no necesitas aprender React, JS, Flask, Django, etc.
+- Interactividad analítica inmediata. La reactividad está integrada: los outputs se actualizan solos al cambiar los inputs.
+:::
+
+# Aplicaciones web {.section-slide}
+
+## Aplicación web {#aplicación-web-1}
+
+Una aplicación web se usa desde el navegador. Puede ofrecer un solo control para explorar un gráfico o reunir varias vistas para responder distintas preguntas.
+
+::: {.columns}
+::: {.column width="48%"}
+Un control y un gráfico para explorar.
+
+![](assets/2025/miprimerappbslib.png){fig-alt="App sencilla con controles y un gráfico" height="390px"}
+:::
+::: {.column width="48%"}
+Varios controles y salidas en la misma pantalla.
+
+![](assets/2025/otraapp2.png){fig-alt="Aplicación con varios controles y resultados" height="390px"}
+:::
+:::
+
+## Ejemplos para motivarse {#ejemplos-para-motivarse .course-links}
+
+::: {.columns}
+::: {.column width="48%"}
+### [CensoLab](https://censolab.cl/)
+
+[![](assets/inspiracion/censolab.png){fig-alt="CensoLab, mapa de escolaridad" height="190px"}](https://censolab.cl/)
+
+Explora datos del Censo 2024 por territorio.
+:::
+::: {.column width="48%"}
+### [BCCh Studio](https://jbkunst-bcch-studio.share.connect.posit.cloud/)
+
+[![](assets/inspiracion/bcch-studio.png){fig-alt="BCCh Studio, análisis de una serie del PIB" height="190px"}](https://jbkunst-bcch-studio.share.connect.posit.cloud/)
+
+Busca y compara series del Banco Central de Chile.
+:::
+:::
+
+- [Índice de Digitalización Comunal](https://indice.nudos.cl/) · Compara indicadores de digitalización entre comunas.
+- [Benchmark Bancario](https://01a21d9a-d545-952d-21f6-fc505ded9417.share.connect.posit.cloud/) · Compara indicadores bancarios.
+- [Sesgo y varianza](https://jbkunst.shinyapps.io/bias-variance/) · Explora cómo cambia el ajuste de un modelo.
+
+## La estructura de una ShinyApp
+
+Una app tiene dos partes:
+
+- `ui` define la página y ubica los controles y las salidas.
+- `server` lee los valores de los controles y calcula las salidas.
 
 ```{r}
-#| fig-width: 9
-#| fig-height: 3
-par(mfrow = c(1, 2))
-for (color in c("steelblue", "coral3")) {
-  plot(AirPassengers, col = color, lwd = 2,
-       xlab = "Año", ylab = "Pasajeros (miles)")
-}
+#| echo: false
+#| results: asis
+code_block("R/anatomia-shiny.R", c(
+  "4" = "Interfaz. page_sidebar crea la pantalla con un panel para los controles.",
+  "6-7" = "Servidor. Este bloque contiene la respuesta a los inputs.",
+  "9" = "Arranque. shinyApp une la interfaz y el servidor."
+))
 ```
 
-¿Cómo dejamos ambas decisiones en manos de quien abre la página?
+## Miremos el código {#la-serie .serie-secuencial}
 
-## App 01 · Prueba los tres controles
+::::::::: {.secuencia-serie}
 
-```{shinylive-r}
-#| standalone: true
-#| components: [viewer]
-#| viewerHeight: 460
+```{r}
+#| echo: false
+#| results: asis
+flipbook("R/pronostico-airpassengers.R")
+```
+
+:::::::::
+
+## Miremos el código v2 {#parametros-del-pronostico .serie-secuencial}
+
+::::::::: {.secuencia-serie}
+
+```{r}
+#| echo: false
+#| results: asis
+flipbook("R/pronostico-parametros.R")
+```
+
+:::::::::
+
+## Definición de `ui` y `server` {#configuracion-ui-server auto-animate=true data-auto-animate-duration="1.5" .codigo-completo}
+
+```{.r data-id="estructura-app"}
 library(shiny)
 library(bslib)
 
 ui <- page_sidebar(
-  sidebar = sidebar(
-    sliderInput("meses", "Meses visibles", 12, 144, 48, step = 12),
-    selectInput("color", "Color", c("Azul" = "steelblue", "Coral" = "coral3")),
-    checkboxInput("log", "Escala logarítmica", FALSE)
-  ),
-  card(plotOutput("serie"))
+  sidebar = sidebar()
 )
 
 server <- function(input, output, session) {
-  output$serie <- renderPlot({
-    serie <- window(AirPassengers, end = time(AirPassengers)[input$meses])
-    plot(serie, col = input$color, log = if (input$log) "y" else "",
-         lwd = 2, xlab = "Año", ylab = "Pasajeros (miles)")
-  })
 }
 
 shinyApp(ui, server)
 ```
 
-## La interfaz, caja por caja
-
-::: {.columns}
-::: {.column width="50%"}
-```r
-page_sidebar(
-  sidebar = sidebar(
-    sliderInput(...),
-    selectInput(...),
-    checkboxInput(...)
-  ),
-  card(plotOutput("serie"))
-)
-```
-:::
-::: {.column width="50%"}
-<div style="border:2px solid #256c70;padding:0.5em">Página<div style="display:flex;gap:0.4em;font-size:0.72em"><div style="background:#dcece9;padding:0.5em">Sidebar<hr>Meses<br>Color<br>Escala</div><div style="border:1px solid #256c70;padding:0.5em;flex:1">Tarjeta<hr>Gráfico de pasajeros</div></div></div>
-:::
-:::
-
-## Del control al gráfico
+## Interfaz y servidor del pronóstico {#app-pronostico-codigo auto-animate=true data-auto-animate-duration="1.5" .codigo-completo}
 
 ```{r}
 #| echo: false
 #| results: asis
-source("assets/code-block.R")
-code_block("apps/01-airpassengers/app.R", c(
-  "6-8" = "Cada control entrega un valor identificado por su nombre.",
-  "10" = "La tarjeta reserva un espacio llamado serie.",
-  "14-18" = "El servidor lee los inputs y dibuja en ese espacio."
-), single_copy = FALSE)
+cat('```{.r data-id="estructura-app"}',
+    readLines("apps/01-airpassengers/app.R", encoding = "UTF-8"),
+    '```', sep = "\n")
 ```
 
-## Antes de mover el control
+## Primera app {#app-01 .demo-airpassengers}
 
-Si cambiamos de azul a coral, ¿vuelve a ejecutarse la selección de meses?
+```{r}
+#| echo: false
+#| results: asis
+shiny_demo(
+  "apps/01-airpassengers/app.R", height = 700,
+  viewer_css = paste(
+    "html, body, .sidebar-content, .card-body { overflow: hidden !important; }",
+    "#serie { height: 390px !important; min-height: 0 !important; }",
+    "#serie img { max-height: 390px; object-fit: contain; }"
+  )
+)
+```
 
-Sí. Ambas instrucciones están dentro del mismo `renderPlot()`. En la siguiente app separaremos el filtro cuando dos salidas lo necesiten.
+## Ejercicio
+
+Abre `apps/01-airpassengers/app.R`. Identifica los valores que cambiabas en consola. Agrega otro color al selector y ejecuta la app. Después, deja 18 meses como valor inicial y comprueba cómo abre la app.
+
+# Funcionamiento de una app {.section-slide}
+
+## Elementos · [Vista general]{.app-subtitulo} {#vista-general-de-la-app .captura-app}
+
+::::: {.app-vista-codigo}
+:::: {.app-vista-imagen}
+![](assets/airpassengers/vista-general.png){fig-alt="Pantalla completa de Pasajeros aéreos con dos controles y el gráfico"}
+
+::: {.comentario-elemento}
+`shinyApp(ui, server)` une la interfaz que vemos con el código que genera el gráfico.
+:::
+::::
+
+```{r}
+#| echo: false
+#| results: asis
+codigo_app("shinyApp(ui, server)")
+```
+:::::
+
+## Elementos · [Página y layout]{.app-subtitulo} {#layout-de-la-app .captura-app}
+
+::::: {.app-vista-codigo}
+:::: {.app-vista-imagen}
+![](assets/airpassengers/pagina.png){fig-alt="El borde amarillo delimita el panel lateral y la zona principal de la página"}
+
+::: {.comentario-elemento}
+`page_sidebar()` organiza la página en un panel lateral y una zona principal.
+:::
+::::
+
+```{r}
+#| echo: false
+#| results: asis
+codigo_app("ui <- page_sidebar(")
+```
+:::::
+
+## Elementos · [Sidebar y controles]{.app-subtitulo} {#el-sidebar-reúne-los-controles .captura-app}
+
+::::: {.app-vista-codigo}
+:::: {.app-vista-imagen}
+![](assets/airpassengers/sidebar.png){fig-alt="La app de pasajeros con el panel lateral delineado en amarillo"}
+
+::: {.comentario-elemento}
+Dentro de `sidebar()` se declaran dos inputs: el deslizador de horizonte y el selector de color.
+:::
+::::
+
+```{r}
+#| echo: false
+#| results: asis
+codigo_app("sidebar = sidebar(", siguientes = 5L)
+```
+:::::
+
+## Elementos · [Deslizador de horizonte]{.app-subtitulo} {#un-input-elige-el-horizonte .captura-app}
+
+::::: {.app-vista-codigo}
+:::: {.app-vista-imagen}
+![](assets/airpassengers/horizonte.png){fig-alt="El deslizador de meses de pronóstico delineado en amarillo"}
+
+::: {.comentario-elemento}
+El deslizador abre en 12 meses. Prueba con 15. Shiny guarda ese valor con el ID `horizonte`.
+:::
+::::
+
+```{r}
+#| echo: false
+#| results: asis
+codigo_app("sliderInput(", siguientes = 1L)
+```
+:::::
+
+## Elementos · [Selector de color]{.app-subtitulo} {#selector-de-color .captura-app}
+
+::::: {.app-vista-codigo}
+:::: {.app-vista-imagen}
+![](assets/airpassengers/color.png){fig-alt="El selector Azul o Coral delineado en amarillo"}
+
+::: {.comentario-elemento}
+La persona ve «Azul» o «Coral». El servidor recibe `steelblue` o `coral3` como `input$color`.
+:::
+::::
+
+```{r}
+#| echo: false
+#| results: asis
+codigo_app("selectInput(", siguientes = 1L)
+```
+:::::
+
+## Elementos · [Tarjeta del gráfico]{.app-subtitulo} {#la-tarjeta-contiene-el-gráfico .captura-app}
+
+::::: {.app-vista-codigo}
+:::: {.app-vista-imagen}
+![](assets/airpassengers/tarjeta.png){fig-alt="La tarjeta de pasajeros y pronóstico delineada en amarillo"}
+
+::: {.comentario-elemento}
+La zona principal contiene una `card()` con dos elementos: el encabezado y la salida del gráfico.
+:::
+::::
+
+```{r}
+#| echo: false
+#| results: asis
+codigo_app("  card(", siguientes = 3L)
+```
+:::::
+
+## Elementos · [Encabezado de la tarjeta]{.app-subtitulo} {#encabezado-de-la-tarjeta .captura-app}
+
+::::: {.app-vista-codigo}
+:::: {.app-vista-imagen}
+![](assets/airpassengers/encabezado.png){fig-alt="El contorno amarillo señala el encabezado Pasajeros y pronóstico"}
+
+::: {.comentario-elemento}
+`card_header()` le dice a quien mira la tarjeta qué encontrará antes de leer el gráfico.
+:::
+::::
+
+```{r}
+#| echo: false
+#| results: asis
+codigo_app('card_header("Pasajeros y pronóstico")')
+```
+:::::
+
+## Elementos · [Salida del gráfico]{.app-subtitulo} {#serie-en-la-interfaz .captura-app}
+
+::::: {.app-vista-codigo}
+:::: {.app-vista-imagen}
+![](assets/airpassengers/serie.png){fig-alt="El borde amarillo señala el espacio que plotOutput reserva dentro de la tarjeta"}
+
+::: {.comentario-elemento .course-links}
+`plotOutput("serie")` reserva un espacio en la tarjeta. [Ver qué hace que el gráfico se actualice](#dependencia-del-horizonte).
+:::
+::::
+
+```{r}
+#| echo: false
+#| results: asis
+codigo_app('plotOutput("serie")')
+```
+:::::
+
+## Elementos · [Dependencia reactiva del horizonte]{.app-subtitulo} {#dependencia-del-horizonte .captura-app}
+
+::::: {.app-vista-codigo .secuencia-reactiva}
+:::: {.app-vista-imagen .vista-inicial}
+![](assets/airpassengers/horizonte.png){fig-alt="El deslizador parte en 12 meses"}
+
+::: {.comentario-elemento}
+1 · El deslizador. El control con ID `horizonte` parte en 12 meses.
+:::
+::::
+
+:::: {.app-vista-imagen .fragment .vista-calculo data-fragment-index="0"}
+![](assets/airpassengers/horizonte-24.png){fig-alt="El deslizador pasa del centro al extremo derecho, de 12 a 24 meses"}
+
+::: {.comentario-elemento}
+2 · Horizonte de 24 meses. Shiny vuelve a ejecutar `renderPlot()` y `forecast()` recibe `h = 24`.
+:::
+::::
+
+:::: {.app-vista-imagen .fragment .vista-salida data-fragment-index="1"}
+![](assets/airpassengers/serie-24.png){fig-alt="El contorno amarillo señala el gráfico con el pronóstico a 24 meses"}
+
+::: {.comentario-elemento .course-links}
+3 · La salida. El pronóstico cubre dos años. Shiny redibuja `output$serie` donde [`plotOutput("serie")`](#serie-en-la-interfaz) reservó espacio.
+:::
+::::
+
+```{r}
+#| echo: false
+#| results: asis
+codigo_app(c(
+  entrada = '"horizonte", "Meses de pronóstico"',
+  calculo = "AirPassengers, h = input$horizonte",
+  salida = "output$serie <- renderPlot("
+))
+```
+:::::
+
+## Elementos · [Registro de la salida `serie`]{.app-subtitulo} {#registro-salida-serie .captura-app}
+
+::::: {.app-vista-codigo}
+:::: {.app-vista-imagen}
+![](assets/airpassengers/serie-24.png){fig-alt="El borde amarillo señala la salida serie con el pronóstico a 24 meses"}
+
+::: {.comentario-elemento}
+`plotOutput("serie")` declara el ID en la interfaz y `output$serie <- renderPlot(...)` registra la salida en el servidor.
+:::
+::::
+
+```{r}
+#| echo: false
+#| results: asis
+codigo_app(c('plotOutput("serie")', "output$serie <- renderPlot("))
+```
+:::::
+
+## Primera app paso a paso {#app-01-paso-a-paso .codigo-completo}
+
+```{r}
+#| echo: false
+#| results: asis
+code_block("apps/01-airpassengers/app.R", c(
+  "5-7" = "page_sidebar define la zona de controles y la zona principal.",
+  "8-9" = "sliderInput tiene el ID interno horizonte y la etiqueta visible Meses de pronóstico. min y max fijan el rango, value el valor inicial y step el paso.",
+  "10-11" = "selectInput tiene el ID interno color y la etiqueta visible Color. Las opciones vinculan el nombre visible con su valor interno. Coral entrega coral3.",
+  "13-16" = "La tarjeta agrupa el encabezado y plotOutput(\"serie\"), que reserva espacio para la salida con ID serie.",
+  "19-21" = "Dentro de server, renderPlot registra el gráfico en output$serie. El ID serie coincide con el de plotOutput en la interfaz. Las demás salidas se declaran en este mismo nivel.",
+  "23" = "forecast usa input$horizonte como h. Este valor numérico viene del sliderInput con ID horizonte.",
+  "25-26" = "plot usa input$color como fcol. Este valor viene del selectInput con ID color y define el color de la línea del pronóstico.",
+  "31" = "shinyApp combina ui y server para ejecutar la app."
+))
+```
+
+## Cajas dentro de cajas
+
+```text
+page_sidebar()
+├─ sidebar()
+│  ├─ sliderInput("horizonte", ...)
+│  └─ selectInput("color", ...)
+└─ card()
+   ├─ card_header(...)
+   └─ plotOutput("serie")
+```
+
+## El recorrido de un input
+
+1. Mueve el deslizador de 12 a 15. El ID `horizonte` lleva el valor al servidor.
+2. `renderPlot()` lee `input$horizonte` y vuelve a llamar a `forecast()`.
+3. Shiny envía el resultado de `output$serie` al espacio `plotOutput("serie")`.
+4. El selector `color` sigue el mismo recorrido, pero cambia el argumento `fcol`.
+
+## Más outputs
+
+Agrega un `textOutput("resumen")` a la tarjeta. ¿Puedes mostrar el horizonte elegido sin modificar la función del gráfico?
+
+```r
+output$resumen <- renderText(paste(input$horizonte, "meses de pronóstico"))
+```
+
+## Solución · Una tarjeta, dos salidas
+
+```r
+card(
+  card_header("Pasajeros y pronóstico"),
+  plotOutput("serie"),
+  textOutput("resumen")
+)
+```
+
+Agrega esta expresión dentro de `server()`. El ID `resumen` conecta el texto con su lugar en la interfaz.
+
+```r
+output$resumen <- renderText({
+  paste("Pronóstico a", input$horizonte, "meses")
+})
+```
+
+## Solución · Una tarjeta para cada salida {#solucion-una-tarjeta-para-cada-salida}
+
+```r
+layout_columns(
+  card(plotOutput("serie")),
+  card(textOutput("resumen")),
+  col_widths = c(8, 4)
+)
+```
+
+La UI cambia de composición. El servidor conserva las mismas dos salidas.
+
+## Reactividad
+
+Shiny registra qué valores lee cada salida. Si cambia `input$horizonte` o `input$color`, vuelve a ejecutar el `renderPlot()`.
+
+## Ver el recorrido con reactlog
+
+Desde `2026/`, ejecuta la primera app en R local.
+
+```r
+reactlog::reactlog_enable()
+shiny::runApp("apps/01-airpassengers")
+```
+
+1. Espera a que aparezca el gráfico y cambia el horizonte de 12 a 15 meses.
+2. Detén la app y ejecuta `shiny::reactlogShow()`.
+3. Busca el cambio de `input$horizonte` y sigue su efecto en `output$serie`.
+
+En la slide 4 retomaremos reactlog para comparar qué vistas actualiza cada control.

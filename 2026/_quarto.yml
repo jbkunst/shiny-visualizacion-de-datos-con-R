@@ -1,18 +1,26 @@
 project:
   type: default
-  render:
-    - slides-*.qmd
-
+  render: ["slides-*.qmd"]
 lang: es
-author: Joshua Kunst
+author: "Diplomado en Data Science, MatPUC"
+include-after-body: assets/cover.html
+resources:
+  - assets/**
+filters: [shinylive]
 format:
   revealjs:
-    theme: default
+    theme: [default, assets/theme.scss]
     css: assets/curso.css
+    width: 1600
+    height: 900
+    margin: 0
     center: false
+    slide-level: 2
+    navigation-mode: linear
+    center-title-slide: false
+    slide-number: "c/t"
     transition: fade
-    width: 1280
-    height: 720
-    slide-number: true
+    auto-stretch: false
+    code-block-height: 500px
+    code-overflow: scroll
     code-annotations: select
-    code-overflow: wrap

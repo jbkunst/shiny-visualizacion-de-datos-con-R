@@ -1,0 +1,1018 @@
+/*-- scss:uses --*/
+
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600&display=swap");
+
+/*-- scss:defaults --*/
+
+$font-family-sans-serif: "IBM Plex Sans", sans-serif;
+$font-family-monospace: "IBM Plex Mono", monospace;
+$presentation-heading-font: "IBM Plex Sans", sans-serif;
+$presentation-heading-font-weight: 300;
+$presentation-heading-letter-spacing: -0.035em;
+$presentation-title-slide-text-align: left;
+$presentation-slide-text-align: left;
+$body-bg: #f7f9fc;
+$body-color: #263338;
+$link-color: #174a70;
+$code-color: #174a70;
+$selection-bg: #c9dfff;
+
+/*-- scss:rules --*/
+
+:root {
+  --night: #071426;
+  --night-soft: #123254;
+  --blue: #{$link-color};
+  --blue-bright: #62a8ff;
+  --chapter-background:
+    radial-gradient(circle at 78% 44%, rgb(98 168 255 / 22%), transparent 31%),
+    linear-gradient(135deg, var(--night) 0%, var(--night-soft) 58%, var(--blue) 100%);
+  --paper: #{$body-bg};
+  --paper-raised: #ffffff;
+  --text: #{$body-color};
+  --muted: #5f6d72;
+  --rule: #ced9dc;
+  --code-rule: #d9e1e3;
+  --added: #e2f2e9;
+  --added-text: #246b46;
+  --removed: #f7e7e5;
+  --removed-text: #94463f;
+  --content-gap: 40px;
+  --code-gap: 48px;
+  --section-gap: 56px;
+  --column-gap: 40px;
+  --code-max-height: 500px;
+}
+
+#quarto-draft-alert,
+.reveal .slide-menu-button,
+.reveal .reveal-menu-button {
+  display: none !important;
+}
+
+.reveal,
+.reveal h1,
+.reveal h2,
+.reveal h3,
+.reveal h4,
+.reveal p,
+.reveal li {
+  font-family: $font-family-sans-serif;
+}
+
+.reveal code,
+.reveal pre {
+  font-family: $font-family-monospace;
+}
+
+.reveal {
+  background: var(--paper);
+  color: var(--text);
+}
+
+.reveal .slides {
+  position: absolute !important;
+  z-index: 1;
+  width: 1600px;
+  height: 900px;
+  text-align: left;
+}
+
+/* Print pages need normal flow; the screen layout's absolute position collapses their parent. */
+html.reveal-print .reveal .slides {
+  position: static !important;
+}
+
+.reveal .slides section.slide,
+.reveal .slides > .quarto-title-block {
+  box-sizing: border-box;
+  height: 100%;
+  margin-left: 0 !important;
+  text-align: left;
+}
+
+/* Show distant slides in overview while retaining each slide's flex/grid layout. */
+.reveal:where(.overview) .slides section.slide {
+  display: block !important;
+}
+
+.reveal:where(.overview) .slides > .quarto-title-block {
+  display: flex !important;
+}
+
+.reveal.overview .slides section.slide.section-slide:not(.package-slide) {
+  background: var(--chapter-background);
+}
+
+/* A warm highlight and dark halo keep the current thumbnail visible on both backgrounds. */
+.reveal.overview .slides > .present:not(.stack),
+.reveal.overview .slides > .stack.present > .present {
+  outline: 16px solid #ffd166;
+  outline-offset: 10px;
+  box-shadow: 0 0 0 30px rgb(7 20 38 / 90%), 0 0 80px 34px rgb(255 209 102 / 60%);
+}
+
+.reveal .progress {
+  z-index: 20;
+  height: 6px;
+  background: rgb(23 74 112 / 12%);
+  color: var(--blue);
+}
+
+.reveal .progress span {
+  background: var(--blue);
+}
+
+/* Default content slide ------------------------------------------------ */
+.reveal .slides section.slide:not(.quarto-title-block):not(.section-slide) {
+  padding: 154px 96px 72px;
+  background: var(--paper);
+  color: var(--text);
+}
+
+.reveal .slides section.slide:not(.quarto-title-block):not(.section-slide) h2 {
+  position: absolute;
+  top: 0;
+  right: 96px;
+  left: 96px;
+  display: flex;
+  width: auto;
+  height: 108px;
+  margin: 0;
+  align-items: center;
+  column-gap: .22em;
+  border-bottom: 2px solid rgb(23 74 112 / 55%);
+  color: var(--blue);
+  font-size: 50px;
+  font-weight: 400;
+  letter-spacing: -.032em;
+  line-height: 1.05;
+}
+
+.reveal .slides section.slide:not(.quarto-title-block):not(.section-slide) h3 {
+  margin: 4px 0 28px;
+  color: var(--blue);
+  font-size: 35px;
+  font-weight: 400;
+  letter-spacing: -.025em;
+  line-height: 1.16;
+}
+
+.reveal .slides section.slide:not(.quarto-title-block):not(.section-slide) p,
+.reveal .slides section.slide:not(.quarto-title-block):not(.section-slide) li {
+  color: var(--muted);
+  font-size: 29px;
+  font-weight: 300;
+  line-height: 1.42;
+}
+
+.reveal .slides section.slide:not(.quarto-title-block):not(.section-slide) strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.reveal .slides section.slide:not(.quarto-title-block):not(.section-slide) a,
+.reveal .slides section.slide:not(.quarto-title-block):not(.section-slide) code {
+  color: var(--blue);
+}
+
+.reveal .slides section.slide:not(.quarto-title-block):not(.section-slide) ul,
+.reveal .slides section.slide:not(.quarto-title-block):not(.section-slide) ol {
+  width: 86%;
+  margin-top: 34px;
+}
+
+.reveal .slides section.slide:not(.quarto-title-block):not(.section-slide) li {
+  margin-bottom: 20px;
+}
+
+.reveal .slides section.slide:not(.quarto-title-block):not(.section-slide) li::marker {
+  color: var(--blue);
+  font-weight: 600;
+}
+
+/* Content spacing is shared by paragraphs, headings, code and columns. */
+.reveal .slides section.slide:not(.quarto-title-block):not(.section-slide)
+  :where(p, h3, .code-copy-outer-scaffold, .cell, .columns, .codewindow, table) {
+  margin: 0;
+}
+
+.reveal .slides section.slide:not(.quarto-title-block):not(.section-slide)
+  :where(p, h3, .code-copy-outer-scaffold, .cell, .columns, .codewindow, table, .reactivity-flow, .architecture-diagram)
+  + :where(p, h3, .code-copy-outer-scaffold, .cell, .columns, .codewindow, table, .reactivity-flow, .architecture-diagram) {
+  margin-top: var(--content-gap);
+}
+
+.reveal .slides section.slide:not(.quarto-title-block):not(.section-slide)
+  :where(p, h3) + :where(.code-copy-outer-scaffold, .cell, .codewindow),
+.reveal .slides section.slide:not(.quarto-title-block):not(.section-slide)
+  :where(.code-copy-outer-scaffold, .cell, .codewindow) + :where(p, h3) {
+  margin-top: var(--code-gap);
+}
+
+/* Executed R chunks use a cell wrapper around code and console output. */
+.reveal .codewindow {
+  --codewindow-bg: var(--paper-raised);
+  --codewindow-header-bg: #e7ecee;
+  --codewindow-color: var(--text);
+  --codewindow-shadow-color: transparent;
+  --codewindow-header-height: 46px;
+  border: 1px solid var(--rule);
+  font-size: 22px;
+}
+
+.reveal .codewindow .textarea > .code-copy-outer-scaffold {
+  margin-top: 0;
+}
+
+.reveal .codewindow .textarea {
+  padding: 0;
+}
+
+.reveal .codewindow pre > code.sourceCode {
+  max-height: calc(var(--code-max-height) - var(--codewindow-header-height) - 2px);
+}
+
+.reveal .cell > .code-copy-outer-scaffold + .cell-output {
+  margin-top: var(--content-gap);
+}
+
+.reveal .cell-output pre > code {
+  font-size: 20px;
+  line-height: 1.44;
+}
+
+/* Separate a new subsection from the preceding paragraph, list or table. */
+.reveal .slides section.slide:not(.quarto-title-block):not(.section-slide)
+  :where(p, table, ul, ol) + h3 {
+  margin-top: var(--section-gap);
+}
+
+/* Tables share a readable default; component tables can retain their own layout. */
+.reveal :where(.slides section.slide:not(.quarto-title-block):not(.section-slide)) table {
+  width: 100%;
+  font-size: 26px;
+  line-height: 1.3;
+}
+
+.reveal :where(.slides section.slide:not(.quarto-title-block):not(.section-slide)) :is(th, td) {
+  padding: 10px 16px;
+  vertical-align: top;
+}
+
+/* Reusable behavior for slides whose fragments replace each other. */
+.reveal .slides section.slide.fragment-swap {
+  display: grid !important;
+}
+
+.reveal .slides section.slide.fragment-swap > .fragment {
+  grid-area: 1 / 1;
+  align-self: start;
+}
+
+.reveal .slides section.slide.fragment-swap > .fragment.visible:not(.current-fragment) {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.reveal .slides section.slide.content-centered {
+  display: flex !important;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* Code shares the available height with the other content on centered slides. */
+.reveal .slides section.slide.content-centered > .code-copy-outer-scaffold {
+  flex: 1 1 0;
+  min-height: 0;
+  max-height: var(--code-max-height);
+}
+
+.reveal .slides section.slide.content-centered > .code-copy-outer-scaffold :is(div.sourceCode, pre.sourceCode) {
+  height: 100%;
+}
+
+.reveal .slides section.slide.content-centered > .code-copy-outer-scaffold code.sourceCode {
+  height: 100%;
+  max-height: 100%;
+}
+
+.architecture-diagram > svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 540px;
+}
+
+.reactivity-flow {
+  display: grid;
+  grid-template-columns: 1fr 28px 1fr 28px 1fr 28px 1fr;
+  align-items: stretch;
+  flex-shrink: 0;
+  gap: 12px;
+}
+
+.reactivity-step {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px 18px;
+  border-top: 3px solid var(--rule);
+}
+
+.reactivity-number {
+  color: var(--blue);
+  font-size: 17px;
+}
+
+.reactivity-step strong {
+  font-size: 26px;
+  line-height: 1.15;
+}
+
+.reactivity-step code,
+.reactivity-output {
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+.reactivity-step > span:last-child {
+  color: var(--muted);
+  font-size: 21px;
+  line-height: 1.35;
+}
+
+.reactivity-state {
+  border-color: var(--blue);
+  background: #e5edf1;
+}
+
+.reactivity-arrow {
+  align-self: center;
+  color: var(--blue);
+  font-size: 32px;
+}
+
+.reveal .code-copy-button {
+  opacity: 1;
+}
+
+.reveal .slides section.slide.mcp-comparison:not(.quarto-title-block):not(.section-slide) > p {
+  margin: 0 0 24px;
+  font-size: 24px;
+}
+
+.reveal .mcp-comparison table {
+  width: 100%;
+  table-layout: fixed;
+  margin: 0 0 24px;
+  font-size: 22px;
+  line-height: 1.35;
+}
+
+.reveal .mcp-comparison th,
+.reveal .mcp-comparison td {
+  padding: 16px;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+.reveal .mcp-comparison th:first-child {
+  width: 27%;
+}
+
+.reveal .slides section.slide.comparison-slide > table {
+  width: 100%;
+  margin: 36px 0;
+  font-size: 29px;
+  line-height: 1.4;
+}
+
+.reveal .slides section.slide.comparison-slide th,
+.reveal .slides section.slide.comparison-slide td {
+  width: 50%;
+  padding: 18px 22px;
+}
+
+.reveal .slides section.slide.tool-families-slide {
+  display: flex !important;
+  box-sizing: border-box;
+  padding: 154px 96px 72px;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.reveal .slides section.slide.tool-families-slide:not(.section-slide) > ol {
+  margin: 0 0 44px;
+}
+
+/* Workshop progression slide ------------------------------------------- */
+.reveal .slides section.slide.center:not(.section-slide) {
+  display: flex !important;
+  padding: 154px 160px 72px;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.reveal .slides section.slide.center:not(.section-slide) ol {
+  margin: 0;
+}
+
+.reveal .slides section.slide.tool-families-slide:not(.section-slide) > ol,
+.reveal .slides section.slide.center:not(.section-slide) > ol {
+  width: 100%;
+}
+
+.reveal .slides section.slide.tool-families-slide:not(.section-slide) > ol > li,
+.reveal .slides section.slide.center:not(.section-slide) > ol > li {
+  margin-bottom: 36px;
+  font-size: 32px;
+  line-height: 1.4;
+}
+
+.reveal .slides section.slide.tool-families-slide:not(.section-slide) > ol > li:last-child,
+.reveal .slides section.slide.center:not(.section-slide) > ol > li:last-child {
+  margin-bottom: 0;
+}
+
+/* Workshop agenda ------------------------------------------------------ */
+.reveal .slides section.slide.workshop-agenda:not(.section-slide) {
+  display: flex !important;
+  padding-right: 160px;
+  padding-left: 160px;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.reveal .slides section.slide.workshop-agenda:not(.section-slide) > ol {
+  width: 100%;
+  margin: 0;
+}
+
+.reveal .slides section.slide.workshop-agenda:not(.section-slide) > ol > li {
+  margin: 0 0 20px;
+  font-size: 30px;
+  line-height: 1.3;
+}
+
+.reveal .slides section.slide.workshop-agenda:not(.section-slide) > ol > li > p {
+  margin: 0;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+.reveal .slides section.slide.workshop-agenda:not(.section-slide) > ol > li ul {
+  width: auto;
+  margin: 10px 0 0 32px;
+}
+
+.reveal .slides section.slide.workshop-agenda:not(.section-slide) > ol > li ul > li {
+  margin-bottom: 6px;
+  font-size: 26px;
+  line-height: 1.3;
+}
+
+.reveal .slides section.slide.workshop-agenda:not(.section-slide) > ol > li:last-child {
+  margin-bottom: 0;
+}
+
+/* Section slide -------------------------------------------------------- */
+.reveal .slides section.slide.section-slide {
+  display: flex !important;
+  padding: 0 120px;
+  flex-direction: column;
+  justify-content: center;
+  background: transparent;
+  color: #edf3fb;
+}
+
+body:has(
+  .slides > .section-slide.present:not(.package-slide),
+  .slides > .stack.present > .section-slide.present:not(.package-slide)
+) {
+  background: var(--night);
+}
+
+/* Pinta fuera del lienzo 16:9: evita franjas y juntas al escalar la slide en una ventana. */
+body:has(
+  .slides > .section-slide.present:not(.package-slide),
+  .slides > .stack.present > .section-slide.present:not(.package-slide)
+) .reveal {
+  --r-background-color: transparent;
+  background: var(--chapter-background);
+}
+
+html.reveal-print .reveal .slides section.slide.section-slide:not(.package-slide) {
+  background: var(--night);
+}
+
+.reveal .slides section.slide.section-slide :is(h1, h2) {
+  position: relative;
+  width: 82%;
+  margin: 0;
+  padding-left: 34px;
+  color: #edf3fb;
+  font-size: 112px;
+  font-weight: 300;
+  letter-spacing: -.05em;
+  line-height: .98;
+}
+
+.reveal .slides section.slide.section-slide :is(h1, h2)::before {
+  position: absolute;
+  top: .08em;
+  bottom: .06em;
+  left: 0;
+  width: 7px;
+  border-radius: 4px;
+  background: var(--blue-bright);
+  content: "";
+}
+
+.reveal .slides section.slide.section-slide > p {
+  max-width: 980px;
+  margin: 34px 0 0 34px;
+  color: #a9b9d2;
+  font-size: 31px;
+  font-weight: 300;
+  line-height: 1.42;
+}
+
+.reveal .slides section.slide.section-slide:not(.package-slide) a {
+  color: var(--blue-bright);
+}
+
+.reveal .slides section.slide.package-slide {
+  background: var(--paper);
+  color: var(--text);
+}
+
+body:has(.slides > .package-slide.present, .slides > .stack.present > .package-slide.present),
+body:has(.slides > .package-slide.present, .slides > .stack.present > .package-slide.present) .reveal {
+  background: var(--paper);
+}
+
+.reveal .slides section.slide.package-slide :is(h1, h2) {
+  color: var(--blue);
+}
+
+.reveal .slides section.slide.package-slide > p {
+  color: var(--muted);
+}
+
+/* Cover ---------------------------------------------------------------- */
+.workshop-cover {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 78% 44%, rgb(98 168 255 / 22%), transparent 31%),
+    linear-gradient(135deg, var(--night) 0%, var(--night-soft) 58%, var(--blue) 100%);
+  opacity: 0;
+  transition: opacity 280ms ease, visibility 280ms ease;
+  visibility: hidden;
+}
+
+.workshop-cover::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgb(5 14 27 / 94%) 0 42%, transparent 72%);
+  content: "";
+  pointer-events: none;
+}
+
+.workshop-cover.is-visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+.browser-frame {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  right: 58px;
+  width: 790px;
+  height: 716px;
+  overflow: hidden;
+  border: 1px solid rgb(169 185 210 / 26%);
+  border-radius: 22px;
+  background: rgb(7 20 38 / 84%);
+  box-shadow: 0 36px 100px rgb(0 0 0 / 38%);
+  transform: translateY(-50%);
+}
+
+.browser-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 52px;
+  padding: 0 18px;
+  border-bottom: 1px solid rgb(169 185 210 / 24%);
+  color: rgb(169 185 210 / 70%);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: .02em;
+}
+
+.browser-address {
+  overflow: hidden;
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.shiny-shell {
+  display: grid;
+  grid-template-columns: 190px 1fr;
+  height: calc(100% - 52px);
+}
+
+.shiny-sidebar {
+  display: flex;
+  padding: 28px 22px;
+  border-right: 1px solid rgb(169 185 210 / 24%);
+  flex-direction: column;
+  gap: 10px;
+  justify-content: flex-start;
+  background: rgb(9 29 51 / 86%);
+  color: #a9b9d2;
+  font-size: 12px;
+}
+
+.shiny-wordmark {
+  margin-bottom: 10px;
+  color: #f2f6ff;
+  font-size: 22px;
+  font-weight: 300;
+}
+
+.cover-controls {
+  display: grid;
+  gap: 24px;
+  padding-top: 16px;
+  opacity: .48;
+  filter: blur(.7px);
+}
+
+.cover-placeholder {
+  display: block;
+  width: 42%;
+  height: 7px;
+  margin-bottom: 9px;
+  border-radius: 4px;
+  background: #8097ae;
+}
+
+.cover-select {
+  position: relative;
+  display: block;
+  height: 30px;
+  border: 1px solid #708aa4;
+  border-radius: 5px;
+  background: rgb(169 185 210 / 10%);
+}
+
+.cover-select::after {
+  content: "";
+  position: absolute;
+  top: 11px;
+  right: 10px;
+  width: 6px;
+  height: 6px;
+  border: solid #bacbe0;
+  border-width: 0 1px 1px 0;
+  transform: rotate(45deg);
+}
+
+.cover-range {
+  position: relative;
+  display: block;
+  height: 3px;
+  margin: 12px 0 5px;
+  background: #476482;
+}
+
+.cover-range::after {
+  content: "";
+  position: absolute;
+  top: -4px;
+  left: 60%;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #8ab8ea;
+}
+
+.cover-colors { display: flex; gap: 7px; }
+.cover-colors i { width: 15px; height: 15px; border-radius: 3px; background: #8ab8ea; }
+.cover-colors i:nth-child(2) { opacity: .65; }
+.cover-colors i:nth-child(3) { opacity: .35; }
+
+.shiny-main {
+  position: relative;
+  min-width: 0;
+  padding: 30px;
+}
+
+.visual-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  color: #a9b9d2;
+  font-size: 13px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.visual-header strong {
+  color: var(--blue-bright);
+  font-size: 15px;
+  font-weight: 500;
+}
+
+#workshop-canvas {
+  width: 100%;
+  height: 510px;
+  margin-top: 20px;
+}
+
+.tool-call {
+  position: absolute;
+  right: 30px;
+  bottom: 28px;
+  padding: 10px 13px;
+  border: 1px solid rgb(98 168 255 / 28%);
+  border-radius: 8px;
+  background: rgb(7 20 38 / 72%);
+  color: var(--blue-bright);
+  font-size: 11px;
+}
+
+.tool-call code {
+  color: inherit;
+}
+
+.reveal .quarto-title-block {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  width: 100%;
+  height: 100%;
+  padding: 92px 84px 92px 92px;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  background: transparent;
+}
+
+.reveal .quarto-title-block.present {
+  display: flex !important;
+}
+
+.reveal .quarto-title-block .quarto-title-authors {
+  order: -1;
+  width: 43%;
+  margin: 0 0 18px;
+}
+
+.reveal .quarto-title-block .quarto-title-author {
+  padding: 0;
+}
+
+.reveal .quarto-title-block .quarto-title-author-name {
+  color: var(--blue-bright);
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+
+.reveal .quarto-title-block .title {
+  width: 47%;
+  margin: 0;
+  color: #f2f6ff;
+  font-size: 94px;
+  font-weight: 300;
+  letter-spacing: -.055em;
+  line-height: .94;
+}
+
+.reveal .quarto-title-block .subtitle {
+  width: 42%;
+  margin: 24px 0 0;
+  color: #a9b9d2;
+  font-size: 31px;
+  font-weight: 300;
+  line-height: 1.28;
+}
+
+.reveal .quarto-title-block .date {
+  width: 42%;
+  margin: 24px 0 0;
+  color: rgb(169 185 210 / 72%);
+  font-size: 17px;
+  font-weight: 400;
+  letter-spacing: .04em;
+}
+
+/* Content components --------------------------------------------------- */
+.reveal .slides .columns {
+  display: flex;
+  gap: 0;
+  margin-top: var(--content-gap);
+}
+
+.reveal .column img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+  margin: 0;
+  object-fit: contain;
+}
+
+.reveal .columns > .column {
+  box-sizing: border-box;
+  min-width: 0;
+  padding: 0;
+}
+
+.reveal .columns > .column:not(:last-child) {
+  padding-right: var(--column-gap);
+}
+
+.reveal .columns > .column + .column {
+  padding-left: var(--column-gap);
+  border-left: 1px solid var(--rule);
+}
+
+.pattern-label {
+  margin: 0 0 24px !important;
+  color: var(--blue) !important;
+  font-size: 16px !important;
+  font-weight: 600 !important;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+.reveal pre,
+.reveal div.sourceCode {
+  width: 100%;
+  margin: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.reveal pre.sourceCode {
+  box-sizing: border-box;
+  padding: 0;
+  border: 1px solid var(--code-rule);
+  border-radius: 14px;
+  background: var(--paper-raised);
+  overflow: hidden;
+}
+
+.reveal pre > code.sourceCode {
+  box-sizing: border-box;
+  width: 100%;
+  max-height: var(--code-max-height);
+  padding: 26px 30px;
+  background: var(--paper-raised);
+  color: #314247;
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1.44;
+  overflow: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* Full scripts use a slightly smaller font; all code shares the same height limit. */
+.reveal pre.workshop-code > code.sourceCode {
+  font-size: 19px;
+}
+
+/* El resaltado propio no necesita la segunda capa de bordes que crea Quarto al hacer clic. */
+.reveal div.sourceCode[data-workshop-highlights] #code-annotation-line-highlight,
+.reveal div.sourceCode[data-workshop-highlights] #code-annotation-line-highlight-gutter {
+  display: none;
+}
+
+.reveal pre.numberSource code > span > a:first-child::before {
+  color: #aeb8bb;
+  font-weight: 400;
+  opacity: .62;
+}
+
+.code-diff {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+  width: 100%;
+}
+
+.code-diff > article {
+  overflow: hidden;
+  border: 1px solid var(--code-rule);
+  border-radius: 14px;
+  background: var(--paper-raised);
+}
+
+.code-diff header {
+  padding: 16px 22px;
+  border-bottom: 1px solid var(--code-rule);
+  color: var(--muted);
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.code-diff pre {
+  padding: 24px 0;
+}
+
+.code-diff code {
+  color: #314247 !important;
+  font-size: 18px;
+  line-height: 1.62;
+}
+
+.code-diff code span {
+  display: block;
+  padding: 0 24px;
+}
+
+.code-diff .added {
+  background: var(--added);
+  color: var(--added-text);
+}
+
+.code-diff .removed {
+  background: var(--removed);
+  color: var(--removed-text);
+}
+
+.demo-slot {
+  display: grid;
+  min-height: 430px;
+  place-content: center;
+  border: 2px dashed rgb(23 74 112 / 32%);
+  border-radius: 16px;
+  background: rgb(255 254 250 / 54%);
+  text-align: center;
+}
+
+.demo-slot p {
+  margin: 0 0 14px;
+  color: var(--text) !important;
+  font-size: 32px !important;
+}
+
+.demo-slot code {
+  color: var(--muted) !important;
+  font-size: 19px;
+}
+
+.reveal [data-tippy-root] {
+  max-width: min(480px, calc(100% - 96px)) !important;
+}
+
+.reveal .tippy-content,
+.reveal .code-annotation-tip-content {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.reveal .tippy-arrow,
+.reveal [data-popper-arrow] {
+  display: none !important;
+}
+
+/* code-tooltips.js monta el tooltip en la slide; aquí se define su capa y apariencia. */
+.reveal .slides section.slide:has(.code-annotation-code) > [data-tippy-root] {
+  z-index: 100 !important;
+}
+
+.reveal .slides section.slide:has(.code-annotation-code) > [data-tippy-root] .tippy-box {
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  background: var(--paper-raised);
+  box-shadow: 0 8px 24px rgb(7 20 38 / 16%);
+  color: var(--text);
+  font-size: 26px;
+  line-height: 1.3;
+}
+
+.reveal .slides section.slide:has(.code-annotation-code) > [data-tippy-root] .tippy-content {
+  padding: 12px 16px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .workshop-cover {
+    transition: none;
+  }
+}

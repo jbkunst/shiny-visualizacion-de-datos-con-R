@@ -1,8 +1,321 @@
-.reveal { --r-heading-color: #113e46; --r-link-color: #12686e; }
-.reveal h1, .reveal h2 { text-transform: none; }
-.reveal #title-slide { text-align: left; }
-.reveal #title-slide h1 { font-size: 1.75em; max-width: 70%; }
-.reveal #title-slide .subtitle { color: #256c70; font-size: .78em; }
-.reveal #title-slide::before { content: ""; display: block; width: 6em; height: 3.4em; border: 2px solid #23565e; border-top-width: .35em; border-radius: .16em; margin-bottom: .7em; background: linear-gradient(90deg,#c5e2df 27%,transparent 27%), linear-gradient(155deg,transparent 63%,#df815e 64% 66%,transparent 67%); }
-.reveal pre { font-size: .62em; }
-.reveal .workshop-code { font-size: .55em; }
+﻿.reveal .legacy-center {
+  text-align: center;
+}
+
+.reveal .legacy-image {
+  max-height: 490px;
+  object-fit: contain;
+}
+
+.reveal .legacy-pull-left,
+.reveal .legacy-pull-right {
+  display: inline-block;
+  width: 47%;
+  margin-right: 2%;
+  vertical-align: top;
+}
+
+.reveal .legacy-code60 { width: 59%; }
+.reveal .legacy-code70 { width: 69%; }
+.reveal .legacy-code40 { width: 39%; }
+
+.reveal .recorridos button {
+  padding: .45em .8em;
+  margin-right: .5em;
+  background: var(--paper-raised);
+  color: var(--blue);
+  border: 1px solid var(--blue);
+  border-radius: .2em;
+  font: inherit;
+  cursor: pointer;
+}
+
+.reveal .recorridos button[aria-pressed="true"] {
+  background: var(--blue);
+  color: white;
+}
+.reveal .course-links a {
+  text-decoration: underline;
+  text-decoration-color: #91a9bd;
+  text-underline-offset: .15em;
+}
+
+.reveal .codigo-completo pre,
+.reveal .codigo-completo pre code {
+  max-height: none;
+}
+.reveal .slides .codigo-completo pre > code {
+  font-size: 16px;
+  line-height: 1.13;
+  padding: 12px 20px;
+}
+.reveal .codigo-completo { --code-max-height: 670px; }
+
+.reveal .slides #app-pronostico-codigo pre > code,
+.reveal .slides #app-01-paso-a-paso pre > code {
+  font-size: 20px;
+  line-height: 1.03;
+}
+
+.reveal .slide-number,
+.reveal .slide-number a {
+  background: transparent;
+  color: var(--muted);
+  font: 300 20px/1.2 "IBM Plex Sans", sans-serif;
+}
+
+.reveal .slide-number-delimiter {
+  margin: 0 .3em;
+}
+
+.reveal .slides section.slide.contenido-centrado.present {
+  display: flex !important;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.reveal #por-que-shiny-1 .motivos-shiny ul {
+  display: grid;
+  gap: 64px;
+  margin: 0;
+}
+
+.reveal #por-que-shiny-1 .motivos-shiny li {
+  margin: 0;
+}
+
+.reveal .secuencia-serie > .fragment:not(.current-fragment),
+.reveal .secuencia-serie:has(> .fragment.current-fragment) > .vista-inicial {
+  display: none;
+}
+
+.reveal .secuencia-serie > .fragment {
+  transition: none;
+}
+
+.reveal .slides .serie-secuencial .secuencia-serie,
+.reveal .secuencia-serie > .paso-serie,
+.reveal .paso-serie > .ventanas-pronostico {
+  height: 100%;
+}
+
+.reveal .ventanas-pronostico {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 28px;
+}
+
+.reveal .slides section.slide.serie-secuencial .ventanas-pronostico > .codewindow {
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  font-size: 18px;
+}
+
+.reveal .ventanas-pronostico .codewindow .textarea {
+  padding: 10px 16px;
+}
+
+.reveal #la-estructura-de-una-shinyapp div.sourceCode pre code.has-line-highlights
+  > span:not(.highlight-line) {
+  opacity: 1;
+}
+
+.reveal #la-estructura-de-una-shinyapp pre.workshop-code .highlight-line {
+  background: #fff2b8;
+}
+
+.reveal .ventanas-pronostico .textarea p {
+  margin: 0;
+}
+
+.reveal .secuencia-serie img {
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  margin: 0;
+}
+
+.reveal .consola-pronostico .cell >
+  :is(.cell-output, .cell-output-display):has(~ :is(.cell-output, .cell-output-display)) {
+  display: none;
+}
+
+.reveal .ventanas-pronostico .textarea pre > code {
+  max-height: none;
+  padding: 0;
+  background: transparent;
+  font-size: 16px;
+  line-height: 1.3;
+  white-space: pre;
+}
+
+.reveal .codigo-pronostico code.r > span:not(:last-child) {
+  opacity: .48;
+}
+
+.reveal .slides section.slide.demo-airpassengers:not(.quarto-title-block):not(.section-slide) {
+  padding-top: 128px;
+}
+
+.reveal .demo-airpassengers div.shinylive-wrapper {
+  margin: 0;
+}
+
+.reveal .captura-app .app-subtitulo {
+  font-size: .64em;
+}
+
+body:has(.reveal .captura-app.present) {
+  --paper: #fcfdff;
+  --r-background-color: var(--paper);
+  background: var(--paper);
+}
+
+.reveal .slides section.slide.captura-app:not(.quarto-title-block):not(.section-slide) {
+  padding-top: 128px;
+  padding-bottom: 20px;
+  transition: none;
+}
+
+.reveal .app-vista-codigo {
+  display: grid;
+  height: 100%;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-areas: "codigo imagen";
+  align-content: center;
+  align-items: start;
+  gap: 28px;
+}
+
+.reveal .app-vista-imagen {
+  grid-area: imagen;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  align-self: stretch;
+}
+
+.reveal .app-vista-imagen > p {
+  margin: 0;
+}
+
+.reveal .captura-app img {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  margin: 0;
+  border-radius: 12px;
+}
+
+.reveal .captura-app pre.codigo-app {
+  grid-area: codigo;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 10px 14px;
+  border: 1px solid #ccd7e1;
+  border-radius: 10px;
+  background: var(--paper-raised);
+  font-size: 15px;
+  line-height: 1.25;
+  white-space: pre;
+}
+
+.reveal .slides section.slide.captura-app pre.codigo-app > code {
+  border: 0;
+  border-radius: 0;
+  outline: 0;
+  box-shadow: none;
+  background: none;
+  max-height: none;
+  padding: 0;
+  overflow: visible;
+  white-space: inherit;
+  color: var(--text);
+}
+
+.reveal .codigo-app mark {
+  background: #fff0b3;
+  color: inherit;
+}
+
+.reveal .captura-app .comentario-elemento {
+  display: grid;
+  place-items: center;
+  margin-top: 24px;
+  padding: 22px 16px;
+  border-radius: 10px;
+  background: #f5f7fa;
+  text-align: center;
+}
+
+.reveal .slides section.slide.captura-app .comentario-elemento p {
+  margin: 0;
+  max-width: 34ch;
+  font-size: 23px;
+  line-height: 1.4;
+}
+
+.reveal .slides section#dependencia-del-horizonte .comentario-elemento p {
+  line-height: 1.6;
+}
+
+.reveal .secuencia-reactiva > .fragment {
+  transition: none;
+}
+
+.reveal .secuencia-reactiva > .fragment:not(.current-fragment),
+.reveal .secuencia-reactiva:has(> .fragment.current-fragment) > .vista-inicial {
+  display: none;
+}
+
+.reveal .secuencia-reactiva .codigo-app mark {
+  background: transparent;
+}
+
+.reveal .secuencia-reactiva:not(:has(> .fragment.current-fragment)) .marca-entrada,
+.reveal .secuencia-reactiva:has(> .vista-calculo.current-fragment) .marca-calculo,
+.reveal .secuencia-reactiva:has(> .vista-salida.current-fragment) .marca-salida {
+  background: #fff0b3;
+}
+
+
+.reveal .workshop-cover .browser-frame {
+  background: #0a182a;
+  border-color: rgb(97 144 193 / 17%);
+}
+
+.reveal .workshop-cover .shiny-sidebar {
+  background: #0b1b2f;
+  border-right-color: rgb(97 144 193 / 13%);
+}
+
+.reveal .workshop-cover .browser-bar {
+  border-bottom-color: rgb(97 144 193 / 18%);
+  color: #667f9a;
+}
+
+.reveal .workshop-cover .cover-controls {
+  opacity: .29;
+}
+
+.reveal .workshop-cover #workshop-canvas {
+  opacity: .75;
+}
+
+.reveal .app-vista-codigo > .codewindow-app {
+  grid-area: codigo;
+  margin: 0;
+  min-width: 0;
+}
+
+.reveal .captura-app .codewindow-app pre.codigo-app {
+  border: 0;
+  background: transparent;
+}
+
+.reveal .demo-airpassengers :is(.shinylive-wrapper, .shinylive-container, iframe.app-frame) {
+  overflow: hidden;
+}
