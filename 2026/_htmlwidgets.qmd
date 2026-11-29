@@ -196,14 +196,12 @@ shiny_demo("apps/06-airpassengers-widgets/app.R", height = 700,
 repaso_widgets()
 ```
 
-## App 06 · Estructura de archivos
+## App 06 · Estructura de archivos {.estructura-archivos}
 
-Se separa la vista del pronóstico en tres archivos de la misma carpeta. Desde esa carpeta se inicia la app con `shiny::runApp()`.
+Desde la carpeta que contiene los tres archivos, se ejecuta `shiny::runApp()`.
 
-::::: {.columns}
-:::: {.column width="25%"}
-::: {.codewindow .r chrome="none"}
-global.R
+:::: {.archivo-fila}
+<div class="codewindow r" name="global.R" data-chrome="none">
 
 ```r
 library(shiny)
@@ -214,11 +212,14 @@ library(DT)
 
 serie <- AirPassengers
 ```
-:::
+
+</div>
+
+Se cargan los paquetes y la serie de pasajeros una vez por proceso de R.
 ::::
-:::: {.column .fragment width="37%"}
-::: {.codewindow .r chrome="none"}
-ui.R
+
+:::: {.archivo-fila .fragment}
+<div class="codewindow r" name="ui.R" data-chrome="none">
 
 ```r
 page_sidebar(
@@ -232,11 +233,14 @@ page_sidebar(
   highchartOutput("serie")
 )
 ```
-:::
+
+</div>
+
+Se definen los controles y se reserva el espacio para el gráfico `serie`.
 ::::
-:::: {.column .fragment width="38%"}
-::: {.codewindow .r chrome="none"}
-server.R
+
+:::: {.archivo-fila .fragment}
+<div class="codewindow r" name="server.R" data-chrome="none">
 
 ```r
 function(input, output, session) {
@@ -251,8 +255,8 @@ function(input, output, session) {
   })
 }
 ```
-:::
-::::
-:::::
 
-Los datos se cargan una vez por proceso de R. Cada sesión calcula su pronóstico con el horizonte y el nivel seleccionados.
+</div>
+
+Cada sesión calcula su pronóstico con el horizonte y el nivel seleccionados.
+::::

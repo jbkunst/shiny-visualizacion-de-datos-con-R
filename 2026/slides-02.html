@@ -1945,13 +1945,11 @@ Diplomado en Data Science, MatPUC
 </dl>
 
 </section>
-<section id="app-06-estructura-de-archivos" class="slide level2">
+<section id="app-06-estructura-de-archivos" class="slide level2 estructura-archivos">
 <h2>App 06 · Estructura de archivos</h2>
-<p>Se separa la vista del pronóstico en tres archivos de la misma carpeta. Desde esa carpeta se inicia la app con <code>shiny::runApp()</code>.</p>
-<div class="columns">
-<div class="column" style="width:25%;">
-<div class="codewindow r" data-chrome="none">
-<p>global.R</p>
+<p>Desde la carpeta que contiene los tres archivos, se ejecuta <code>shiny::runApp()</code>.</p>
+<div class="archivo-fila">
+<div class="codewindow r" name="global.R" data-chrome="none">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="estructura-cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="estructura-cb1-1"><a href=""></a><span class="fu">library</span>(shiny)</span>
 <span id="estructura-cb1-2"><a href=""></a><span class="fu">library</span>(bslib)</span>
 <span id="estructura-cb1-3"><a href=""></a><span class="fu">library</span>(forecast)</span>
@@ -1960,9 +1958,10 @@ Diplomado en Data Science, MatPUC
 <span id="estructura-cb1-6"><a href=""></a></span>
 <span id="estructura-cb1-7"><a href=""></a>serie <span class="ot">&lt;-</span> AirPassengers</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-</div><div class="column fragment" style="width:37%;">
-<div class="codewindow r" data-chrome="none">
-<p>ui.R</p>
+<p>Se cargan los paquetes y la serie de pasajeros una vez por proceso de R.</p>
+</div>
+<div class="archivo-fila fragment">
+<div class="codewindow r" name="ui.R" data-chrome="none">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="estructura-cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="estructura-cb2-1"><a href=""></a><span class="fu">page_sidebar</span>(</span>
 <span id="estructura-cb2-2"><a href=""></a>  <span class="at">sidebar =</span> <span class="fu">sidebar</span>(</span>
 <span id="estructura-cb2-3"><a href=""></a>    <span class="fu">sliderInput</span>(<span class="st">"horizonte"</span>,</span>
@@ -1974,9 +1973,10 @@ Diplomado en Data Science, MatPUC
 <span id="estructura-cb2-9"><a href=""></a>  <span class="fu">highchartOutput</span>(<span class="st">"serie"</span>)</span>
 <span id="estructura-cb2-10"><a href=""></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-</div><div class="column fragment" style="width:38%;">
-<div class="codewindow r" data-chrome="none">
-<p>server.R</p>
+<p>Se definen los controles y se reserva el espacio para el gráfico <code>serie</code>.</p>
+</div>
+<div class="archivo-fila fragment">
+<div class="codewindow r" name="server.R" data-chrome="none">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="estructura-cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="estructura-cb3-1"><a href=""></a><span class="cf">function</span>(input, output, session) {</span>
 <span id="estructura-cb3-2"><a href=""></a>  pronostico <span class="ot">&lt;-</span> <span class="fu">reactive</span>({</span>
 <span id="estructura-cb3-3"><a href=""></a>    <span class="fu">forecast</span>(serie,</span>
@@ -1989,8 +1989,8 @@ Diplomado en Data Science, MatPUC
 <span id="estructura-cb3-10"><a href=""></a>  })</span>
 <span id="estructura-cb3-11"><a href=""></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-</div></div>
-<p>Los datos se cargan una vez por proceso de R. Cada sesión calcula su pronóstico con el horizonte y el nivel seleccionados.</p>
+<p>Cada sesión calcula su pronóstico con el horizonte y el nivel seleccionados.</p>
+</div>
 
 </section>
 <section id="ejercicio-01-explorador-de-países" class="slide level2">
