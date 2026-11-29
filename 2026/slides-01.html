@@ -841,7 +841,7 @@ Diplomado en Data Science, MatPUC
 <div class="app-vista-imagen">
 <p><img data-src="assets/airpassengers/horizonte.png" alt="El deslizador de meses de pronóstico delineado en amarillo"></p>
 <div class="comentario-elemento">
-<p>El deslizador abre en 12 meses. Prueba con 15. Shiny guarda ese valor con el ID <code>horizonte</code>.</p>
+<p>El deslizador parte en 12 meses. Al seleccionar 15, Shiny guarda el nuevo valor en <code>input$horizonte</code>.</p>
 </div>
 </div>
 <div class="codewindow r codewindow-app" data-chrome="none">
@@ -1123,7 +1123,7 @@ Diplomado en Data Science, MatPUC
 <div class="app-vista-imagen">
 <p><img data-src="assets/airpassengers/serie-24.png" alt="El borde amarillo señala la salida serie con el pronóstico a 24 meses"></p>
 <div class="comentario-elemento">
-<p>Elige un ID y úsalo en ambos lados. Si cambias <code>"serie"</code> por <code>"pasajeros"</code> en la interfaz, escribe <code>output$pasajeros</code> en el servidor.</p>
+<p>Se usa el mismo ID en ambos lados. Con <code>plotOutput("pasajeros")</code> en la interfaz, el gráfico se registra como <code>output$pasajeros</code> en el servidor.</p>
 </div>
 </div>
 <div class="codewindow r codewindow-app" data-chrome="none">
@@ -1162,8 +1162,8 @@ Diplomado en Data Science, MatPUC
 </div>
 </div>
 </section>
-<section id="repaso-app-01" class="slide level2 codigo-completo">
-<h2>Repaso · App 01</h2>
+<section id="app-01-repaso" class="slide level2 codigo-completo">
+<h2>App 01 · Repaso</h2>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="annotated-cell-7" data-workshop-highlights="5-7|8-9|10-11|13-16|19-21|23|25-26|31"><pre class="sourceCode numberSource r workshop-code code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode r"><span id="annotated-cell-7-1"><a href="#annotated-cell-7-1" aria-label="1"></a><span class="fu">library</span>(shiny)</span>
 <span id="annotated-cell-7-2"><a href="#annotated-cell-7-2" aria-label="2"></a><span class="fu">library</span>(bslib)</span>
 <span id="annotated-cell-7-3"><a href="#annotated-cell-7-3" aria-label="3"></a><span class="fu">library</span>(forecast)</span>
@@ -1406,8 +1406,8 @@ Diplomado en Data Science, MatPUC
 <span id="cb51-46"><a href="" aria-label="46"></a>ui &lt;- htmltools::tagList(htmltools::tags$style("html, body, .bslib-sidebar-layout .main { overflow: hidden !important; } .bslib-sidebar-layout .main { padding-block: 12px; } .bslib-page-main .card { min-height: 0; } .bslib-page-main .card:first-child { flex: 0 0 auto; } #serie { height: 245px !important; min-height: 0 !important; }"), ui)</span>
 <span id="cb51-47"><a href="" aria-label="47"></a>shinyApp(ui, server)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
-<section id="repaso-app-02" class="slide level2 codigo-completo codigo-app-ampliada">
-<h2>Repaso · App 02</h2>
+<section id="app-02-repaso" class="slide level2 codigo-completo codigo-app-ampliada">
+<h2>App 02 · Repaso</h2>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="annotated-cell-15" data-workshop-highlights="10-11|15-22|26-31|33-37"><pre class="sourceCode numberSource r workshop-code code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode r"><span id="annotated-cell-15-1"><a href="#annotated-cell-15-1" aria-label="1"></a><span class="fu">library</span>(shiny)</span>
 <span id="annotated-cell-15-2"><a href="#annotated-cell-15-2" aria-label="2"></a><span class="fu">library</span>(bslib)</span>
 <span id="annotated-cell-15-3"><a href="#annotated-cell-15-3" aria-label="3"></a><span class="fu">library</span>(forecast)</span>
@@ -1778,8 +1778,8 @@ Indicador
 <span id="cb65-48"><a href="" aria-label="48"></a>ui &lt;- htmltools::tagList(htmltools::tags$style("html, body, .bslib-sidebar-layout .main { overflow: hidden !important; } .bslib-sidebar-layout .main { padding-block: 12px; } .bslib-page-main .card { min-height: 0; } .bslib-page-main .card:first-child { flex: 0 0 auto; } #serie { height: 245px !important; min-height: 0 !important; }"), ui)</span>
 <span id="cb65-49"><a href="" aria-label="49"></a>shinyApp(ui, server)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
-<section id="repaso-app-03" class="slide level2 codigo-completo codigo-app-ampliada">
-<h2>Repaso · App 03</h2>
+<section id="app-03-repaso" class="slide level2 codigo-completo codigo-app-ampliada">
+<h2>App 03 · Repaso</h2>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="annotated-cell-22" data-workshop-highlights="27-29|31-34|36-38"><pre class="sourceCode numberSource r workshop-code code-annotation-code number-lines code-with-copy code-annotated"><code class="sourceCode r"><span id="annotated-cell-22-1"><a href="#annotated-cell-22-1" aria-label="1"></a><span class="fu">library</span>(shiny)</span>
 <span id="annotated-cell-22-2"><a href="#annotated-cell-22-2" aria-label="2"></a><span class="fu">library</span>(bslib)</span>
 <span id="annotated-cell-22-3"><a href="#annotated-cell-22-3" aria-label="3"></a><span class="fu">library</span>(forecast)</span>
@@ -1837,9 +1837,9 @@ Indicador
 </dd>
 </dl>
 </section>
-<section id="reactividad-en-la-app-03" class="slide level2">
-<h2>Reactividad en la App 03</h2>
-<p><span class="consigna">Si cambias solo el color, ¿se vuelve a calcular el pronóstico? ¿Qué salida se redibuja?</span></p>
+<section id="app-03-reactividad" class="slide level2">
+<h2>App 03 · Reactividad</h2>
+<p>Al cambiar solo el color, se redibuja el gráfico. El pronóstico conserva su valor.</p>
 <div class="fragment">
 <p><img data-src="assets/airpassengers/calculo-compartido.svg" style="width:100.0%" alt="El horizonte y el nivel actualizan un cálculo compartido, pronostico(), que alimenta el gráfico y la tabla. El color solo se conecta al gráfico."></p>
 <p>Cambiar el color solo redibuja el gráfico. Cambiar el horizonte o el nivel recalcula el pronóstico una vez para ambas salidas.</p>

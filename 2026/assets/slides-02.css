@@ -241,7 +241,7 @@
 .reveal .servidor-progresivo pre > code > span { line-height: inherit; }
 
 /* Full-file review: the shared highlight controller brings each step into view. */
-.reveal .slides section.slide#repaso-app-04 pre.workshop-code > code {
+.reveal .slides section.slide#app-04-repaso pre.workshop-code > code {
   max-height: 650px;
 }
 
@@ -276,7 +276,7 @@
 .reveal .widget-ejemplo .dataTables_wrapper input { width: 100%; box-sizing: border-box; }
 .reveal .widget-ejemplo img { max-height: 470px; object-fit: contain; }
 .reveal .widget-cambio .column > p { margin-bottom: 24px; }
-.reveal .slides section.slide#repaso-app-06 pre.workshop-code > code { max-height: 650px; }
+.reveal .slides section.slide#app-06-repaso pre.workshop-code > code { max-height: 650px; }
 
 .reveal :is(.intro-htmlwidgets, .layout-paso, .widget-ejemplo) { align-content: center; }
 .reveal :is(.intro-htmlwidgets, .layout-paso) > .columns { align-items: center; }

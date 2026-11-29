@@ -72,7 +72,7 @@ codigo_widget("highcharter")
 ## {DT} {.widget-ejemplo}
 
 ::::: {.columns}
-:::: {.column width="65%"}
+:::: {.column width="60%"}
 ```{r}
 #| echo: false
 #| warning: false
@@ -80,7 +80,7 @@ codigo_widget("highcharter")
 mostrar_widget("DT")
 ```
 ::::
-:::: {.column width="35%"}
+:::: {.column width="40%"}
 ```{r}
 #| echo: false
 #| results: asis
@@ -152,7 +152,7 @@ codigo_widget_shiny("serie")
 ::: {.widget-explicacion}
 Cargamos highcharter y conectamos el gráfico con `highchartOutput()` y `renderHighchart()`. El ID `serie` sigue conectando la tarjeta con `output$serie`.
 
-[Ahora convierte la tabla a DT. ¿Qué dos funciones cambiarías para conservar el ID `pronosticos`?]{.consigna}
+Al pasar la tabla a DT, se conserva el ID `pronosticos` en la interfaz y en el servidor.
 :::
 
 ## HTMLWidgets en Shiny {auto-animate="true" auto-animate-id="widgets-shiny" .widget-cambio}
@@ -188,7 +188,7 @@ shiny_demo("apps/06-airpassengers-widgets/app.R", height = 700,
            viewer_css = estilo_widgets)
 ```
 
-## Repaso · App 06 {.codigo-completo .codigo-app-ampliada}
+## App 06 · Repaso {.codigo-completo .codigo-app-ampliada}
 
 ```{r}
 #| echo: false

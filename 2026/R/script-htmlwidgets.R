@@ -51,7 +51,7 @@ paises <- read.csv(
 )
 
 leaflet(paises) |>
-  addProviderTiles("CartoDB.Positron") |>
+  addTiles() |>
   addMarkers(
     lng = ~longitud,
     lat = ~latitud,

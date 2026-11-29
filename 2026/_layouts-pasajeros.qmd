@@ -190,7 +190,7 @@ La segunda grilla reparte el ancho por mitades entre la tabla y las barras.
 shiny_demo("apps/04-airpassengers-layouts/app.R", height = 700, viewer_css = estilo_pasajeros)
 ```
 
-## Repaso · App 04 {.codigo-completo .codigo-app-ampliada}
+## App 04 · Repaso {.codigo-completo .codigo-app-ampliada}
 
 ```{r}
 #| echo: false
@@ -213,7 +213,7 @@ code_block("apps/04-airpassengers-layouts/app.R", c(
 shiny_demo("apps/05-airpassengers-layouts/app.R", height = 700, viewer_css = estilo_pasajeros)
 ```
 
-## Repaso · App 05 {.codigo-completo .codigo-app-ampliada}
+## App 05 · Repaso {.codigo-completo .codigo-app-ampliada}
 
 ```{r}
 #| echo: false
@@ -221,7 +221,7 @@ shiny_demo("apps/05-airpassengers-layouts/app.R", height = 700, viewer_css = est
 repaso_pasajeros("05", "ui")
 ```
 
-## Reactividad en la App 05
+## App 05 · Reactividad
 
 ![](assets/airpassengers/reactividad-app-05.svg){width="100%" fig-alt="Horizonte y nivel alimentan pronostico(). La serie usa ese cálculo directamente. El acumulado, el mes máximo, la tabla y las barras usan resumen()."}
 

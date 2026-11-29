@@ -134,16 +134,16 @@
 }
 .reveal .codigo-completo { --code-max-height: 670px; }
 
-.reveal .slides #repaso-app-01 pre > code {
+.reveal .slides #app-01-repaso pre > code {
   font-size: 18px;
   line-height: 22px;
 }
 
-.reveal .slides #repaso-app-01 pre.workshop-code > code > span {
+.reveal .slides #app-01-repaso pre.workshop-code > code > span {
   line-height: inherit;
 }
 
-.reveal #repaso-app-01 {
+.reveal #app-01-repaso {
   --code-max-height: 710px;
 }
 
@@ -162,7 +162,7 @@
   line-height: inherit;
 }
 
-.reveal .slides section.slide#repaso-app-03 pre.workshop-code > code {
+.reveal .slides section.slide#app-03-repaso pre.workshop-code > code {
   line-height: 17.5px;
 }
 

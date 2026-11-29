@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 428" role="img" aria-labelledby="titulo desc">
-  <title id="titulo">Reactividad en la App 05</title>
+  <title id="titulo">App 05 · Reactividad</title>
   <desc id="desc">Horizonte y nivel alimentan pronostico(). La serie usa ese cálculo directamente. El acumulado, el mes máximo, la tabla y las barras usan resumen().</desc>
   <defs>
     <marker id="flecha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0l9 5-9 5z" fill="#285c86"/></marker>

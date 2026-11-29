@@ -314,7 +314,7 @@ codigo_app("sidebar = sidebar(", siguientes = 5L)
 ![](assets/airpassengers/horizonte.png){fig-alt="El deslizador de meses de pronóstico delineado en amarillo"}
 
 ::: {.comentario-elemento}
-El deslizador abre en 12 meses. Prueba con 15. Shiny guarda ese valor con el ID `horizonte`.
+El deslizador parte en 12 meses. Al seleccionar 15, Shiny guarda el nuevo valor en `input$horizonte`.
 :::
 ::::
 
@@ -442,7 +442,7 @@ codigo_app(c(
 ![](assets/airpassengers/serie-24.png){fig-alt="El borde amarillo señala la salida serie con el pronóstico a 24 meses"}
 
 ::: {.comentario-elemento}
-Elige un ID y úsalo en ambos lados. Si cambias `"serie"` por `"pasajeros"` en la interfaz, escribe `output$pasajeros` en el servidor.
+Se usa el mismo ID en ambos lados. Con `plotOutput("pasajeros")` en la interfaz, el gráfico se registra como `output$pasajeros` en el servidor.
 :::
 ::::
 
@@ -453,7 +453,7 @@ codigo_app(c('plotOutput("serie")', "output$serie <- renderPlot("))
 ```
 :::::
 
-## Repaso · App 01 {.codigo-completo}
+## App 01 · Repaso {.codigo-completo}
 
 ```{r}
 #| echo: false
@@ -568,7 +568,7 @@ estilo_demo_pronostico <- paste(
 shiny_demo("apps/02-airpassengers/app.R", height = 700, viewer_css = estilo_demo_pronostico)
 ```
 
-## Repaso · App 02 {.codigo-completo .codigo-app-ampliada}
+## App 02 · Repaso {.codigo-completo .codigo-app-ampliada}
 
 ```{r}
 #| echo: false
@@ -810,7 +810,7 @@ Ahora el gráfico y la tabla leen `pronostico()`. Shiny comparte el resultado en
 shiny_demo("apps/03-airpassengers/app.R", height = 700, viewer_css = estilo_demo_pronostico)
 ```
 
-## Repaso · App 03 {.codigo-completo .codigo-app-ampliada}
+## App 03 · Repaso {.codigo-completo .codigo-app-ampliada}
 
 ```{r}
 #| echo: false
@@ -822,9 +822,9 @@ code_block("apps/03-airpassengers/app.R", c(
 ))
 ```
 
-## Reactividad en la App 03
+## App 03 · Reactividad
 
-[Si cambias solo el color, ¿se vuelve a calcular el pronóstico? ¿Qué salida se redibuja?]{.consigna}
+Al cambiar solo el color, se redibuja el gráfico. El pronóstico conserva su valor.
 
 ::: {.fragment}
 

@@ -14,7 +14,11 @@ Para Shiny, bslib y Quarto, parte de sus referencias oficiales. Para los grafos 
 
 # Estilo de las presentaciones
 
-Usa títulos técnicos y descriptivos. Evita formular los títulos como preguntas.
+En los títulos de las apps, escribe primero «App NN», con dos dígitos. Usa solo «App NN» para la demo. Para las demás láminas usa «App NN · sección», por ejemplo «App 04 · `server`», «App 04 · `ui`», «App 04 · Repaso» y «App 05 · Reactividad». En secuencias animadas, mantén el título de sección y explica el cambio puntual bajo el código.
+
+En los ejemplos de DT, escribe un argumento por línea y ajusta el ancho de las columnas para que el código, incluidas las rutas literales, quepa sin saltos automáticos.
+
+Usa títulos técnicos y descriptivos. En títulos, comentarios y transiciones, describe el paso y su efecto con frases declarativas («se agrega», «se usa», «se conserva»). Evita las preguntas didácticas y las instrucciones en segunda persona.
 
 No asignes IDs explícitos a los encabezados de las slides (`#`, `##`, etc.): no agregues `{#id}`. Usa los identificadores automáticos que genera Quarto y actualiza enlaces, selectores y scripts al cambiar un título. Conserva las clases de estilo y los atributos funcionales de las animaciones.
 
@@ -55,7 +59,7 @@ En el material de 2026, usa las funciones actuales de bslib para layouts. Omite 
 
 - En las App 04 y 05 de layouts, usa solo horizonte y nivel como controles. Mantén value boxes y gráficos con colores fijos discretos; reserva la exploración del color para la sección de temas con bslib. Conserva el selector de color de las apps anteriores donde cumple el objetivo del ejemplo básico.
 
-- En el recorrido de cada app de la presentación 02, coloca el repaso inmediatamente después de «La app funcionando · App NN», antes de introducir otra app o pasar al grafo reactivo. Sigue el patrón de las App 02 y 03 de `slides-01.qmd`: código real con `code_block()`, resaltado por pasos y anotaciones. Si el archivo es largo, divide el repaso en láminas consecutivas legibles, sin scroll, manteniendo esa secuencia.
+- En el recorrido de cada app de la presentación 02, coloca el repaso inmediatamente después de la demo «App NN», antes de introducir otra app o pasar al grafo reactivo. Sigue el patrón de las App 02 y 03 de `slides-01.qmd`: código real con `code_block()`, resaltado por pasos y anotaciones. Si el archivo es largo, divide el repaso en láminas consecutivas legibles, sin scroll, manteniendo esa secuencia.
 
 - No uses negritas para enfatizar texto en las respuestas ni en el contenido de la presentación 02 de 2026. Conserva el código inline para nombres técnicos. En ajustes pequeños de texto, prioriza una edición directa sin rondas extensas de validación.
 
@@ -63,11 +67,11 @@ En el material de 2026, usa las funciones actuales de bslib para layouts. Omite 
 
 - Al recordar la reactividad en la sección de layouts, menciona `pronostico()` directamente. Puedes recordar la definición de la variable reactiva `pronostico()` al empezar la secuencia, sin añadirle etiquetas conceptuales. Durante la construcción progresiva muestra las expresiones y outputs; al final reúne el gráfico y la tabla existentes y agrega la envoltura `server <- function(...)` antes de pasar a la UI.
 
-- En «Agregando outputs», el código se construye hacia abajo en una sola columna. No uses columnas CSS para repartir el código; conserva el orden vertical durante toda la animación.
+- En «App 04 · `server`», el código se construye hacia abajo en una sola columna. No uses columnas CSS para repartir el código; conserva el orden vertical durante toda la animación.
 
 - En las apps 04 y 05 conserva la tabla nativa de Shiny con `tableOutput()` y `renderTable()`, como en la App 03. Introduce DT solamente en la sección de HTMLWidgets.
 
-- «Repaso · App 04» muestra el archivo completo en una sola lámina con `code_block()`, resaltado por pasos y anotaciones, como «Repaso · App 03» de slides-01. No lo separes en Interfaz, Cálculos y Salidas.
+- «App 04 · Repaso» muestra el archivo completo en una sola lámina con `code_block()`, resaltado por pasos y anotaciones, como «App 03 · Repaso» de slides-01. No lo separes en Interfaz, Cálculos y Salidas.
 
 - En el recorrido de pasajeros usa «máximo» o «mes de mayor demanda prevista» en comentarios, variables y texto. La construcción de UI agrega primero los value boxes, después la tarjeta de barras y luego las grillas: indicadores y gráfico arriba; tabla y barras lado a lado debajo. La app ejecutable debe conservar esa misma estructura.
 
