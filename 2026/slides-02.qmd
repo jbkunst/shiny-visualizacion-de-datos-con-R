@@ -261,13 +261,13 @@ Con los datos de Gapminder 2007 se construye un dashboard para explorar cómo se
 
 - Se selecciona un continente y un rango de esperanza de vida. Tres indicadores resumen la selección: países, población total y esperanza de vida mediana.
 - Cada burbuja representa un país. El PIB per cápita va en X, la esperanza de vida en Y y la población determina el tamaño.
-- En el mapa se colorea el territorio de cada país por esperanza de vida o PIB per cápita. La tabla queda plegada para consultar el detalle.
+- En la tarjeta del mapa se elige «Colorear por»: esperanza de vida o PIB per cápita. El selector cambia solo esa vista. La tabla queda plegada para consultar el detalle.
 
-La interfaz está preparada. En clase se escribe el servidor que conecta las vistas. [Abrir app-ejercicio-01 en GitHub](https://github.com/jbkunst/shiny-visualizacion-de-datos-con-R/tree/main/2026/apps/app-ejercicio-01){.referencia}
+La interfaz está preparada. En clase se escribe el servidor que conecta las vistas. [Descargar el ejercicio (.zip)](assets/app-ejercicio-01.zip){.referencia target="_blank"}
 
 ## Ejercicio 01 · Pistas {.pistas-paises}
 
-En cada bloque, `datos` representa el dataframe filtrado. La interfaz ya contiene los tres indicadores; cada `renderText()` devuelve el valor de uno de ellos.
+Dentro de cada render, se usa `datos <- paises_filtrados()`. El mapa conserva los polígonos y usa el indicador elegido en su tarjeta.
 
 ::::: {.columns}
 :::: {.column width="49%"}
@@ -281,7 +281,8 @@ nrow(datos)
 Burbujas · `renderHighchart()`
 
 ```r
-hchart(datos, "bubble", hcaes(
+tabla <- sf::st_drop_geometry(datos)
+hchart(tabla, "bubble", hcaes(
   x = pib_per_capita,
   y = esperanza_de_vida,
   z = poblacion,
@@ -295,16 +296,17 @@ hchart(datos, "bubble", hcaes(
 Mapa · `renderMaplibre()`
 
 ```r
-zonas <- territorios[
-  territorios$pais %in% datos$pais, ]
+var <- input$indicador
+cortes <- quantile(paises[[var]],
+                   c(0, 0.5, 1))
 color <- interpolate(
-  column = "esperanza_de_vida",
-  values = c(40, 65, 85),
+  column = var,
+  values = unname(cortes),
   stops = c("#ded", "#6ba", "#063")
 )
 
 maplibre() |>
-  add_fill_layer("paises", source = zonas,
+  add_fill_layer("paises", source = datos,
                  fill_color = color)
 ```
 ::::

@@ -4,7 +4,7 @@ library(highcharter)
 library(mapgl)
 library(DT)
 
-source("pistas.R")
+paises <- sf::st_read("paises.geojson", quiet = TRUE)
 
 ui <- page_sidebar(
   title = "Explorador de países · 2007",
@@ -12,10 +12,7 @@ ui <- page_sidebar(
     selectInput("continente", "Continente",
                 c("Todos", sort(unique(paises$continente)))),
     sliderInput("vida", "Esperanza de vida (años)",
-                min = 35, max = 85, value = c(35, 85)),
-    selectInput("indicador", "Color del mapa",
-                c("Esperanza de vida (años)" = "esperanza_de_vida",
-                  "PIB per cápita" = "pib_per_capita"))
+                min = 35, max = 85, value = c(35, 85))
   ),
   layout_columns(
     value_box("Países", textOutput("cantidad")),
@@ -26,7 +23,14 @@ ui <- page_sidebar(
   layout_columns(
     card(card_header("PIB per cápita y esperanza de vida"),
          highchartOutput("burbujas", height = "420px")),
-    card(card_header("Distribución por país"),
+    card(card_header(
+           "Distribución por país",
+           selectInput(
+             "indicador", "Colorear por",
+             choices = c("Esperanza de vida (años)" = "esperanza_de_vida",
+                         "PIB per cápita" = "pib_per_capita")
+           )
+         ),
          maplibreOutput("mapa", height = "420px")),
     col_widths = c(7, 5)
   ),

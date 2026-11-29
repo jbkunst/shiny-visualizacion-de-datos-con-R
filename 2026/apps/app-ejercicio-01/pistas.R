@@ -3,11 +3,10 @@ library(sf)
 library(highcharter)
 library(mapgl)
 
-territorios <- st_read("paises.geojson", quiet = TRUE)
-paises <- st_drop_geometry(territorios)
+paises <- st_read("paises.geojson", quiet = TRUE)
 
 grafico_burbujas <- function(datos) {
-  hchart(datos, "bubble",
+  hchart(st_drop_geometry(datos), "bubble",
          hcaes(x = pib_per_capita, y = esperanza_de_vida, z = poblacion,
                group = continente, name = pais)) |>
     hc_xAxis(type = "logarithmic", title = list(text = "PIB per cápita")) |>
@@ -16,19 +15,18 @@ grafico_burbujas <- function(datos) {
 }
 
 mapa_paises <- function(datos, variable = "esperanza_de_vida") {
-  # La escala se fija sobre los 142 países para comparar distintas selecciones.
+  # La escala se fija sobre los 142 países para comparar distintas datoses.
   cortes <- as.numeric(quantile(paises[[variable]], c(0, 0.5, 1)))
   colores <- c("#e0f3db", "#66c2a4", "#005824")
-  seleccion <- territorios[territorios$pais %in% datos$pais, ]
   mapa <- maplibre(style = openfreemap_style("bright"), center = c(10, 15), zoom = 0.6)
-  if (!nrow(seleccion)) return(mapa)
+  if (!nrow(datos)) return(mapa)
 
-  seleccion$etiqueta <- paste0(seleccion$pais, ": ", format(round(seleccion[[variable]], 1)))
+  datos$etiqueta <- paste0(datos$pais, ": ", format(round(datos[[variable]], 1)))
   titulo <- switch(variable, esperanza_de_vida = "Esperanza de vida (años)",
                    pib_per_capita = "PIB per cápita")
   mapa |>
     add_fill_layer(
-      id = "paises", source = seleccion,
+      id = "paises", source = datos,
       fill_color = interpolate(column = variable, values = cortes, stops = colores),
       fill_outline_color = "#ffffff", fill_opacity = 0.85, tooltip = "etiqueta"
     ) |>
