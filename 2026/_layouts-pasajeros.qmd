@@ -15,6 +15,8 @@ Agregamos tres outputs:
 outputs_pasajeros("pronostico")
 ```
 
+`pronostico()` calcula la proyección para el horizonte y el nivel elegidos.
+
 ## Agregando outputs · Dataframe del pronóstico {auto-animate="true" auto-animate-id="layout-servidor" .codigo-animado .servidor-progresivo}
 
 ```{r}
@@ -22,6 +24,8 @@ outputs_pasajeros("pronostico")
 #| results: asis
 outputs_pasajeros("resumen")
 ```
+
+`resumen()` organiza la proyección y sus límites en una fila por mes.
 
 ## Agregando outputs · Acumulado {auto-animate="true" auto-animate-id="layout-servidor" .codigo-animado .servidor-progresivo}
 
@@ -31,6 +35,8 @@ outputs_pasajeros("resumen")
 outputs_pasajeros("acumulado")
 ```
 
+El indicador suma los meses proyectados y convierte los miles de pasajeros a pasajeros.
+
 ## Agregando outputs · Mes del máximo esperado {auto-animate="true" auto-animate-id="layout-servidor" .codigo-animado .servidor-progresivo}
 
 ```{r}
@@ -38,6 +44,8 @@ outputs_pasajeros("acumulado")
 #| results: asis
 outputs_pasajeros("maximo")
 ```
+
+`which.max()` identifica la fila de mayor demanda y el indicador muestra el mes correspondiente.
 
 ## Agregando outputs · Barras por mes {auto-animate="true" auto-animate-id="layout-servidor" .codigo-animado .servidor-progresivo}
 
@@ -47,6 +55,8 @@ outputs_pasajeros("maximo")
 outputs_pasajeros("barras")
 ```
 
+Cada barra representa los pasajeros previstos para un mes del horizonte.
+
 ## Agregando outputs · Luego, todo lo que ya teníamos {auto-animate="true" auto-animate-id="layout-servidor" .codigo-animado .servidor-progresivo .servidor-completo}
 
 ```{r}
@@ -55,6 +65,8 @@ outputs_pasajeros("barras")
 outputs_pasajeros("existentes")
 ```
 
+El gráfico usa el pronóstico completo y la tabla muestra los valores mensuales de `resumen()`.
+
 ## Agregando outputs · Server {auto-animate="true" auto-animate-id="layout-servidor" .codigo-animado .servidor-progresivo .servidor-completo}
 
 ```{r}
@@ -62,6 +74,8 @@ outputs_pasajeros("existentes")
 #| results: asis
 outputs_pasajeros("servidor")
 ```
+
+La función `server` reúne los cálculos y las salidas de cada sesión.
 
 ## Agregando outputs · UI {auto-animate="true" auto-animate-id="layout-interfaz" .layout-paso}
 
@@ -82,6 +96,8 @@ esquema_pasajeros("inicial")
 ::::
 :::::
 
+La interfaz de partida muestra la serie y la tabla junto al panel de controles.
+
 ## Agregando outputs · UI · Value boxes {auto-animate="true" auto-animate-id="layout-interfaz" .layout-paso}
 
 ::::: {.columns}
@@ -100,6 +116,8 @@ esquema_pasajeros("indicadores")
 ```
 ::::
 :::::
+
+Los dos indicadores muestran el total previsto y el mes de mayor demanda.
 
 ## Agregando outputs · UI · Tarjeta de barras {auto-animate="true" auto-animate-id="layout-interfaz" .layout-paso}
 
@@ -120,6 +138,8 @@ esquema_pasajeros("barras")
 ::::
 :::::
 
+La nueva tarjeta reserva espacio para el gráfico de barras.
+
 ## Agregando outputs · UI · Indicadores y gráfico {auto-animate="true" auto-animate-id="layout-interfaz" .layout-paso}
 
 ::::: {.columns}
@@ -139,6 +159,8 @@ esquema_pasajeros("superior")
 ::::
 :::::
 
+La grilla interior apila los indicadores. La exterior les asigna 4 columnas y deja 8 para la serie.
+
 ## Agregando outputs · UI · Tabla y barras {auto-animate="true" auto-animate-id="layout-interfaz" .layout-paso}
 
 ::::: {.columns}
@@ -157,6 +179,8 @@ esquema_pasajeros("anidado")
 ```
 ::::
 :::::
+
+La segunda grilla reparte el ancho por mitades entre la tabla y las barras.
 
 ## App 04 {.demo-layout}
 
@@ -199,16 +223,6 @@ repaso_pasajeros("05", "ui")
 
 ## Reactividad en la app de pasajeros
 
-```{mermaid}
-flowchart LR
-  h[Horizonte] --> f[pronostico]
-  n[Nivel] --> f
-  f --> r[resumen: dataframe]
-  r --> a[Acumulado]
-  r --> m[Mes de mayor demanda prevista]
-  r --> t[Tabla]
-  r --> b[Barras]
-  f --> g[Gráfico]
-```
+![](assets/airpassengers/reactividad-app-05.svg){width="100%" fig-alt="Horizonte y nivel alimentan pronostico(). La serie usa ese cálculo directamente. El acumulado, el mes máximo, la tabla y las barras usan resumen()."}
 
-Cambiar el horizonte actualiza el pronóstico y su dataframe. El nivel modifica los límites; el acumulado y el mes de mayor demanda prevista conservan sus valores.
+Al cambiar el nivel, se recalculan los intervalos. Los indicadores y las barras leen el pronóstico puntual, por eso conservan sus valores.

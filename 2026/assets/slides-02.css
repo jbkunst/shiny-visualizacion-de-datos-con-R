@@ -323,6 +323,4 @@
 .reveal .widget-funciones tbody tr:hover td {
   background: #e6edf2 !important;
 }
-.reveal .widget-explicacion { margin-top: 24px; }
-.reveal .widget-explicacion p { font-size: 24px; line-height: 1.35; margin: 0; }
-.reveal .widget-cambio pre > code > span.highlight-line { background-color: #fff2b8; }
+.reveal .widget-explicacion p { margin: 0; }

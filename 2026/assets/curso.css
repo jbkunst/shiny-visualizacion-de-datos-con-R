@@ -175,16 +175,16 @@
   white-space: pre;
 }
 
-.reveal .codigo-animado pre.numberSource code > span > a:first-child::before {
-  color: #767676;
+.reveal section[data-auto-animate] pre.numberSource code > span > a:first-child::before {
+  color: var(--muted);
   opacity: 1;
 }
 
-.reveal .codigo-animado div.sourceCode pre code.has-line-highlights > span:not(.highlight-line) {
+.reveal section[data-auto-animate] div.sourceCode pre code.has-line-highlights > span:not(.highlight-line) {
   opacity: 1;
 }
 
-.reveal .codigo-animado pre > code > span.highlight-line {
+.reveal section[data-auto-animate] pre > code > span.highlight-line {
   background-color: #fff2b8;
 }
 
@@ -801,4 +801,14 @@ body:has(.reveal .captura-app.present) {
   font-weight: 300;
   line-height: 1.42;
   text-decoration-color: var(--rule);
+}
+
+/* A step ends with the effect students can observe in the app. */
+.reveal .slides section.slide[data-auto-animate]:not(.quarto-title-block):not(.section-slide) > :is(p, .widget-explicacion) {
+  margin: 20px 0 0;
+}
+.reveal .slides section.slide[data-auto-animate]:not(.quarto-title-block):not(.section-slide) p {
+  color: var(--muted);
+  font-size: 24px;
+  line-height: 1.2;
 }

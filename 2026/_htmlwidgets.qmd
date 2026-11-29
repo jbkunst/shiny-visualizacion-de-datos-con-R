@@ -148,6 +148,8 @@ Cada paquete usa una función `*Output()` en la UI y una función `render*()` en
 codigo_widget_shiny("base")
 ```
 
+Partimos con tres salidas de Shiny. Cada identificador enlaza una tarjeta con su función de renderizado.
+
 ## HTMLWidgets en Shiny {auto-animate="true" auto-animate-id="widgets-shiny" .widget-cambio}
 
 ```{r}

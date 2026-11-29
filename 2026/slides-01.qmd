@@ -527,6 +527,8 @@ cat('```r',
     interfaz_base, '```', sep = "\n")
 ```
 
+El panel lateral controla el horizonte y el color del gráfico.
+
 ## Agregando más inputs/outputs · Interfaz {auto-animate="true" auto-animate-id="ampliacion-interfaz" .codigo-animado}
 
 ```{r}
@@ -536,6 +538,8 @@ cat('```{.r code-line-numbers="6-7"}',
     interfaz[1:13], sub(",$", "", interfaz[14]), interfaz[19], '```', sep = "\n")
 ```
 
+El nuevo deslizador envía el nivel de predicción al servidor mediante `input$nivel`.
+
 ## Agregando más inputs/outputs · Interfaz {auto-animate="true" auto-animate-id="ampliacion-interfaz" .codigo-animado}
 
 ```{r}
@@ -544,6 +548,8 @@ cat('```{.r code-line-numbers="6-7"}',
 cat('```{.r code-line-numbers="14-18"}',
     interfaz, '```', sep = "\n")
 ```
+
+`tableOutput("pronosticos")` reserva un lugar para la tabla que genera el servidor.
 
 ## App 02 {.demo-airpassengers}
 

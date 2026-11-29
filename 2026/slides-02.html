@@ -989,6 +989,7 @@ Diplomado en Data Science, MatPUC
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb21" data-code-line-numbers="1-3"><pre class="sourceCode numberSource r number-lines code-with-copy" data-id="quarto-animate-code"><code class="sourceCode r hljs"><span id="cb21-1" class="hljs-ln-code"><a href="" aria-label="1"></a>  pronostico <span class="ot">&lt;-</span> <span class="fu">reactive</span>({</span>
 <span id="cb21-2" class="hljs-ln-code"><a href="" aria-label="2"></a>    <span class="fu">forecast</span>(AirPassengers, <span class="at">h =</span> input<span class="sc">$</span>horizonte, <span class="at">level =</span> input<span class="sc">$</span>nivel)</span>
 <span id="cb21-3" class="hljs-ln-code"><a href="" aria-label="3"></a>  })</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<p><code>pronostico()</code> calcula la proyección para el horizonte y el nivel elegidos.</p>
 </section>
 <section id="agregando-outputs-dataframe-del-pronóstico" class="slide level2 codigo-animado servidor-progresivo" data-auto-animate="true" data-auto-animate-id="layout-servidor">
 <h2 data-id="quarto-animate-title">Agregando outputs · Dataframe del pronóstico</h2>
@@ -1001,6 +1002,7 @@ Diplomado en Data Science, MatPUC
 <span id="cb22-7" class="hljs-ln-code"><a href="" aria-label="7"></a>      tibble<span class="sc">::</span><span class="fu">as_tibble</span>(<span class="at">rownames =</span> <span class="st">"mes"</span>) <span class="sc">|&gt;</span></span>
 <span id="cb22-8" class="hljs-ln-code"><a href="" aria-label="8"></a>      <span class="fu">setNames</span>(<span class="fu">c</span>(<span class="st">"mes"</span>, <span class="st">"pasajeros"</span>, <span class="st">"inferior"</span>, <span class="st">"superior"</span>))</span>
 <span id="cb22-9" class="hljs-ln-code"><a href="" aria-label="9"></a>  })</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<p><code>resumen()</code> organiza la proyección y sus límites en una fila por mes.</p>
 </section>
 <section id="agregando-outputs-acumulado" class="slide level2 codigo-animado servidor-progresivo" data-auto-animate="true" data-auto-animate-id="layout-servidor">
 <h2 data-id="quarto-animate-title">Agregando outputs · Acumulado</h2>
@@ -1018,6 +1020,7 @@ Diplomado en Data Science, MatPUC
 <span id="cb23-12" class="hljs-ln-code"><a href="" aria-label="12"></a>    <span class="fu">format</span>(<span class="fu">round</span>(<span class="fu">sum</span>(<span class="fu">resumen</span>()<span class="sc">$</span>pasajeros) <span class="sc">*</span> <span class="dv">1000</span>),</span>
 <span id="cb23-13" class="hljs-ln-code"><a href="" aria-label="13"></a>           <span class="at">big.mark =</span> <span class="st">"."</span>, <span class="at">decimal.mark =</span> <span class="st">","</span>, <span class="at">scientific =</span> <span class="cn">FALSE</span>, <span class="at">trim =</span> <span class="cn">TRUE</span>)</span>
 <span id="cb23-14" class="hljs-ln-code"><a href="" aria-label="14"></a>  })</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<p>El indicador suma los meses proyectados y convierte los miles de pasajeros a pasajeros.</p>
 </section>
 <section id="agregando-outputs-mes-del-máximo-esperado" class="slide level2 codigo-animado servidor-progresivo" data-auto-animate="true" data-auto-animate-id="layout-servidor">
 <h2 data-id="quarto-animate-title">Agregando outputs · Mes del máximo esperado</h2>
@@ -1040,6 +1043,7 @@ Diplomado en Data Science, MatPUC
 <span id="cb24-17" class="hljs-ln-code"><a href="" aria-label="17"></a>    datos <span class="ot">&lt;-</span> <span class="fu">resumen</span>()</span>
 <span id="cb24-18" class="hljs-ln-code"><a href="" aria-label="18"></a>    datos<span class="sc">$</span>mes[<span class="fu">which.max</span>(datos<span class="sc">$</span>pasajeros)]</span>
 <span id="cb24-19" class="hljs-ln-code"><a href="" aria-label="19"></a>  })</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<p><code>which.max()</code> identifica la fila de mayor demanda y el indicador muestra el mes correspondiente.</p>
 </section>
 <section id="agregando-outputs-barras-por-mes" class="slide level2 codigo-animado servidor-progresivo" data-auto-animate="true" data-auto-animate-id="layout-servidor">
 <h2 data-id="quarto-animate-title">Agregando outputs · Barras por mes</h2>
@@ -1068,82 +1072,85 @@ Diplomado en Data Science, MatPUC
 <span id="cb25-23" class="hljs-ln-code"><a href="" aria-label="23"></a>    <span class="fu">barplot</span>(datos<span class="sc">$</span>pasajeros, <span class="at">names.arg =</span> <span class="fu">seq_len</span>(<span class="fu">nrow</span>(datos)),</span>
 <span id="cb25-24" class="hljs-ln-code"><a href="" aria-label="24"></a>            <span class="at">xlab =</span> <span class="st">"Mes del horizonte"</span>, <span class="at">ylab =</span> <span class="st">"Pasajeros (miles)"</span>)</span>
 <span id="cb25-25" class="hljs-ln-code"><a href="" aria-label="25"></a>  })</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Cada barra representa los pasajeros previstos para un mes del horizonte.</p>
 </section>
 <section id="agregando-outputs-luego-todo-lo-que-ya-teníamos" class="slide level2 codigo-animado servidor-progresivo servidor-completo" data-auto-animate="true" data-auto-animate-id="layout-servidor">
 <h2 data-id="quarto-animate-title">Agregando outputs · Luego, todo lo que ya teníamos</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb26"><pre class="sourceCode r code-with-copy" data-id="quarto-animate-code"><code class="sourceCode r hljs"><span id="cb26-1" class="hljs-ln-code"><a href="" aria-hidden="true" tabindex="-1"></a>  pronostico <span class="ot">&lt;-</span> <span class="fu">reactive</span>({</span>
-<span id="cb26-2" class="hljs-ln-code"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="fu">forecast</span>(AirPassengers, <span class="at">h =</span> input<span class="sc">$</span>horizonte, <span class="at">level =</span> input<span class="sc">$</span>nivel)</span>
-<span id="cb26-3" class="hljs-ln-code"><a href="" aria-hidden="true" tabindex="-1"></a>  })</span>
-<span id="cb26-4" class="hljs-ln-code"><a href="" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb26-5" class="hljs-ln-code"><a href="" aria-hidden="true" tabindex="-1"></a>  resumen <span class="ot">&lt;-</span> <span class="fu">reactive</span>({</span>
-<span id="cb26-6" class="hljs-ln-code"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="fu">as.data.frame</span>(<span class="fu">pronostico</span>()) <span class="sc">|&gt;</span></span>
-<span id="cb26-7" class="hljs-ln-code"><a href="" aria-hidden="true" tabindex="-1"></a>      tibble<span class="sc">::</span><span class="fu">as_tibble</span>(<span class="at">rownames =</span> <span class="st">"mes"</span>) <span class="sc">|&gt;</span></span>
-<span id="cb26-8" class="hljs-ln-code"><a href="" aria-hidden="true" tabindex="-1"></a>      <span class="fu">setNames</span>(<span class="fu">c</span>(<span class="st">"mes"</span>, <span class="st">"pasajeros"</span>, <span class="st">"inferior"</span>, <span class="st">"superior"</span>))</span>
-<span id="cb26-9" class="hljs-ln-code"><a href="" aria-hidden="true" tabindex="-1"></a>  })</span>
-<span id="cb26-10" class="hljs-ln-code"><a href="" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb26-11" class="hljs-ln-code"><a href="" aria-hidden="true" tabindex="-1"></a>  output<span class="sc">$</span>acumulado <span class="ot">&lt;-</span> <span class="fu">renderText</span>({</span>
-<span id="cb26-12" class="hljs-ln-code"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="fu">format</span>(<span class="fu">round</span>(<span class="fu">sum</span>(<span class="fu">resumen</span>()<span class="sc">$</span>pasajeros) <span class="sc">*</span> <span class="dv">1000</span>),</span>
-<span id="cb26-13" class="hljs-ln-code"><a href="" aria-hidden="true" tabindex="-1"></a>           <span class="at">big.mark =</span> <span class="st">"."</span>, <span class="at">decimal.mark =</span> <span class="st">","</span>, <span class="at">scientific =</span> <span class="cn">FALSE</span>, <span class="at">trim =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb26-14" class="hljs-ln-code"><a href="" aria-hidden="true" tabindex="-1"></a>  })</span>
-<span id="cb26-15" class="hljs-ln-code"><a href="" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb26-16" class="hljs-ln-code"><a href="" aria-hidden="true" tabindex="-1"></a>  output<span class="sc">$</span>mes_maximo <span class="ot">&lt;-</span> <span class="fu">renderText</span>({</span>
-<span id="cb26-17" class="hljs-ln-code"><a href="" aria-hidden="true" tabindex="-1"></a>    datos <span class="ot">&lt;-</span> <span class="fu">resumen</span>()</span>
-<span id="cb26-18" class="hljs-ln-code"><a href="" aria-hidden="true" tabindex="-1"></a>    datos<span class="sc">$</span>mes[<span class="fu">which.max</span>(datos<span class="sc">$</span>pasajeros)]</span>
-<span id="cb26-19" class="hljs-ln-code"><a href="" aria-hidden="true" tabindex="-1"></a>  })</span>
-<span id="cb26-20" class="hljs-ln-code"><a href="" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb26-21" class="hljs-ln-code"><a href="" aria-hidden="true" tabindex="-1"></a>  output<span class="sc">$</span>barras <span class="ot">&lt;-</span> <span class="fu">renderPlot</span>({</span>
-<span id="cb26-22" class="hljs-ln-code"><a href="" aria-hidden="true" tabindex="-1"></a>    datos <span class="ot">&lt;-</span> <span class="fu">resumen</span>()</span>
-<span id="cb26-23" class="hljs-ln-code"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="fu">barplot</span>(datos<span class="sc">$</span>pasajeros, <span class="at">names.arg =</span> <span class="fu">seq_len</span>(<span class="fu">nrow</span>(datos)),</span>
-<span id="cb26-24" class="hljs-ln-code"><a href="" aria-hidden="true" tabindex="-1"></a>            <span class="at">xlab =</span> <span class="st">"Mes del horizonte"</span>, <span class="at">ylab =</span> <span class="st">"Pasajeros (miles)"</span>)</span>
-<span id="cb26-25" class="hljs-ln-code"><a href="" aria-hidden="true" tabindex="-1"></a>  })</span>
-<span id="cb26-26" class="hljs-ln-code"><a href="" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb26-27" class="hljs-ln-code"><a href="" aria-hidden="true" tabindex="-1"></a>  output<span class="sc">$</span>serie <span class="ot">&lt;-</span> <span class="fu">renderPlot</span>({</span>
-<span id="cb26-28" class="hljs-ln-code"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="fu">plot</span>(<span class="fu">pronostico</span>(), <span class="at">fcol =</span> <span class="st">"#52717D"</span>, <span class="at">flwd =</span> <span class="dv">3</span>, <span class="at">shadecols =</span> <span class="st">"grey90"</span>,</span>
-<span id="cb26-29" class="hljs-ln-code"><a href="" aria-hidden="true" tabindex="-1"></a>         <span class="at">main =</span> <span class="st">""</span>, <span class="at">xlab =</span> <span class="st">"Año"</span>, <span class="at">ylab =</span> <span class="st">"Pasajeros (miles)"</span>)</span>
-<span id="cb26-30" class="hljs-ln-code"><a href="" aria-hidden="true" tabindex="-1"></a>  })</span>
-<span id="cb26-31" class="hljs-ln-code"><a href="" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb26-32" class="hljs-ln-code"><a href="" aria-hidden="true" tabindex="-1"></a>  output<span class="sc">$</span>pronosticos <span class="ot">&lt;-</span> <span class="fu">renderTable</span>({</span>
-<span id="cb26-33" class="hljs-ln-code"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="fu">resumen</span>()</span>
-<span id="cb26-34" class="hljs-ln-code"><a href="" aria-hidden="true" tabindex="-1"></a>  }, <span class="at">digits =</span> <span class="dv">1</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb26" data-code-line-numbers="27-34"><pre class="sourceCode numberSource r number-lines code-with-copy" data-id="quarto-animate-code"><code class="sourceCode r hljs"><span id="cb26-1" class="hljs-ln-code"><a href="" aria-label="1"></a>  pronostico <span class="ot">&lt;-</span> <span class="fu">reactive</span>({</span>
+<span id="cb26-2" class="hljs-ln-code"><a href="" aria-label="2"></a>    <span class="fu">forecast</span>(AirPassengers, <span class="at">h =</span> input<span class="sc">$</span>horizonte, <span class="at">level =</span> input<span class="sc">$</span>nivel)</span>
+<span id="cb26-3" class="hljs-ln-code"><a href="" aria-label="3"></a>  })</span>
+<span id="cb26-4" class="hljs-ln-code"><a href="" aria-label="4"></a></span>
+<span id="cb26-5" class="hljs-ln-code"><a href="" aria-label="5"></a>  resumen <span class="ot">&lt;-</span> <span class="fu">reactive</span>({</span>
+<span id="cb26-6" class="hljs-ln-code"><a href="" aria-label="6"></a>    <span class="fu">as.data.frame</span>(<span class="fu">pronostico</span>()) <span class="sc">|&gt;</span></span>
+<span id="cb26-7" class="hljs-ln-code"><a href="" aria-label="7"></a>      tibble<span class="sc">::</span><span class="fu">as_tibble</span>(<span class="at">rownames =</span> <span class="st">"mes"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb26-8" class="hljs-ln-code"><a href="" aria-label="8"></a>      <span class="fu">setNames</span>(<span class="fu">c</span>(<span class="st">"mes"</span>, <span class="st">"pasajeros"</span>, <span class="st">"inferior"</span>, <span class="st">"superior"</span>))</span>
+<span id="cb26-9" class="hljs-ln-code"><a href="" aria-label="9"></a>  })</span>
+<span id="cb26-10" class="hljs-ln-code"><a href="" aria-label="10"></a></span>
+<span id="cb26-11" class="hljs-ln-code"><a href="" aria-label="11"></a>  output<span class="sc">$</span>acumulado <span class="ot">&lt;-</span> <span class="fu">renderText</span>({</span>
+<span id="cb26-12" class="hljs-ln-code"><a href="" aria-label="12"></a>    <span class="fu">format</span>(<span class="fu">round</span>(<span class="fu">sum</span>(<span class="fu">resumen</span>()<span class="sc">$</span>pasajeros) <span class="sc">*</span> <span class="dv">1000</span>),</span>
+<span id="cb26-13" class="hljs-ln-code"><a href="" aria-label="13"></a>           <span class="at">big.mark =</span> <span class="st">"."</span>, <span class="at">decimal.mark =</span> <span class="st">","</span>, <span class="at">scientific =</span> <span class="cn">FALSE</span>, <span class="at">trim =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb26-14" class="hljs-ln-code"><a href="" aria-label="14"></a>  })</span>
+<span id="cb26-15" class="hljs-ln-code"><a href="" aria-label="15"></a></span>
+<span id="cb26-16" class="hljs-ln-code"><a href="" aria-label="16"></a>  output<span class="sc">$</span>mes_maximo <span class="ot">&lt;-</span> <span class="fu">renderText</span>({</span>
+<span id="cb26-17" class="hljs-ln-code"><a href="" aria-label="17"></a>    datos <span class="ot">&lt;-</span> <span class="fu">resumen</span>()</span>
+<span id="cb26-18" class="hljs-ln-code"><a href="" aria-label="18"></a>    datos<span class="sc">$</span>mes[<span class="fu">which.max</span>(datos<span class="sc">$</span>pasajeros)]</span>
+<span id="cb26-19" class="hljs-ln-code"><a href="" aria-label="19"></a>  })</span>
+<span id="cb26-20" class="hljs-ln-code"><a href="" aria-label="20"></a></span>
+<span id="cb26-21" class="hljs-ln-code"><a href="" aria-label="21"></a>  output<span class="sc">$</span>barras <span class="ot">&lt;-</span> <span class="fu">renderPlot</span>({</span>
+<span id="cb26-22" class="hljs-ln-code"><a href="" aria-label="22"></a>    datos <span class="ot">&lt;-</span> <span class="fu">resumen</span>()</span>
+<span id="cb26-23" class="hljs-ln-code"><a href="" aria-label="23"></a>    <span class="fu">barplot</span>(datos<span class="sc">$</span>pasajeros, <span class="at">names.arg =</span> <span class="fu">seq_len</span>(<span class="fu">nrow</span>(datos)),</span>
+<span id="cb26-24" class="hljs-ln-code"><a href="" aria-label="24"></a>            <span class="at">xlab =</span> <span class="st">"Mes del horizonte"</span>, <span class="at">ylab =</span> <span class="st">"Pasajeros (miles)"</span>)</span>
+<span id="cb26-25" class="hljs-ln-code"><a href="" aria-label="25"></a>  })</span>
+<span id="cb26-26" class="hljs-ln-code"><a href="" aria-label="26"></a></span>
+<span id="cb26-27" class="hljs-ln-code"><a href="" aria-label="27"></a>  output<span class="sc">$</span>serie <span class="ot">&lt;-</span> <span class="fu">renderPlot</span>({</span>
+<span id="cb26-28" class="hljs-ln-code"><a href="" aria-label="28"></a>    <span class="fu">plot</span>(<span class="fu">pronostico</span>(), <span class="at">fcol =</span> <span class="st">"#52717D"</span>, <span class="at">flwd =</span> <span class="dv">3</span>, <span class="at">shadecols =</span> <span class="st">"grey90"</span>,</span>
+<span id="cb26-29" class="hljs-ln-code"><a href="" aria-label="29"></a>         <span class="at">main =</span> <span class="st">""</span>, <span class="at">xlab =</span> <span class="st">"Año"</span>, <span class="at">ylab =</span> <span class="st">"Pasajeros (miles)"</span>)</span>
+<span id="cb26-30" class="hljs-ln-code"><a href="" aria-label="30"></a>  })</span>
+<span id="cb26-31" class="hljs-ln-code"><a href="" aria-label="31"></a></span>
+<span id="cb26-32" class="hljs-ln-code"><a href="" aria-label="32"></a>  output<span class="sc">$</span>pronosticos <span class="ot">&lt;-</span> <span class="fu">renderTable</span>({</span>
+<span id="cb26-33" class="hljs-ln-code"><a href="" aria-label="33"></a>    <span class="fu">resumen</span>()</span>
+<span id="cb26-34" class="hljs-ln-code"><a href="" aria-label="34"></a>  }, <span class="at">digits =</span> <span class="dv">1</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<p>El gráfico usa el pronóstico completo y la tabla muestra los valores mensuales de <code>resumen()</code>.</p>
 </section>
 <section id="agregando-outputs-server" class="slide level2 codigo-animado servidor-progresivo servidor-completo" data-auto-animate="true" data-auto-animate-id="layout-servidor">
 <h2 data-id="quarto-animate-title">Agregando outputs · Server</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb27"><pre class="sourceCode r code-with-copy" data-id="quarto-animate-code"><code class="sourceCode r hljs"><span id="cb27-1" class="hljs-ln-code"><a href="" aria-hidden="true" tabindex="-1"></a>server <span class="ot">&lt;-</span> <span class="cf">function</span>(input, output, session) {</span>
-<span id="cb27-2" class="hljs-ln-code"><a href="" aria-hidden="true" tabindex="-1"></a>  pronostico <span class="ot">&lt;-</span> <span class="fu">reactive</span>({</span>
-<span id="cb27-3" class="hljs-ln-code"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="fu">forecast</span>(AirPassengers, <span class="at">h =</span> input<span class="sc">$</span>horizonte, <span class="at">level =</span> input<span class="sc">$</span>nivel)</span>
-<span id="cb27-4" class="hljs-ln-code"><a href="" aria-hidden="true" tabindex="-1"></a>  })</span>
-<span id="cb27-5" class="hljs-ln-code"><a href="" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb27-6" class="hljs-ln-code"><a href="" aria-hidden="true" tabindex="-1"></a>  resumen <span class="ot">&lt;-</span> <span class="fu">reactive</span>({</span>
-<span id="cb27-7" class="hljs-ln-code"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="fu">as.data.frame</span>(<span class="fu">pronostico</span>()) <span class="sc">|&gt;</span></span>
-<span id="cb27-8" class="hljs-ln-code"><a href="" aria-hidden="true" tabindex="-1"></a>      tibble<span class="sc">::</span><span class="fu">as_tibble</span>(<span class="at">rownames =</span> <span class="st">"mes"</span>) <span class="sc">|&gt;</span></span>
-<span id="cb27-9" class="hljs-ln-code"><a href="" aria-hidden="true" tabindex="-1"></a>      <span class="fu">setNames</span>(<span class="fu">c</span>(<span class="st">"mes"</span>, <span class="st">"pasajeros"</span>, <span class="st">"inferior"</span>, <span class="st">"superior"</span>))</span>
-<span id="cb27-10" class="hljs-ln-code"><a href="" aria-hidden="true" tabindex="-1"></a>  })</span>
-<span id="cb27-11" class="hljs-ln-code"><a href="" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb27-12" class="hljs-ln-code"><a href="" aria-hidden="true" tabindex="-1"></a>  output<span class="sc">$</span>acumulado <span class="ot">&lt;-</span> <span class="fu">renderText</span>({</span>
-<span id="cb27-13" class="hljs-ln-code"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="fu">format</span>(<span class="fu">round</span>(<span class="fu">sum</span>(<span class="fu">resumen</span>()<span class="sc">$</span>pasajeros) <span class="sc">*</span> <span class="dv">1000</span>),</span>
-<span id="cb27-14" class="hljs-ln-code"><a href="" aria-hidden="true" tabindex="-1"></a>           <span class="at">big.mark =</span> <span class="st">"."</span>, <span class="at">decimal.mark =</span> <span class="st">","</span>, <span class="at">scientific =</span> <span class="cn">FALSE</span>, <span class="at">trim =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb27-15" class="hljs-ln-code"><a href="" aria-hidden="true" tabindex="-1"></a>  })</span>
-<span id="cb27-16" class="hljs-ln-code"><a href="" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb27-17" class="hljs-ln-code"><a href="" aria-hidden="true" tabindex="-1"></a>  output<span class="sc">$</span>mes_maximo <span class="ot">&lt;-</span> <span class="fu">renderText</span>({</span>
-<span id="cb27-18" class="hljs-ln-code"><a href="" aria-hidden="true" tabindex="-1"></a>    datos <span class="ot">&lt;-</span> <span class="fu">resumen</span>()</span>
-<span id="cb27-19" class="hljs-ln-code"><a href="" aria-hidden="true" tabindex="-1"></a>    datos<span class="sc">$</span>mes[<span class="fu">which.max</span>(datos<span class="sc">$</span>pasajeros)]</span>
-<span id="cb27-20" class="hljs-ln-code"><a href="" aria-hidden="true" tabindex="-1"></a>  })</span>
-<span id="cb27-21" class="hljs-ln-code"><a href="" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb27-22" class="hljs-ln-code"><a href="" aria-hidden="true" tabindex="-1"></a>  output<span class="sc">$</span>barras <span class="ot">&lt;-</span> <span class="fu">renderPlot</span>({</span>
-<span id="cb27-23" class="hljs-ln-code"><a href="" aria-hidden="true" tabindex="-1"></a>    datos <span class="ot">&lt;-</span> <span class="fu">resumen</span>()</span>
-<span id="cb27-24" class="hljs-ln-code"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="fu">barplot</span>(datos<span class="sc">$</span>pasajeros, <span class="at">names.arg =</span> <span class="fu">seq_len</span>(<span class="fu">nrow</span>(datos)),</span>
-<span id="cb27-25" class="hljs-ln-code"><a href="" aria-hidden="true" tabindex="-1"></a>            <span class="at">xlab =</span> <span class="st">"Mes del horizonte"</span>, <span class="at">ylab =</span> <span class="st">"Pasajeros (miles)"</span>)</span>
-<span id="cb27-26" class="hljs-ln-code"><a href="" aria-hidden="true" tabindex="-1"></a>  })</span>
-<span id="cb27-27" class="hljs-ln-code"><a href="" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb27-28" class="hljs-ln-code"><a href="" aria-hidden="true" tabindex="-1"></a>  output<span class="sc">$</span>serie <span class="ot">&lt;-</span> <span class="fu">renderPlot</span>({</span>
-<span id="cb27-29" class="hljs-ln-code"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="fu">plot</span>(<span class="fu">pronostico</span>(), <span class="at">fcol =</span> <span class="st">"#52717D"</span>, <span class="at">flwd =</span> <span class="dv">3</span>, <span class="at">shadecols =</span> <span class="st">"grey90"</span>,</span>
-<span id="cb27-30" class="hljs-ln-code"><a href="" aria-hidden="true" tabindex="-1"></a>         <span class="at">main =</span> <span class="st">""</span>, <span class="at">xlab =</span> <span class="st">"Año"</span>, <span class="at">ylab =</span> <span class="st">"Pasajeros (miles)"</span>)</span>
-<span id="cb27-31" class="hljs-ln-code"><a href="" aria-hidden="true" tabindex="-1"></a>  })</span>
-<span id="cb27-32" class="hljs-ln-code"><a href="" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb27-33" class="hljs-ln-code"><a href="" aria-hidden="true" tabindex="-1"></a>  output<span class="sc">$</span>pronosticos <span class="ot">&lt;-</span> <span class="fu">renderTable</span>({</span>
-<span id="cb27-34" class="hljs-ln-code"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="fu">resumen</span>()</span>
-<span id="cb27-35" class="hljs-ln-code"><a href="" aria-hidden="true" tabindex="-1"></a>  }, <span class="at">digits =</span> <span class="dv">1</span>)</span>
-<span id="cb27-36" class="hljs-ln-code"><a href="" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb27" data-code-line-numbers="1,36"><pre class="sourceCode numberSource r number-lines code-with-copy" data-id="quarto-animate-code"><code class="sourceCode r hljs"><span id="cb27-1" class="hljs-ln-code"><a href="" aria-label="1"></a>server <span class="ot">&lt;-</span> <span class="cf">function</span>(input, output, session) {</span>
+<span id="cb27-2" class="hljs-ln-code"><a href="" aria-label="2"></a>  pronostico <span class="ot">&lt;-</span> <span class="fu">reactive</span>({</span>
+<span id="cb27-3" class="hljs-ln-code"><a href="" aria-label="3"></a>    <span class="fu">forecast</span>(AirPassengers, <span class="at">h =</span> input<span class="sc">$</span>horizonte, <span class="at">level =</span> input<span class="sc">$</span>nivel)</span>
+<span id="cb27-4" class="hljs-ln-code"><a href="" aria-label="4"></a>  })</span>
+<span id="cb27-5" class="hljs-ln-code"><a href="" aria-label="5"></a></span>
+<span id="cb27-6" class="hljs-ln-code"><a href="" aria-label="6"></a>  resumen <span class="ot">&lt;-</span> <span class="fu">reactive</span>({</span>
+<span id="cb27-7" class="hljs-ln-code"><a href="" aria-label="7"></a>    <span class="fu">as.data.frame</span>(<span class="fu">pronostico</span>()) <span class="sc">|&gt;</span></span>
+<span id="cb27-8" class="hljs-ln-code"><a href="" aria-label="8"></a>      tibble<span class="sc">::</span><span class="fu">as_tibble</span>(<span class="at">rownames =</span> <span class="st">"mes"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb27-9" class="hljs-ln-code"><a href="" aria-label="9"></a>      <span class="fu">setNames</span>(<span class="fu">c</span>(<span class="st">"mes"</span>, <span class="st">"pasajeros"</span>, <span class="st">"inferior"</span>, <span class="st">"superior"</span>))</span>
+<span id="cb27-10" class="hljs-ln-code"><a href="" aria-label="10"></a>  })</span>
+<span id="cb27-11" class="hljs-ln-code"><a href="" aria-label="11"></a></span>
+<span id="cb27-12" class="hljs-ln-code"><a href="" aria-label="12"></a>  output<span class="sc">$</span>acumulado <span class="ot">&lt;-</span> <span class="fu">renderText</span>({</span>
+<span id="cb27-13" class="hljs-ln-code"><a href="" aria-label="13"></a>    <span class="fu">format</span>(<span class="fu">round</span>(<span class="fu">sum</span>(<span class="fu">resumen</span>()<span class="sc">$</span>pasajeros) <span class="sc">*</span> <span class="dv">1000</span>),</span>
+<span id="cb27-14" class="hljs-ln-code"><a href="" aria-label="14"></a>           <span class="at">big.mark =</span> <span class="st">"."</span>, <span class="at">decimal.mark =</span> <span class="st">","</span>, <span class="at">scientific =</span> <span class="cn">FALSE</span>, <span class="at">trim =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb27-15" class="hljs-ln-code"><a href="" aria-label="15"></a>  })</span>
+<span id="cb27-16" class="hljs-ln-code"><a href="" aria-label="16"></a></span>
+<span id="cb27-17" class="hljs-ln-code"><a href="" aria-label="17"></a>  output<span class="sc">$</span>mes_maximo <span class="ot">&lt;-</span> <span class="fu">renderText</span>({</span>
+<span id="cb27-18" class="hljs-ln-code"><a href="" aria-label="18"></a>    datos <span class="ot">&lt;-</span> <span class="fu">resumen</span>()</span>
+<span id="cb27-19" class="hljs-ln-code"><a href="" aria-label="19"></a>    datos<span class="sc">$</span>mes[<span class="fu">which.max</span>(datos<span class="sc">$</span>pasajeros)]</span>
+<span id="cb27-20" class="hljs-ln-code"><a href="" aria-label="20"></a>  })</span>
+<span id="cb27-21" class="hljs-ln-code"><a href="" aria-label="21"></a></span>
+<span id="cb27-22" class="hljs-ln-code"><a href="" aria-label="22"></a>  output<span class="sc">$</span>barras <span class="ot">&lt;-</span> <span class="fu">renderPlot</span>({</span>
+<span id="cb27-23" class="hljs-ln-code"><a href="" aria-label="23"></a>    datos <span class="ot">&lt;-</span> <span class="fu">resumen</span>()</span>
+<span id="cb27-24" class="hljs-ln-code"><a href="" aria-label="24"></a>    <span class="fu">barplot</span>(datos<span class="sc">$</span>pasajeros, <span class="at">names.arg =</span> <span class="fu">seq_len</span>(<span class="fu">nrow</span>(datos)),</span>
+<span id="cb27-25" class="hljs-ln-code"><a href="" aria-label="25"></a>            <span class="at">xlab =</span> <span class="st">"Mes del horizonte"</span>, <span class="at">ylab =</span> <span class="st">"Pasajeros (miles)"</span>)</span>
+<span id="cb27-26" class="hljs-ln-code"><a href="" aria-label="26"></a>  })</span>
+<span id="cb27-27" class="hljs-ln-code"><a href="" aria-label="27"></a></span>
+<span id="cb27-28" class="hljs-ln-code"><a href="" aria-label="28"></a>  output<span class="sc">$</span>serie <span class="ot">&lt;-</span> <span class="fu">renderPlot</span>({</span>
+<span id="cb27-29" class="hljs-ln-code"><a href="" aria-label="29"></a>    <span class="fu">plot</span>(<span class="fu">pronostico</span>(), <span class="at">fcol =</span> <span class="st">"#52717D"</span>, <span class="at">flwd =</span> <span class="dv">3</span>, <span class="at">shadecols =</span> <span class="st">"grey90"</span>,</span>
+<span id="cb27-30" class="hljs-ln-code"><a href="" aria-label="30"></a>         <span class="at">main =</span> <span class="st">""</span>, <span class="at">xlab =</span> <span class="st">"Año"</span>, <span class="at">ylab =</span> <span class="st">"Pasajeros (miles)"</span>)</span>
+<span id="cb27-31" class="hljs-ln-code"><a href="" aria-label="31"></a>  })</span>
+<span id="cb27-32" class="hljs-ln-code"><a href="" aria-label="32"></a></span>
+<span id="cb27-33" class="hljs-ln-code"><a href="" aria-label="33"></a>  output<span class="sc">$</span>pronosticos <span class="ot">&lt;-</span> <span class="fu">renderTable</span>({</span>
+<span id="cb27-34" class="hljs-ln-code"><a href="" aria-label="34"></a>    <span class="fu">resumen</span>()</span>
+<span id="cb27-35" class="hljs-ln-code"><a href="" aria-label="35"></a>  }, <span class="at">digits =</span> <span class="dv">1</span>)</span>
+<span id="cb27-36" class="hljs-ln-code"><a href="" aria-label="36"></a>}</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<p>La función <code>server</code> reúne los cálculos y las salidas de cada sesión.</p>
 </section>
 <section id="agregando-outputs-ui" class="slide level2 layout-paso" data-auto-animate="true" data-auto-animate-id="layout-interfaz">
 <h2 data-id="quarto-animate-title">Agregando outputs · UI</h2>
@@ -1161,12 +1168,13 @@ Diplomado en Data Science, MatPUC
 <div data-id="tabla" class="pieza-tabla">Tabla mensual</div> 
 </div>
 </div></div>
+<p>La interfaz de partida muestra la serie y la tabla junto al panel de controles.</p>
 </section>
 <section id="agregando-outputs-ui-value-boxes" class="slide level2 layout-paso" data-auto-animate="true" data-auto-animate-id="layout-interfaz">
 <h2 data-id="quarto-animate-title">Agregando outputs · UI · Value boxes</h2>
 <div class="columns">
 <div class="column" style="width:54%;">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb29"><pre class="sourceCode numberSource r number-lines code-with-copy" data-id="quarto-animate-code"><code class="sourceCode r hljs"><span id="cb29-1" class="hljs-ln-code"><a href="" aria-label="1"></a><span class="co"># version simplificada</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb29" data-code-line-numbers="4-5"><pre class="sourceCode numberSource r number-lines code-with-copy" data-id="quarto-animate-code"><code class="sourceCode r hljs"><span id="cb29-1" class="hljs-ln-code"><a href="" aria-label="1"></a><span class="co"># version simplificada</span></span>
 <span id="cb29-2" class="hljs-ln-code"><a href="" aria-label="2"></a>ui <span class="ot">&lt;-</span> <span class="fu">page_sidebar</span>(</span>
 <span id="cb29-3" class="hljs-ln-code"><a href="" aria-label="3"></a>  <span class="at">sidebar =</span> <span class="fu">sidebar</span>(...),</span>
 <span id="cb29-4" class="hljs-ln-code"><a href="" aria-label="4"></a>  <span class="fu">value_box</span>(..., <span class="fu">textOutput</span>(<span class="st">"acumulado"</span>)),</span>
@@ -1182,12 +1190,13 @@ Diplomado en Data Science, MatPUC
 <div data-id="tabla" class="pieza-tabla">Tabla mensual</div> 
 </div>
 </div></div>
+<p>Los dos indicadores muestran el total previsto y el mes de mayor demanda.</p>
 </section>
 <section id="agregando-outputs-ui-tarjeta-de-barras" class="slide level2 layout-paso" data-auto-animate="true" data-auto-animate-id="layout-interfaz">
 <h2 data-id="quarto-animate-title">Agregando outputs · UI · Tarjeta de barras</h2>
 <div class="columns">
 <div class="column" style="width:54%;">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb30"><pre class="sourceCode numberSource r number-lines code-with-copy" data-id="quarto-animate-code"><code class="sourceCode r hljs"><span id="cb30-1" class="hljs-ln-code"><a href="" aria-label="1"></a><span class="co"># version simplificada</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb30" data-code-line-numbers="8"><pre class="sourceCode numberSource r number-lines code-with-copy" data-id="quarto-animate-code"><code class="sourceCode r hljs"><span id="cb30-1" class="hljs-ln-code"><a href="" aria-label="1"></a><span class="co"># version simplificada</span></span>
 <span id="cb30-2" class="hljs-ln-code"><a href="" aria-label="2"></a>ui <span class="ot">&lt;-</span> <span class="fu">page_sidebar</span>(</span>
 <span id="cb30-3" class="hljs-ln-code"><a href="" aria-label="3"></a>  <span class="at">sidebar =</span> <span class="fu">sidebar</span>(...),</span>
 <span id="cb30-4" class="hljs-ln-code"><a href="" aria-label="4"></a>  <span class="fu">value_box</span>(..., <span class="fu">textOutput</span>(<span class="st">"acumulado"</span>)),</span>
@@ -1205,12 +1214,13 @@ Diplomado en Data Science, MatPUC
 <div data-id="barras" class="pieza-barras">Barras por mes</div> 
 </div>
 </div></div>
+<p>La nueva tarjeta reserva espacio para el gráfico de barras.</p>
 </section>
 <section id="agregando-outputs-ui-indicadores-y-gráfico" class="slide level2 layout-paso" data-auto-animate="true" data-auto-animate-id="layout-interfaz">
 <h2 data-id="quarto-animate-title">Agregando outputs · UI · Indicadores y gráfico</h2>
 <div class="columns">
 <div class="column" style="width:54%;">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb31"><pre class="sourceCode numberSource r number-lines code-with-copy" data-id="quarto-animate-code"><code class="sourceCode r hljs"><span id="cb31-1" class="hljs-ln-code"><a href="" aria-label="1"></a><span class="co"># version simplificada</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb31" data-code-line-numbers="4-5,8-9,12"><pre class="sourceCode numberSource r number-lines code-with-copy" data-id="quarto-animate-code"><code class="sourceCode r hljs"><span id="cb31-1" class="hljs-ln-code"><a href="" aria-label="1"></a><span class="co"># version simplificada</span></span>
 <span id="cb31-2" class="hljs-ln-code"><a href="" aria-label="2"></a>ui <span class="ot">&lt;-</span> <span class="fu">page_sidebar</span>(</span>
 <span id="cb31-3" class="hljs-ln-code"><a href="" aria-label="3"></a>  <span class="at">sidebar =</span> <span class="fu">sidebar</span>(...),</span>
 <span id="cb31-4" class="hljs-ln-code"><a href="" aria-label="4"></a>  <span class="fu">layout_columns</span>(</span>
@@ -1235,12 +1245,13 @@ Diplomado en Data Science, MatPUC
 <div data-id="barras" class="pieza-barras">Barras por mes</div> 
 </div>
 </div></div>
+<p>La grilla interior apila los indicadores. La exterior les asigna 4 columnas y deja 8 para la serie.</p>
 </section>
 <section id="agregando-outputs-ui-tabla-y-barras" class="slide level2 layout-paso" data-auto-animate="true" data-auto-animate-id="layout-interfaz">
 <h2 data-id="quarto-animate-title">Agregando outputs · UI · Tabla y barras</h2>
 <div class="columns">
 <div class="column" style="width:54%;">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb32"><pre class="sourceCode numberSource r number-lines code-with-copy" data-id="quarto-animate-code"><code class="sourceCode r hljs"><span id="cb32-1" class="hljs-ln-code"><a href="" aria-label="1"></a><span class="co"># version simplificada</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb32" data-code-line-numbers="14,17"><pre class="sourceCode numberSource r number-lines code-with-copy" data-id="quarto-animate-code"><code class="sourceCode r hljs"><span id="cb32-1" class="hljs-ln-code"><a href="" aria-label="1"></a><span class="co"># version simplificada</span></span>
 <span id="cb32-2" class="hljs-ln-code"><a href="" aria-label="2"></a>ui <span class="ot">&lt;-</span> <span class="fu">page_sidebar</span>(</span>
 <span id="cb32-3" class="hljs-ln-code"><a href="" aria-label="3"></a>  <span class="at">sidebar =</span> <span class="fu">sidebar</span>(...),</span>
 <span id="cb32-4" class="hljs-ln-code"><a href="" aria-label="4"></a>  <span class="fu">layout_columns</span>(</span>
@@ -1268,6 +1279,7 @@ Diplomado en Data Science, MatPUC
 <div data-id="barras" class="pieza-barras">Barras por mes</div> 
 </div>
 </div></div>
+<p>La segunda grilla reparte el ancho por mitades entre la tabla y las barras.</p>
 </section>
 <section id="app-04" class="slide level2 demo-layout">
 <h2>App 04</h2>
@@ -1605,28 +1617,8 @@ Diplomado en Data Science, MatPUC
 </section>
 <section id="reactividad-en-la-app-de-pasajeros" class="slide level2">
 <h2>Reactividad en la app de pasajeros</h2>
-<div class="cell" data-reveal="true" data-layout-align="default">
-<div class="cell-output-display">
-<div>
-<p></p><figure class=""><p></p>
-<div>
-
-<pre class="mermaid mermaid-js">flowchart LR
-  h[Horizonte] --&gt; f[pronostico]
-  n[Nivel] --&gt; f
-  f --&gt; r[resumen: dataframe]
-  r --&gt; a[Acumulado]
-  r --&gt; m[Mes de mayor demanda prevista]
-  r --&gt; t[Tabla]
-  r --&gt; b[Barras]
-  f --&gt; g[Gráfico]
-</pre>
-</div>
-<p></p></figure><p></p>
-</div>
-</div>
-</div>
-<p>Cambiar el horizonte actualiza el pronóstico y su dataframe. El nivel modifica los límites; el acumulado y el mes de mayor demanda prevista conservan sus valores.</p>
+<p><img src="assets/airpassengers/reactividad-app-05.svg" style="width:100%" alt="Horizonte y nivel alimentan pronostico(). La serie usa ese cálculo directamente. El acumulado, el mes máximo, la tabla y las barras usan resumen()."></p>
+<p>Al cambiar el nivel, se recalculan los intervalos. Los indicadores y las barras leen el pronóstico puntual, por eso conservan sus valores.</p>
 </section>
 </section>
 <section>
@@ -1773,7 +1765,8 @@ Diplomado en Data Science, MatPUC
 <span id="widget-cumulative-cb1-16"><a href="#widget-cumulative-cb1-16" aria-hidden="true" tabindex="-1"></a></span>
 <span id="widget-cumulative-cb1-17"><a href="#widget-cumulative-cb1-17" aria-hidden="true" tabindex="-1"></a>output<span class="sc">$</span>barras <span class="ot">&lt;-</span> <span class="fu">renderPlot</span>({</span>
 <span id="widget-cumulative-cb1-18"><a href="#widget-cumulative-cb1-18" aria-hidden="true" tabindex="-1"></a>  <span class="fu">barplot</span>(<span class="fu">resumen</span>()<span class="sc">$</span>pasajeros)</span>
-<span id="widget-cumulative-cb1-19"><a href="#widget-cumulative-cb1-19" aria-hidden="true" tabindex="-1"></a>})</span></code></pre></div></section>
+<span id="widget-cumulative-cb1-19"><a href="#widget-cumulative-cb1-19" aria-hidden="true" tabindex="-1"></a>})</span></code></pre></div><p>Partimos con tres salidas de Shiny. Cada identificador enlaza una tarjeta con su función de renderizado.</p>
+</section>
 <section id="htmlwidgets-en-shiny-2" class="slide level2 widget-cambio" data-auto-animate="true" data-auto-animate-id="widgets-shiny"><h2>HTMLWidgets en Shiny</h2><div class="sourceCode" data-widget-highlight-lines="2,9-11"><pre data-id="widgets-app-code" class="sourceCode numberSource r"><code class="sourceCode r"><span id="widget-cumulative-cb2-1"><a href="#widget-cumulative-cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># UI simplificada</span></span>
 <span id="widget-cumulative-cb2-2" class="highlight-line"><a href="#widget-cumulative-cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">card</span>(<span class="fu">highchartOutput</span>(<span class="st">&quot;serie&quot;</span>))</span>
 <span id="widget-cumulative-cb2-3"><a href="#widget-cumulative-cb2-3" aria-hidden="true" tabindex="-1"></a><span class="fu">card</span>(<span class="fu">tableOutput</span>(<span class="st">&quot;pronosticos&quot;</span>))</span>

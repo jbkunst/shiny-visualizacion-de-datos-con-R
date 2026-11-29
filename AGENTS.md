@@ -1,3 +1,9 @@
+# Edición activa
+
+Trabaja por defecto en el directorio del año más reciente disponible. Consulta ediciones anteriores como referencia solo cuando el usuario lo solicite. Limita los cambios a las presentaciones indicadas y a los recursos que utilizan.
+
+En secuencias de código con auto-animate, conserva visibles los números de línea desde el primer paso. Resalta las líneas que cambian y acompaña cada paso con una frase que explique su efecto en la app.
+
 # Contenido del curso
 
 Cuando el usuario pida investigar, explicar o agregar contenido didáctico, consulta primero las páginas de documentación oficial pertinentes. Si aporta una URL de documentación, léela y úsala como referencia para la explicación y los ejemplos. Verifica las firmas, los argumentos y el comportamiento de las funciones. Incluye el enlace directo cuando ayude a consultar el material.

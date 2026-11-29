@@ -116,7 +116,9 @@ layout_pasajeros <- function(paso) {
   pagina <- as.call(c(list(as.name("page_sidebar")), list(sidebar = quote(sidebar(...))), lapply(contenido, resumir_componente)))
   codigo <- formato_layout(pagina)
   codigo[1] <- paste0("ui <- ", codigo[1])
-  cat("```r", "# version simplificada", codigo, "```", sep = "\n")
+  rango <- switch(paso, inicial = "true", indicadores = "4-5", barras = "8",
+                  superior = "4-5,8-9,12", anidado = "14,17")
+  cat(sprintf('```{.r code-line-numbers="%s"}', rango), "# version simplificada", codigo, "```", sep = "\n")
 }
 
 esquema_pasajeros <- function(paso) {
@@ -195,14 +197,16 @@ outputs_pasajeros <- function(paso) {
   cantidad <- if (paso %in% c("servidor", "existentes")) length(partes) else match(paso, c("pronostico", "resumen", "acumulado", "maximo", "barras", "grafico", "tabla"))
   piezas <- partes[seq_len(cantidad)]
   codigo <- head(unlist(lapply(piezas, function(x) c(x, ""))), -1L)
-  if (paso == "servidor") codigo <- c("server <- function(input, output, session) {", codigo, "}")
-  if (paso %in% c("tabla", "servidor", "existentes")) {
-    cat('```{.r code-line-numbers="false"}', codigo, "```", sep = "\n")
+  if (paso == "servidor") {
+    codigo <- c("server <- function(input, output, session) {", codigo, "}")
+    rango <- paste(1L, length(codigo), sep = ",")
   } else {
-    inicio <- if (cantidad == 1L) 1L else length(unlist(lapply(head(piezas, -1L), function(x) c(x, "")))) + 1L
+    # En este paso se agregan juntos el gráfico y la tabla existentes.
+    primero <- if (paso == "existentes") cantidad - 1L else cantidad
+    inicio <- 1L + sum(lengths(piezas[seq_len(primero - 1L)]) + 1L)
     rango <- paste(inicio, length(codigo), sep = "-")
-    cat(sprintf('```{.r code-line-numbers="%s"}', rango), codigo, "```", sep = "\n")
   }
+  cat(sprintf('```{.r code-line-numbers="%s"}', rango), codigo, "```", sep = "\n")
 }
 
 interfaz_pasajeros <- function() {
