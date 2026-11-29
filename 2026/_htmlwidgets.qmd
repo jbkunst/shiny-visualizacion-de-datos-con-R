@@ -190,11 +190,15 @@ shiny_demo("apps/06-airpassengers-widgets/app.R", height = 700,
 
 ## App 06 · Repaso {.codigo-completo .codigo-app-ampliada}
 
+<div class="codewindow r ventana-archivo" name="app.R" data-chrome="none">
+
 ```{r}
 #| echo: false
 #| results: asis
 repaso_widgets()
 ```
+
+</div>
 
 ## Una app en varios archivos {.estructura-archivos}
 

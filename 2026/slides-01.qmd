@@ -117,6 +117,8 @@ Una app tiene dos partes:
 - `ui` define la página y ubica los controles y las salidas.
 - `server` lee los valores de los controles y calcula las salidas.
 
+<div class="codewindow r ventana-archivo" name="app.R" data-chrome="none">
+
 ```{r}
 #| echo: false
 #| results: asis
@@ -126,6 +128,8 @@ code_block("R/anatomia-shiny.R", c(
   "9" = "Arranque. shinyApp une la interfaz y el servidor."
 ))
 ```
+
+</div>
 
 ## La estructura de una ShinyApp · R vs Python
 
@@ -455,6 +459,8 @@ codigo_app(c('plotOutput("serie")', "output$serie <- renderPlot("))
 
 ## App 01 · Repaso {.codigo-completo}
 
+<div class="codewindow r ventana-archivo" name="app.R" data-chrome="none">
+
 ```{r}
 #| echo: false
 #| results: asis
@@ -469,6 +475,8 @@ code_block("apps/01-airpassengers/app.R", c(
   "31" = "shinyApp combina ui y server para ejecutar la app."
 ))
 ```
+
+</div>
 
 ## App 02 · Nuevos inputs y outputs {.contenido-centrado}
 
@@ -570,6 +578,8 @@ shiny_demo("apps/02-airpassengers/app.R", height = 700, viewer_css = estilo_demo
 
 ## App 02 · Repaso {.codigo-completo .codigo-app-ampliada}
 
+<div class="codewindow r ventana-archivo" name="app.R" data-chrome="none">
+
 ```{r}
 #| echo: false
 #| results: asis
@@ -580,6 +590,8 @@ code_block("apps/02-airpassengers/app.R", c(
   "33-37" = "renderTable usa horizonte y nivel para calcular ajuste. La última expresión, as.data.frame(ajuste), entrega la tabla."
 ))
 ```
+
+</div>
 
 # Inputs y outputs {.section-slide}
 
@@ -812,6 +824,8 @@ shiny_demo("apps/03-airpassengers/app.R", height = 700, viewer_css = estilo_demo
 
 ## App 03 · Repaso {.codigo-completo .codigo-app-ampliada}
 
+<div class="codewindow r ventana-archivo" name="app.R" data-chrome="none">
+
 ```{r}
 #| echo: false
 #| results: asis
@@ -821,6 +835,8 @@ code_block("apps/03-airpassengers/app.R", c(
   "36-38" = "La tabla lee pronostico() y convierte el resultado a un data frame."
 ))
 ```
+
+</div>
 
 ## App 03 · Reactividad
 

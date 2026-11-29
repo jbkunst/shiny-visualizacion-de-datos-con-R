@@ -794,3 +794,17 @@ body:has(.reveal .captura-app.present) {
   box-sizing: border-box;
   min-width: 100%;
 }
+
+.reveal .slides .ventana-archivo {
+  margin: 0;
+  --codewindow-header-height: 32px;
+}
+.reveal .slides .ventana-archivo .textarea {
+  padding: 0;
+}
+.reveal .slides .ventana-archivo pre.workshop-code {
+  margin: 0;
+}
+.reveal .slides section.slide:is(#app-02-repaso, #app-03-repaso) .ventana-archivo pre.workshop-code > code {
+  line-height: 16.5px;
+}

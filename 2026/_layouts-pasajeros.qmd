@@ -192,6 +192,8 @@ shiny_demo("apps/04-airpassengers-layouts/app.R", height = 700, viewer_css = est
 
 ## App 04 · Repaso {.codigo-completo .codigo-app-ampliada}
 
+<div class="codewindow r ventana-archivo" name="app.R" data-chrome="none">
+
 ```{r}
 #| echo: false
 #| results: asis
@@ -205,6 +207,8 @@ code_block("apps/04-airpassengers-layouts/app.R", c(
 ))
 ```
 
+</div>
+
 ## App 05 {.demo-layout}
 
 ```{r}
@@ -215,11 +219,15 @@ shiny_demo("apps/05-airpassengers-layouts/app.R", height = 700, viewer_css = est
 
 ## App 05 · Repaso {.codigo-completo .codigo-app-ampliada}
 
+<div class="codewindow r ventana-archivo" name="app.R" data-chrome="none">
+
 ```{r}
 #| echo: false
 #| results: asis
 repaso_pasajeros("05", "ui")
 ```
+
+</div>
 
 ## App 05 · Reactividad
 
