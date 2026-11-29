@@ -210,106 +210,145 @@ Diplomado en Data Science, MatPUC
 </section>
 <section id="qué-es-un-dashboard" class="slide level2 teoria03">
 <h2>Qué es un dashboard</h2>
-<p>Un <strong>dashboard</strong> o <strong>tablero</strong> reúne en una vista indicadores, gráficos o tablas elegidos para una tarea. En una empresa de buses, un tablero de puntualidad permite revisar si el servicio cumple la meta del mes.</p>
+<p>Un <strong>dashboard</strong> o <strong>tablero</strong> reúne indicadores, gráficos o tablas para seguir una situación y decidir qué necesita atención.</p>
+<p>En octubre, una empresa revisa si sus buses llegaron a tiempo. Su tablero mensual muestra dos cifras:</p>
 <div class="cuadros03 dos03">
-<div class="cuadro03">
-<h3>
-Puntualidad mensual
-</h3>
-<p><strong>82 %</strong></p>
-<p>82 de 100 servicios evaluados llegaron a la hora acordada.</p>
-</div>
-<div class="cuadro03 fragment">
-<h3>
-Referencia
-</h3>
-<p><strong>8 puntos porcentuales bajo la meta</strong></p>
-<p>La meta mensual es 90 %. El porcentaje y la meta se calculan para la misma red y el mismo período.</p>
-</div>
-</div>
-<p>En este ejemplo, 82 de 100 servicios llegaron a tiempo. Para cumplir la meta debían llegar a tiempo 90. Faltaron ocho servicios.</p>
-</section>
-<section id="tipos-de-dashboard" class="slide level2 teoria03">
-<h2>Tipos de dashboard</h2>
-<p>En la misma empresa, la dirección revisa el cumplimiento mensual, despacho atiende los atrasos del turno y planificación busca en qué rutas se repiten. Cada equipo necesita una vista distinta.</p>
-<div class="cuadros03">
-<div class="cuadro03">
-<h3>
-Estratégico
-</h3>
-<p><strong>82 % de puntualidad</strong></p>
-<p>Se compara el mes con la meta del 90 % y con los meses anteriores. Dirección revisa si se sostiene la mejora.</p>
-</div>
-<div class="cuadro03">
-<h3>
-Operacional
-</h3>
-<p><strong>Servicio B12 · 14 min de atraso</strong></p>
-<p>Se listan los servicios atrasados del turno, con su última actualización. Despacho identifica cuál requiere atención.</p>
-</div>
-<div class="cuadro03">
-<h3>
-Analítico
-</h3>
-<p><strong>Atrasos por ruta y hora</strong></p>
-<p>Se comparan las rutas por hora para localizar dónde se concentra el atraso. Planificación investiga el patrón.</p>
-</div>
-</div>
-<p>Caso ilustrativo. <a href="https://pure.tudelft.nl/ws/portalfiles/portal/97631515/Dissertation_Smart_campus_tools_WEB.pdf" class="referencia" target="_blank">Few (2006) · Clasificación por función, tabla 2.1</a></p>
-</section>
-<section id="funciones-del-color" class="slide level2 teoria03">
-<h2>Funciones del color</h2>
-<div class="cuadros03">
-<div class="cuadro03">
-<h3>
-Distinguir
-</h3>
-<p><span class="muestra03" style="--tono:#26648b">A</span> <span class="muestra03" style="--tono:#99551e">B</span> <span class="muestra03" style="--tono:#685183">C</span></p>
-<p>Un tono por ruta permite reconocerla en distintas vistas.</p>
-</div>
-<div class="cuadro03">
-<h3>
-Representar
-</h3>
-<p><span class="muestra03" style="--tono:#e2efed;color:#234">2</span> <span class="muestra03" style="--tono:#a4c8c4;color:#234">7</span> <span class="muestra03" style="--tono:#176b68">14</span></p>
-<p>Una escala ordenada representa los minutos de atraso.</p>
-</div>
-<div class="cuadro03">
-<h3>
-Destacar
-</h3>
-<p><span class="muestra03" style="--tono:#e2e7e9;color:#345">A</span> <span class="muestra03" style="--tono:#176b68">B</span> <span class="muestra03" style="--tono:#e2e7e9;color:#345">C</span></p>
-<p>El acento y la etiqueta identifican la selección: ruta B.</p>
-</div>
-</div>
-<p><a href="https://clauswilke.com/dataviz/color-basics.html" class="referencia" target="_blank">Wilke · Color scales</a></p>
-</section>
-<section id="jerarquía-visual-y-filtros" class="slide level2 teoria03">
-<h2>Jerarquía visual y filtros</h2>
-<div class="cuadros03 alcance03">
-<div class="cuadro03">
-<h3>
-Toda la vista
-</h3>
-<p><strong>Período · Octubre</strong></p>
-<p>Se aplica al indicador, al gráfico y al detalle.</p>
-</div>
 <div class="cuadro03">
 <h3>
 Puntualidad de la red
 </h3>
-<p><strong>82 %</strong> · Meta mensual 90 %</p>
-<h4>
-Atraso por hora
-</h4>
-<p>Ruta seleccionada: <strong>B</strong>. El selector pertenece a este gráfico.</p>
-<h4>
-Detalle de servicios
-</h4>
-<p>Se despliega para consultar la llegada de un servicio.</p>
+<p><strong>82 %</strong> · Llegaron a tiempo 82 de 100 servicios.</p>
+</div>
+<div class="cuadro03 fragment">
+<h3>
+Meta mensual
+</h3>
+<p><strong>90 %</strong> · Faltaron ocho llegadas puntuales para cumplirla.</p>
 </div>
 </div>
-<p>La posición de los dos controles anticipa qué resultados se actualizarán. <a href="https://dashboarddesignpatterns.github.io/patterns.html" class="referencia" target="_blank">Bach et al.&nbsp;· Dashboard Design Patterns</a></p>
+<aside class="notes">
+<p>Se presenta el indicador antes de revelar la meta. Los datos de transporte son ficticios. Para saber dónde se concentra la brecha, se necesita el detalle por ruta.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="tipos-de-dashboard" class="slide level2 teoria03">
+<h2>Tipos de dashboard</h2>
+<p>Los mismos registros de llegada sirven a tres equipos. La tarea de cada equipo determina qué se muestra primero.</p>
+<table class="caption-top">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Tipo</th>
+<th>Quién lo usa</th>
+<th>Qué se muestra primero</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Estratégico</td>
+<td>Dirección revisa el cumplimiento mensual.</td>
+<td>El 82 % de octubre, la meta del 90 % y la tendencia.</td>
+</tr>
+<tr class="even">
+<td>Operacional</td>
+<td>Despacho coordina el turno en curso.</td>
+<td>Los buses atrasados, su ubicación y los minutos de demora.</td>
+</tr>
+<tr class="odd">
+<td>Analítico</td>
+<td>Planificación investiga la brecha de octubre.</td>
+<td>La puntualidad de cada ruta durante el mes.</td>
+</tr>
+</tbody>
+</table>
+<p>Vamos a construir la <strong>vista analítica</strong> en papel: primero se comparan las rutas y después se consulta el detalle de la que requiere atención.</p>
+<p><a href="https://pure.tudelft.nl/ws/portalfiles/portal/97631515/Dissertation_Smart_campus_tools_WEB.pdf" class="referencia" target="_blank">Clasificación por función · Few (2006), resumida en la tabla 2.1</a></p>
+</section>
+<section id="jerarquía-visual-y-filtros" class="slide level2 teoria03">
+<h2>Jerarquía visual y filtros</h2>
+<p>Para localizar la brecha del 82 % conviene tener a la vista <strong>todas las rutas del mes</strong>. El boceto separa la comparación del detalle.</p>
+<div class="cuadros03 dos03">
+<div class="cuadro03">
+<h3>
+Comparación · Octubre
+</h3>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th>Ruta</th>
+<th style="text-align: right;">A tiempo</th>
+<th style="text-align: right;">Puntualidad</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>B</td>
+<td style="text-align: right;">28 de 40</td>
+<td style="text-align: right;"><strong>70 %</strong></td>
+</tr>
+<tr class="even">
+<td>A</td>
+<td style="text-align: right;">36 de 40</td>
+<td style="text-align: right;">90 %</td>
+</tr>
+<tr class="odd">
+<td>C</td>
+<td style="text-align: right;">18 de 20</td>
+<td style="text-align: right;">90 %</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="cuadro03 fragment">
+<h3>
+Detalle · Ruta B
+</h3>
+<p>De los 40 servicios de la ruta B, 12 llegaron tarde. Se consultan sus horarios para investigar cuándo se producen los atrasos.</p>
+</div>
+</div>
+<p>El <strong>mes</strong> filtra toda la página. El selector de <strong>ruta</strong> se ubica junto al detalle: al elegir B, las rutas A y C siguen visibles para comparar.</p>
+<p><a href="https://dashboarddesignpatterns.github.io/patterns.html" class="referencia" target="_blank">Dashboard Design Patterns · Composición e interacción</a></p>
+</section>
+<section id="funciones-del-color" class="slide level2 teoria03">
+<h2>Funciones del color</h2>
+<p>Ya se identificó la ruta B. Al preparar el gráfico, se elige el color según la lectura que se quiere facilitar.</p>
+<div class="cuadros03">
+<div class="cuadro03">
+<h3>
+Distinguir rutas
+</h3>
+<p><span class="muestra03" style="--tono:#26648b">A</span> <span class="muestra03" style="--tono:#99551e">B</span> <span class="muestra03" style="--tono:#685183">C</span></p>
+<p>Un color por ruta permite seguirla a través de varios meses.</p>
+</div>
+<div class="cuadro03">
+<h3>
+Representar magnitud
+</h3>
+<p><span class="muestra03" style="--tono:#e2efed;color:#234">70 %</span> <span class="muestra03" style="--tono:#a4c8c4;color:#234">80 %</span> <span class="muestra03" style="--tono:#176b68">90 %</span></p>
+<p>Una escala ordenada muestra niveles de puntualidad.</p>
+</div>
+<div class="cuadro03">
+<h3>
+Destacar la selección
+</h3>
+<p><span class="muestra03" style="--tono:#e2e7e9;color:#345">A</span> <span class="muestra03" style="--tono:#176b68">B</span> <span class="muestra03" style="--tono:#e2e7e9;color:#345">C</span></p>
+<p>Para el reporte de octubre se elige este uso: B lleva el acento y una etiqueta.</p>
+</div>
+</div>
+<p><a href="https://clauswilke.com/dataviz/color-basics.html" class="referencia" target="_blank">Wilke · Funciones del color</a></p>
 </section>
 <section id="títulos-y-anotaciones" class="slide level2 teoria03">
 <h2>Títulos y anotaciones</h2>
@@ -318,135 +357,33 @@ Detalle de servicios
 <h3>
 Dashboard
 </h3>
-<p><strong>Puntualidad mensual</strong></p>
-<div class="puntualidad03" role="img" aria-label="Octubre, 82 por ciento">
-<span>82 %</span>
-</div>
-<p>El título identifica la medida y sigue siendo válido al cambiar el período.</p>
+<p><strong>Puntualidad por ruta</strong></p>
+<p>El mes y la ruta se pueden cambiar. El título identifica la medida que se está explorando.</p>
 </div>
 <div class="cuadro03">
 <h3>
 Reporte de octubre
 </h3>
-<p><strong>La puntualidad quedó 8 puntos bajo la meta</strong></p>
-<div class="puntualidad03" role="img" aria-label="Octubre, 82 por ciento frente a la meta de 90 por ciento">
-<span>82 %</span><i>Meta 90 %</i>
+<p><strong>La ruta B concentró 12 de los 18 atrasos de la red</strong></p>
+<div role="img" aria-label="Servicios atrasados en octubre: ruta B, 12; ruta A, 4; ruta C, 2.">
+<div class="puntualidad03" style="margin:.4em 0">
+<span style="width:100%;text-align:left">B · 12</span>
 </div>
-<p>La marca señala la meta. La distancia entre la barra y la marca muestra cuánto falta para alcanzarla.</p>
+<div class="puntualidad03" style="margin:.4em 0">
+<span style="width:33.33%;background:#c4d7d6;color:#234;text-align:left">A · 4</span>
+</div>
+<div class="puntualidad03" style="margin:.4em 0">
+<span style="width:16.67%;background:#c4d7d6;color:#234;text-align:left">C · 2</span>
 </div>
 </div>
-<p>El reporte conserva el período y expresa el resultado de la selección. <a href="https://www.storytellingwithdata.com/blog/2020/7/1/words-are-your-friendbut-only-if-you-choose-them-wisely" class="referencia" target="_blank">Storytelling with Data · Texto y contexto</a></p>
-</section>
-<section id="programa" class="slide level2">
-<h2>Programa</h2>
-<style>
-  .reveal #programa.present {
-    display: flex !important;
-    flex-direction: column;
-    justify-content: center;
-  }
-
-  .reveal #programa ol {
-    display: grid;
-    gap: 28px;
-    width: min(100%, 1120px);
-    margin: 0 auto;
-    padding: 0;
-  }
-
-  .reveal #programa li {
-    margin: 0;
-    border-bottom: 1px solid var(--rule);
-  }
-
-  .reveal #programa li:last-child {
-    border-bottom: 0;
-  }
-
-  .reveal #programa a {
-    display: grid;
-    grid-template-columns: 68px minmax(0, 1fr);
-    align-items: center;
-    gap: 26px;
-    padding: 22px 26px;
-    text-decoration: none;
-  }
-
-  .reveal #programa a[aria-current="step"] {
-    border-radius: 6px;
-    background: var(--paper-raised);
-    box-shadow: inset 4px 0 var(--blue);
-  }
-
-  .reveal #programa a:is(:hover, :focus-visible) .programa-titulo {
-    text-decoration: underline;
-    text-underline-offset: .15em;
-  }
-
-  .reveal #programa .programa-numero {
-    color: var(--blue);
-    font-size: 34px;
-    font-variant-numeric: tabular-nums;
-  }
-
-  .reveal #programa .programa-titulo {
-    display: block;
-    font-size: 32px;
-    line-height: 1.16;
-  }
-
-  .reveal #programa .programa-temas {
-    display: block;
-    margin-top: 6px;
-    color: var(--muted);
-    font-size: 21px;
-    line-height: 1.2;
-  }
-</style>
-<nav class="programa-presentaciones" aria-label="Presentaciones del curso">
-  <ol style="list-style: none;">
-    <li>
-      <a href="slides-01.html">
-        <span class="programa-numero">01</span>
-        <span>
-          <span class="programa-titulo">Interfaz, servidor y primera app</span>
-          <span class="programa-temas">AirPassengers, inputs, outputs y expresiones reactivas</span>
-        </span>
-      </a>
-    </li>
-    <li>
-      <a href="slides-02.html">
-        <span class="programa-numero">02</span>
-        <span>
-          <span class="programa-titulo">Layouts, gráficos y mapas</span>
-          <span class="programa-temas">bslib, gráficos interactivos y app de países</span>
-        </span>
-      </a>
-    </li>
-    <li>
-      <a href="#programa" aria-current="step">
-        <span class="programa-numero">03</span>
-        <span>
-          <span class="programa-titulo">Construcción de dashboards y reportes</span>
-          <span class="programa-temas">Jerarquía visual, indicadores y reporte de una página</span>
-        </span>
-      </a>
-    </li>
-    <li>
-      <a href="slides-04.html">
-        <span class="programa-numero">04</span>
-        <span>
-          <span class="programa-titulo">Del dashboard al reporte</span>
-          <span class="programa-temas">Reactlog, descarga con Quarto y borrador con ellmer</span>
-        </span>
-      </a>
-    </li>
-  </ol>
-</nav>
+</div>
+</div>
+<p>El reporte fija el período y comunica lo que se encontró al explorar el tablero.</p>
+<p><a href="https://www.storytellingwithdata.com/blog/2020/7/1/words-are-your-friendbut-only-if-you-choose-them-wisely" class="referencia" target="_blank">Storytelling with Data · Títulos y anotaciones</a></p>
 </section>
 <section id="un-dashboard-para-comparar-países" class="slide level2">
 <h2>Un dashboard para comparar países</h2>
-<p>Se retoma la selección del ejercicio de países. Esta vez se prepara una vista para alguien que necesita comparar la esperanza de vida y llevarse un hallazgo a una reunión.</p>
+<p>Se retoma el ejercicio de países de la clase 02. Aplicamos la misma secuencia: seleccionar un grupo, comparar sus integrantes y guardar el hallazgo. Ahora el grupo es un continente y la medida es la esperanza de vida.</p>
 <ul>
 <li>El continente define qué países entran en la comparación.</li>
 <li>El indicador resume el grupo. El gráfico permite identificar los países que lo componen.</li>
@@ -551,7 +488,7 @@ Reporte de octubre
 <div class="cell-output-display">
 <div>
 <figure>
-<p><img data-src="slides-03_files/figure-revealjs/unnamed-chunk-2-1.png" alt="A la izquierda, ingreso y esperanza de vida en Europa. A la derecha, los cinco países con mayor esperanza de vida." width="1152"></p>
+<p><img data-src="slides-03_files/figure-revealjs/unnamed-chunk-1-1.png" alt="A la izquierda, ingreso y esperanza de vida en Europa. A la derecha, los cinco países con mayor esperanza de vida." width="1152"></p>
 </figure>
 </div>
 </div>
@@ -721,6 +658,113 @@ Reporte de octubre
           overflow: hidden!important;
           display:block!important;
       }</style></aside>
+</section>
+<section id="programa" class="slide level2">
+<h2>Programa</h2>
+<style>
+  .reveal #programa.present {
+    display: flex !important;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .reveal #programa ol {
+    display: grid;
+    gap: 28px;
+    width: min(100%, 1120px);
+    margin: 0 auto;
+    padding: 0;
+  }
+
+  .reveal #programa li {
+    margin: 0;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .reveal #programa li:last-child {
+    border-bottom: 0;
+  }
+
+  .reveal #programa a {
+    display: grid;
+    grid-template-columns: 68px minmax(0, 1fr);
+    align-items: center;
+    gap: 26px;
+    padding: 22px 26px;
+    text-decoration: none;
+  }
+
+  .reveal #programa a[aria-current="step"] {
+    border-radius: 6px;
+    background: var(--paper-raised);
+    box-shadow: inset 4px 0 var(--blue);
+  }
+
+  .reveal #programa a:is(:hover, :focus-visible) .programa-titulo {
+    text-decoration: underline;
+    text-underline-offset: .15em;
+  }
+
+  .reveal #programa .programa-numero {
+    color: var(--blue);
+    font-size: 34px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .reveal #programa .programa-titulo {
+    display: block;
+    font-size: 32px;
+    line-height: 1.16;
+  }
+
+  .reveal #programa .programa-temas {
+    display: block;
+    margin-top: 6px;
+    color: var(--muted);
+    font-size: 21px;
+    line-height: 1.2;
+  }
+</style>
+<nav class="programa-presentaciones" aria-label="Presentaciones del curso">
+  <ol style="list-style: none;">
+    <li>
+      <a href="slides-01.html">
+        <span class="programa-numero">01</span>
+        <span>
+          <span class="programa-titulo">Interfaz, servidor y primera app</span>
+          <span class="programa-temas">AirPassengers, inputs, outputs y expresiones reactivas</span>
+        </span>
+      </a>
+    </li>
+    <li>
+      <a href="slides-02.html">
+        <span class="programa-numero">02</span>
+        <span>
+          <span class="programa-titulo">Layouts, gráficos y mapas</span>
+          <span class="programa-temas">bslib, gráficos interactivos y app de países</span>
+        </span>
+      </a>
+    </li>
+    <li>
+      <a href="#programa" aria-current="step">
+        <span class="programa-numero">03</span>
+        <span>
+          <span class="programa-titulo">Construcción de dashboards y reportes</span>
+          <span class="programa-temas">Jerarquía visual, indicadores y reporte de una página</span>
+        </span>
+      </a>
+    </li>
+    <li>
+      <a href="slides-04.html">
+        <span class="programa-numero">04</span>
+        <span>
+          <span class="programa-titulo">Del dashboard al reporte</span>
+          <span class="programa-temas">Reactlog, descarga con Quarto y borrador con ellmer</span>
+        </span>
+      </a>
+    </li>
+  </ol>
+</nav>
 
 </section>
     </div>
