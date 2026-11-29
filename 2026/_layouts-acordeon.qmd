@@ -1,0 +1,24 @@
+## `accordion()` {.layout-accordion-ejemplo}
+
+::::: {.columns}
+:::: {.column width="43%"}
+![](assets/2025/accordions.png){fig-alt="Acordeones en el sidebar y tres secciones para las densidades de pingüinos"}
+::::
+:::: {.column width="54%"}
+```{r}
+#| echo: false
+#| results: asis
+codigo_ui_layout("apps/layout-accordion/app.R", foco = "  accordion(")
+```
+::::
+:::::
+
+## `accordion()` {.demo-layout}
+
+Los paneles agrupan secciones plegables. En la zona principal, `multiple = FALSE` mantiene un solo gráfico abierto.
+
+```{r}
+#| echo: false
+#| results: asis
+shiny_demo("apps/layout-accordion/app.R", height = 560)
+```

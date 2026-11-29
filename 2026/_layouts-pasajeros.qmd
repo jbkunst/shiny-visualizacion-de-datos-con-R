@@ -1,0 +1,214 @@
+## Agregando outputs {.introduccion-pasajeros}
+
+Agregamos tres outputs:
+
+- Pasajeros previstos acumulados: un value box con icono de personas.
+- Mes de mayor demanda prevista: un value box con icono de calendario.
+- Pasajeros previstos por mes: un gráfico de barras.
+
+
+## Agregando outputs · `pronostico()` {auto-animate="true" auto-animate-id="layout-servidor" .codigo-animado .servidor-progresivo}
+
+```{r}
+#| echo: false
+#| results: asis
+outputs_pasajeros("pronostico")
+```
+
+## Agregando outputs · Dataframe del pronóstico {auto-animate="true" auto-animate-id="layout-servidor" .codigo-animado .servidor-progresivo}
+
+```{r}
+#| echo: false
+#| results: asis
+outputs_pasajeros("resumen")
+```
+
+## Agregando outputs · Acumulado {auto-animate="true" auto-animate-id="layout-servidor" .codigo-animado .servidor-progresivo}
+
+```{r}
+#| echo: false
+#| results: asis
+outputs_pasajeros("acumulado")
+```
+
+## Agregando outputs · Mes del máximo esperado {auto-animate="true" auto-animate-id="layout-servidor" .codigo-animado .servidor-progresivo}
+
+```{r}
+#| echo: false
+#| results: asis
+outputs_pasajeros("maximo")
+```
+
+## Agregando outputs · Barras por mes {auto-animate="true" auto-animate-id="layout-servidor" .codigo-animado .servidor-progresivo}
+
+```{r}
+#| echo: false
+#| results: asis
+outputs_pasajeros("barras")
+```
+
+## Agregando outputs · Luego, todo lo que ya teníamos {auto-animate="true" auto-animate-id="layout-servidor" .codigo-animado .servidor-progresivo .servidor-completo}
+
+```{r}
+#| echo: false
+#| results: asis
+outputs_pasajeros("existentes")
+```
+
+## Agregando outputs · Server {auto-animate="true" auto-animate-id="layout-servidor" .codigo-animado .servidor-progresivo .servidor-completo}
+
+```{r}
+#| echo: false
+#| results: asis
+outputs_pasajeros("servidor")
+```
+
+## Agregando outputs · UI {auto-animate="true" auto-animate-id="layout-interfaz" .layout-paso}
+
+::::: {.columns}
+:::: {.column width="54%"}
+```{r}
+#| echo: false
+#| results: asis
+layout_pasajeros("inicial")
+```
+::::
+:::: {.column width="43%"}
+```{r}
+#| echo: false
+#| results: asis
+esquema_pasajeros("inicial")
+```
+::::
+:::::
+
+## Agregando outputs · UI · Value boxes {auto-animate="true" auto-animate-id="layout-interfaz" .layout-paso}
+
+::::: {.columns}
+:::: {.column width="54%"}
+```{r}
+#| echo: false
+#| results: asis
+layout_pasajeros("indicadores")
+```
+::::
+:::: {.column width="43%"}
+```{r}
+#| echo: false
+#| results: asis
+esquema_pasajeros("indicadores")
+```
+::::
+:::::
+
+## Agregando outputs · UI · Tarjeta de barras {auto-animate="true" auto-animate-id="layout-interfaz" .layout-paso}
+
+::::: {.columns}
+:::: {.column width="54%"}
+```{r}
+#| echo: false
+#| results: asis
+layout_pasajeros("barras")
+```
+::::
+:::: {.column width="43%"}
+```{r}
+#| echo: false
+#| results: asis
+esquema_pasajeros("barras")
+```
+::::
+:::::
+
+## Agregando outputs · UI · Indicadores y gráfico {auto-animate="true" auto-animate-id="layout-interfaz" .layout-paso}
+
+::::: {.columns}
+:::: {.column width="54%"}
+```{r}
+#| echo: false
+#| results: asis
+layout_pasajeros("superior")
+```
+::::
+:::: {.column width="43%"}
+```{r}
+#| echo: false
+#| results: asis
+esquema_pasajeros("superior")
+```
+::::
+:::::
+
+## Agregando outputs · UI · Tabla y barras {auto-animate="true" auto-animate-id="layout-interfaz" .layout-paso}
+
+::::: {.columns}
+:::: {.column width="54%"}
+```{r}
+#| echo: false
+#| results: asis
+layout_pasajeros("anidado")
+```
+::::
+:::: {.column width="43%"}
+```{r}
+#| echo: false
+#| results: asis
+esquema_pasajeros("anidado")
+```
+::::
+:::::
+
+## App 04 {.demo-layout}
+
+```{r}
+#| echo: false
+#| results: asis
+shiny_demo("apps/04-airpassengers-layouts/app.R", height = 700, viewer_css = estilo_pasajeros)
+```
+
+## Repaso · App 04 {.codigo-completo .codigo-app-ampliada}
+
+```{r}
+#| echo: false
+#| results: asis
+code_block("apps/04-airpassengers-layouts/app.R", c(
+  "9-14" = "El sidebar conserva los controles de horizonte y nivel.",
+  "16-31" = "Una grilla reúne los indicadores y el gráfico; otra coloca la tabla y las barras lado a lado.",
+  "38-47" = "pronostico() calcula el forecast; resumen() lo transforma en el dataframe mensual.",
+  "50-59" = "Los value boxes muestran el acumulado y el mes de mayor demanda prevista.",
+  "62-76" = "El gráfico, las barras y la tabla leen las variables reactivas.",
+  "79" = "shinyApp() reúne ui y server."
+))
+```
+
+## App 05 {.demo-layout}
+
+```{r}
+#| echo: false
+#| results: asis
+shiny_demo("apps/05-airpassengers-layouts/app.R", height = 700, viewer_css = estilo_pasajeros)
+```
+
+## Repaso · App 05 {.codigo-completo .codigo-app-ampliada}
+
+```{r}
+#| echo: false
+#| results: asis
+repaso_pasajeros("05", "ui")
+```
+
+## Reactividad en la app de pasajeros
+
+```{mermaid}
+flowchart LR
+  h[Horizonte] --> f[pronostico]
+  n[Nivel] --> f
+  f --> r[resumen: dataframe]
+  r --> a[Acumulado]
+  r --> m[Mes de mayor demanda prevista]
+  r --> t[Tabla]
+  r --> b[Barras]
+  f --> g[Gráfico]
+```
+
+Cambiar el horizonte actualiza el pronóstico y su dataframe. El nivel modifica los límites; el acumulado y el mes de mayor demanda prevista conservan sus valores.

@@ -1,6 +1,8 @@
 ---
 title: "Aplicaciones y visualización de datos"
 subtitle: "Interfaz, servidor y primera app"
+params:
+  presentacion: 1
 revealjs-plugins: [codefrag, codewindow]
 ---
 
@@ -9,28 +11,31 @@ revealjs-plugins: [codefrag, codewindow]
 if (.Platform$OS.type == "windows") Sys.setlocale("LC_CTYPE", ".UTF-8")
 source("R/code-block.R", encoding = "UTF-8")
 source("R/flipbook.R", encoding = "UTF-8")
+source("R/componentes-shiny.R", encoding = "UTF-8")
 
 codigo_app <- function(patron, siguientes = 0L) {
   fuente <- readLines("apps/01-airpassengers/app.R", encoding = "UTF-8")
-  codigo <- htmltools::htmlEscape(fuente)
-  for (i in seq_along(patron)) {
+  marcas <- lapply(seq_along(patron), function(i) {
     linea <- grep(patron[[i]], fuente, fixed = TRUE)
     stopifnot(length(linea) == 1L)
-    resaltar <- seq.int(linea, linea + siguientes)
-    marca <- if (is.null(names(patron))) "<mark>" else
-      sprintf('<mark class="marca-%s">', names(patron)[[i]])
-    codigo[resaltar] <- paste0(marca, codigo[resaltar], "</mark>")
-  }
+    lineas <- seq.int(linea, linea + siguientes)
+    if (is.null(names(patron))) lineas else paste0(lineas, ":", names(patron)[[i]])
+  })
+  bloque <- sprintf(
+    '```{.r .codigo-app code-line-numbers="false" code-copy="false" data-app-marks="%s"}',
+    paste(unlist(marcas), collapse = " ")
+  )
   cat(
-    '::: {.codewindow .r .codewindow-app chrome="none"}',
-    "app.R", "",
-    paste0('<pre class="codigo-app"><code>', paste(codigo, collapse = "\n"), "</code></pre>"),
+    '::: {.codewindow .r .codewindow-app chrome="none"}', "app.R", "",
+    bloque, fuente, "```",
     "", ":::", "", sep = "\n"
   )
 }
 ```
 
-## Antes de partir {#antes-de-partir}
+{{< include _programa-slides.qmd >}}
+
+## Antes de partir
 
 ::: {.incremental .course-links}
 - [Presentaciones 2026](https://jkunst.com/shiny-visualizacion-de-datos-con-R/2026/) y [código fuente y apps](https://github.com/jbkunst/shiny-visualizacion-de-datos-con-R/tree/main/2026).
@@ -51,17 +56,9 @@ codigo_app <- function(patron, siguientes = 0L) {
 - [Guía y referencia de bslib](https://rstudio.github.io/bslib/).
 - [Mastering Shiny](https://mastering-shiny.org/).
 
-## ¿Por qué Shiny? {#por-que-shiny-1 .contenido-centrado}
+# {Shiny} {.section-slide}
 
-::: {.incremental .motivos-shiny}
-- Reutiliza tu código de R o Python en una interfaz interactiva sin escribir una API aparte.
-- Sin cambiar de lenguaje ni stack. Sigues usando R/Python — no necesitas aprender React, JS, Flask, Django, etc.
-- Interactividad analítica inmediata. La reactividad está integrada: los outputs se actualizan solos al cambiar los inputs.
-:::
-
-# Aplicaciones web {.section-slide}
-
-## Aplicación web {#aplicación-web-1}
+## Aplicación web
 
 Una aplicación web se usa desde el navegador. Puede ofrecer un solo control para explorar un gráfico o reunir varias vistas para responder distintas preguntas.
 
@@ -78,7 +75,19 @@ Varios controles y salidas en la misma pantalla.
 :::
 :::
 
-## Ejemplos para motivarse {#ejemplos-para-motivarse .course-links}
+## Shiny {.contenido-centrado .presentacion-shiny}
+
+![](assets/2025/shiny.png){.shiny-hex fig-alt="Logo hexagonal de Shiny"}
+
+Shiny es un framework de código abierto para crear aplicaciones web interactivas con R o Python.
+
+::: {.incremental .motivos-shiny}
+- Puedes reutilizar las funciones y gráficos que ya usas en tus análisis.
+- Defines la interfaz y el servidor en el mismo lenguaje. Shiny se encarga de conectarlos.
+- Cuando cambia un input, Shiny actualiza automáticamente los outputs que dependen de él.
+:::
+
+## Ejemplos para motivarse {.course-links}
 
 ::: {.columns}
 ::: {.column width="48%"}
@@ -118,7 +127,41 @@ code_block("R/anatomia-shiny.R", c(
 ))
 ```
 
-## Miremos el código {#la-serie .serie-secuencial}
+## La estructura de una ShinyApp · R vs Python
+
+::::: {.columns}
+:::: {.column width="50%"}
+::: {.codewindow .r chrome="none"}
+app.R
+
+```{r}
+#| echo: false
+#| results: asis
+code_block("R/anatomia-shiny.R")
+```
+:::
+::::
+:::: {.column width="50%"}
+::: {.codewindow .python chrome="none"}
+app.py
+
+```python
+from shiny import App, ui
+
+app_ui = ui.page_sidebar(ui.sidebar())
+
+def server(input, output, session):
+    pass
+
+app = App(app_ui, server)
+```
+:::
+::::
+:::::
+
+En ambos lenguajes, la interfaz define la página, `server` recibe `input`, `output` y `session`, y la última línea une ambas partes.
+
+## Miremos el código
 
 ::::::::: {.secuencia-serie}
 
@@ -130,7 +173,7 @@ flipbook("R/pronostico-airpassengers.R")
 
 :::::::::
 
-## Miremos el código v2 {#parametros-del-pronostico .serie-secuencial}
+## Miremos el código v2
 
 ::::::::: {.secuencia-serie}
 
@@ -142,33 +185,55 @@ flipbook("R/pronostico-parametros.R")
 
 :::::::::
 
-## Definición de `ui` y `server` {#configuracion-ui-server auto-animate=true data-auto-animate-duration="1.5" .codigo-completo}
-
-```{.r data-id="estructura-app"}
-library(shiny)
-library(bslib)
-
-ui <- page_sidebar(
-  sidebar = sidebar()
-)
-
-server <- function(input, output, session) {
-}
-
-shinyApp(ui, server)
-```
-
-## Interfaz y servidor del pronóstico {#app-pronostico-codigo auto-animate=true data-auto-animate-duration="1.5" .codigo-completo}
+## Construcción de una app Shiny {auto-animate="true" auto-animate-id="construccion-app" .codigo-animado}
 
 ```{r}
 #| echo: false
 #| results: asis
-cat('```{.r data-id="estructura-app"}',
-    readLines("apps/01-airpassengers/app.R", encoding = "UTF-8"),
-    '```', sep = "\n")
+app_inicial <- readLines("apps/01-airpassengers/app.R", encoding = "UTF-8")
+interfaz_minima <- c(app_inicial[5], app_inicial[7], sub(",$", "", app_inicial[12]), app_inicial[17])
+cat('```r', app_inicial[1:2], "", interfaz_minima, "", app_inicial[c(19, 29)],
+    "", app_inicial[31], '```', sep = "\n")
 ```
 
-## Primera app {#app-01 .demo-airpassengers}
+Definimos la interfaz y el servidor por separado. `shinyApp(ui, server)` los reúne.
+
+## Construcción de una app Shiny {auto-animate="true" auto-animate-id="construccion-app" .codigo-animado}
+
+```{r}
+#| echo: false
+#| results: asis
+servidor_inicial <- app_inicial[19:29]
+servidor_fijo <- sub("input$horizonte", "12", servidor_inicial, fixed = TRUE)
+servidor_fijo <- sub("input$color", '"steelblue"', servidor_fijo, fixed = TRUE)
+cat('```{.r code-line-numbers="3,12-18"}', app_inicial[1:4], interfaz_minima,
+    "", servidor_fijo, "", app_inicial[31], '```', sep = "\n")
+```
+
+El servidor registra el gráfico en `output$serie`. Partimos con 12 meses y un color fijo.
+
+## Construcción de una app Shiny {auto-animate="true" auto-animate-id="construccion-app" .codigo-animado}
+
+```{r}
+#| echo: false
+#| results: asis
+cat('```{.r code-line-numbers="14,16"}', app_inicial[1:4], interfaz_minima,
+    "", servidor_inicial, "", app_inicial[31], '```', sep = "\n")
+```
+
+`renderPlot()` ahora lee `input$horizonte` e `input$color`. Esos valores vendrán de los controles.
+
+## Construcción de una app Shiny {auto-animate="true" auto-animate-id="construccion-app" .codigo-animado}
+
+```{r}
+#| echo: false
+#| results: asis
+cat('```{.r code-line-numbers="6,8-16"}', app_inicial, '```', sep = "\n")
+```
+
+El sidebar reúne los controles. `plotOutput("serie")` reserva el lugar del gráfico.
+
+## App 01 {.demo-airpassengers}
 
 ```{r}
 #| echo: false
@@ -176,20 +241,17 @@ cat('```{.r data-id="estructura-app"}',
 shiny_demo(
   "apps/01-airpassengers/app.R", height = 700,
   viewer_css = paste(
-    "html, body, .sidebar-content, .card-body { overflow: hidden !important; }",
+    "html, body, .bslib-sidebar-layout .main, .card-body { overflow: hidden !important; }",
+    ".bslib-sidebar-layout .main { padding-block: 12px; }",
     "#serie { height: 390px !important; min-height: 0 !important; }",
     "#serie img { max-height: 390px; object-fit: contain; }"
   )
 )
 ```
 
-## Ejercicio
+# Elementos de la app {.section-slide}
 
-Abre `apps/01-airpassengers/app.R`. Identifica los valores que cambiabas en consola. Agrega otro color al selector y ejecuta la app. Después, deja 18 meses como valor inicial y comprueba cómo abre la app.
-
-# Funcionamiento de una app {.section-slide}
-
-## Elementos · [Vista general]{.app-subtitulo} {#vista-general-de-la-app .captura-app}
+## Elementos de la app · [Vista general]{.app-subtitulo} {.captura-app}
 
 ::::: {.app-vista-codigo}
 :::: {.app-vista-imagen}
@@ -207,7 +269,7 @@ codigo_app("shinyApp(ui, server)")
 ```
 :::::
 
-## Elementos · [Página y layout]{.app-subtitulo} {#layout-de-la-app .captura-app}
+## Elementos de la app · [Página y layout]{.app-subtitulo} {.captura-app}
 
 ::::: {.app-vista-codigo}
 :::: {.app-vista-imagen}
@@ -225,7 +287,7 @@ codigo_app("ui <- page_sidebar(")
 ```
 :::::
 
-## Elementos · [Sidebar y controles]{.app-subtitulo} {#el-sidebar-reúne-los-controles .captura-app}
+## Elementos de la app · [Sidebar y controles]{.app-subtitulo} {.captura-app}
 
 ::::: {.app-vista-codigo}
 :::: {.app-vista-imagen}
@@ -243,7 +305,7 @@ codigo_app("sidebar = sidebar(", siguientes = 5L)
 ```
 :::::
 
-## Elementos · [Deslizador de horizonte]{.app-subtitulo} {#un-input-elige-el-horizonte .captura-app}
+## Elementos de la app · [Deslizador de horizonte]{.app-subtitulo} {.captura-app}
 
 ::::: {.app-vista-codigo}
 :::: {.app-vista-imagen}
@@ -261,14 +323,14 @@ codigo_app("sliderInput(", siguientes = 1L)
 ```
 :::::
 
-## Elementos · [Selector de color]{.app-subtitulo} {#selector-de-color .captura-app}
+## Elementos de la app · [Selector de color]{.app-subtitulo} {.captura-app}
 
 ::::: {.app-vista-codigo}
 :::: {.app-vista-imagen}
 ![](assets/airpassengers/color.png){fig-alt="El selector Azul o Coral delineado en amarillo"}
 
 ::: {.comentario-elemento}
-La persona ve «Azul» o «Coral». El servidor recibe `steelblue` o `coral3` como `input$color`.
+El selector muestra «Azul», «Coral» y «Verde». Si eliges «Verde», `input$color` recibe `seagreen`.
 :::
 ::::
 
@@ -279,7 +341,7 @@ codigo_app("selectInput(", siguientes = 1L)
 ```
 :::::
 
-## Elementos · [Tarjeta del gráfico]{.app-subtitulo} {#la-tarjeta-contiene-el-gráfico .captura-app}
+## Elementos de la app · [Tarjeta del gráfico]{.app-subtitulo} {.captura-app}
 
 ::::: {.app-vista-codigo}
 :::: {.app-vista-imagen}
@@ -297,7 +359,7 @@ codigo_app("  card(", siguientes = 3L)
 ```
 :::::
 
-## Elementos · [Encabezado de la tarjeta]{.app-subtitulo} {#encabezado-de-la-tarjeta .captura-app}
+## Elementos de la app · [Encabezado de la tarjeta]{.app-subtitulo} {.captura-app}
 
 ::::: {.app-vista-codigo}
 :::: {.app-vista-imagen}
@@ -315,14 +377,14 @@ codigo_app('card_header("Pasajeros y pronóstico")')
 ```
 :::::
 
-## Elementos · [Salida del gráfico]{.app-subtitulo} {#serie-en-la-interfaz .captura-app}
+## Elementos de la app · [Salida del gráfico]{.app-subtitulo} {.captura-app}
 
 ::::: {.app-vista-codigo}
 :::: {.app-vista-imagen}
 ![](assets/airpassengers/serie.png){fig-alt="El borde amarillo señala el espacio que plotOutput reserva dentro de la tarjeta"}
 
 ::: {.comentario-elemento .course-links}
-`plotOutput("serie")` reserva un espacio en la tarjeta. [Ver qué hace que el gráfico se actualice](#dependencia-del-horizonte).
+`plotOutput("serie")` reserva un espacio en la tarjeta. [Ver qué hace que el gráfico se actualice](#elementos-de-la-app-cambios-en-el-horizonte).
 :::
 ::::
 
@@ -333,7 +395,7 @@ codigo_app('plotOutput("serie")')
 ```
 :::::
 
-## Elementos · [Dependencia reactiva del horizonte]{.app-subtitulo} {#dependencia-del-horizonte .captura-app}
+## Elementos de la app · [Cambios en el horizonte]{.app-subtitulo} {.captura-app}
 
 ::::: {.app-vista-codigo .secuencia-reactiva}
 :::: {.app-vista-imagen .vista-inicial}
@@ -356,7 +418,7 @@ codigo_app('plotOutput("serie")')
 ![](assets/airpassengers/serie-24.png){fig-alt="El contorno amarillo señala el gráfico con el pronóstico a 24 meses"}
 
 ::: {.comentario-elemento .course-links}
-3 · La salida. El pronóstico cubre dos años. Shiny redibuja `output$serie` donde [`plotOutput("serie")`](#serie-en-la-interfaz) reservó espacio.
+3 · La salida. El pronóstico cubre dos años. Shiny redibuja `output$serie` donde [`plotOutput("serie")`](#elementos-de-la-app-salida-del-gráfico) reservó espacio.
 :::
 ::::
 
@@ -371,7 +433,7 @@ codigo_app(c(
 ```
 :::::
 
-## Elementos · [Registro de la salida `serie`]{.app-subtitulo} {#registro-salida-serie .captura-app}
+## Elementos de la app · [Registro de la salida `serie`]{.app-subtitulo} {.captura-app}
 
 ::::: {.app-vista-codigo}
 :::: {.app-vista-imagen}
@@ -389,7 +451,7 @@ codigo_app(c('plotOutput("serie")', "output$serie <- renderPlot("))
 ```
 :::::
 
-## Primera app paso a paso {#app-01-paso-a-paso .codigo-completo}
+## Repaso · App 01 {.codigo-completo}
 
 ```{r}
 #| echo: false
@@ -406,78 +468,354 @@ code_block("apps/01-airpassengers/app.R", c(
 ))
 ```
 
-## Cajas dentro de cajas
+## Continuación del desarrollo {.contenido-centrado}
 
-```text
-page_sidebar()
-├─ sidebar()
-│  ├─ sliderInput("horizonte", ...)
-│  └─ selectInput("color", ...)
-└─ card()
-   ├─ card_header(...)
-   └─ plotOutput("serie")
+::: {.incremental .motivos-shiny}
+- Podemos agregar inputs para ajustar más parámetros. Ya elegimos el horizonte y el color. Ahora vamos a poder elegir también el nivel del intervalo de predicción.
+- Podemos agregar outputs para mostrar más información. Junto al gráfico, una tabla mostrará el pronóstico y los límites del intervalo para cada mes.
+- Podemos reorganizar la interfaz. Por ejemplo, dejar los controles en el sidebar y distribuir el gráfico y la tabla en tarjetas separadas.
+:::
+
+## Agregando más inputs/outputs · Servidor {auto-animate="true" auto-animate-id="ampliacion-servidor" .codigo-animado}
+
+```{r}
+#| echo: false
+#| results: asis
+servidor <- readLines("apps/02-airpassengers/app.R", encoding = "UTF-8")[25:38]
+calculo_nivel <- paste(trimws(servidor[3], which = "right"), trimws(servidor[4]))
+calculo_base <- sub(", level = input$nivel", "", calculo_nivel, fixed = TRUE)
+grafico <- c(servidor[2], "", calculo_base, "", servidor[5:7])
+tabla <- c(servidor[9], "", calculo_base, servidor[12:13])
+cat('```r',
+    servidor[1], "", grafico, "", servidor[14], '```', sep = "\n")
 ```
 
-## El recorrido de un input
+Partimos con `output$serie`. `forecast()` usa el horizonte y `plot()` aplica el color elegido.
 
-1. Mueve el deslizador de 12 a 15. El ID `horizonte` lleva el valor al servidor.
-2. `renderPlot()` lee `input$horizonte` y vuelve a llamar a `forecast()`.
-3. Shiny envía el resultado de `output$serie` al espacio `plotOutput("serie")`.
-4. El selector `color` sigue el mismo recorrido, pero cambia el argumento `fcol`.
+## Agregando más inputs/outputs · Servidor {auto-animate="true" auto-animate-id="ampliacion-servidor" .codigo-animado}
 
-## Más outputs
-
-Agrega un `textOutput("resumen")` a la tarjeta. ¿Puedes mostrar el horizonte elegido sin modificar la función del gráfico?
-
-```r
-output$resumen <- renderText(paste(input$horizonte, "meses de pronóstico"))
+```{r}
+#| echo: false
+#| results: asis
+cat('```{.r code-line-numbers="11-15"}',
+    servidor[1], "", grafico, "", tabla, "", servidor[14], '```', sep = "\n")
 ```
 
-## Solución · Una tarjeta, dos salidas
+Agregamos `output$pronosticos` junto a `output$serie`. La tabla muestra el pronóstico y los límites de predicción por mes.
 
-```r
-card(
-  card_header("Pasajeros y pronóstico"),
-  plotOutput("serie"),
-  textOutput("resumen")
+## Agregando más inputs/outputs · Servidor {auto-animate="true" auto-animate-id="ampliacion-servidor" .codigo-animado}
+
+```{r}
+#| echo: false
+#| results: asis
+grafico[3] <- calculo_nivel
+tabla[3] <- calculo_nivel
+cat('```{.r code-line-numbers="5,13"}',
+    servidor[1], "", grafico, "", tabla, "", servidor[14], '```', sep = "\n")
+```
+
+Pasamos `input$nivel` a las dos llamadas a `forecast()` para que el gráfico y la tabla usen el mismo nivel para los intervalos.
+
+## Agregando más inputs/outputs · Interfaz {auto-animate="true" auto-animate-id="ampliacion-interfaz" .codigo-animado}
+
+```{r}
+#| echo: false
+#| results: asis
+interfaz_base <- readLines("apps/01-airpassengers/app.R", encoding = "UTF-8")[5:17]
+interfaz <- readLines("apps/02-airpassengers/app.R", encoding = "UTF-8")[5:23]
+cat('```r',
+    interfaz_base, '```', sep = "\n")
+```
+
+## Agregando más inputs/outputs · Interfaz {auto-animate="true" auto-animate-id="ampliacion-interfaz" .codigo-animado}
+
+```{r}
+#| echo: false
+#| results: asis
+cat('```{.r code-line-numbers="6-7"}',
+    interfaz[1:13], sub(",$", "", interfaz[14]), interfaz[19], '```', sep = "\n")
+```
+
+## Agregando más inputs/outputs · Interfaz {auto-animate="true" auto-animate-id="ampliacion-interfaz" .codigo-animado}
+
+```{r}
+#| echo: false
+#| results: asis
+cat('```{.r code-line-numbers="14-18"}',
+    interfaz, '```', sep = "\n")
+```
+
+## App 02 {.demo-airpassengers}
+
+```{r}
+#| echo: false
+#| results: asis
+estilo_demo_pronostico <- paste(
+  "html, body, .bslib-sidebar-layout .main { overflow: hidden !important; }",
+  ".bslib-sidebar-layout .main { padding-block: 12px; }",
+  ".bslib-page-main .card { min-height: 0; }",
+  ".bslib-page-main .card:first-child { flex: 0 0 auto; }",
+  "#serie { height: 245px !important; min-height: 0 !important; }"
+)
+shiny_demo("apps/02-airpassengers/app.R", height = 700, viewer_css = estilo_demo_pronostico)
+```
+
+## Repaso · App 02 {.codigo-completo .codigo-app-ampliada}
+
+```{r}
+#| echo: false
+#| results: asis
+code_block("apps/02-airpassengers/app.R", c(
+  "10-11" = "El deslizador nivel permite elegir de 80 % a 95 %, de 5 en 5. Shiny entrega el valor como número.",
+  "15-22" = "El gráfico y la tabla ocupan tarjetas separadas. tableOutput reserva el espacio de pronosticos.",
+  "26-31" = "El gráfico lee horizonte, nivel y color. forecast recibe input$nivel directamente.",
+  "33-37" = "renderTable registra la segunda salida con el ID pronosticos. La tabla lee horizonte y nivel."
+))
+```
+
+# Inputs y outputs {.section-slide}
+
+## Componentes de Shiny {.intro-componentes}
+
+```{=html}
+<div id="animacion-componentes" role="img" aria-label="Distintas combinaciones de inputs y outputs en una app Shiny"></div>
+<script defer src="assets/componentes/lottie.min.js"></script>
+<script defer src="assets/componentes.js"></script>
+```
+
+Podemos combinar distintos controles y salidas según lo que la persona necesita ajustar y lo que la app necesita mostrar. [Galería de Shiny](https://shiny.posit.co/r/components/)
+
+## Inputs
+
+```{r}
+#| echo: false
+#| results: asis
+galeria_componentes("inputs")
+```
+
+## Ejemplos de inputs
+
+:::: {.ejemplos-componentes}
+::: {.ejemplo-componente tabindex="0"}
+<p class="ejemplo-titulo">Deslizador</p>
+
+![](assets/componentes/inputs/slider.png){data-animacion="assets/componentes/inputs/slider.gif" fig-alt="Deslizador de 0 a 20 con valor inicial 10"}
+
+```{.r code-line-numbers="false" code-copy="false"}
+sliderInput(
+  "meses", NULL,
+  min = 0, max = 20, value = 10
 )
 ```
+:::
 
-Agrega esta expresión dentro de `server()`. El ID `resumen` conecta el texto con su lugar en la interfaz.
+::: {.ejemplo-componente tabindex="0"}
+<p class="ejemplo-titulo">Selector</p>
 
-```r
-output$resumen <- renderText({
-  paste("Pronóstico a", input$horizonte, "meses")
+![](assets/componentes/inputs/select-single.png){data-animacion="assets/componentes/inputs/select-single.gif" fig-alt="Selector con dos grupos de opciones y Choice 1A como selección inicial"}
+
+```{.r code-line-numbers="false" code-copy="false"}
+selectInput(
+  "opcion", NULL,
+  choices = list(
+    "Group 1" = c("Choice 1A" = "1A", "Choice 1B" = "1B",
+                  "Choice 1C" = "1C"),
+    "Group 2" = c("Choice 2A" = "2A", "Choice 2B" = "2B",
+                  "Choice 2C" = "2C")
+  )
+)
+```
+:::
+
+::: {.ejemplo-componente tabindex="0"}
+<p class="ejemplo-titulo">Casilla</p>
+
+![](assets/componentes/inputs/checkbox.png){data-animacion="assets/componentes/inputs/checkbox.gif" fig-alt="Casilla marcada"}
+
+```{.r code-line-numbers="false" code-copy="false"}
+checkboxInput("casilla", "Checkbox", value = TRUE)
+```
+:::
+
+::: {.ejemplo-componente tabindex="0"}
+<p class="ejemplo-titulo">Botón de acción</p>
+
+![](assets/componentes/inputs/action-button.png){data-animacion="assets/componentes/inputs/action-button.gif" fig-alt="Botón que se puede pulsar"}
+
+```{.r code-line-numbers="false" code-copy="false"}
+actionButton("accion", "Action Button",
+             class = "btn-outline-dark")
+```
+:::
+::::
+
+## Outputs
+
+```{r}
+#| echo: false
+#| results: asis
+galeria_componentes("outputs")
+```
+
+## Ejemplos de outputs
+
+:::: {.ejemplos-componentes .ejemplos-componentes-outputs}
+::: {.ejemplo-componente}
+<p class="ejemplo-titulo">Gráfico con ggplot2</p>
+
+::: {.salida-recortada .salida-histograma}
+![](assets/componentes/outputs/plot-ggplot2.png){fig-alt="Histograma de masa corporal de pingüinos con 20 intervalos"}
+:::
+
+```{.r code-line-numbers="false" code-copy="false"}
+# UI
+plotOutput("histograma")
+# Servidor
+output$histograma <- renderPlot({
+  ggplot(palmerpenguins::penguins, aes(body_mass_g)) +
+    geom_histogram(bins = 20) + theme_minimal()
 })
 ```
+:::
 
-## Solución · Una tarjeta para cada salida {#solucion-una-tarjeta-para-cada-salida}
+::: {.ejemplo-componente}
+<p class="ejemplo-titulo">Tabla</p>
 
-```r
-layout_columns(
-  card(plotOutput("serie")),
-  card(textOutput("resumen")),
-  col_widths = c(8, 4)
-)
+::: {.salida-recortada .salida-tabla}
+![](assets/componentes/outputs/table.png){fig-alt="Tabla de dos autos con columnas mpg, cyl y hp"}
+:::
+
+```{.r code-line-numbers="false" code-copy="false"}
+# UI
+tableOutput("autos")
+# Servidor
+output$autos <- renderTable({
+  head(mtcars[c("mpg", "cyl", "hp")], 2)
+}, striped = TRUE)
 ```
+:::
 
-La UI cambia de composición. El servidor conserva las mismas dos salidas.
+::: {.ejemplo-componente}
+<p class="ejemplo-titulo">Mapa con Leaflet</p>
+
+![](assets/componentes/outputs/map-leaflet.png){fig-alt="Mapa interactivo con controles de zoom"}
+
+```{.r code-line-numbers="false" code-copy="false"}
+# UI
+leafletOutput("mapa")
+# Servidor
+output$mapa <- renderLeaflet({
+  leaflet() |>
+    addTiles() |>
+    setView(lng = 5, lat = 50, zoom = 5)
+})
+```
+:::
+
+::: {.ejemplo-componente}
+<p class="ejemplo-titulo">Indicador</p>
+
+::: {.salida-recortada .salida-indicador}
+![](assets/componentes/outputs/value-box.png){fig-alt="Indicador Donate con un valor de 20 mil millones de dólares"}
+:::
+
+```{.r code-line-numbers="false" code-copy="false"}
+# UI
+value_box("Donate", textOutput("donacion"),
+          showcase = icon("hand-holding-dollar"),
+          theme = "bg-gradient-blue-purple")
+# Servidor
+output$donacion <- renderText("$20B")
+```
+:::
+::::
+
+# Reactividad {.section-slide}
 
 ## Reactividad
 
-Shiny registra qué valores lee cada salida. Si cambia `input$horizonte` o `input$color`, vuelve a ejecutar el `renderPlot()`.
+**Reactividad.** Cuando cambia un input, Shiny actualiza automáticamente los outputs que dependen de él.
 
-## Ver el recorrido con reactlog
+![](assets/airpassengers/controles-y-salidas.svg){width="100%" fig-alt="El color solo está conectado al gráfico. El horizonte y el nivel del intervalo están conectados al gráfico y la tabla. Cada salida ejecuta forecast()."}
 
-Desde `2026/`, ejecuta la primera app en R local.
+::: {.fragment}
+Tú defines cómo se calcula cada salida. Shiny registra qué valores lee y decide cuándo volver a ejecutarla.
+:::
 
-```r
-reactlog::reactlog_enable()
-shiny::runApp("apps/01-airpassengers")
+## Revisemos con atención · Cambio de color {auto-animate="true" auto-animate-id="revisemos-pronostico" .codigo-animado}
+
+```{r}
+#| echo: false
+#| results: asis
+cat('```{.r code-line-numbers="3,5"}', grafico, '```', sep = "\n")
 ```
 
-1. Espera a que aparezca el gráfico y cambia el horizonte de 12 a 15 meses.
-2. Detén la app y ejecuta `shiny::reactlogShow()`.
-3. Busca el cambio de `input$horizonte` y sigue su efecto en `output$serie`.
+Al cambiar el color, Shiny vuelve a ejecutar todo `renderPlot()`, incluido `forecast()`. Si calcular el pronóstico demorara dos minutos, habría que esperar esos dos minutos para ver el gráfico en otro color.
 
-En la slide 4 retomaremos reactlog para comparar qué vistas actualiza cada control.
+## Revisemos con atención · Cambio de horizonte o nivel {auto-animate="true" auto-animate-id="revisemos-pronostico" .codigo-animado}
+
+```{r}
+#| echo: false
+#| results: asis
+cat('```{.r code-line-numbers="3,11"}', grafico, "", tabla, '```', sep = "\n")
+```
+
+El gráfico y la tabla necesitan el mismo pronóstico. Cada salida lo calcula por su cuenta.
+
+## Expresiones reactivas {auto-animate="true" auto-animate-id="compartir-pronostico" .codigo-animado}
+
+```{r}
+#| echo: false
+#| results: asis
+servidor_compartido <- readLines("apps/03-airpassengers/app.R", encoding = "UTF-8")[25:40]
+cat('```r', servidor_compartido[3:5], '```', sep = "\n")
+```
+
+Una expresión reactiva es un bloque de código que devuelve un valor. Shiny guarda ese resultado mientras los valores que usa sigan iguales. Si alguno cambia, vuelve a calcularlo cuando una salida lo necesita.
+
+## Expresiones reactivas {auto-animate="true" auto-animate-id="compartir-pronostico" .codigo-animado}
+
+```{r}
+#| echo: false
+#| results: asis
+cat('```{.r code-line-numbers="1,3-5,21"}',
+    servidor_compartido[1:6], grafico, "", tabla, "", servidor_compartido[16], '```', sep = "\n")
+```
+
+Declaramos `pronostico` dentro de `server()`, por encima del gráfico y la tabla.
+
+## Expresiones reactivas {auto-animate="true" auto-animate-id="compartir-pronostico" .codigo-animado}
+
+```{r}
+#| echo: false
+#| results: asis
+cat('```{.r code-line-numbers="8,13"}', servidor_compartido, '```', sep = "\n")
+```
+
+Ahora el gráfico y la tabla leen `pronostico()`. Shiny comparte el resultado entre las dos salidas.
+
+## App 03 {.demo-airpassengers}
+
+```{r}
+#| echo: false
+#| results: asis
+shiny_demo("apps/03-airpassengers/app.R", height = 700, viewer_css = estilo_demo_pronostico)
+```
+
+## Repaso · App 03 {.codigo-completo .codigo-app-ampliada}
+
+```{r}
+#| echo: false
+#| results: asis
+code_block("apps/03-airpassengers/app.R", c(
+  "27-29" = "pronostico depende del horizonte y del nivel. Shiny reutiliza su resultado mientras ambos inputs sigan iguales.",
+  "31-34" = "El gráfico lee pronostico() y el color. Si cambia el color, se redibuja con el pronóstico que ya está calculado.",
+  "36-38" = "La tabla lee pronostico() y convierte el resultado a un data frame."
+))
+```
+
+## Reactividad en la App 03
+
+![](assets/airpassengers/calculo-compartido.svg){width="100%" fig-alt="El horizonte y el nivel actualizan un cálculo compartido, pronostico(), que alimenta el gráfico y la tabla. El color solo se conecta al gráfico."}
+
+Cambiar el color solo redibuja el gráfico. Cambiar el horizonte o el nivel recalcula el pronóstico una vez para ambas salidas.

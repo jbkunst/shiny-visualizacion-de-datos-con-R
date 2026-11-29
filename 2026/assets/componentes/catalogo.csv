@@ -1,0 +1,38 @@
+grupo,componente,nombre
+inputs,action-button,Botón de acción
+inputs,action-link,Enlace de acción
+inputs,checkbox,Casilla
+inputs,checkbox-group,Grupo de casillas
+inputs,dark-mode-switch,Modo oscuro
+inputs,date-range-selector,Rango de fechas
+inputs,date-selector,Fecha
+inputs,download-button,Botón de descarga
+inputs,download-link,Enlace de descarga
+inputs,file-input,Subir archivo
+inputs,numeric-input,Número
+inputs,password-field,Contraseña
+inputs,plot,Selección en gráfico
+inputs,radio-buttons,Botones de opción
+inputs,select-single,Selector
+inputs,select-multiple,Selector múltiple
+inputs,selectize-single,Selector con búsqueda
+inputs,selectize-multiple,Búsqueda múltiple
+inputs,slider,Deslizador
+inputs,slider-range,Rango numérico
+inputs,submit-button,Botón de envío
+inputs,switch,Interruptor
+inputs,task-button,Botón de tarea
+inputs,text-area,Área de texto
+inputs,text-box,Campo de texto
+outputs,datatable,DT
+outputs,image,Imagen
+outputs,map-leaflet,Mapa con Leaflet
+outputs,plot-ggplot2,Gráfico con ggplot2
+outputs,plot-plotly,Gráfico con Plotly
+outputs,table,Tabla
+outputs,table-gt,Tabla con gt
+outputs,table-reactable,Tabla con reactable
+outputs,text,Texto
+outputs,ui,Interfaz dinámica
+outputs,value-box,Indicador
+outputs,verbatim-text,Texto de consola

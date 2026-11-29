@@ -1,0 +1,202 @@
+# HTMLWidgets {.section-slide}
+
+## HTMLWidgets {.intro-htmlwidgets}
+
+Los paquetes HTMLWidgets permiten crear visualizaciones interactivas en HTML desde R e integrarlas en Shiny y documentos Quarto o R Markdown.
+
+Cada paquete tiene sus propias funciones para construir gráficos, tablas o mapas.
+
+[Galería de HTMLWidgets](https://gallery.htmlwidgets.org/){.referencia}
+
+::: {.widget-stickers}
+![](assets/htmlwidgets/stickers.svg){fig-alt="Mosaico de plotly, highcharter, echarts4r, DT y leaflet"}
+:::
+
+## Paquetes HTMLWidgets
+
+- [plotly](https://plotly.com/r/): gráficos interactivos y conversión desde ggplot2.
+- [highcharter](https://jkunst.com/highcharter/): gráficos con Highcharts.
+- [echarts4r](https://echarts4r.john-coene.com/): gráficos con Apache ECharts.
+- [DT](https://rstudio.github.io/DT/): tablas con búsqueda, filtros y ordenamiento.
+- [leaflet](https://rstudio.github.io/leaflet/): mapas interactivos.
+
+[Script de ejemplos del curso](R/script-htmlwidgets.R){.referencia}
+
+## {plotly} {.widget-ejemplo}
+
+::::: {.columns}
+:::: {.column width="46%"}
+```{r}
+#| echo: false
+#| warning: false
+#| message: false
+mostrar_widget("plotly")
+```
+::::
+:::: {.column width="51%"}
+```{r}
+#| echo: false
+#| results: asis
+codigo_widget("plotly")
+```
+::::
+:::::
+
+
+## {highcharter} {.widget-ejemplo}
+
+::::: {.columns}
+:::: {.column width="46%"}
+```{r}
+#| echo: false
+#| warning: false
+#| message: false
+mostrar_widget("highcharter")
+```
+::::
+:::: {.column width="51%"}
+```{r}
+#| echo: false
+#| results: asis
+codigo_widget("highcharter")
+```
+::::
+:::::
+
+
+## Datos de países
+
+`paises.csv` contiene una fila por país con datos de Gapminder de 2007.
+
+```r
+paises <- read.csv("apps/02-paises/paises.csv", fileEncoding = "UTF-8")
+# pais, continente, esperanza_de_vida,
+# poblacion, pib_per_capita
+```
+
+Para el mapa, `paises-mapa.csv` añade latitud y longitud de referencia por país.
+
+```r
+paises_mapa <- read.csv("datos/paises-mapa.csv", fileEncoding = "UTF-8")
+```
+
+::: {.referencia}
+[Gapminder](https://jennybc.github.io/gapminder/reference/gapminder.html) · [Coordenadas de referencia](https://developers.google.com/public-data/docs/canonical/countries_csv)
+:::
+
+## {DT} {.widget-ejemplo}
+
+::::: {.columns}
+:::: {.column width="46%"}
+```{r}
+#| echo: false
+#| warning: false
+#| message: false
+mostrar_widget("DT")
+```
+::::
+:::: {.column width="51%"}
+```{r}
+#| echo: false
+#| results: asis
+codigo_widget("DT")
+```
+::::
+:::::
+
+
+## {leaflet} {.widget-ejemplo}
+
+::::: {.columns}
+:::: {.column width="46%"}
+```{r}
+#| echo: false
+#| warning: false
+#| message: false
+mostrar_widget("leaflet")
+```
+::::
+:::: {.column width="51%"}
+```{r}
+#| echo: false
+#| results: asis
+codigo_widget("leaflet")
+```
+::::
+:::::
+
+
+## HTMLWidgets en Shiny {.widget-funciones}
+
+Cada paquete usa una función `*Output()` en la UI y una función `render*()` en el server.
+
+::: {.widget-table-area}
+| Paquete | UI | Server |
+|---|---|---|
+| plotly | `plotlyOutput()` | `renderPlotly()` |
+| highcharter | `highchartOutput()` | `renderHighchart()` |
+| echarts4r | `echarts4rOutput()` | `renderEcharts4r()` |
+| DT | `DTOutput()` | `renderDT()` |
+| leaflet | `leafletOutput()` | `renderLeaflet()` |
+:::
+
+## HTMLWidgets en Shiny {auto-animate="true" auto-animate-id="widgets-shiny" .widget-cambio}
+
+```{r}
+#| echo: false
+#| results: asis
+codigo_widget_shiny("base")
+```
+
+## HTMLWidgets en Shiny {auto-animate="true" auto-animate-id="widgets-shiny" .widget-cambio}
+
+```{r}
+#| echo: false
+#| results: asis
+codigo_widget_shiny("serie")
+```
+
+::: {.widget-explicacion}
+Serie: `highchartOutput()` y `renderHighchart()` reemplazan el par anterior. `hchart()` recibe `pronostico()`.
+:::
+
+## HTMLWidgets en Shiny {auto-animate="true" auto-animate-id="widgets-shiny" .widget-cambio}
+
+```{r}
+#| echo: false
+#| results: asis
+codigo_widget_shiny("tabla")
+```
+
+::: {.widget-explicacion}
+Tabla: `DTOutput()` y `renderDT()` muestran el mismo `resumen()` como tabla interactiva.
+:::
+
+## HTMLWidgets en Shiny {auto-animate="true" auto-animate-id="widgets-shiny" .widget-cambio}
+
+```{r}
+#| echo: false
+#| results: asis
+codigo_widget_shiny("barras")
+```
+
+::: {.widget-explicacion}
+Columnas: `hchart()` recibe `resumen()`, el tipo `"column"` y el mapeo de mes y pasajeros con `hcaes()`.
+:::
+
+## App 06 {.demo-layout}
+
+```{r}
+#| echo: false
+#| results: asis
+shiny_demo("apps/06-airpassengers-widgets/app.R", height = 700,
+           viewer_css = estilo_widgets)
+```
+
+## Repaso · App 06 {.codigo-completo .codigo-app-ampliada}
+
+```{r}
+#| echo: false
+#| results: asis
+repaso_widgets()
+```

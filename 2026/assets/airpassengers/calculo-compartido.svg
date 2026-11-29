@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 390" role="img" aria-labelledby="titulo descripcion">
+  <title id="titulo">El gráfico y la tabla comparten el pronóstico</title>
+  <desc id="descripcion">Si cambia el horizonte o el nivel del intervalo, se actualiza pronostico() y las dos salidas usan el resultado. El color solo cambia el gráfico.</desc>
+  <defs>
+    <marker id="flecha" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1l9 5-9 5z" fill="#285c86"/>
+    </marker>
+    <marker id="flecha-color" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1l9 5-9 5z" fill="#5e6f7e"/>
+    </marker>
+  </defs>
+
+  <g fill="#385267" font-family="'IBM Plex Sans', 'Segoe UI', sans-serif" font-size="18" font-weight="600">
+    <text x="30" y="36">Inputs</text>
+    <text x="935" y="36">Outputs</text>
+  </g>
+
+  <g fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M314 110H935" stroke="#5e6f7e" marker-end="url(#flecha-color)"/>
+    <path d="M314 219L430 250" stroke="#285c86" marker-end="url(#flecha)"/>
+    <path d="M314 328L430 297" stroke="#285c86" marker-end="url(#flecha)"/>
+    <path d="M700 242L935 133" stroke="#285c86" marker-end="url(#flecha)"/>
+    <path d="M700 308H935" stroke="#285c86" marker-end="url(#flecha)"/>
+  </g>
+
+  <g stroke-width="1.5">
+    <rect x="30" y="68" width="284" height="84" rx="12" fill="#fff" stroke="#cad7e3"/>
+    <rect x="30" y="177" width="284" height="84" rx="12" fill="#ecf3f9" stroke="#a8bfd3"/>
+    <rect x="30" y="286" width="284" height="84" rx="12" fill="#ecf3f9" stroke="#a8bfd3"/>
+    <rect x="430" y="220.5" width="270" height="106" rx="12" fill="#fff3c5" stroke="#c2a052"/>
+    <rect x="935" y="68" width="315" height="84" rx="12" fill="#fff" stroke="#a8bfd3"/>
+    <rect x="935" y="266" width="315" height="84" rx="12" fill="#fff" stroke="#a8bfd3"/>
+  </g>
+
+  <g fill="none" stroke="#285c86" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M963 126v-32m0 32h42m-36-9l9-10 8 4 13-15"/>
+    <rect x="963" y="294" width="42" height="29" rx="3"/>
+    <path d="M963 304h42m-42 9h42m-28-19v29m14-29v29"/>
+  </g>
+
+  <g fill="#173d59" font-family="'IBM Plex Sans', 'Segoe UI', sans-serif" font-size="25" font-weight="550">
+    <text x="54" y="102">Color</text>
+    <text x="54" y="211">Horizonte</text>
+    <text x="54" y="320">Nivel del intervalo</text>
+    <text x="1030" y="102">Gráfico</text>
+    <text x="1030" y="300">Tabla</text>
+  </g>
+  <g fill="#385267" font-family="'IBM Plex Mono', Consolas, monospace" font-size="16">
+    <text x="54" y="129">input$color</text>
+    <text x="54" y="238">input$horizonte</text>
+    <text x="54" y="347">input$nivel</text>
+    <text x="1030" y="129">output$serie</text>
+    <text x="1030" y="327">output$pronosticos</text>
+  </g>
+  <g text-anchor="middle" fill="#594b27">
+    <text x="565" y="264.5" font-family="'IBM Plex Sans', 'Segoe UI', sans-serif" font-size="23" font-weight="600">Cálculo compartido</text>
+    <text x="565" y="296.5" font-family="'IBM Plex Mono', Consolas, monospace" font-size="19">pronostico()</text>
+  </g>
+</svg>

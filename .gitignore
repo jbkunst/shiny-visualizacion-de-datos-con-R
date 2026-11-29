@@ -36,3 +36,7 @@ vignettes/*.pdf
 rsconnect/
 .Rproj.user
 slides-ocuc/~$Introducción a la creación de aplicaciones web con Shiny.pptx
+
+# Local previews, browser profiles, and verification scripts
+/work/
+/reactlog-app-02.json

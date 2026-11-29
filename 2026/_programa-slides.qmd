@@ -1,0 +1,104 @@
+## Programa
+
+```{=html}
+<style>
+  .reveal #programa.present {
+    display: flex !important;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .reveal #programa ol {
+    display: grid;
+    gap: 28px;
+    width: min(100%, 1120px);
+    margin: 0 auto;
+    padding: 0;
+  }
+
+  .reveal #programa li {
+    margin: 0;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .reveal #programa li:last-child {
+    border-bottom: 0;
+  }
+
+  .reveal #programa a {
+    display: grid;
+    grid-template-columns: 68px minmax(0, 1fr);
+    align-items: center;
+    gap: 26px;
+    padding: 22px 26px;
+    text-decoration: none;
+  }
+
+  .reveal #programa a[aria-current="step"] {
+    border-radius: 6px;
+    background: var(--paper-raised);
+    box-shadow: inset 4px 0 var(--blue);
+  }
+
+  .reveal #programa a:is(:hover, :focus-visible) .programa-titulo {
+    text-decoration: underline;
+    text-underline-offset: .15em;
+  }
+
+  .reveal #programa .programa-numero {
+    color: var(--blue);
+    font-size: 34px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .reveal #programa .programa-titulo {
+    display: block;
+    font-size: 32px;
+    line-height: 1.16;
+  }
+
+  .reveal #programa .programa-temas {
+    display: block;
+    margin-top: 6px;
+    color: var(--muted);
+    font-size: 21px;
+    line-height: 1.2;
+  }
+</style>
+```
+
+```{r}
+#| echo: false
+#| results: asis
+local({
+  titulos <- c(
+    "Interfaz, servidor y primera app",
+    "Layouts, gráficos y mapas",
+    "Diseño visual y reportes",
+    "Reactividad y chat"
+  )
+  temas <- c(
+    "AirPassengers, inputs, outputs y expresiones reactivas",
+    "bslib, gráficos interactivos y app de países",
+    "Jerarquía visual, indicadores y reporte de una página",
+    "Reactlog, orden de ejecución y chat sobre los datos"
+  )
+  actual <- params$presentacion
+  tags <- htmltools::tags
+  programa <- tags$nav(
+    class = "programa-presentaciones", `aria-label` = "Presentaciones del curso",
+    tags$ol(style = "list-style: none;", lapply(seq_along(titulos), function(i) {
+      tags$li(tags$a(
+        href = if (i == actual) "#programa" else sprintf("slides-%02d.html", i),
+        `aria-current` = if (i == actual) "step",
+        tags$span(class = "programa-numero", sprintf("%02d", i)),
+        tags$span(
+          tags$span(class = "programa-titulo", titulos[i]),
+          tags$span(class = "programa-temas", temas[i])
+        )
+      ))
+    }))
+  )
+  cat("```{=html}", as.character(programa), "```", sep = "\n")
+})
+```

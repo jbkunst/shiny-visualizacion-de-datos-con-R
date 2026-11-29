@@ -1,54 +1,414 @@
 ---
-title: "Shiny<br>Visualización de datos con R<br>Slide 2"
-subtitle: "Diplomado en Data Science, MatPUC"
+title: "Aplicaciones y visualización de datos"
+subtitle: "Layouts, gráficos y mapas"
+params:
+  presentacion: 2
+revealjs-plugins: [codefrag]
+format:
+  revealjs:
+    css: [assets/curso.css, assets/slides-02.css]
 ---
 
-## La estructura ya está en la App 01
-
-La barra lateral reúne las decisiones del usuario. La tarjeta contiene el resultado. Para agregar una tabla podemos incorporar una segunda tarjeta y mantener los controles en su sitio.
-
-## El tema de la aplicación
-
-```r
-ui <- page_sidebar(
-  theme = bs_theme(bg = "#f5faf9", fg = "#173d43", primary = "#12686e"),
-  sidebar = sidebar(sliderInput("meses", "Meses", 12, 144, 48)),
-  card(highchartOutput("serie"))
-)
+```{r}
+#| include: false
+if (.Platform$OS.type == "windows") Sys.setlocale("LC_CTYPE", ".UTF-8")
+source("R/code-block.R", encoding = "UTF-8")
+source("R/layouts.R", encoding = "UTF-8")
+source("R/htmlwidgets.R", encoding = "UTF-8")
+library(ggplot2)
+paises <- read.csv("apps/02-paises/paises.csv", fileEncoding = "UTF-8")
+paises_mapa <- read.csv("datos/paises-mapa.csv", fileEncoding = "UTF-8")
 ```
 
-Con la versión del taller de highcharter, comparar el gráfico con el tema por defecto y con este tema. Dejar los colores de la serie en automático para observar qué estilos hereda.
+{{< include _programa-slides.qmd >}}
 
-## El mismo dato, ahora con tooltip
+# Layouts {.section-slide}
 
-```r
-output$serie <- renderHighchart({
-  serie <- window(AirPassengers, end = time(AirPassengers)[input$meses])
-  hchart(serie)
-})
+## Layouts {.intro-componentes}
+
+```{=html}
+<div id="animacion-componentes" role="img" aria-label="Animación de distintas distribuciones de una app Shiny: panel lateral, tarjetas y zonas de contenido"></div>
+<script defer src="assets/componentes/lottie.min.js"></script>
+<script defer src="assets/layouts/animacion.js"></script>
 ```
 
-Pasar el cursor por un mes para consultar su valor. Se conserva la lógica del slider y cambia la pareja de funciones que muestra el gráfico.
+Los inputs y outputs son las piezas de la app. El layout define cómo las distribuimos en la pantalla. [Galería de layouts de Shiny](https://shiny.posit.co/r/layouts/){.referencia}
 
-## App 02 · Una pregunta por país
-
-¿Qué países tienen distinta esperanza de vida pese a tener un PIB per cápita parecido?
-
-Cada punto representa un país. El color identifica el continente. El tooltip permite reconocer al país sin llenar la pantalla de etiquetas.
-
-## Un filtro, dos resultados
+## Galería de layouts
 
 ```{r}
 #| echo: false
 #| results: asis
-source("assets/code-block.R")
-code_block("apps/02-paises/app.R", c(
- "14-17" = "El filtro devuelve el conjunto de países seleccionado.",
- "19-26" = "El gráfico compara ingreso y esperanza de vida.",
- "27-30" = "La tabla recupera cinco países de la misma selección."
-), single_copy = FALSE)
+galeria_layouts()
 ```
 
-## ¿Cuándo agregaríamos el mapa?
+Paneles laterales, navegación, tarjetas y grillas. Los contenedores se pueden combinar y anidar. [Referencia visual de Shiny](https://shiny.posit.co/r/layouts/){.referencia}
 
-Si la pregunta cambia a «¿dónde están esos países?», el mapa aporta otra lectura. Para construirlo hace falta vincular los nombres del CSV con identificadores geográficos. Conservaremos el filtro por continente para ambas vistas.
+## {bslib} {.contenido-centrado .presentacion-bslib .lista-centrada}
+
+![](assets/bslib-logo.png){.bslib-hex fig-alt="Logo de bslib"}
+
+{bslib} proporciona componentes de interfaz para Shiny basados en Bootstrap.
+
+- Páginas, navegación y paneles laterales.
+- Tarjetas y grillas para organizar resultados.
+- Los contenedores se combinan y anidan en `ui`.
+
+{{< include _layouts-ejemplos.qmd >}}
+
+{{< include _layouts-acordeon.qmd >}}
+
+## `page_fillable()` · Filas {.layout-ejemplo}
+
+
+::::: {.columns}
+:::: {.column width="43%"}
+
+![](assets/2025/rows.png){.legacy-image}
+
+::::
+
+
+
+:::: {.column width="54%"}
+
+`page_fillable()` permite crear una app sin barra lateral.
+Los componentes dentro de page_fillable() se ajustan automáticamente para ocupar el espacio vertical y horizontal disponible.
+Por defecto, Shiny coloca cada nuevo componente debajo del anterior, como si cada uno fuera una nueva fila.
+
+```r
+ui <- page_fillable(
+
+  card(card_header("Card 1")),
+  card(card_header("Card 2")),
+  card(card_header("Card 3"))
+  
+)
+```
+
+
+::::
+:::::
+
+## `page_fillable()` · Filas {.demo-layout}
+
+```{shinylive-r}
+#| standalone: true
+#| components: [viewer]
+#| viewerHeight: 560
+
+library(shiny)
+library(bslib)
+
+ui <- page_fillable(
+
+  card(card_header("Card 1")),
+  card(card_header("Card 2")),
+  card(card_header("Card 3"))
+  
+)
+
+server <- function(input, output, session) {}
+
+shinyApp(ui, server)
+```
+
+## `layout_columns()` · Columnas {.layout-ejemplo}
+
+
+
+::::: {.columns}
+:::: {.column width="43%"}
+
+![](assets/2025/columns.png){.legacy-image}
+
+::::
+
+
+
+:::: {.column width="54%"}
+
+```r
+ui <- page_fillable(
+
+  layout_columns(
+     card(card_header("Card 1")),
+     card(card_header("Card 2")),
+     card(card_header("Card 3"))
+  )
+  
+)
+```
+
+::::
+:::::
+
+## `layout_columns()` · Columnas {.demo-layout}
+
+```{shinylive-r}
+#| standalone: true
+#| components: [viewer]
+#| viewerHeight: 560
+
+library(shiny)
+library(bslib)
+
+ui <- page_fillable(
+
+  layout_columns(
+     card(card_header("Card 1")),
+     card(card_header("Card 2")),
+     card(card_header("Card 3"))
+  )
+  
+)
+
+server <- function(input, output, session) {}
+
+shinyApp(ui, server)
+```
+
+## `layout_columns()` · Anchos {.layout-ejemplo}
+
+
+
+::::: {.columns}
+:::: {.column width="43%"}
+
+![](assets/2025/column-widths.png){.legacy-image}
+
+::::
+
+
+
+:::: {.column width="54%"}
+
+```r
+ui <- page_fillable(
+
+  layout_columns(
+     card(card_header("Card 1")),
+     card(card_header("Card 2")),
+     card(card_header("Card 3")),
+     col_widths = c(4, 6, 2)
+  )
+  
+)
+```
+
+::::
+:::::
+
+## `layout_columns()` · Anchos {.demo-layout}
+
+```{shinylive-r}
+#| standalone: true
+#| components: [viewer]
+#| viewerHeight: 560
+
+library(shiny)
+library(bslib)
+
+ui <- page_fillable(
+
+  layout_columns(
+     card(card_header("Card 1")),
+     card(card_header("Card 2")),
+     card(card_header("Card 3")),
+     col_widths = c(4, 6, 2)
+  )
+  
+)
+
+server <- function(input, output, session) {}
+
+shinyApp(ui, server)
+```
+
+## `layout_columns()` · Salto de fila {.layout-ejemplo}
+
+
+::::: {.columns}
+:::: {.column width="43%"}
+
+![](assets/2025/column-wrap.png){.legacy-image}
+
+::::
+
+
+
+:::: {.column width="54%"}
+
+```r
+ui <- page_fillable(
+
+  layout_columns(
+     card(card_header("Card 1")),
+     card(card_header("Card 2")),
+     card(card_header("Card 3")),
+     col_widths = c(6, 6, 8)
+  )
+  
+)
+```
+
+Si los elementos superan las 12 unidades de ancho, automáticamente pasan a una nueva fila.
+
+
+::::
+:::::
+
+## `layout_columns()` · Salto de fila {.demo-layout}
+
+```{shinylive-r}
+#| standalone: true
+#| components: [viewer]
+#| viewerHeight: 560
+
+library(shiny)
+library(bslib)
+
+ui <- page_fillable(
+
+  layout_columns(
+     card(card_header("Card 1")),
+     card(card_header("Card 2")),
+     card(card_header("Card 3")),
+     col_widths = c(6, 6, 8)
+  )
+  
+)
+
+server <- function(input, output, session) {}
+
+shinyApp(ui, server)
+```
+
+## `layout_columns()` · Alturas {.layout-ejemplo}
+
+
+
+::::: {.columns}
+:::: {.column width="43%"}
+
+![](assets/2025/row-heights.png){.legacy-image}
+
+::::
+
+
+
+:::: {.column width="54%"}
+
+```r
+ui <- page_fillable(
+
+  layout_columns(
+     card(card_header("Card 1")),
+     card(card_header("Card 2")),
+     card(card_header("Card 3")),
+     col_widths = c(6, 6, 8),
+     row_heights = c(1, 2)
+  )
+  
+)
+```
+
+Si los elementos superan las 12 unidades de ancho, automáticamente pasan a una nueva fila.
+
+
+::::
+:::::
+
+## `layout_columns()` · Alturas {.demo-layout}
+
+```{shinylive-r}
+#| standalone: true
+#| components: [viewer]
+#| viewerHeight: 560
+
+library(shiny)
+library(bslib)
+
+ui <- page_fillable(
+
+  layout_columns(
+     card(card_header("Card 1")),
+     card(card_header("Card 2")),
+     card(card_header("Card 3")),
+     col_widths = c(6, 6, 8),
+     row_heights = c(1, 2)
+  )
+  
+)
+
+server <- function(input, output, session) {}
+
+shinyApp(ui, server)
+```
+
+## `layout_columns()` · Anidación {.layout-ejemplo}
+
+
+
+::::: {.columns}
+:::: {.column width="43%"}
+
+![](assets/2025/mixed.png){.legacy-image}
+
+::::
+
+
+
+:::: {.column width="54%"}
+
+Se pueden combinar y anidar contenedores para crear diseños personalizados basados en grillas.
+
+```r
+ui <- page_fillable(
+  layout_columns(
+    card(card_header("Card 1")),
+    layout_columns(
+      card(card_header("Card 2")),
+      card(card_header("Card 3")),
+      col_widths = c(12, 12)
+      )
+  ),
+  card(card_header("Card 4"))
+)
+```
+
+::::
+:::::
+
+## `layout_columns()` · Anidación {.demo-layout}
+
+```{shinylive-r}
+#| standalone: true
+#| components: [viewer]
+#| viewerHeight: 560
+
+library(shiny)
+library(bslib)
+
+ui <- page_fillable(
+  layout_columns(
+    card(card_header("Card 1")),
+    layout_columns(
+      card(card_header("Card 2")),
+      card(card_header("Card 3")),
+      col_widths = c(12, 12)
+      )
+  ),
+  card(card_header("Card 4"))
+)
+
+server <- function(input, output, session) {}
+
+shinyApp(ui, server)
+```
+
+{{< include _layouts-referencias.qmd >}}
+
+{{< include _layouts-pasajeros.qmd >}}
+
+{{< include _htmlwidgets.qmd >}}

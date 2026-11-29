@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="650" viewBox="0 0 900 650">
+  <rect width="900" height="650" rx="12" fill="#f4f6f8"/>
+  <g fill="#fff" stroke="#cbd5df" stroke-width="2">
+    <rect x="24" y="24" width="852" height="170" rx="10"/>
+    <rect x="24" y="216" width="550" height="410" rx="10"/>
+    <rect x="596" y="216" width="280" height="410" rx="10"/>
+  </g>
+  <g font-family="sans-serif" fill="#174a70" font-size="27">
+    <text x="46" y="65">Pasajeros aéreos · Controles</text>
+    <text x="46" y="257">Pronóstico</text>
+    <text x="618" y="257">Por mes</text>
+  </g>
+  <g font-family="sans-serif" fill="#5f6d72" font-size="23">
+    <text x="46" y="108">Meses de pronóstico</text>
+    <text x="46" y="164">1</text>
+    <text x="415" y="164">12</text>
+    <text x="825" y="164">24</text>
+    <text x="144" y="443">Gráfico del pronóstico</text>
+    <text x="650" y="443">Tabla mensual</text>
+  </g>
+  <path d="M 52 128 H 834" stroke="#cbd5df" stroke-width="7"/>
+  <path d="M 52 128 H 429" stroke="#174a70" stroke-width="7"/>
+  <circle cx="429" cy="128" r="12" fill="#174a70"/>
+  <g stroke="#e5eaf0" stroke-width="2">
+    <path d="M 24 278 H 574 M 596 278 H 876"/>
+    <path d="M 618 310 H 853 M 618 350 H 853 M 618 390 H 853 M 618 470 H 853 M 618 510 H 853 M 618 550 H 853"/>
+  </g>
+</svg>

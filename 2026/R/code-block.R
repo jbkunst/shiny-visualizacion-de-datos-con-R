@@ -1,6 +1,6 @@
-code_block <- function(path, descriptions = NULL, single_copy = TRUE) {
+code_block <- function(path, descriptions = NULL, single_copy = TRUE, line_range = NULL) {
   # Cuidados de mantenimiento (detalle en README.md):
-  # - path es relativo a este QMD; los rangos corresponden al archivo original completo.
+  # - path es relativo a este QMD; los rangos corresponden al código mostrado.
   # - Conservar .workshop-code en ambos modos: aplica fuente de 19 px a los archivos completos.
   #   Todo el código comparte el límite general de altura y los márgenes de assets/theme.scss.
   # - El CSS también define el ancho, fondo y z-index del tooltip para mantenerlo legible.
@@ -11,6 +11,12 @@ code_block <- function(path, descriptions = NULL, single_copy = TRUE) {
   #   retroceso y ventanas de distinto tamaño; comprobar líneas largas y el alto de App 01.
   path <- file.path(dirname(knitr::current_input(dir = TRUE)), path)
   code <- readLines(path, encoding = "UTF-8", warn = FALSE)
+  # Un archivo largo puede dividirse: los rangos de anotación se refieren a la parte mostrada.
+  if (!is.null(line_range)) {
+    stopifnot(length(line_range) == 2L, line_range[1] >= 1L,
+              line_range[2] <= length(code), line_range[2] >= line_range[1])
+    code <- code[seq.int(line_range[1], line_range[2])]
+  }
 
   if (is.null(descriptions)) {
     return(cat("```{.r .workshop-code}", paste(code, collapse = "\n"), "```", sep = "\n"))
@@ -49,6 +55,13 @@ shiny_demo <- function(path, data = NULL, language = "r", height = 610, viewer_c
     estilo <- sprintf("ui <- htmltools::tagList(htmltools::tags$style(%s), ui)",
                       encodeString(viewer_css, quote = '"'))
     code <- append(code, estilo, after = arranque - 1L)
+  }
+  # The browser can ship a different package version than the local R library.
+  # Keep deployment dependency hints separate from the app taught in the review.
+  manifest <- file.path(dirname(path), "_shinylive-dependencies.R")
+  if (file.exists(manifest)) {
+    code <- c("## file: app.R", code, "", "## file: _shinylive-dependencies.R",
+              readLines(manifest, encoding = "UTF-8"))
   }
   cat(c(paste0("```{shinylive-", language, "}"), "#| standalone: true",
         "#| components: [viewer]", paste("#| viewerHeight:", height),

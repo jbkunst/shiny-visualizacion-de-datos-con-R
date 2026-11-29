@@ -1,15 +1,28 @@
-﻿from shiny import App, render, ui
+from shiny import App, render, ui
 
-app_ui = ui.page_fluid(
-    ui.input_slider("n", "Meses", 1, 144, 12),
-    ui.output_text("resumen"),
+from airpassengers_python import calcular_pronostico, dibujar_pronostico
+
+
+app_ui = ui.page_sidebar(
+    ui.sidebar(
+        ui.input_slider("horizonte", "Meses de pronóstico", 1, 24, 12, step=1, ticks=True),
+        ui.input_select(
+            "color", "Color", {"steelblue": "Azul", "#CD5B45": "Coral", "seagreen": "Verde"},
+        ),
+    ),
+    ui.card(
+        ui.card_header("Pasajeros y pronóstico"),
+        ui.output_plot("serie"),
+    ),
+    title="Pasajeros aéreos",
 )
 
 
 def server(input, output, session):
-    @render.text
-    def resumen():
-        return f"{input.n()} meses"
+    @render.plot
+    def serie():
+        ajuste = calcular_pronostico(input.horizonte())
+        return dibujar_pronostico(ajuste, input.color())
 
 
 app = App(app_ui, server)

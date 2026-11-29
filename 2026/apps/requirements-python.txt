@@ -1,0 +1,6 @@
+jinja2
+matplotlib
+numpy
+pandas
+shiny
+statsmodels>=0.15

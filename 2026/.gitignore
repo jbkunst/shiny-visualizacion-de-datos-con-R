@@ -1,3 +1,4 @@
 /.quarto/
 **/*.quarto_ipynb
 /.interno/
+/_*preview*

@@ -1,6 +1,6 @@
 library(forecast)
 
-head(data.frame(pasajeros = AirPassengers))
+head(AirPassengers)
 
 plot(AirPassengers)
 
