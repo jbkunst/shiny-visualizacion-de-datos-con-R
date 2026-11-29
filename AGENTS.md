@@ -16,7 +16,7 @@ Para Shiny, bslib y Quarto, parte de sus referencias oficiales. Para los grafos 
 
 En los títulos de las apps, escribe primero «App NN», con dos dígitos. Usa solo «App NN» para la demo. Para las demás láminas usa «App NN · sección», por ejemplo «App 04 · `server`», «App 04 · `ui`», «App 04 · Repaso» y «App 05 · Reactividad». En secuencias animadas, mantén el título de sección y explica el cambio puntual bajo el código.
 
-Usa títulos técnicos y descriptivos. En títulos, comentarios y transiciones, describe el paso y su efecto con frases declarativas («se agrega», «se usa», «se conserva»). Evita las preguntas didácticas y las instrucciones en segunda persona.
+Usa títulos técnicos y descriptivos. Nunca uses títulos con la fórmula «De X a Y» ni sus variantes con artículos o verbos («Del ejercicio al dashboard», «De explorar a comunicar»). Nombra directamente el tema, la tarea o el resultado. En títulos, comentarios y transiciones, describe el paso y su efecto con frases declarativas («se agrega», «se usa», «se conserva»). Evita las preguntas didácticas y las instrucciones en segunda persona.
 
 No asignes IDs explícitos a los encabezados de las slides (`#`, `##`, etc.): no agregues `{#id}`. Usa los identificadores automáticos que genera Quarto y actualiza enlaces, selectores y scripts al cambiar un título. Conserva las clases de estilo y los atributos funcionales de las animaciones. Registra la correspondencia entre el identificador anterior y el nuevo en `assets/slide-anchors.json` para preservar los enlaces ya publicados.
 
