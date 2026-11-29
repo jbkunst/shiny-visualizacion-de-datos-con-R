@@ -270,7 +270,7 @@
 .reveal .secuencia-serie .flipbook { gap: 28px; }
 .reveal .slides section.slide .secuencia-serie .fb-panel { margin: 0; }
 .reveal .secuencia-serie .flipbook .textarea { padding: 10px 16px; }
-.reveal .secuencia-serie .flipbook .fb-body { font: 16px/1.3 monospace; }
+.reveal .secuencia-serie .flipbook .fb-body { font: 16px/1.3 monospace; zoom: 1.15; }
 
 .reveal #la-estructura-de-una-shinyapp div.sourceCode pre code.has-line-highlights
   > span:not(.highlight-line) {
