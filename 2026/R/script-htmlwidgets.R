@@ -51,7 +51,7 @@ paises <- read.csv(
 )
 
 leaflet(paises) |>
-  addTiles() |>
+  addProviderTiles("Esri.WorldGrayCanvas") |>
   addMarkers(
     lng = ~longitud,
     lat = ~latitud,
