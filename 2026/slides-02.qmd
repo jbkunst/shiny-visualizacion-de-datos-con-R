@@ -300,7 +300,7 @@ zonas <- territorios[
 color <- interpolate(
   column = "esperanza_de_vida",
   values = c(40, 65, 85),
-  stops = c("#e0f3db", "#66c2a4", "#005824")
+  stops = c("#ded", "#6ba", "#063")
 )
 
 maplibre() |>
