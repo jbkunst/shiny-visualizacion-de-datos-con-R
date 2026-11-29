@@ -196,7 +196,7 @@ shiny_demo("apps/06-airpassengers-widgets/app.R", height = 700,
 repaso_widgets()
 ```
 
-## App 06 · Estructura de archivos {.estructura-archivos}
+## Una app en varios archivos {.estructura-archivos}
 
 ```{=html}
 <style>
@@ -252,7 +252,7 @@ serie <- AirPassengers
 
 </div>
 
-Se cargan los paquetes y la serie de pasajeros una vez por proceso de R.
+Opcional. Se cargan los paquetes y los datos compartidos una vez por proceso de R.
 ::::
 
 :::: {.archivo-fila}
