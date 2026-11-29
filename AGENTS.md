@@ -4,7 +4,7 @@ Trabaja por defecto en el directorio del año más reciente disponible. Consulta
 
 Busca primero en los fuentes de la edición activa: archivos .qmd, R/, apps/ y estilos en assets/. Consulta los HTML generados y slides-*_files/ para comprobar el render o diagnosticar lo que ocurre en el navegador.
 
-En secuencias de código con auto-animate, conserva visibles los números de línea desde el primer paso. Resalta las líneas que cambian y acompaña cada paso con una frase que explique su efecto en la app. Cuando el paso incorpora un bloque copiado del script, resalta el rango completo, con sus líneas vacías y su cierre. Usa el mismo gris suave en todos los números de línea.
+En secuencias de código con auto-animate, conserva visibles los números de línea desde el primer paso. Resalta las líneas que cambian y acompaña cada paso con una frase que explique su efecto en la app. Cuando el paso incorpora un bloque copiado del script, resalta el rango completo, con sus líneas vacías y su cierre. Si el primer paso recupera código de la app anterior, muéstralo numerado y sin resaltar. En los pasos siguientes usa el amarillo compartido (`#FFF2B8`) para el cambio y el mismo gris suave (`#A5AFB2`) para los números de línea, incluso cuando se atenúe el código restante.
 
 # Contenido del curso
 
@@ -16,11 +16,9 @@ Para Shiny, bslib y Quarto, parte de sus referencias oficiales. Para los grafos 
 
 En los títulos de las apps, escribe primero «App NN», con dos dígitos. Usa solo «App NN» para la demo. Para las demás láminas usa «App NN · sección», por ejemplo «App 04 · `server`», «App 04 · `ui`», «App 04 · Repaso» y «App 05 · Reactividad». En secuencias animadas, mantén el título de sección y explica el cambio puntual bajo el código.
 
-En los ejemplos de DT y Leaflet, escribe un argumento por línea y ajusta el ancho de las columnas para que el código, incluidas las rutas literales, quepa sin saltos automáticos.
-
 Usa títulos técnicos y descriptivos. En títulos, comentarios y transiciones, describe el paso y su efecto con frases declarativas («se agrega», «se usa», «se conserva»). Evita las preguntas didácticas y las instrucciones en segunda persona.
 
-No asignes IDs explícitos a los encabezados de las slides (`#`, `##`, etc.): no agregues `{#id}`. Usa los identificadores automáticos que genera Quarto y actualiza enlaces, selectores y scripts al cambiar un título. Conserva las clases de estilo y los atributos funcionales de las animaciones.
+No asignes IDs explícitos a los encabezados de las slides (`#`, `##`, etc.): no agregues `{#id}`. Usa los identificadores automáticos que genera Quarto y actualiza enlaces, selectores y scripts al cambiar un título. Conserva las clases de estilo y los atributos funcionales de las animaciones. Registra la correspondencia entre el identificador anterior y el nuevo en `assets/slide-anchors.json` para preservar los enlaces ya publicados.
 
 En la presentación 02 de 2026, alinea todos los títulos de las láminas a la izquierda. Centra la imagen del sidebar, no el título. No agregues separadores de sección para presentar nombres de funciones.
 
@@ -28,7 +26,7 @@ En el material de 2026, usa las funciones actuales de bslib para layouts. Omite 
 
 ## Código y referencias
 
-- En la secuencia de grillas, comienza con las tres filas de `page_fillable()` y continúa con `layout_columns()`. En ambas, usa una lámina por distribución con vista grande a la izquierda, código numerado a la derecha y una frase debajo. Anima las tarjetas entre pasos, resalta el argumento que explica el cambio y atenúa las demás líneas.
+- En la secuencia de grillas, comienza con las tres filas de `page_fillable()` y continúa con `layout_columns()`. En ambas, usa una lámina por distribución con vista grande a la izquierda, código numerado a la derecha y una frase debajo. Centra verticalmente la composición y conserva la posición del título al pasar de filas a columnas. La vista de tarjetas sustituye al visor Shinylive vacío. Anima las tarjetas entre pasos, resalta el argumento que explica el cambio y atenúa las demás líneas.
 - En los demás ejemplos de layouts, usa dos láminas consecutivas: primero imagen y código lado a lado, con la imagen a la izquierda y el código a la derecha; después una demo Shinylive en vivo, con un servidor sencillo cuando haya salidas. No sustituyas la imagen por la demo en la primera lámina. Las demos pequeñas pueden definirse directamente en bloques `{shinylive-r}` del QMD.
 - En la lámina de demo, explica el comportamiento del layout (colapsar un sidebar, alternar paneles, plegar secciones o distribuir el espacio). Evita describir lo obvio del ejemplo, como que un deslizador cambia un histograma. Mantén la apariencia de la demo coherente con su imagen de referencia.
 - No incluyas «Ejemplo» ni «Ejemplo en vivo» en los títulos. Usa el nombre técnico de la función y, cuando haga falta, el concepto específico. El orden de componentes es sidebar, navbar, pestañas y acordeón; presenta `page_fillable()` después, al comenzar las grillas.
@@ -36,11 +34,11 @@ En el material de 2026, usa las funciones actuales de bslib para layouts. Omite 
 - Usa la misma escala tipográfica entre ejemplos: texto explicativo de 24 px, código de 20 px e interlineado 1.2, referencias al pie de 22 px; las láminas dedicadas a referencias usan el texto general de 29 px. La definición de UI mostrada debe ser la misma que ejecuta la demo y corresponder con los controles, paneles y resultados de la imagen. No sustituyas el ejemplo por otra app de pasajeros o pronósticos.
 - Deja 24 px entre el texto explicativo y el código, la fila de código e imagen o la app embebida. Contempla tanto los contenedores de Quarto (`.code-copy-outer-scaffold` y `.cell`) como el `.shinylive-wrapper` que aparece al iniciar la demo; evita que sus márgenes se sumen. Recalcula el alto del visor con ese espacio incluido.
 - Escribe los nombres de funciones en títulos con código inline y paréntesis, por ejemplo, `accordion()`.
-- Todos los bloques de código y las apps embebidas deben verse completos sin barra de desplazamiento vertical (scroll Y), tanto dentro del visor o iframe como en la lámina. Dimensiona el visor según el espacio que dejan el título y el texto, y elimina márgenes sobrantes. Para código largo, divide el contenido entre láminas o pasos; para apps, usa layouts que se ajusten al espacio y paginación cuando corresponda.
+- Los ejemplos breves de código y las apps embebidas deben verse completos sin barra de desplazamiento vertical (scroll Y), tanto dentro del visor o iframe como en la lámina. Dimensiona el visor según el espacio que dejan el título y el texto, y elimina márgenes sobrantes. Para código largo, divide el contenido entre láminas o pasos; para apps, usa layouts que se ajusten al espacio y paginación cuando corresponda.
 - No soluciones el scroll ocultando barras, recortando contenido ni aplicando `overflow: hidden` o `overflow: clip`. Comprueba la demo con los paneles abiertos y cerrados y con los controles en sus extremos. Verifica en navegador `scrollHeight <= clientHeight + 1` en el bloque, el contenedor del visor y el documento de la app; revisa también que no haya contenido cortado. Si no hay navegador disponible, informa que la verificación visual queda pendiente.
 - Evita líneas partidas automáticamente en los ejemplos breves de UI. Reduce el ejemplo o reorganiza las columnas antes de reducir la tipografía.
 - Usa la clase `.referencia` para enlaces o bloques de referencias y `.referencias` para una lámina dedicada a fuentes. El estilo común está en `2026/assets/curso.css`: texto muted (`var(--muted)`). Las referencias al pie usan 22 px, peso normal e interlineado 1.3; una lámina dedicada a fuentes usa la misma escala que el contenido general: 29 px e interlineado 1.42.
-- Usa enlaces con etiquetas descriptivas y URL directa a la documentación. No uses URLs desnudas, etiquetas `<small>` ni estilos basados en el dominio del enlace para formatear referencias.
+- Usa enlaces con etiquetas descriptivas y URL directa a la documentación. Los enlaces a recursos, incluidos los generados por widgets, se abren en otra pestaña con `target="_blank"` y `rel="noopener"`. Los controles de la presentación, los pasos de código y los enlaces internos a láminas funcionan en la pestaña actual. No uses URLs desnudas, etiquetas `<small>` ni estilos basados en el dominio del enlace para formatear referencias.
 - En las láminas de componentes de layouts de 2026 no añadas renglones de referencia al pie: se eliminaron completos, incluido su texto y enlace. Quitar una referencia significa quitar el renglón completo, no solo el prefijo «Referencia:».
 - Mantén el texto explicativo con su tamaño habitual; aplica el estilo secundario solo a la referencia. Conserva los títulos a la izquierda y los nombres de funciones en monospace.
 
@@ -59,7 +57,7 @@ En el material de 2026, usa las funciones actuales de bslib para layouts. Omite 
 
 - En las App 04 y 05 de layouts, usa solo horizonte y nivel como controles. Mantén value boxes y gráficos con colores fijos discretos; reserva la exploración del color para la sección de temas con bslib. Conserva el selector de color de las apps anteriores donde cumple el objetivo del ejemplo básico.
 
-- En el recorrido de cada app de la presentación 02, coloca el repaso inmediatamente después de la demo «App NN», antes de introducir otra app o pasar al grafo reactivo. Sigue el patrón de las App 02 y 03 de `slides-01.qmd`: código real con `code_block()`, resaltado por pasos y anotaciones. Si el archivo es largo, divide el repaso en láminas consecutivas legibles, sin scroll, manteniendo esa secuencia.
+- En el recorrido de cada app de la presentación 02, coloca el repaso inmediatamente después de la demo «App NN», antes de introducir otra app o pasar al grafo reactivo. Sigue el patrón de las App 02 y 03 de `slides-01.qmd`: código real con `code_block()`, resaltado por pasos y anotaciones. En los repasos de archivo completo, el código queda visible desde el inicio y el visor desplaza el bloque hasta la anotación activa al avanzar o retroceder. Las notas acompañan a su bloque; evita que aparezcan como una lista debajo del código.
 
 - No uses negritas para enfatizar texto en las respuestas ni en el contenido de la presentación 02 de 2026. Conserva el código inline para nombres técnicos. En ajustes pequeños de texto, prioriza una edición directa sin rondas extensas de validación.
 
@@ -76,3 +74,21 @@ En el material de 2026, usa las funciones actuales de bslib para layouts. Omite 
 - En el recorrido de pasajeros usa «máximo» o «mes de mayor demanda prevista» en comentarios, variables y texto. La construcción de UI agrega primero los value boxes, después la tarjeta de barras y luego las grillas: indicadores y gráfico arriba; tabla y barras lado a lado debajo. La app ejecutable debe conservar esa misma estructura.
 
 - En la conversión a HTMLWidgets muestra un solo bloque de código con UI simplificada (las tres tarjetas) y server simplificado (los tres outputs), sin envolturas. Conserva los tres visibles durante toda la secuencia: base, conversión de serie, conversión de tabla y conversión de columnas. Usa auto-animate entre estados y amarillo en las líneas de UI y server del widget que cambia. Cada cambio se acumula sobre los anteriores y lleva una explicación breve. No aísles los widgets en bloques separados ni conviertas los tres simultáneamente.
+
+## Flipbooks y reactividad de 2026
+
+- En «Miremos el código» usa la extensión pública `jbkunst/quarto-flipbook`, incluida en `2026/_extensions/flipbook/`. Los dos ejemplos comparten paneles 50/50, salida «Consola», `number_lines = TRUE`, `code_size = 16`, `fig_size = c(7, 3.8)` y zoom de 115 % en el contenido. Al actualizar la extensión, comprueba los seis pasos en ambos sentidos y compara las tablas y la salida de consola con el ejemplo del curso.
+- Al presentar un output, muestra la correspondencia entre los dos extremos. Por ejemplo, `tableOutput("pronosticos")` reserva el espacio en `ui` y `output$pronosticos <- renderTable({...})` registra la salida en `server`. Cada salida tiene un ID único que coincide en ambos lados.
+- Usa el grafo de «App 03 · Reactividad» como referencia visual para «App 05 · Reactividad». Traza las dependencias reales de cada app y explica con un cambio de input qué se recalcula y qué resultado ve el usuario.
+- La introducción a layouts reproduce la ilustración al entrar y muestra un fotograma estático con movimiento reducido. Vincula la ilustración a su contenedor para que siga funcionando si cambia el título de la sección.
+
+## HTMLWidgets en la presentación 02 de 2026
+
+- En la introducción, muestra la explicación a la izquierda. Al avanzar, aparece la lista de paquetes a la derecha. La lámina prescinde de los hexstickers.
+- Centra verticalmente los cuatro ejemplos de widgets y los pasos de distribución de la `ui` de la App 04, incluidos los indicadores. Mantén el título arriba a la izquierda.
+- En DT y Leaflet, reserva el 60 % para el resultado y el 40 % para el código. Incluye la lectura del CSV en cada ejemplo, con la ruta literal en una sola línea. Escribe un argumento por línea, también dentro de `options` o `paste()`. Comprueba a 1280 × 720 y 1600 × 900 que ninguna línea se parta automáticamente. El código mostrado y la demo usan el mismo ejemplo de `R/script-htmlwidgets.R`.
+- En DT, muestra diez países por página y da fondo blanco y espacio inferior a la tabla y su paginación. En Leaflet, conserva la atribución del mapa base. El ejemplo usa `Esri.WorldGrayCanvas`. Si se cambia el proveedor, verifica que desde la presentación pública se vea cartografía real sin configurar credenciales: una respuesta HTTP 200 también puede contener una imagen de error.
+- La tabla de funciones `*Output()` y `render*()` lleva tres líneas horizontales: arriba, bajo los encabezados y al final. En el ejemplo progresivo se parte de `library(shiny)`, `library(bslib)` y `library(forecast)`. Al introducir highcharter o DT, se resalta la nueva llamada a `library()` junto con el cambio correspondiente en `ui` y `server`.
+- En «App 06 · Repaso», verifica que el bloque completo sea visible al entrar y que sus cinco anotaciones resalten el rango correspondiente.
+
+Cuando se publique una edición para revisión, comprueba que GitHub Pages ya sirve los archivos actualizados antes de compartir los enlaces a las láminas.
