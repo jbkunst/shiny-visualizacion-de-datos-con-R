@@ -157,7 +157,9 @@
     "agregando-outputs-ui-value-boxes": "app-04-ui-1",
     "agregando-outputs-ui-tarjeta-de-barras": "app-04-ui-2",
     "agregando-outputs-ui-indicadores-y-gráfico": "app-04-ui-3",
-    "agregando-outputs-ui-tabla-y-barras": "app-04-ui-4"
+    "agregando-outputs-ui-tabla-y-barras": "app-04-ui-4",
+    "datos-de-países": "dt",
+    "paquetes-htmlwidgets": "htmlwidgets-1"
   },
   "slides-03.html": {},
   "slides-04.html": {}

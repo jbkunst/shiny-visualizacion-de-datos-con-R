@@ -1,7 +1,7 @@
 (() => {
   const slides = document.querySelector(".reveal .slides");
   if (!slides) return;
-  const selector = 'a[href]:not([href^="#"])';
+  const selector = 'a[href]:not([href=""]):not([href^="#"])';
 
   function openInNewTab(link) {
     link.setAttribute("target", "_blank");

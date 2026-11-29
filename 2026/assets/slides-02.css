@@ -278,16 +278,16 @@
 .reveal .widget-cambio .column > p { margin-bottom: 24px; }
 .reveal .slides section.slide#repaso-app-06 pre.workshop-code > code { max-height: 650px; }
 
-.reveal .intro-htmlwidgets > p:not(.widget-stickers) { max-width: 710px; }
-.reveal .intro-htmlwidgets .widget-stickers {
-  position: absolute;
-  right: 80px;
-  top: 190px;
-  width: 560px;
-  margin: 0;
+.reveal :is(.intro-htmlwidgets, .layout-paso, .widget-ejemplo) { align-content: center; }
+.reveal :is(.intro-htmlwidgets, .layout-paso) > .columns { align-items: center; }
+.reveal .intro-htmlwidgets > .columns { justify-content: space-between; }
+.reveal .widget-ejemplo .datatables {
+  background: white;
+  padding: 16px 18px 24px;
+  box-sizing: border-box;
+  border-radius: 6px;
 }
-.reveal .intro-htmlwidgets img.widget-stickers { position: static; width: 100%; }
-.reveal .intro-htmlwidgets .widget-stickers img { width: 100%; margin: 0; }
+.reveal .slides #leaflet .leaflet { height: 480px !important; }
 
 .reveal .widget-funciones table {
   width: 100%;
@@ -296,11 +296,13 @@
   line-height: 1.4;
 }
 .reveal .widget-funciones table :is(th, td) {
-  border: 0 !important;
+  border: 0;
   background: transparent !important;
   padding: 14px 24px;
   text-align: left;
 }
+.reveal .widget-funciones table { border-block: 2px solid var(--muted); }
+.reveal .widget-funciones table thead th { border-bottom: 2px solid var(--rule); }
 .reveal .widget-funciones th { font-weight: 400; color: var(--muted); font-size: 22px; }
 .reveal .widget-funciones td code { font-size: 22px; }
 .reveal .widget-funciones.present {
@@ -361,3 +363,5 @@
 .reveal .grilla-paso code.has-line-highlights > span:not(.highlight-line) span {
   color: #626e75;
 }
+
+.reveal .slides .widget-cambio pre > code.sourceCode { font-size: 18px; line-height: 1.15; }

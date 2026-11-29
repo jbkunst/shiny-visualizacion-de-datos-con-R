@@ -26,6 +26,16 @@ codigo_ggplot <- function(paso) {
   cat(sprintf('```{.r code-line-numbers="%d"}', paso), lineas, "```", sep = "\n")
 }
 
+# El script descargable contiene los mismos ejemplos que se muestran y ejecutan.
+ejemplo_paises <- function(tipo) {
+  lineas <- readLines("R/script-htmlwidgets.R", encoding = "UTF-8")
+  marcas <- grep("^## ---- ", lineas)
+  i <- match(paste("## ----", tipo, "----"), lineas[marcas])
+  fin <- c(marcas[-1] - 1L, length(lineas))[i]
+  codigo <- lineas[(marcas[i] + 1L):fin]
+  head(codigo, max(which(nzchar(codigo))))
+}
+
 codigo_widget <- function(tipo) {
   codigo <- switch(tipo,
     plotly = c("library(ggplot2)", "library(plotly)", "", "p <-",
@@ -35,12 +45,7 @@ codigo_widget <- function(tipo) {
       "hchart(modelo) |>", "  hc_add_theme(hc_theme(preset = \"hcrt\")) |>",
       "  hc_navigator(enabled = TRUE) |>", "  hc_rangeSelector(enabled = TRUE) |>",
       "  hc_title(text = \"Proyección\")"),
-    DT = c("library(DT)", "", "datatable(", "  paises, rownames = FALSE,",
-      "  filter = \"top\",", "  options = list(pageLength = 6,", "                 lengthChange = FALSE)", ")"),
-    leaflet = c("library(leaflet)", "", "leaflet(paises_mapa) |>", "  addTiles() |>",
-      "  addMarkers(", "    lng = ~longitud, lat = ~latitud,",
-      "    popup = ~paste(pais, esperanza_de_vida, \"años\"),", "    label = ~pais", "  ) |>",
-      "  addProviderTiles(\"Esri.WorldImagery\")")
+    DT =, leaflet = ejemplo_paises(tipo)
   )
   cat("```r", codigo, "```", sep = "\n")
 }
@@ -54,13 +59,7 @@ mostrar_widget <- function(tipo) {
       highcharter::hc_rangeSelector(enabled = TRUE) |>
       highcharter::hc_title(text = "Proyección") |>
       highcharter::hc_size(height = 470),
-    DT = DT::datatable(paises, rownames = FALSE, filter = "top",
-                      options = list(pageLength = 6, lengthChange = FALSE)),
-    leaflet = leaflet::leaflet(paises_mapa, height = 470) |>
-      leaflet::addTiles() |>
-      leaflet::addMarkers(lng = ~longitud, lat = ~latitud,
-                          popup = ~paste(pais, esperanza_de_vida, "años"), label = ~pais) |>
-      leaflet::addProviderTiles("Esri.WorldImagery")
+    DT =, leaflet = eval(parse(text = ejemplo_paises(tipo)))
   )
 }
 
@@ -68,11 +67,13 @@ codigo_widget_shiny <- function(paso = "base") {
   serie <- paso != "base"
   tabla <- paso %in% c("tabla", "barras")
   barras <- paso == "barras"
-  codigo <- c("# UI simplificada",
+  bibliotecas <- c("library(shiny)", "library(bslib)", "library(forecast)",
+                   if (serie) "library(highcharter)", if (tabla) "library(DT)")
+  codigo <- c(bibliotecas, "", "# UI simplificada",
     if (serie) 'card(highchartOutput("serie"))' else 'card(plotOutput("serie"))',
     if (tabla) 'card(DTOutput("pronosticos"))' else 'card(tableOutput("pronosticos"))',
     if (barras) 'card(highchartOutput("barras"))' else 'card(plotOutput("barras"))',
-    rep("", 3L), "# Server simplificado",
+    "", "# Server simplificado",
     if (serie) "output$serie <- renderHighchart({" else "output$serie <- renderPlot({",
     if (serie) "  hchart(pronostico())" else "  plot(pronostico())", "})", "",
     if (tabla) "output$pronosticos <- renderDT({" else "output$pronosticos <- renderTable({",
@@ -80,7 +81,7 @@ codigo_widget_shiny <- function(paso = "base") {
     if (barras) "output$barras <- renderHighchart({" else "output$barras <- renderPlot({",
     if (barras) c('  hchart(resumen(), "column",', '         hcaes(x = mes, y = pasajeros))')
       else '  barplot(resumen()$pasajeros)', "})")
-  lineas <- switch(paso, base = "", serie = "2,9-11", tabla = "3,13-15", barras = "4,17-20")
+  lineas <- switch(paso, base = "", serie = "4,7,12-14", tabla = "5,9,17-19", barras = "10,21-24")
   cat(sprintf('```{.r .numberLines data-id="widgets-app-code" data-widget-highlight-lines="%s"}', lineas),
       codigo, "```", sep = "\n")
 }

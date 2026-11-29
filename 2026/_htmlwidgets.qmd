@@ -2,18 +2,19 @@
 
 ## HTMLWidgets {.intro-htmlwidgets}
 
-Los paquetes HTMLWidgets permiten crear visualizaciones interactivas en HTML desde R e integrarlas en Shiny y documentos Quarto o R Markdown.
+::::: {.columns}
+:::: {.column width="46%"}
 
-Cada paquete tiene sus propias funciones para construir gráficos, tablas o mapas.
+Los HTMLWidgets convierten objetos de R en gráficos, tablas y mapas interactivos.
+
+Podemos explorarlos en el navegador e integrarlos en una app Shiny o un documento Quarto.
 
 [Galería de HTMLWidgets](https://gallery.htmlwidgets.org/){.referencia}
 
-::: {.widget-stickers}
-![](assets/htmlwidgets/stickers.svg){fig-alt="Mosaico de plotly, highcharter, echarts4r, DT y leaflet"}
-:::
+::::
+:::: {.column width="50%"}
 
-## Paquetes HTMLWidgets
-
+::: {.fragment}
 - [plotly](https://plotly.com/r/): gráficos interactivos y conversión desde ggplot2.
 - [highcharter](https://jkunst.com/highcharter/): gráficos con Highcharts.
 - [echarts4r](https://echarts4r.john-coene.com/): gráficos con Apache ECharts.
@@ -21,6 +22,10 @@ Cada paquete tiene sus propias funciones para construir gráficos, tablas o mapa
 - [leaflet](https://rstudio.github.io/leaflet/): mapas interactivos.
 
 [Script de ejemplos del curso](R/script-htmlwidgets.R){.referencia}
+:::
+
+::::
+:::::
 
 ## {plotly} {.widget-ejemplo}
 
@@ -64,30 +69,10 @@ codigo_widget("highcharter")
 :::::
 
 
-## Datos de países
-
-`paises.csv` contiene una fila por país con datos de Gapminder de 2007.
-
-```r
-paises <- read.csv("apps/02-paises/paises.csv", fileEncoding = "UTF-8")
-# pais, continente, esperanza_de_vida,
-# poblacion, pib_per_capita
-```
-
-Para el mapa, `paises-mapa.csv` añade latitud y longitud de referencia por país.
-
-```r
-paises_mapa <- read.csv("datos/paises-mapa.csv", fileEncoding = "UTF-8")
-```
-
-::: {.referencia}
-[Gapminder](https://jennybc.github.io/gapminder/reference/gapminder.html) · [Coordenadas de referencia](https://developers.google.com/public-data/docs/canonical/countries_csv)
-:::
-
 ## {DT} {.widget-ejemplo}
 
 ::::: {.columns}
-:::: {.column width="46%"}
+:::: {.column width="65%"}
 ```{r}
 #| echo: false
 #| warning: false
@@ -95,7 +80,7 @@ paises_mapa <- read.csv("datos/paises-mapa.csv", fileEncoding = "UTF-8")
 mostrar_widget("DT")
 ```
 ::::
-:::: {.column width="51%"}
+:::: {.column width="35%"}
 ```{r}
 #| echo: false
 #| results: asis
@@ -104,11 +89,14 @@ codigo_widget("DT")
 ::::
 :::::
 
+::: {.referencia}
+[Gapminder 2007](https://jennybc.github.io/gapminder/reference/gapminder.html) · Una fila por país.
+:::
 
 ## {leaflet} {.widget-ejemplo}
 
 ::::: {.columns}
-:::: {.column width="46%"}
+:::: {.column width="65%"}
 ```{r}
 #| echo: false
 #| warning: false
@@ -116,7 +104,7 @@ codigo_widget("DT")
 mostrar_widget("leaflet")
 ```
 ::::
-:::: {.column width="51%"}
+:::: {.column width="35%"}
 ```{r}
 #| echo: false
 #| results: asis
@@ -125,6 +113,9 @@ codigo_widget("leaflet")
 ::::
 :::::
 
+::: {.referencia}
+[Coordenadas de referencia](https://developers.google.com/public-data/docs/canonical/countries_csv) · Un marcador por país.
+:::
 
 ## HTMLWidgets en Shiny {.widget-funciones}
 
@@ -148,7 +139,7 @@ Cada paquete usa una función `*Output()` en la UI y una función `render*()` en
 codigo_widget_shiny("base")
 ```
 
-Partimos con tres salidas de Shiny. Cada identificador enlaza una tarjeta con su función de renderizado.
+Cargamos shiny, bslib y forecast. Partimos con tres salidas de Shiny. Cada identificador enlaza una tarjeta con su función de renderizado.
 
 ## HTMLWidgets en Shiny {auto-animate="true" auto-animate-id="widgets-shiny" .widget-cambio}
 
@@ -159,7 +150,7 @@ codigo_widget_shiny("serie")
 ```
 
 ::: {.widget-explicacion}
-El gráfico pasa a Highcharter con `highchartOutput()` y `renderHighchart()`. El ID `serie` sigue conectando la tarjeta con `output$serie`.
+Cargamos highcharter y conectamos el gráfico con `highchartOutput()` y `renderHighchart()`. El ID `serie` sigue conectando la tarjeta con `output$serie`.
 
 [Ahora convierte la tabla a DT. ¿Qué dos funciones cambiarías para conservar el ID `pronosticos`?]{.consigna}
 :::
@@ -173,7 +164,7 @@ codigo_widget_shiny("tabla")
 ```
 
 ::: {.widget-explicacion}
-`DTOutput("pronosticos")` reserva el espacio y `output$pronosticos <- renderDT(...)` muestra `resumen()` como tabla interactiva.
+Cargamos DT. `DTOutput("pronosticos")` reserva el espacio y `output$pronosticos <- renderDT(...)` muestra `resumen()` como tabla interactiva.
 :::
 
 ## HTMLWidgets en Shiny {auto-animate="true" auto-animate-id="widgets-shiny" .widget-cambio}

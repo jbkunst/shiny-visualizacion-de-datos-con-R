@@ -16,8 +16,6 @@ source("R/code-block.R", encoding = "UTF-8")
 source("R/layouts.R", encoding = "UTF-8")
 source("R/htmlwidgets.R", encoding = "UTF-8")
 library(ggplot2)
-paises <- read.csv("apps/02-paises/paises.csv", fileEncoding = "UTF-8")
-paises_mapa <- read.csv("datos/paises-mapa.csv", fileEncoding = "UTF-8")
 ```
 
 {{< include _programa-slides.qmd >}}

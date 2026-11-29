@@ -197,6 +197,9 @@ outputs_pasajeros <- function(paso) {
   cantidad <- if (paso %in% c("servidor", "existentes")) length(partes) else match(paso, c("pronostico", "resumen", "acumulado", "maximo", "barras", "grafico", "tabla"))
   piezas <- partes[seq_len(cantidad)]
   codigo <- head(unlist(lapply(piezas, function(x) c(x, ""))), -1L)
+  if (paso == "pronostico") {
+    return(cat("```{.r .numberLines}", codigo, "```", sep = "\n"))
+  }
   if (paso == "servidor") {
     codigo <- c("server <- function(input, output, session) {", codigo, "}")
     rango <- paste(1L, length(codigo), sep = ",")

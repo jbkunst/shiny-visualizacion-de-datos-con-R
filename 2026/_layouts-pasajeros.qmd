@@ -15,7 +15,7 @@ Agregamos tres outputs:
 outputs_pasajeros("pronostico")
 ```
 
-`pronostico()` calcula la proyección para el horizonte y el nivel elegidos.
+Reutilizamos `pronostico()` de la App 03. Calcula la proyección para el horizonte y el nivel elegidos.
 
 ## App 04 · `server` {auto-animate="true" auto-animate-id="layout-servidor" .codigo-animado .servidor-progresivo}
 
