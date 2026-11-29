@@ -15,12 +15,12 @@
   <text class="grupo" x="940" y="26">Outputs</text>
   <path d="M247 167L325 192" fill="none" stroke="#285c86" stroke-width="3" stroke-linejoin="round" marker-end="url(#flecha)"/>
   <path d="M247 272L325 226" fill="none" stroke="#285c86" stroke-width="3" stroke-linejoin="round" marker-end="url(#flecha)"/>
-  <path d="M540 200L630 200" fill="none" stroke="#285c86" stroke-width="3" stroke-linejoin="round" marker-end="url(#flecha)"/>
-  <path d="M540 179L604 74H940" fill="none" stroke="#285c86" stroke-width="3" stroke-linejoin="round" marker-end="url(#flecha)"/>
-  <path d="M837 190L940 151" fill="none" stroke="#285c86" stroke-width="3" stroke-linejoin="round" marker-end="url(#flecha)"/>
-  <path d="M837 207L940 228" fill="none" stroke="#285c86" stroke-width="3" stroke-linejoin="round" marker-end="url(#flecha)"/>
-  <path d="M837 223L940 305" fill="none" stroke="#285c86" stroke-width="3" stroke-linejoin="round" marker-end="url(#flecha)"/>
-  <path d="M837 238L940 382" fill="none" stroke="#285c86" stroke-width="3" stroke-linejoin="round" marker-end="url(#flecha)"/>
+  <path d="M540 214L617 266.5" fill="none" stroke="#285c86" stroke-width="3" stroke-linejoin="round" marker-end="url(#flecha)"/>
+  <path d="M540 192L940 74" fill="none" stroke="#285c86" stroke-width="3" stroke-linejoin="round" marker-end="url(#flecha)"/>
+  <path d="M851 239.5L940 151" fill="none" stroke="#285c86" stroke-width="3" stroke-linejoin="round" marker-end="url(#flecha)"/>
+  <path d="M851 257.5L940 228" fill="none" stroke="#285c86" stroke-width="3" stroke-linejoin="round" marker-end="url(#flecha)"/>
+  <path d="M851 275.5L940 305" fill="none" stroke="#285c86" stroke-width="3" stroke-linejoin="round" marker-end="url(#flecha)"/>
+  <path d="M851 293.5L940 382" fill="none" stroke="#285c86" stroke-width="3" stroke-linejoin="round" marker-end="url(#flecha)"/>
   <rect x="20" y="131" width="227" height="72" rx="12" fill="#ecf3f9" stroke="#a8bfd3" stroke-width="1.5"/>
   <text x="38" y="164" class="etiqueta">Horizonte</text>
   <text x="38" y="187" class="codigo">input$horizonte</text>
@@ -30,9 +30,9 @@
   <rect x="325" y="161" width="215" height="84" rx="12" fill="#fff3c5" stroke="#c2a052" stroke-width="1.5"/>
   <text x="343" y="200" class="etiqueta">Pronóstico</text>
   <text x="343" y="223" class="codigo">pronostico()</text>
-  <rect x="630" y="161" width="207" height="84" rx="12" fill="#fff3c5" stroke="#c2a052" stroke-width="1.5"/>
-  <text x="648" y="200" class="etiqueta">Resumen mensual</text>
-  <text x="648" y="223" class="codigo">resumen()</text>
+  <rect x="617" y="224.5" width="234" height="84" rx="12" fill="#fff3c5" stroke="#c2a052" stroke-width="1.5"/>
+  <text x="635" y="263.5" class="etiqueta">Resumen mensual</text>
+  <text x="635" y="286.5" class="codigo">resumen()</text>
   <rect x="940" y="41" width="319" height="66" rx="12" fill="#fff" stroke="#a8bfd3" stroke-width="1.5"/>
   <text x="958" y="71" class="etiqueta">Serie y pronóstico</text>
   <text x="958" y="94" class="codigo">output$serie</text>

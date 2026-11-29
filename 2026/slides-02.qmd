@@ -265,28 +265,38 @@ Con los datos de Gapminder 2007 se construye un dashboard para explorar cómo se
 
 La interfaz está preparada. En clase se escribe el servidor que conecta las vistas. [Abrir app-ejercicio-01 en GitHub](https://github.com/jbkunst/shiny-visualizacion-de-datos-con-R/tree/main/2026/apps/app-ejercicio-01){.referencia}
 
-## Ejercicio 01 · Pistas
+## Ejercicio 01 · Pistas {.pistas-paises}
 
-Desde la carpeta del ejercicio, se prueban los bloques en la consola con una selección fija. En clase se reemplaza esa selección por los datos filtrados en el servidor.
+En cada bloque, `datos` representa el dataframe filtrado. La interfaz ya contiene los tres indicadores; cada `renderText()` devuelve el valor de uno de ellos.
 
 ::::: {.columns}
 :::: {.column width="49%"}
 
+Indicador de países · `renderText()`
+
 ```r
-source("pistas.R")
-datos <- subset(paises, continente == "Américas")
+nrow(datos)
+```
 
-bslib::value_box("Países", nrow(datos))
+Burbujas · `renderHighchart()`
 
-hchart(datos, "bubble",
-       hcaes(x = pib_per_capita, y = esperanza_de_vida,
-             z = poblacion, group = continente))
+```r
+hchart(datos, "bubble", hcaes(
+  x = pib_per_capita,
+  y = esperanza_de_vida,
+  z = poblacion,
+  group = continente,
+  name = pais
+))
 ```
 ::::
 :::: {.column width="49%"}
 
+Mapa · `renderMaplibre()`
+
 ```r
-zonas <- subset(territorios, pais %in% datos$pais)
+zonas <- territorios[
+  territorios$pais %in% datos$pais, ]
 color <- interpolate(
   column = "esperanza_de_vida",
   values = c(40, 65, 85),
@@ -295,9 +305,7 @@ color <- interpolate(
 
 maplibre() |>
   add_fill_layer("paises", source = zonas,
-                 fill_color = color, tooltip = "pais")
+                 fill_color = color)
 ```
 ::::
 :::::
-
-[Ver cómo se pinta cada polígono con MapLibre](https://github.com/jbkunst/shiny-visualizacion-de-datos-con-R/blob/main/2026/apps/app-ejercicio-01/pistas.R){.referencia}

@@ -365,3 +365,9 @@
 }
 
 .reveal .slides .widget-cambio pre > code.sourceCode { font-size: 18px; line-height: 1.15; }
+
+.reveal .pistas-paises pre > code.sourceCode {
+  font-size: 20px;
+  line-height: 1.2;
+  white-space: pre;
+}

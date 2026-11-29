@@ -1954,32 +1954,35 @@ Diplomado en Data Science, MatPUC
 </ul>
 <p>La interfaz está preparada. En clase se escribe el servidor que conecta las vistas. <a href="https://github.com/jbkunst/shiny-visualizacion-de-datos-con-R/tree/main/2026/apps/app-ejercicio-01" class="referencia">Abrir app-ejercicio-01 en GitHub</a></p>
 </section>
-<section id="ejercicio-01-pistas" class="slide level2">
+<section id="ejercicio-01-pistas" class="slide level2 pistas-paises">
 <h2>Ejercicio 01 · Pistas</h2>
-<p>Desde la carpeta del ejercicio, se prueban los bloques en la consola con una selección fija. En clase se reemplaza esa selección por los datos filtrados en el servidor.</p>
+<p>En cada bloque, <code>datos</code> representa el dataframe filtrado. La interfaz ya contiene los tres indicadores; cada <code>renderText()</code> devuelve el valor de uno de ellos.</p>
 <div class="columns">
 <div class="column" style="width:49%;">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="ejercicio-cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="ejercicio-cb1-1"><a href=""></a><span class="fu">source</span>(<span class="st">"pistas.R"</span>)</span>
-<span id="ejercicio-cb1-2"><a href=""></a>datos <span class="ot">&lt;-</span> <span class="fu">subset</span>(paises, continente <span class="sc">==</span> <span class="st">"Américas"</span>)</span>
-<span id="ejercicio-cb1-3"><a href=""></a></span>
-<span id="ejercicio-cb1-4"><a href=""></a>bslib<span class="sc">::</span><span class="fu">value_box</span>(<span class="st">"Países"</span>, <span class="fu">nrow</span>(datos))</span>
-<span id="ejercicio-cb1-5"><a href=""></a></span>
-<span id="ejercicio-cb1-6"><a href=""></a><span class="fu">hchart</span>(datos, <span class="st">"bubble"</span>,</span>
-<span id="ejercicio-cb1-7"><a href=""></a>       <span class="fu">hcaes</span>(<span class="at">x =</span> pib_per_capita, <span class="at">y =</span> esperanza_de_vida,</span>
-<span id="ejercicio-cb1-8"><a href=""></a>             <span class="at">z =</span> poblacion, <span class="at">group =</span> continente))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Indicador de países · <code>renderText()</code></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="ejercicio-cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="ejercicio-cb1-1"><a href=""></a><span class="fu">nrow</span>(datos)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Burbujas · <code>renderHighchart()</code></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="ejercicio-cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="ejercicio-cb2-1"><a href=""></a><span class="fu">hchart</span>(datos, <span class="st">"bubble"</span>, <span class="fu">hcaes</span>(</span>
+<span id="ejercicio-cb2-2"><a href=""></a>  <span class="at">x =</span> pib_per_capita,</span>
+<span id="ejercicio-cb2-3"><a href=""></a>  <span class="at">y =</span> esperanza_de_vida,</span>
+<span id="ejercicio-cb2-4"><a href=""></a>  <span class="at">z =</span> poblacion,</span>
+<span id="ejercicio-cb2-5"><a href=""></a>  <span class="at">group =</span> continente,</span>
+<span id="ejercicio-cb2-6"><a href=""></a>  <span class="at">name =</span> pais</span>
+<span id="ejercicio-cb2-7"><a href=""></a>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div><div class="column" style="width:49%;">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="ejercicio-cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="ejercicio-cb2-1"><a href=""></a>zonas <span class="ot">&lt;-</span> <span class="fu">subset</span>(territorios, pais <span class="sc">%in%</span> datos<span class="sc">$</span>pais)</span>
-<span id="ejercicio-cb2-2"><a href=""></a>color <span class="ot">&lt;-</span> <span class="fu">interpolate</span>(</span>
-<span id="ejercicio-cb2-3"><a href=""></a>  <span class="at">column =</span> <span class="st">"esperanza_de_vida"</span>,</span>
-<span id="ejercicio-cb2-4"><a href=""></a>  <span class="at">values =</span> <span class="fu">c</span>(<span class="dv">40</span>, <span class="dv">65</span>, <span class="dv">85</span>),</span>
-<span id="ejercicio-cb2-5"><a href=""></a>  <span class="at">stops =</span> <span class="fu">c</span>(<span class="st">"#e0f3db"</span>, <span class="st">"#66c2a4"</span>, <span class="st">"#005824"</span>)</span>
-<span id="ejercicio-cb2-6"><a href=""></a>)</span>
-<span id="ejercicio-cb2-7"><a href=""></a></span>
-<span id="ejercicio-cb2-8"><a href=""></a><span class="fu">maplibre</span>() <span class="sc">|&gt;</span></span>
-<span id="ejercicio-cb2-9"><a href=""></a>  <span class="fu">add_fill_layer</span>(<span class="st">"paises"</span>, <span class="at">source =</span> zonas,</span>
-<span id="ejercicio-cb2-10"><a href=""></a>                 <span class="at">fill_color =</span> color, <span class="at">tooltip =</span> <span class="st">"pais"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Mapa · <code>renderMaplibre()</code></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="ejercicio-cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="ejercicio-cb3-1"><a href=""></a>zonas <span class="ot">&lt;-</span> territorios[</span>
+<span id="ejercicio-cb3-2"><a href=""></a>  territorios<span class="sc">$</span>pais <span class="sc">%in%</span> datos<span class="sc">$</span>pais, ]</span>
+<span id="ejercicio-cb3-3"><a href=""></a>color <span class="ot">&lt;-</span> <span class="fu">interpolate</span>(</span>
+<span id="ejercicio-cb3-4"><a href=""></a>  <span class="at">column =</span> <span class="st">"esperanza_de_vida"</span>,</span>
+<span id="ejercicio-cb3-5"><a href=""></a>  <span class="at">values =</span> <span class="fu">c</span>(<span class="dv">40</span>, <span class="dv">65</span>, <span class="dv">85</span>),</span>
+<span id="ejercicio-cb3-6"><a href=""></a>  <span class="at">stops =</span> <span class="fu">c</span>(<span class="st">"#e0f3db"</span>, <span class="st">"#66c2a4"</span>, <span class="st">"#005824"</span>)</span>
+<span id="ejercicio-cb3-7"><a href=""></a>)</span>
+<span id="ejercicio-cb3-8"><a href=""></a></span>
+<span id="ejercicio-cb3-9"><a href=""></a><span class="fu">maplibre</span>() <span class="sc">|&gt;</span></span>
+<span id="ejercicio-cb3-10"><a href=""></a>  <span class="fu">add_fill_layer</span>(<span class="st">"paises"</span>, <span class="at">source =</span> zonas,</span>
+<span id="ejercicio-cb3-11"><a href=""></a>                 <span class="at">fill_color =</span> color)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div></div>
-<p><a href="https://github.com/jbkunst/shiny-visualizacion-de-datos-con-R/blob/main/2026/apps/app-ejercicio-01/pistas.R" class="referencia">Ver cómo se pinta cada polígono con MapLibre</a></p>
 
 </section></section>
     </div>
