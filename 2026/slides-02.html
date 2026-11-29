@@ -1947,7 +1947,6 @@ Diplomado en Data Science, MatPUC
 </section>
 <section id="app-06-estructura-de-archivos" class="slide level2 estructura-archivos">
 <h2>App 06 · Estructura de archivos</h2>
-<p>Desde la carpeta que contiene los tres archivos, se ejecuta <code>shiny::runApp()</code>.</p>
 <div class="archivo-fila">
 <div class="codewindow r" name="global.R" data-chrome="none">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="estructura-cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="estructura-cb1-1"><a href=""></a><span class="fu">library</span>(shiny)</span>
@@ -1960,7 +1959,7 @@ Diplomado en Data Science, MatPUC
 </div>
 <p>Se cargan los paquetes y la serie de pasajeros una vez por proceso de R.</p>
 </div>
-<div class="archivo-fila fragment">
+<div class="archivo-fila">
 <div class="codewindow r" name="ui.R" data-chrome="none">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="estructura-cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="estructura-cb2-1"><a href=""></a><span class="fu">page_sidebar</span>(</span>
 <span id="estructura-cb2-2"><a href=""></a>  <span class="at">sidebar =</span> <span class="fu">sidebar</span>(</span>
@@ -1975,7 +1974,7 @@ Diplomado en Data Science, MatPUC
 </div>
 <p>Se definen los controles y se reserva el espacio para el gráfico <code>serie</code>.</p>
 </div>
-<div class="archivo-fila fragment">
+<div class="archivo-fila">
 <div class="codewindow r" name="server.R" data-chrome="none">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="estructura-cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="estructura-cb3-1"><a href=""></a><span class="cf">function</span>(input, output, session) {</span>
 <span id="estructura-cb3-2"><a href=""></a>  pronostico <span class="ot">&lt;-</span> <span class="fu">reactive</span>({</span>

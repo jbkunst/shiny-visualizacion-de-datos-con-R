@@ -198,8 +198,6 @@ repaso_widgets()
 
 ## App 06 · Estructura de archivos {.estructura-archivos}
 
-Desde la carpeta que contiene los tres archivos, se ejecuta `shiny::runApp()`.
-
 :::: {.archivo-fila}
 <div class="codewindow r" name="global.R" data-chrome="none">
 
@@ -218,7 +216,7 @@ serie <- AirPassengers
 Se cargan los paquetes y la serie de pasajeros una vez por proceso de R.
 ::::
 
-:::: {.archivo-fila .fragment}
+:::: {.archivo-fila}
 <div class="codewindow r" name="ui.R" data-chrome="none">
 
 ```r
@@ -239,7 +237,7 @@ page_sidebar(
 Se definen los controles y se reserva el espacio para el gráfico `serie`.
 ::::
 
-:::: {.archivo-fila .fragment}
+:::: {.archivo-fila}
 <div class="codewindow r" name="server.R" data-chrome="none">
 
 ```r
