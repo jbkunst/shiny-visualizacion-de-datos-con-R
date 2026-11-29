@@ -112,7 +112,7 @@ Busca y compara series del Banco Central de Chile.
 
 ## La estructura de una ShinyApp
 
-Una app tiene dos partes:
+Cuando la app se guarda en un solo archivo, se usa el nombre `app.R` para que Shiny la reconozca al ejecutar la carpeta.
 
 - `ui` define la página y ubica los controles y las salidas.
 - `server` lee los valores de los controles y calcula las salidas.
