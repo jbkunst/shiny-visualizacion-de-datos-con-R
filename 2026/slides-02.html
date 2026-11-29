@@ -697,45 +697,23 @@ Diplomado en Data Science, MatPUC
 <span id="cb8-45"><a href="" aria-label="45"></a></span>
 <span id="cb8-46"><a href="" aria-label="46"></a>shinyApp(ui, server)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
-<section id="page_fillable-filas" class="slide level2 layout-ejemplo">
-<h2><code>page_fillable()</code> · Filas</h2>
+<section id="page_fillable-filas" class="slide level2 grilla-paso" data-auto-animate="true" data-auto-animate-id="grillas">
+<h2 data-id="quarto-animate-title"><code>page_fillable()</code> · Filas</h2>
 <div class="columns">
-<div class="column" style="width:43%;">
-<p><img data-src="assets/2025/rows.png" class="legacy-image"></p>
-</div><div class="column" style="width:54%;">
-<p><code>page_fillable()</code> permite crear una app sin barra lateral. Los componentes dentro de page_fillable() se ajustan automáticamente para ocupar el espacio vertical y horizontal disponible. Por defecto, Shiny coloca cada nuevo componente debajo del anterior, como si cada uno fuera una nueva fila.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="" aria-label="1"></a>ui <span class="ot">&lt;-</span> <span class="fu">page_fillable</span>(</span>
-<span id="cb9-2"><a href="" aria-label="2"></a></span>
-<span id="cb9-3"><a href="" aria-label="3"></a>  <span class="fu">card</span>(<span class="fu">card_header</span>(<span class="st">"Card 1"</span>)),</span>
-<span id="cb9-4"><a href="" aria-label="4"></a>  <span class="fu">card</span>(<span class="fu">card_header</span>(<span class="st">"Card 2"</span>)),</span>
-<span id="cb9-5"><a href="" aria-label="5"></a>  <span class="fu">card</span>(<span class="fu">card_header</span>(<span class="st">"Card 3"</span>))</span>
-<span id="cb9-6"><a href="" aria-label="6"></a>  </span>
-<span id="cb9-7"><a href="" aria-label="7"></a>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="column" style="width:52%;">
+<div class="vista-grilla">
+  <div class="tarjeta-grilla" data-id="tarjeta-1" style="grid-column: span 12">Card 1</div>
+  <div class="tarjeta-grilla" data-id="tarjeta-2" style="grid-column: span 12">Card 2</div>
+  <div class="tarjeta-grilla" data-id="tarjeta-3" style="grid-column: span 12">Card 3</div>
+</div>
+</div><div class="column" style="width:46%;">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9" data-code-line-numbers="1"><pre data-id="quarto-animate-code" class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r hljs"><span id="cb9-1" class="hljs-ln-code"><a href="" aria-label="1"></a>ui <span class="ot">&lt;-</span> <span class="fu">page_fillable</span>(</span>
+<span id="cb9-2" class="hljs-ln-code"><a href="" aria-label="2"></a>  <span class="fu">card</span>(<span class="fu">card_header</span>(<span class="st">"Card 1"</span>)),</span>
+<span id="cb9-3" class="hljs-ln-code"><a href="" aria-label="3"></a>  <span class="fu">card</span>(<span class="fu">card_header</span>(<span class="st">"Card 2"</span>)),</span>
+<span id="cb9-4" class="hljs-ln-code"><a href="" aria-label="4"></a>  <span class="fu">card</span>(<span class="fu">card_header</span>(<span class="st">"Card 3"</span>))</span>
+<span id="cb9-5" class="hljs-ln-code"><a href="" aria-label="5"></a>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 </div></div>
-</section>
-<section id="page_fillable-filas-1" class="slide level2 demo-layout">
-<h2><code>page_fillable()</code> · Filas</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10" data-engine="r"><pre class="sourceCode numberSource shinylive-r number-lines code-with-copy"><code class="sourceCode"><span id="cb10-1"><a href="" aria-label="1"></a>#| '!! shinylive warning !!': |</span>
-<span id="cb10-2"><a href="" aria-label="2"></a>#|   shinylive does not work in self-contained HTML documents.</span>
-<span id="cb10-3"><a href="" aria-label="3"></a>#|   Please set `embed-resources: false` in your metadata.</span>
-<span id="cb10-4"><a href="" aria-label="4"></a>#| standalone: true</span>
-<span id="cb10-5"><a href="" aria-label="5"></a>#| components: [viewer]</span>
-<span id="cb10-6"><a href="" aria-label="6"></a>#| viewerHeight: 560</span>
-<span id="cb10-7"><a href="" aria-label="7"></a></span>
-<span id="cb10-8"><a href="" aria-label="8"></a>library(shiny)</span>
-<span id="cb10-9"><a href="" aria-label="9"></a>library(bslib)</span>
-<span id="cb10-10"><a href="" aria-label="10"></a></span>
-<span id="cb10-11"><a href="" aria-label="11"></a>ui &lt;- page_fillable(</span>
-<span id="cb10-12"><a href="" aria-label="12"></a></span>
-<span id="cb10-13"><a href="" aria-label="13"></a>  card(card_header("Card 1")),</span>
-<span id="cb10-14"><a href="" aria-label="14"></a>  card(card_header("Card 2")),</span>
-<span id="cb10-15"><a href="" aria-label="15"></a>  card(card_header("Card 3"))</span>
-<span id="cb10-16"><a href="" aria-label="16"></a>  </span>
-<span id="cb10-17"><a href="" aria-label="17"></a>)</span>
-<span id="cb10-18"><a href="" aria-label="18"></a></span>
-<span id="cb10-19"><a href="" aria-label="19"></a>server &lt;- function(input, output, session) {}</span>
-<span id="cb10-20"><a href="" aria-label="20"></a></span>
-<span id="cb10-21"><a href="" aria-label="21"></a>shinyApp(ui, server)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Cada tarjeta ocupa una fila completa. Las tres se reparten la altura disponible.</p>
 </section>
 <section id="layout_columns-columnas" class="slide level2 grilla-paso" data-auto-animate="true" data-auto-animate-id="grillas">
 <h2 data-id="quarto-animate-title"><code>layout_columns()</code> · Columnas</h2>

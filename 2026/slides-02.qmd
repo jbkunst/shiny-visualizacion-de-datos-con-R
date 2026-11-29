@@ -58,60 +58,34 @@ Paneles laterales, navegación, tarjetas y grillas. Los contenedores se pueden c
 
 {{< include _layouts-acordeon.qmd >}}
 
-## `page_fillable()` · Filas {.layout-ejemplo}
-
+## `page_fillable()` · Filas {auto-animate="true" auto-animate-id="grillas" .grilla-paso}
 
 ::::: {.columns}
-:::: {.column width="43%"}
+:::: {.column width="52%"}
 
-![](assets/2025/rows.png){.legacy-image}
+```{=html}
+<div class="vista-grilla">
+  <div class="tarjeta-grilla" data-id="tarjeta-1" style="grid-column: span 12">Card 1</div>
+  <div class="tarjeta-grilla" data-id="tarjeta-2" style="grid-column: span 12">Card 2</div>
+  <div class="tarjeta-grilla" data-id="tarjeta-3" style="grid-column: span 12">Card 3</div>
+</div>
+```
 
 ::::
+:::: {.column width="46%"}
 
-
-
-:::: {.column width="54%"}
-
-`page_fillable()` permite crear una app sin barra lateral.
-Los componentes dentro de page_fillable() se ajustan automáticamente para ocupar el espacio vertical y horizontal disponible.
-Por defecto, Shiny coloca cada nuevo componente debajo del anterior, como si cada uno fuera una nueva fila.
-
-```r
+```{.r code-line-numbers="1"}
 ui <- page_fillable(
-
   card(card_header("Card 1")),
   card(card_header("Card 2")),
   card(card_header("Card 3"))
-  
 )
 ```
-
 
 ::::
 :::::
 
-## `page_fillable()` · Filas {.demo-layout}
-
-```{shinylive-r}
-#| standalone: true
-#| components: [viewer]
-#| viewerHeight: 560
-
-library(shiny)
-library(bslib)
-
-ui <- page_fillable(
-
-  card(card_header("Card 1")),
-  card(card_header("Card 2")),
-  card(card_header("Card 3"))
-  
-)
-
-server <- function(input, output, session) {}
-
-shinyApp(ui, server)
-```
+Cada tarjeta ocupa una fila completa. Las tres se reparten la altura disponible.
 
 ## `layout_columns()` · Columnas {auto-animate="true" auto-animate-id="grillas" .grilla-paso}
 
