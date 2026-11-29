@@ -195,3 +195,64 @@ shiny_demo("apps/06-airpassengers-widgets/app.R", height = 700,
 #| results: asis
 repaso_widgets()
 ```
+
+## App 06 · Estructura de archivos
+
+Se separa la vista del pronóstico en tres archivos de la misma carpeta. Desde esa carpeta se inicia la app con `shiny::runApp()`.
+
+::::: {.columns}
+:::: {.column width="25%"}
+::: {.codewindow .r chrome="none"}
+global.R
+
+```r
+library(shiny)
+library(bslib)
+library(forecast)
+library(highcharter)
+library(DT)
+
+serie <- AirPassengers
+```
+:::
+::::
+:::: {.column .fragment width="37%"}
+::: {.codewindow .r chrome="none"}
+ui.R
+
+```r
+page_sidebar(
+  sidebar = sidebar(
+    sliderInput("horizonte",
+      "Meses de pronóstico", 1, 24, 12),
+    sliderInput("nivel",
+      "Nivel del intervalo", 80, 95, 95,
+      step = 5, post = "%")
+  ),
+  highchartOutput("serie")
+)
+```
+:::
+::::
+:::: {.column .fragment width="38%"}
+::: {.codewindow .r chrome="none"}
+server.R
+
+```r
+function(input, output, session) {
+  pronostico <- reactive({
+    forecast(serie,
+      h = input$horizonte,
+      level = input$nivel)
+  })
+
+  output$serie <- renderHighchart({
+    hchart(pronostico())
+  })
+}
+```
+:::
+::::
+:::::
+
+Los datos se cargan una vez por proceso de R. Cada sesión calcula su pronóstico con el horizonte y el nivel seleccionados.

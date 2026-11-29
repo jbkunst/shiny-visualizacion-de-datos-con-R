@@ -113,6 +113,7 @@
   <link href="slides-02_files/libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
   <link href="slides-02_files/libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
   <link href="slides-02_files/libs/revealjs/plugin/reveal-js-codefrag/codefrag.css" rel="stylesheet">
+  <link href="slides-02_files/libs/revealjs/plugin/reveal-codewindow/codewindow.css" rel="stylesheet">
   <link href="slides-02_files/libs/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
   <style type="text/css">
     .reveal div.sourceCode {
@@ -1944,6 +1945,54 @@ Diplomado en Data Science, MatPUC
 </dl>
 
 </section>
+<section id="app-06-estructura-de-archivos" class="slide level2">
+<h2>App 06 · Estructura de archivos</h2>
+<p>Se separa la vista del pronóstico en tres archivos de la misma carpeta. Desde esa carpeta se inicia la app con <code>shiny::runApp()</code>.</p>
+<div class="columns">
+<div class="column" style="width:25%;">
+<div class="codewindow r" data-chrome="none">
+<p>global.R</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="estructura-cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="estructura-cb1-1"><a href=""></a><span class="fu">library</span>(shiny)</span>
+<span id="estructura-cb1-2"><a href=""></a><span class="fu">library</span>(bslib)</span>
+<span id="estructura-cb1-3"><a href=""></a><span class="fu">library</span>(forecast)</span>
+<span id="estructura-cb1-4"><a href=""></a><span class="fu">library</span>(highcharter)</span>
+<span id="estructura-cb1-5"><a href=""></a><span class="fu">library</span>(DT)</span>
+<span id="estructura-cb1-6"><a href=""></a></span>
+<span id="estructura-cb1-7"><a href=""></a>serie <span class="ot">&lt;-</span> AirPassengers</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div><div class="column fragment" style="width:37%;">
+<div class="codewindow r" data-chrome="none">
+<p>ui.R</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="estructura-cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="estructura-cb2-1"><a href=""></a><span class="fu">page_sidebar</span>(</span>
+<span id="estructura-cb2-2"><a href=""></a>  <span class="at">sidebar =</span> <span class="fu">sidebar</span>(</span>
+<span id="estructura-cb2-3"><a href=""></a>    <span class="fu">sliderInput</span>(<span class="st">"horizonte"</span>,</span>
+<span id="estructura-cb2-4"><a href=""></a>      <span class="st">"Meses de pronóstico"</span>, <span class="dv">1</span>, <span class="dv">24</span>, <span class="dv">12</span>),</span>
+<span id="estructura-cb2-5"><a href=""></a>    <span class="fu">sliderInput</span>(<span class="st">"nivel"</span>,</span>
+<span id="estructura-cb2-6"><a href=""></a>      <span class="st">"Nivel del intervalo"</span>, <span class="dv">80</span>, <span class="dv">95</span>, <span class="dv">95</span>,</span>
+<span id="estructura-cb2-7"><a href=""></a>      <span class="at">step =</span> <span class="dv">5</span>, <span class="at">post =</span> <span class="st">"%"</span>)</span>
+<span id="estructura-cb2-8"><a href=""></a>  ),</span>
+<span id="estructura-cb2-9"><a href=""></a>  <span class="fu">highchartOutput</span>(<span class="st">"serie"</span>)</span>
+<span id="estructura-cb2-10"><a href=""></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div><div class="column fragment" style="width:38%;">
+<div class="codewindow r" data-chrome="none">
+<p>server.R</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="estructura-cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="estructura-cb3-1"><a href=""></a><span class="cf">function</span>(input, output, session) {</span>
+<span id="estructura-cb3-2"><a href=""></a>  pronostico <span class="ot">&lt;-</span> <span class="fu">reactive</span>({</span>
+<span id="estructura-cb3-3"><a href=""></a>    <span class="fu">forecast</span>(serie,</span>
+<span id="estructura-cb3-4"><a href=""></a>      <span class="at">h =</span> input<span class="sc">$</span>horizonte,</span>
+<span id="estructura-cb3-5"><a href=""></a>      <span class="at">level =</span> input<span class="sc">$</span>nivel)</span>
+<span id="estructura-cb3-6"><a href=""></a>  })</span>
+<span id="estructura-cb3-7"><a href=""></a></span>
+<span id="estructura-cb3-8"><a href=""></a>  output<span class="sc">$</span>serie <span class="ot">&lt;-</span> <span class="fu">renderHighchart</span>({</span>
+<span id="estructura-cb3-9"><a href=""></a>    <span class="fu">hchart</span>(<span class="fu">pronostico</span>())</span>
+<span id="estructura-cb3-10"><a href=""></a>  })</span>
+<span id="estructura-cb3-11"><a href=""></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div></div>
+<p>Los datos se cargan una vez por proceso de R. Cada sesión calcula su pronóstico con el horizonte y el nivel seleccionados.</p>
+
+</section>
 <section id="ejercicio-01-explorador-de-países" class="slide level2">
 <h2>Ejercicio 01 · Explorador de países</h2>
 <p>Con los datos de Gapminder 2007 se construye un dashboard para explorar cómo se relacionan el ingreso, la población y la esperanza de vida.</p>
@@ -2002,6 +2051,7 @@ Diplomado en Data Science, MatPUC
   <script src="slides-02_files/libs/revealjs/plugin/reveal-menu/menu.js"></script>
   <script src="slides-02_files/libs/revealjs/plugin/reveal-menu/quarto-menu.js"></script>
   <script src="slides-02_files/libs/revealjs/plugin/reveal-js-codefrag/codefrag.js"></script>
+  <script src="slides-02_files/libs/revealjs/plugin/reveal-codewindow/codewindow.js"></script>
   <script src="slides-02_files/libs/revealjs/plugin/quarto-support/support.js"></script>
   
 
@@ -2194,7 +2244,7 @@ Diplomado en Data Science, MatPUC
         },
 
         // reveal.js plugins
-        plugins: [QuartoLineHighlight, PdfExport, RevealMenu, RevealJsCodefrag, QuartoSupport,
+        plugins: [QuartoLineHighlight, PdfExport, RevealMenu, RevealJsCodefrag, RevealCodewindow, QuartoSupport,
 
           RevealMath,
           RevealNotes,

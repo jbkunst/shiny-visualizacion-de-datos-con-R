@@ -3,7 +3,7 @@ title: "Aplicaciones y visualización de datos"
 subtitle: "Layouts, gráficos y mapas"
 params:
   presentacion: 2
-revealjs-plugins: [codefrag]
+revealjs-plugins: [codefrag, codewindow]
 format:
   revealjs:
     css: [assets/curso.css, assets/slides-02.css]
