@@ -1,6 +1,6 @@
 # Visualización de datos con R y Shiny · Programa 2026
 
-Diplomado en Data Science UC. Clases online con demostraciones en vivo sobre AirPassengers.
+Diplomado en Data Science UC. Clases online con demostraciones en vivo sobre AirPassengers y Gapminder.
 
 ## Martes 1 de diciembre · Dashboards interactivos con R/Shiny
 
@@ -16,11 +16,11 @@ Distribuir controles, gráfico y tabla con bslib. Pasar de autoplot() a hchart()
 
 ### 3. Diseño de dashboards y jerarquía visual
 
-Comparar dos pantallas con los mismos valores y horizonte. Una destaca la trayectoria histórica y la otra el total proyectado. Discutir por chat qué se lee primero. Ajustar posición, tamaño, color, unidades y banda de incertidumbre.
+Se retoma el ejercicio de países de 2007 para comparar la dispersión y el ranking. Se aplican jerarquía visual, indicadores, bs_theme() y una marca compartida con la ficha HTML.
 
 ### 4. Del dashboard al reporte con ellmer
 
-Convertir la selección en un reporte con período, horizonte, titular, figura, cifras y fuente. Calcular los valores en R y solicitar un borrador a ellmer mediante un botón. Contrastar las frases con la tabla antes de incorporarlas al reporte.
+Se sigue el cambio de continente con reactlog y se descarga una ficha Quarto con año, ranking y fuente. En la demo opcional se contrasta el borrador de ellmer con las cifras calculadas en R.
 
 ## Mapa de revisión del material de 2025
 
@@ -35,7 +35,7 @@ Convertir la selección en un reporte con período, horizonte, titular, figura, 
 | 2 | HTMLWidgets, ggplot2, plotly y highcharter | Mover autoplot a la primera presentación. Enseñar highcharter con el mismo pronóstico y dejar plotly como alternativa. |
 | 2 | Datos de sismos, DT y leaflet | Aplicar DT al detalle mensual. Conservar el ejemplo geográfico en el archivo 2025. |
 | 2 | Integrar uno y varios widgets, ejercicios y soluciones | Sustituir faithful y las simulaciones por un gráfico y una tabla con el mismo pronóstico reactivo. |
-| 3 | Repaso y ejercicio integrado de inputs, layouts y widgets | Abrir el jueves con la app del martes y comparar dos composiciones del mismo pronóstico. |
+| 3 | Repaso y ejercicio integrado de inputs, layouts y widgets | Abrir el jueves con la app del martes y comparar dos composiciones de los mismos datos de países. |
 | 3 | Temas, Bootswatch, bs_theme, recursos y thematic | Mostrar un antes y un después. Usar bs_theme para aplicar las decisiones de diseño y dejar thematic como referencia. |
 | 3 | Publicación por IP, shinyapps.io, shinylive y Shiny en Python | Dejar en material de apoyo. Dedicar la clase a audiencia, jerarquía visual, indicadores e incertidumbre. |
 | 4 | Revisar la app, expresiones reactivas, ejemplo mejorado, ejercicio y bindCache | Adelantar la reactividad a la primera clase. Compartir el pronóstico entre dos outputs y dejar la caché como profundización. |

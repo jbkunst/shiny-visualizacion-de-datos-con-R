@@ -1,32 +1,143 @@
 ---
-title: "Shiny<br>Visualización de datos con R<br>Slide 4"
-subtitle: "Diplomado en Data Science, MatPUC"
+title: "Aplicaciones y visualización de datos"
+subtitle: "Del dashboard al reporte"
+params:
+  presentacion: 4
 ---
 
-## ¿Qué pierde una captura?
+{{< include _programa-slides.qmd >}}
 
-Seleccionar un continente y mirar solo la tabla. Al compartirla, el lector necesita saber a qué selección corresponde, qué mide cada cifra y de qué período proceden los datos.
+## Un reporte que conserva la selección
 
-## Una ficha que se entiende sola
+Se abre el dashboard de países, se selecciona Américas y se descarga la ficha. Al abrir el HTML en otra pestaña, siguen visibles el continente, el año, el número de países y la fuente.
 
-```{r}
-paises <- read.csv("apps/02-paises/paises.csv", fileEncoding = "UTF-8")
-europa <- subset(paises, continente == "Europa")
-lider <- europa[which.max(europa$esperanza_de_vida), ]
+[Proyecto del taller (.zip)](assets/paises/dashboard-paises.zip){.referencia target="_blank"} · [Ficha de Europa (.zip)](assets/paises/ficha-europa.zip){.referencia target="_blank"}
+
+## La ficha que recibe el lector
+
+![](assets/paises/ficha.png){height="510" fig-alt="Informe descargado de Europa con el año, el hallazgo y el gráfico."}
+
+Se puede leer el hallazgo y comprobarlo en el ranking sin abrir la aplicación.
+
+## Un único filtro alimenta tres vistas
+
+```r
+seleccionar <- function(continente) {
+  paises[paises$continente == continente, ]
+}
+
+seleccion <- reactive(seleccionar(input$continente))
 ```
 
-**Esperanza de vida en Europa · 2007**
+Los indicadores, el ranking y la tabla leen `seleccion()`. La ficha usa la misma función con el continente que recibe como parámetro.
 
-Entre los países europeos incluidos, **`r lider$pais`** presenta la mayor esperanza de vida: **`r round(lider$esperanza_de_vida, 1)` años**.
+## Reactividad · Del cambio al resultado
 
-Fuente: Gapminder, selección del taller a partir de `datos::paises`.
+1. Al pasar de Europa a Américas cambia `input$continente`.
+2. Shiny invalida `seleccion()` y los outputs que dependen de ella.
+3. Cuando una salida visible solicita los datos, la selección se vuelve a calcular. Las demás salidas pueden reutilizar ese resultado.
+
+Al plegar la tabla, el ranking y los indicadores siguen disponibles.
+
+## Reactlog · Seguir una interacción
+
+```r
+reactlog::reactlog_enable()
+shiny::runApp("apps/07-dashboard-paises")
+```
+
+Desde la carpeta de 2026 se inicia la app, se cambia el continente una vez y se abre el visor con Ctrl + F3 (Cmd + F3 en macOS). Se sigue la conexión entre el input, la selección y el gráfico.
+
+[Visor de reactlog](https://rstudio.github.io/reactlog/){.referencia target="_blank"}
+
+::: {.notes}
+Se muestra el grafo de una sesión local breve. Se detiene la app y se desactiva el registro con reactlog::reactlog_disable() al concluir la demo.
+:::
+
+## Calcular el hallazgo en R
+
+```r
+datos <- seleccionar("Américas")
+lider <- ranking(datos)[1, ]
+
+nrow(datos)
+lider[, c("pais", "esperanza_de_vida")]
+```
+
+El resultado contiene 25 países. Canadá encabeza el grupo con 80,653 años, que se muestran como 80,7. La función `hechos()` conserva el continente, el año y el tamaño del grupo al redactar la frase.
+
+## La ficha recibe un parámetro
+
+```yaml
+params:
+  continente: Europa
+format:
+  html:
+    embed-resources: true
+```
+
+```r
+source("datos.R")
+datos <- seleccionar(params$continente)
+dibujar_ranking(datos)
+```
+
+El parámetro tiene un valor inicial para probar la plantilla por separado. Desde la carpeta del ejercicio se puede ejecutar `quarto render ficha.qmd -P continente:Asia`.
+
+## Descargar desde Shiny
+
+```r
+downloadButton("reporte", "Descargar reporte HTML")
+
+output$reporte <- downloadHandler(
+  filename = function() paste0("reporte-", input$continente, "-2007.html"),
+  content = function(file) {
+    # Se prepara la plantilla en una carpeta temporal de esta descarga.
+    quarto::quarto_render(plantilla,
+      execute_params = list(continente = input$continente))
+    file.copy(html_generado, file, overwrite = TRUE)
+  }
+)
+```
+
+El ID `reporte` coincide en la interfaz y el servidor. En el proyecto descargable se incluyen la preparación de la carpeta, los datos, la marca y la limpieza al terminar.
 
 ## Un borrador con ellmer
 
 ```r
-hechos <- sprintf("Europa, 2007. Máximo observado: %s, %.1f años.",
-                  lider$pais, lider$esperanza_de_vida)
-chat$chat(paste("Redacta un titular y una frase usando estos datos:", hechos))
+observeEvent(input$redactar, {
+  chat <- ellmer::chat_openai(
+    system_prompt = "Redacta una frase. Conserva país, año, cifra y unidad."
+  )
+  borrador(chat$chat(hechos(seleccion())))
+})
 ```
 
-En una demo con un cliente de ellmer configurado, pedir el borrador al pulsar un botón. Revisar país, cifra y alcance contra la tabla antes de compartirlo.
+El botón inicia la solicitud. Al cambiar el continente se limpia el borrador anterior. Con un proveedor configurado se comparte únicamente el resumen calculado. La app también funciona con la frase producida en R.
+
+## Publicar y comprobar la descarga
+
+En el entorno de despliegue se incluyen `app.R`, `datos.R`, `paises.csv`, `ficha.qmd` y `_brand.yml`. La descarga requiere Quarto CLI y los paquetes de renderizado. La credencial del proveedor, cuando se usa, se configura en el servidor.
+
+Se abre una segunda sesión, se selecciona otro continente y se descarga la ficha. Cada HTML debe conservar su propia selección.
+
+## Taller · Dos reportes, una plantilla
+
+| Selección | Países incluidos | Primera fila del ranking |
+|---|---:|---|
+| Europa | 30 | Islandia · 81,8 años |
+| Américas | 25 | Canadá · 80,7 años |
+| Oceanía | 2 | Australia · 81,2 años |
+
+Se generan dos fichas y se intercambian por chat. Cada grupo comprueba el título, la cifra, la unidad y la fuente contra la tabla del dashboard. En Oceanía, el ranking contiene solo dos barras.
+
+::: {.notes}
+Se destinan 20 minutos al taller. Para cerrar se muestra cómo regenerar la misma ficha desde la terminal con otro continente y cómo contrastar el borrador opcional contra los hechos.
+:::
+
+## Material de consulta
+
+- [Temas compartidos entre Shiny y Quarto](https://rstudio.github.io/bslib/articles/brand-yml/){target="_blank"}
+- [Reportes parametrizados en Quarto](https://quarto.org/docs/computations/parameters.html){target="_blank"}
+- [Reactividad en Mastering Shiny](https://mastering-shiny.org/reactivity-objects.html){target="_blank"}
+- [Clientes de chat en ellmer](https://ellmer.tidyverse.org/){target="_blank"}

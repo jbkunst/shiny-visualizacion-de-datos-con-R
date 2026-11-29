@@ -75,13 +75,13 @@ local({
     "Interfaz, servidor y primera app",
     "Layouts, gráficos y mapas",
     "Diseño visual y reportes",
-    "Reactividad y chat"
+    "Del dashboard al reporte"
   )
   temas <- c(
     "AirPassengers, inputs, outputs y expresiones reactivas",
     "bslib, gráficos interactivos y app de países",
     "Jerarquía visual, indicadores y reporte de una página",
-    "Reactlog, orden de ejecución y chat sobre los datos"
+    "Reactlog, descarga con Quarto y borrador con ellmer"
   )
   actual <- params$presentacion
   tags <- htmltools::tags

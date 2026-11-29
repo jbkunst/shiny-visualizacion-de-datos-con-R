@@ -1,23 +1,179 @@
 ---
-title: "Shiny<br>Visualización de datos con R<br>Slide 3"
-subtitle: "Diplomado en Data Science, MatPUC"
+title: "Aplicaciones y visualización de datos"
+subtitle: "Diseño visual y reportes"
+params:
+  presentacion: 3
 ---
 
-## ¿Qué debería ver primero la audiencia?
+{{< include _programa-slides.qmd >}}
 
-Abrir la App 02 con todos los continentes. Dar diez segundos para localizar un país con esperanza de vida alta. Repetir con la pregunta «¿qué países tienen un ingreso parecido al suyo?».
+## Un dashboard para comparar países
 
-## Dos composiciones para discutir
+Se retoma la selección del ejercicio de países. Esta vez se prepara una vista para alguien que necesita comparar la esperanza de vida y llevarse un hallazgo a una reunión.
 
-| Si la primera pregunta es… | Dar más espacio a… | Usar como detalle… |
-|---|---|---|
-| ¿Cómo se relacionan ingreso y esperanza de vida? | Dispersión con ejes y unidades | Nombre del país en el tooltip |
-| ¿Cuáles encabezan el continente seleccionado? | Tabla ordenada con valores en años | Dispersión para situarlos entre sus pares |
+- El continente define qué países entran en la comparación.
+- El indicador resume el grupo. El gráfico permite identificar los países que lo componen.
+- La ficha conserva la selección después de cerrar el dashboard.
+
+[Abrir el proyecto de clase (.zip)](assets/paises/dashboard-paises.zip){.referencia target="_blank"}
+
+::: {.notes}
+Se abre el proyecto en RStudio, se ejecuta app.R y se comparte pantalla. Se empieza en Europa y se vuelve a la app después de cada decisión.
+:::
+
+## La vista inicial
+
+![](assets/paises/dashboard.png){height="500" fig-alt="Dashboard ejecutado con Europa seleccionado, 30 países, mediana y ranking."}
+
+Se empieza por el grupo y su mediana. El ranking permite identificar al país que encabeza la comparación.
+
+## El mismo grupo, dos lecturas
+
+```{r}
+#| echo: false
+#| fig-width: 12
+#| fig-height: 3.2
+#| fig-alt: "A la izquierda, ingreso y esperanza de vida en Europa. A la derecha, los cinco países con mayor esperanza de vida."
+paises <- read.csv("apps/07-dashboard-paises/paises.csv", fileEncoding = "UTF-8")
+europa <- subset(paises, continente == "Europa")
+par(mfrow = c(1, 2), mar = c(4, 5, 2, 1))
+plot(europa$pib_per_capita, europa$esperanza_de_vida, log = "x",
+     xlab = "PIB per cápita (escala log)", ylab = "Esperanza de vida (años)",
+     pch = 19, col = "#176B68", main = "Relación entre dos variables")
+cinco <- head(europa[order(-europa$esperanza_de_vida), ], 5)
+par(mar = c(4, 7, 2, 1))
+barplot(rev(cinco$esperanza_de_vida), names.arg = rev(cinco$pais),
+        horiz = TRUE, las = 1, xlim = c(0, 90), border = NA,
+        col = c(rep("#C4D7D6", 4), "#176B68"), xlab = "Años",
+        main = "Países con mayor esperanza de vida")
+```
+
+La dispersión permite comparar países de ingreso parecido. El orden de las barras permite encontrar a Islandia de inmediato. Ambas vistas usan los mismos 30 países de Europa en 2007.
+
+## Una cifra necesita una unidad
+
+:::: {.columns}
+::: {.column width="50%"}
+### 30 países
+Es el número de observaciones que entran en la vista de Europa.
+:::
+::: {.column width="50%"}
+### `r sprintf("%.1f", median(europa$esperanza_de_vida))` años
+Es la mediana de esperanza de vida entre esos países. Cada país pesa lo mismo.
+:::
+::::
+
+Al cambiar de continente se recalculan ambos indicadores. Una media ponderada por población respondería a otra pregunta.
+
+## De la selección a los indicadores
+
+```r
+seleccion <- reactive(seleccionar(input$continente))
+
+output$cantidad <- renderText(nrow(seleccion()))
+
+output$mediana <- renderText({
+  sprintf("%.1f años", median(seleccion()$esperanza_de_vida))
+})
+```
+
+Se reutiliza la misma selección en el gráfico y la tabla. Así las cifras de las tarjetas describen exactamente los países que se ven debajo.
+
+## Jerarquía en la página
+
+```r
+layout_columns(
+  value_box("Países incluidos", textOutput("cantidad")),
+  value_box("Mediana entre países", textOutput("mediana")),
+  col_widths = c(5, 7)
+)
+```
+
+Se lee primero el tamaño del grupo y después su mediana. A continuación se reserva una tarjeta completa para el ranking. La tabla de detalle queda dentro de un acordeón.
+
+::: {.notes}
+Se reduce el ancho del navegador, se abre la tabla y se cambia a Oceanía. Allí aparecen dos barras y el indicador muestra dos países.
+:::
 
 ## Una decisión de color
 
-Si el continente ya se reconoce por el color, mantener ese significado entre vistas. Para destacar un país, probar primero con una etiqueta o un borde.
+En el ranking, el tono más intenso identifica al país con mayor esperanza de vida. La posición y la longitud de las barras muestran el orden y la magnitud.
+
+```r
+colores <- c(rep("#C4D7D6", nrow(cinco) - 1), "#176B68")
+```
+
+Las filas se dibujan de abajo hacia arriba. Con Oceanía, la misma regla pinta una barra clara y una de acento.
+
+## El tema del dashboard
+
+```r
+ui <- page_sidebar(
+  title = "Esperanza de vida por continente · 2007",
+  theme = bs_theme(primary = "#176B68"),
+  sidebar = sidebar(controles),
+  contenido
+)
+```
+
+El tema define el acento de los componentes Bootstrap. El gráfico base recibe su paleta al dibujarse. En clase se modifica `primary` y se observa el botón de descarga.
+
+## Una identidad compartida
+
+:::: {.columns}
+::: {.column width="52%"}
+`_brand.yml`
+
+```yaml
+color:
+  primary: "#176B68"
+typography:
+  base: Arial
+  headings: Arial
+```
+:::
+::: {.column width="48%"}
+En la app se aplica el archivo con `bs_theme(brand = "_brand.yml")`.
+
+Al renderizar la ficha HTML, Quarto lee la marca de la carpeta. Se pueden actualizar el color y la tipografía en un solo lugar.
+:::
+::::
+
+[Marca compartida en bslib](https://rstudio.github.io/bslib/articles/brand-yml/){.referencia target="_blank"}
+
+## La marca en los dos productos
+
+:::: {.columns}
+::: {.column width="52%"}
+Dashboard interactivo
+
+![](assets/paises/dashboard.png){width="100%" fig-alt="Vista inicial de Europa en Shiny."}
+:::
+::: {.column width="48%"}
+Ficha HTML de la misma selección
+
+![](assets/paises/ficha.png){width="100%" fig-alt="Ficha de Europa con el titular, ranking y fuente."}
+:::
+::::
+
+## Del dashboard a una página
+
+Europa · 2007
+
+> Islandia registra la mayor esperanza de vida entre los 30 países europeos incluidos, con 81,8 años.
+
+Se conserva la cifra, el grupo comparado, el año y la fuente. El ranking acompaña el titular para que se pueda contrastar con los países siguientes.
+
+[Descargar la ficha de ejemplo (.zip)](assets/paises/ficha-europa.zip){.referencia target="_blank"}
+
+## Taller · Cambio de audiencia
+
+1. Se abre el dashboard en Europa y se conserva una referencia del resultado.
+2. Se cambia a Américas y se contrasta el país que encabeza el ranking con la tabla.
+3. Se mueve el ranking antes de los indicadores y se comparte por chat la primera lectura de cada composición.
+
+Se cierra con una decisión de diseño por grupo: qué componente merece más espacio y qué dato permite justificarlo.
 
 ::: {.notes}
-Alternar las dos composiciones al mismo tamaño. Preguntar por chat cuál permite responder antes cada pregunta.
+Se destinan 15 minutos a editar el layout en parejas y 5 minutos a comparar dos pantallas. Se abre la presentación 04 con Américas seleccionado.
 :::
