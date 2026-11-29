@@ -970,7 +970,7 @@ Diplomado en Data Science, MatPUC
 <p>El gráfico usa el pronóstico completo y la tabla muestra los valores mensuales de <code>resumen()</code>.</p>
 </section>
 <section id="agregando-outputs-server" class="slide level2 codigo-animado servidor-progresivo servidor-completo" data-auto-animate="true" data-auto-animate-id="layout-servidor">
-<h2 data-id="quarto-animate-title">Agregando outputs · Server</h2>
+<h2 data-id="quarto-animate-title">Agregando outputs · <code>server</code></h2>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb27" data-code-line-numbers="1,36"><pre class="sourceCode numberSource r number-lines code-with-copy" data-id="quarto-animate-code"><code class="sourceCode r hljs"><span id="cb27-1" class="hljs-ln-code"><a href="" aria-label="1"></a>server <span class="ot">&lt;-</span> <span class="cf">function</span>(input, output, session) {</span>
 <span id="cb27-2" class="hljs-ln-code"><a href="" aria-label="2"></a>  pronostico <span class="ot">&lt;-</span> <span class="fu">reactive</span>({</span>
 <span id="cb27-3" class="hljs-ln-code"><a href="" aria-label="3"></a>    <span class="fu">forecast</span>(AirPassengers, <span class="at">h =</span> input<span class="sc">$</span>horizonte, <span class="at">level =</span> input<span class="sc">$</span>nivel)</span>
@@ -1010,7 +1010,7 @@ Diplomado en Data Science, MatPUC
 <p>La función <code>server</code> reúne los cálculos y las salidas de cada sesión.</p>
 </section>
 <section id="agregando-outputs-ui" class="slide level2 layout-paso" data-auto-animate="true" data-auto-animate-id="layout-interfaz">
-<h2 data-id="quarto-animate-title">Agregando outputs · UI</h2>
+<h2 data-id="quarto-animate-title">Agregando outputs · <code>ui</code></h2>
 <div class="columns">
 <div class="column" style="width:54%;">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb28"><pre class="sourceCode numberSource r number-lines code-with-copy" data-id="quarto-animate-code"><code class="sourceCode r hljs"><span id="cb28-1" class="hljs-ln-code"><a href="" aria-label="1"></a><span class="co"># version simplificada</span></span>
@@ -1028,7 +1028,7 @@ Diplomado en Data Science, MatPUC
 <p>La interfaz de partida muestra la serie y la tabla junto al panel de controles.</p>
 </section>
 <section id="agregando-outputs-ui-value-boxes" class="slide level2 layout-paso" data-auto-animate="true" data-auto-animate-id="layout-interfaz">
-<h2 data-id="quarto-animate-title">Agregando outputs · UI · Value boxes</h2>
+<h2 data-id="quarto-animate-title">Agregando outputs · <code>ui</code> · Value boxes</h2>
 <div class="columns">
 <div class="column" style="width:54%;">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb29" data-code-line-numbers="4-5"><pre class="sourceCode numberSource r number-lines code-with-copy" data-id="quarto-animate-code"><code class="sourceCode r hljs"><span id="cb29-1" class="hljs-ln-code"><a href="" aria-label="1"></a><span class="co"># version simplificada</span></span>
@@ -1050,7 +1050,7 @@ Diplomado en Data Science, MatPUC
 <p>Los dos indicadores muestran el total previsto y el mes de mayor demanda.</p>
 </section>
 <section id="agregando-outputs-ui-tarjeta-de-barras" class="slide level2 layout-paso" data-auto-animate="true" data-auto-animate-id="layout-interfaz">
-<h2 data-id="quarto-animate-title">Agregando outputs · UI · Tarjeta de barras</h2>
+<h2 data-id="quarto-animate-title">Agregando outputs · <code>ui</code> · Tarjeta de barras</h2>
 <div class="columns">
 <div class="column" style="width:54%;">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb30" data-code-line-numbers="8"><pre class="sourceCode numberSource r number-lines code-with-copy" data-id="quarto-animate-code"><code class="sourceCode r hljs"><span id="cb30-1" class="hljs-ln-code"><a href="" aria-label="1"></a><span class="co"># version simplificada</span></span>
@@ -1074,7 +1074,7 @@ Diplomado en Data Science, MatPUC
 <p>La nueva tarjeta reserva espacio para el gráfico de barras.</p>
 </section>
 <section id="agregando-outputs-ui-indicadores-y-gráfico" class="slide level2 layout-paso" data-auto-animate="true" data-auto-animate-id="layout-interfaz">
-<h2 data-id="quarto-animate-title">Agregando outputs · UI · Indicadores y gráfico</h2>
+<h2 data-id="quarto-animate-title">Agregando outputs · <code>ui</code> · Indicadores y gráfico</h2>
 <div class="columns">
 <div class="column" style="width:54%;">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb31" data-code-line-numbers="4-5,8-9,12"><pre class="sourceCode numberSource r number-lines code-with-copy" data-id="quarto-animate-code"><code class="sourceCode r hljs"><span id="cb31-1" class="hljs-ln-code"><a href="" aria-label="1"></a><span class="co"># version simplificada</span></span>
@@ -1105,7 +1105,7 @@ Diplomado en Data Science, MatPUC
 <p>La grilla interior apila los indicadores. La exterior les asigna 4 columnas y deja 8 para la serie.</p>
 </section>
 <section id="agregando-outputs-ui-tabla-y-barras" class="slide level2 layout-paso" data-auto-animate="true" data-auto-animate-id="layout-interfaz">
-<h2 data-id="quarto-animate-title">Agregando outputs · UI · Tabla y barras</h2>
+<h2 data-id="quarto-animate-title">Agregando outputs · <code>ui</code> · Tabla y barras</h2>
 <div class="columns">
 <div class="column" style="width:54%;">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb32" data-code-line-numbers="14,17"><pre class="sourceCode numberSource r number-lines code-with-copy" data-id="quarto-animate-code"><code class="sourceCode r hljs"><span id="cb32-1" class="hljs-ln-code"><a href="" aria-label="1"></a><span class="co"># version simplificada</span></span>
@@ -1472,8 +1472,8 @@ Diplomado en Data Science, MatPUC
 </dd>
 </dl>
 </section>
-<section id="reactividad-en-la-app-de-pasajeros" class="slide level2">
-<h2>Reactividad en la app de pasajeros</h2>
+<section id="reactividad-en-la-app-05" class="slide level2">
+<h2>Reactividad en la App 05</h2>
 <p><img src="assets/airpassengers/reactividad-app-05.svg" style="width:100%" alt="Horizonte y nivel alimentan pronostico(). La serie usa ese cálculo directamente. El acumulado, el mes máximo, la tabla y las barras usan resumen()."></p>
 <p>Al cambiar el nivel, se recalculan los intervalos. Los indicadores y las barras leen el pronóstico puntual, por eso conservan sus valores.</p>
 </section>

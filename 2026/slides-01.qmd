@@ -3,14 +3,14 @@ title: "Aplicaciones y visualización de datos"
 subtitle: "Interfaz, servidor y primera app"
 params:
   presentacion: 1
-revealjs-plugins: [codefrag, codewindow]
+revealjs-plugins: [codefrag, codewindow, flipbook]
 ---
 
 ```{r}
 #| include: false
 if (.Platform$OS.type == "windows") Sys.setlocale("LC_CTYPE", ".UTF-8")
 source("R/code-block.R", encoding = "UTF-8")
-source("R/flipbook.R", encoding = "UTF-8")
+source("_extensions/flipbook/flipbook.R", encoding = "UTF-8")
 source("R/componentes-shiny.R", encoding = "UTF-8")
 
 codigo_app <- function(patron, siguientes = 0L) {
@@ -168,7 +168,8 @@ En ambos lenguajes, la interfaz define la página, `server` recibe `input`, `out
 ```{r}
 #| echo: false
 #| results: asis
-flipbook("R/pronostico-airpassengers.R")
+flipbook("R/pronostico-airpassengers.R", output_title = "Consola",
+         number_lines = TRUE, code_size = 16, fig_size = c(7, 3.8))
 ```
 
 :::::::::
@@ -180,7 +181,8 @@ flipbook("R/pronostico-airpassengers.R")
 ```{r}
 #| echo: false
 #| results: asis
-flipbook("R/pronostico-parametros.R")
+flipbook("R/pronostico-parametros.R", output_title = "Consola",
+         number_lines = TRUE, code_size = 16, fig_size = c(7, 3.8))
 ```
 
 :::::::::
@@ -476,7 +478,7 @@ code_block("apps/01-airpassengers/app.R", c(
 - Podemos reorganizar la interfaz. Por ejemplo, dejar los controles en el sidebar y distribuir el gráfico y la tabla en tarjetas separadas.
 :::
 
-## Agregando más inputs/outputs · Servidor {auto-animate="true" auto-animate-id="ampliacion-servidor" .codigo-animado}
+## Agregando más inputs/outputs · `server` {auto-animate="true" auto-animate-id="ampliacion-servidor" .codigo-animado}
 
 ```{r}
 #| echo: false
@@ -492,18 +494,18 @@ cat('```r',
 
 Partimos con `output$serie`. `forecast()` usa el horizonte y `plot()` aplica el color elegido.
 
-## Agregando más inputs/outputs · Servidor {auto-animate="true" auto-animate-id="ampliacion-servidor" .codigo-animado}
+## Agregando más inputs/outputs · `server` {auto-animate="true" auto-animate-id="ampliacion-servidor" .codigo-animado}
 
 ```{r}
 #| echo: false
 #| results: asis
-cat('```{.r code-line-numbers="11,13-14"}',
+cat('```{.r code-line-numbers="11-15"}',
     servidor[1], "", grafico, "", tabla, "", servidor[14], '```', sep = "\n")
 ```
 
 Dentro de `renderTable()`, `ajuste` guarda el cálculo intermedio. La última expresión, `as.data.frame(ajuste)`, entrega los datos que verá el usuario.
 
-## Agregando más inputs/outputs · Servidor {auto-animate="true" auto-animate-id="ampliacion-servidor" .codigo-animado}
+## Agregando más inputs/outputs · `server` {auto-animate="true" auto-animate-id="ampliacion-servidor" .codigo-animado}
 
 ```{r}
 #| echo: false
@@ -516,7 +518,7 @@ cat('```{.r code-line-numbers="5,13"}',
 
 Pasamos `input$nivel` a las dos llamadas a `forecast()` para que el gráfico y la tabla usen el mismo nivel para los intervalos.
 
-## Agregando más inputs/outputs · Interfaz {auto-animate="true" auto-animate-id="ampliacion-interfaz" .codigo-animado}
+## Agregando más inputs/outputs · `ui` {auto-animate="true" auto-animate-id="ampliacion-interfaz" .codigo-animado}
 
 ```{r}
 #| echo: false
@@ -529,7 +531,7 @@ cat('```r',
 
 El panel lateral controla el horizonte y el color del gráfico.
 
-## Agregando más inputs/outputs · Interfaz {auto-animate="true" auto-animate-id="ampliacion-interfaz" .codigo-animado}
+## Agregando más inputs/outputs · `ui` {auto-animate="true" auto-animate-id="ampliacion-interfaz" .codigo-animado}
 
 ```{r}
 #| echo: false
@@ -540,7 +542,7 @@ cat('```{.r code-line-numbers="6-7"}',
 
 El nuevo deslizador envía el nivel de predicción al servidor mediante `input$nivel`.
 
-## Agregando más inputs/outputs · Interfaz {auto-animate="true" auto-animate-id="ampliacion-interfaz" .codigo-animado}
+## Agregando más inputs/outputs · `ui` {auto-animate="true" auto-animate-id="ampliacion-interfaz" .codigo-animado}
 
 ```{r}
 #| echo: false

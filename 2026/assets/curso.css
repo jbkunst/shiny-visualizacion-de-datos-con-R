@@ -1,3 +1,12 @@
+.reveal {
+  --codigo-resaltado: #fff2b8;
+  --numero-linea: #a5afb2;
+}
+
+.reveal .slides section :is(h1, h2) > code {
+  font-family: "IBM Plex Mono", ui-monospace, Consolas, monospace !important;
+}
+
 .reveal .legacy-center {
   text-align: center;
 }
@@ -175,17 +184,26 @@
   white-space: pre;
 }
 
-.reveal section[data-auto-animate] pre.numberSource code > span > a:first-child::before {
-  color: var(--muted);
+.reveal .slides pre.numberSource code > span > a:first-child::before {
+  color: var(--numero-linea);
+  font-weight: 400;
   opacity: 1;
 }
 
+/* Dim the code separately so the gutter has one tone on every step. */
+.reveal .slides div.sourceCode pre.numberSource code.has-line-highlights > span:not(.highlight-line) {
+  opacity: 1;
+}
+.reveal section:not([data-auto-animate]) div.sourceCode pre.numberSource code.has-line-highlights > span:not(.highlight-line),
+.reveal section:not([data-auto-animate]) div.sourceCode pre.numberSource code.has-line-highlights > span:not(.highlight-line) span {
+  color: #849095;
+}
 .reveal section[data-auto-animate] div.sourceCode pre code.has-line-highlights > span:not(.highlight-line) {
   opacity: 1;
 }
 
 .reveal section[data-auto-animate] pre > code > span.highlight-line {
-  background-color: #fff2b8;
+  background-color: var(--codigo-resaltado);
 }
 
 .reveal .slides section.slide.codigo-animado[data-auto-animate-id="construccion-app"]:not(.quarto-title-block):not(.section-slide) {
@@ -245,38 +263,14 @@
   margin: 0;
 }
 
-.reveal .secuencia-serie > .fragment:not(.current-fragment),
-.reveal .secuencia-serie:has(> .fragment.current-fragment) > .vista-inicial {
-  display: none;
-}
-
-.reveal .secuencia-serie > .fragment {
-  transition: none;
-}
-
-.reveal .slides .secuencia-serie,
-.reveal .secuencia-serie > .paso-serie,
-.reveal .paso-serie > .ventanas-pronostico {
-  height: 100%;
-}
-
-.reveal .ventanas-pronostico {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  align-items: stretch;
-  gap: 28px;
-}
-
-.reveal .slides section.slide .ventanas-pronostico > .codewindow {
-  min-width: 0;
-  min-height: 0;
-  margin: 0;
-  font-size: 18px;
-}
-
-.reveal .ventanas-pronostico .codewindow .textarea {
-  padding: 10px 16px;
-}
+.reveal .secuencia-serie,
+.reveal .secuencia-serie > .cell,
+.reveal .secuencia-serie > .cell > .cell-output-display,
+.reveal .secuencia-serie .flipbook { height: 100%; }
+.reveal .secuencia-serie .flipbook { gap: 28px; }
+.reveal .slides section.slide .secuencia-serie .fb-panel { margin: 0; }
+.reveal .secuencia-serie .flipbook .textarea { padding: 10px 16px; }
+.reveal .secuencia-serie .flipbook .fb-body { font: 16px/1.3 monospace; }
 
 .reveal #la-estructura-de-una-shinyapp div.sourceCode pre code.has-line-highlights
   > span:not(.highlight-line) {
@@ -284,36 +278,7 @@
 }
 
 .reveal #la-estructura-de-una-shinyapp pre.workshop-code .highlight-line {
-  background: #fff2b8;
-}
-
-.reveal .ventanas-pronostico .textarea p {
-  margin: 0;
-}
-
-.reveal .secuencia-serie img {
-  width: 100%;
-  max-width: 100%;
-  height: auto;
-  margin: 0;
-}
-
-.reveal .consola-pronostico .cell >
-  :is(.cell-output, .cell-output-display):has(~ :is(.cell-output, .cell-output-display)) {
-  display: none;
-}
-
-.reveal .ventanas-pronostico .textarea pre > code {
-  max-height: none;
-  padding: 0;
-  background: transparent;
-  font-size: 16px;
-  line-height: 1.3;
-  white-space: pre;
-}
-
-.reveal .codigo-pronostico code.r > span:not(:last-child) {
-  opacity: .48;
+  background: var(--codigo-resaltado);
 }
 
 .reveal .slides section.slide.demo-airpassengers:not(.quarto-title-block):not(.section-slide) {
@@ -398,7 +363,7 @@ body:has(.reveal .captura-app.present) {
 }
 
 .reveal .codigo-app mark {
-  background: #fff0b3;
+  background: var(--codigo-resaltado);
   color: inherit;
 }
 
@@ -440,7 +405,7 @@ body:has(.reveal .captura-app.present) {
 .reveal .secuencia-reactiva:has(> .vista-calculo.current-fragment) .marca-entrada,
 .reveal .secuencia-reactiva:has(> .vista-calculo.current-fragment) .marca-calculo,
 .reveal .secuencia-reactiva:has(> .vista-salida.current-fragment) .marca-salida {
-  background: #fff0b3;
+  background: var(--codigo-resaltado);
 }
 
 
@@ -822,4 +787,10 @@ body:has(.reveal .captura-app.present) {
   font-weight: 700;
   text-decoration: underline;
   text-underline-offset: 0.12em;
+}
+
+/* Paint the entire line box, including blank lines within a copied block. */
+.reveal .codigo-animado pre.numberSource code > span.highlight-line {
+  box-sizing: border-box;
+  min-width: 100%;
 }

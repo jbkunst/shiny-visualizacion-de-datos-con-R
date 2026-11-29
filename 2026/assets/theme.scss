@@ -903,12 +903,6 @@ body:has(.slides > .package-slide.present, .slides > .stack.present > .package-s
   display: none;
 }
 
-.reveal pre.numberSource code > span > a:first-child::before {
-  color: #aeb8bb;
-  font-weight: 400;
-  opacity: .62;
-}
-
 .code-diff {
   display: grid;
   grid-template-columns: 1fr 1fr;

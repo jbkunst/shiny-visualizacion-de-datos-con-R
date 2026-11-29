@@ -3,10 +3,6 @@
   justify-content: flex-start !important;
 }
 
-.reveal .slides section :is(h1, h2) > code {
-  font-family: "IBM Plex Mono", ui-monospace, Consolas, monospace !important;
-}
-
 .reveal .presentacion-bslib > :is(p, ul) {
   max-width: 1020px;
 }

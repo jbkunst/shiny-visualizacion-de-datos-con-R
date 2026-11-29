@@ -4,7 +4,7 @@ Trabaja por defecto en el directorio del año más reciente disponible. Consulta
 
 Busca primero en los fuentes de la edición activa: archivos .qmd, R/, apps/ y estilos en assets/. Consulta los HTML generados y slides-*_files/ para comprobar el render o diagnosticar lo que ocurre en el navegador.
 
-En secuencias de código con auto-animate, conserva visibles los números de línea desde el primer paso. Resalta las líneas que cambian y acompaña cada paso con una frase que explique su efecto en la app.
+En secuencias de código con auto-animate, conserva visibles los números de línea desde el primer paso. Resalta las líneas que cambian y acompaña cada paso con una frase que explique su efecto en la app. Cuando el paso incorpora un bloque copiado del script, resalta el rango completo, con sus líneas vacías y su cierre. Usa el mismo gris suave en todos los números de línea.
 
 # Contenido del curso
 
