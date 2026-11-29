@@ -263,7 +263,7 @@ Con los datos de Gapminder 2007 se construye un dashboard para explorar cómo se
 - Cada burbuja representa un país. El PIB per cápita va en X, la esperanza de vida en Y y la población determina el tamaño.
 - En la tarjeta del mapa se elige «Colorear por»: esperanza de vida o PIB per cápita. El selector cambia solo esa vista. La tabla queda plegada para consultar el detalle.
 
-La interfaz está preparada. En clase se escribe el servidor que conecta las vistas. [Descargar el ejercicio (.zip)](assets/app-ejercicio-01.zip){.referencia target="_blank"}
+Se comparte un solo archivo, que lee los datos por URL. En clase se escribe el servidor que conecta las vistas. [Abrir app.R](https://raw.githubusercontent.com/jbkunst/shiny-visualizacion-de-datos-con-R/main/2026/apps/app-ejercicio-01/app.R){.referencia target="_blank"}
 
 ## Ejercicio 01 · Pistas {.pistas-paises}
 

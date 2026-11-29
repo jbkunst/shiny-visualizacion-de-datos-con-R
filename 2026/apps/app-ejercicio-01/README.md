@@ -2,7 +2,7 @@
 
 El punto de partida incluye la interfaz y un servidor vacío. En clase se conectan los filtros con tres indicadores, un gráfico de burbujas, un mapa coroplético y una tabla plegada. Los paneles de resultados aparecen vacíos hasta que se escriben sus salidas.
 
-Se descomprime el ZIP completo y se abre `app.R` junto a `paises.geojson`. En RStudio se inicia con **Run App**.
+Se guarda [app.R](https://raw.githubusercontent.com/jbkunst/shiny-visualizacion-de-datos-con-R/main/2026/apps/app-ejercicio-01/app.R) en una carpeta y se abre en RStudio con **Run App**. Al iniciar, la app lee el [GeoJSON del curso](https://jkunst.com/shiny-visualizacion-de-datos-con-R/2026/apps/app-ejercicio-01/paises.geojson) por internet.
 
 ```r
 # Instalación inicial
@@ -27,4 +27,4 @@ Las otras salidas son `burbujas`, `mapa` y `detalle`. Se conectan con `renderHig
 
 ## Datos
 
-`paises.geojson` reúne las 142 observaciones de 2007 del [CSV del curso](../02-paises/paises.csv) y polígonos simplificados de [Natural Earth 1:50m](https://www.naturalearthdata.com/downloads/50m-cultural-vectors/). Para Francia y Reunión se usaron unidades cartográficas separadas. El ejercicio usa una fila por país o territorio y geometrías locales. El fondo de OpenFreeMap se carga por internet.
+`paises.geojson` reúne las 142 observaciones de 2007 del [CSV del curso](../02-paises/paises.csv) y polígonos simplificados de [Natural Earth 1:50m](https://www.naturalearthdata.com/downloads/50m-cultural-vectors/). Para Francia y Reunión se usaron unidades cartográficas separadas. El ejercicio usa una fila por país o territorio y su geometría. El fondo de OpenFreeMap se carga por internet.

@@ -3,7 +3,8 @@ library(sf)
 library(highcharter)
 library(mapgl)
 
-paises <- st_read("paises.geojson", quiet = TRUE)
+url_paises <- "https://jkunst.com/shiny-visualizacion-de-datos-con-R/2026/apps/app-ejercicio-01/paises.geojson"
+paises <- sf::st_read(url_paises, quiet = TRUE)
 
 grafico_burbujas <- function(datos) {
   hchart(st_drop_geometry(datos), "bubble",

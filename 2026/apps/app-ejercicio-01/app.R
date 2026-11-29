@@ -4,7 +4,8 @@ library(highcharter)
 library(mapgl)
 library(DT)
 
-paises <- sf::st_read("paises.geojson", quiet = TRUE)
+url_paises <- "https://jkunst.com/shiny-visualizacion-de-datos-con-R/2026/apps/app-ejercicio-01/paises.geojson"
+paises <- sf::st_read(url_paises, quiet = TRUE)
 
 ui <- page_sidebar(
   title = "Explorador de países · 2007",
