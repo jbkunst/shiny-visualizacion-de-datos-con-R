@@ -21,6 +21,33 @@ Se retoma la selección del ejercicio de países. Esta vez se prepara una vista 
 Se abre el proyecto en RStudio, se ejecuta app.R y se comparte pantalla. Se empieza en Europa y se vuelve a la app después de cada decisión.
 :::
 
+## Antes del gráfico se define la tarea
+
+Una coordinadora prepara una ficha sobre longevidad en Europa. Necesita identificar al país que encabeza el grupo y comprobar cuán cerca está el segundo.
+
+| Decisión de diseño | Aplicación al caso |
+|---|---|
+| Datos · qué | Una fila por país, un continente y una medida en años, todos de 2007. |
+| Tarea · para qué | Ordenar los países y comparar los dos primeros. |
+| Representación · cómo | Posición sobre una escala común, orden descendente y valores legibles. |
+
+Este recorrido adapta el marco de Tamara Munzner. Si la tarea cambia a explorar la relación con el ingreso, vuelve a tener sentido la dispersión.
+
+[Munzner · Visualization Analysis and Design](https://www.cs.ubc.ca/~tmm/vadbook/){.referencia target="_blank"}
+
+## Del encargo al boceto
+
+| Zona de la pantalla | Contenido | Qué permite leer |
+|---|---|---|
+| Contexto compartido | Continente y año, visibles al entrar | A qué población se refiere la página. |
+| Resumen | Número de países y mediana en años | Tamaño del grupo y valor central. |
+| Comparación principal | Ranking ordenado | Qué país encabeza el grupo y quién le sigue. |
+| Detalle bajo demanda | Tabla completa en el acordeón | El valor exacto de cualquier país. |
+
+Se dibuja primero esta composición en papel. La tabla se despliega al necesitarla y el filtro que afecta a toda la página conserva una posición estable.
+
+[Bach et al. · Dashboard Design Patterns](https://dashboarddesignpatterns.github.io/){.referencia target="_blank"}
+
 ## La vista inicial
 
 ![](assets/paises/dashboard.png){height="500" fig-alt="Dashboard ejecutado con Europa seleccionado, 30 países, mediana y ranking."}
@@ -104,6 +131,48 @@ colores <- c(rep("#C4D7D6", nrow(cinco) - 1), "#176B68")
 ```
 
 Las filas se dibujan de abajo hacia arriba. Con Oceanía, la misma regla pinta una barra clara y una de acento.
+
+## El mismo ranking, dos mensajes
+
+```{r foco-europa}
+#| echo: false
+#| fig-width: 12
+#| fig-height: 3.4
+#| fig-alt: "Dos gráficos con los mismos cinco países. A la izquierda aparecen por nombre y en cinco colores. A la derecha se ordenan por esperanza de vida y se destaca Islandia."
+pares <- cinco[order(cinco$pais), ]
+par(mfrow = c(1, 2), mar = c(4, 6, 2, 1))
+barplot(pares$esperanza_de_vida, names.arg = pares$pais,
+        horiz = TRUE, las = 1, border = NA, xlim = c(0, 91),
+        col = c("#648DA8", "#DC9657", "#72A389", "#AC83A2", "#CCA74E"),
+        main = "Cinco países europeos", xlab = "Esperanza de vida (años)")
+orden <- cinco[nrow(cinco):1, ]
+y <- barplot(orden$esperanza_de_vida, names.arg = orden$pais,
+             horiz = TRUE, las = 1, border = NA, xlim = c(0, 91),
+             col = c(rep("#C4D7D6", 4), "#176B68"),
+             main = "Islandia y Suiza encabezan el grupo", xlab = "Años")
+text(orden$esperanza_de_vida, y, formatC(orden$esperanza_de_vida,
+     format = "f", digits = 2, decimal.mark = ","), pos = 4, cex = .85)
+```
+
+Se conservan los cinco valores y la escala desde cero. Al ordenar, retirar colores redundantes y etiquetar los valores, se percibe la cercanía entre Islandia y Suiza.
+
+[Knaflic · Reducir ruido y dirigir la atención](https://www.storytellingwithdata.com/blog/two-tips-for-better-graphs){.referencia target="_blank"}
+
+## Del título descriptivo al hallazgo
+
+| En el dashboard | En la ficha de Europa |
+|---|---|
+| «Mayor esperanza de vida por país» sigue siendo válido al cambiar el filtro. | «Islandia y Suiza encabezan el grupo, separadas por 0,06 años» expresa el resultado de esta selección. |
+
+La diferencia se calcula con los valores originales, 81,757 y 81,701. Después se redondea para el titular. El color identifica al primero y las cifras muestran el tamaño de la diferencia.
+
+## Prueba de lectura en clase
+
+1. Se comparte la vista de Europa durante diez segundos. Cada participante anota el país que encabeza el grupo y la unidad.
+2. Se abre el detalle y se verifica el margen respecto del segundo país. Se registra qué hubo que buscar.
+3. Se cambia a Oceanía. Se comprueba que el título, el contador y las dos barras describen la nueva selección.
+
+Si se reconoce al líder pero se interpreta la cifra como porcentaje, se corrige la etiqueta. Si el lector tiene que abrir la tabla para encontrar al líder, se revisa el orden de la vista.
 
 ## El tema del dashboard
 

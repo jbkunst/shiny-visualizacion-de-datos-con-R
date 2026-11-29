@@ -337,6 +337,79 @@ Diplomado en Data Science, MatPUC
           display:block!important;
       }</style></aside>
 </section>
+<section id="antes-del-gráfico-se-define-la-tarea" class="slide level2">
+<h2>Antes del gráfico se define la tarea</h2>
+<p>Una coordinadora prepara una ficha sobre longevidad en Europa. Necesita identificar al país que encabeza el grupo y comprobar cuán cerca está el segundo.</p>
+<table class="caption-top">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Decisión de diseño</th>
+<th>Aplicación al caso</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Datos · qué</td>
+<td>Una fila por país, un continente y una medida en años, todos de 2007.</td>
+</tr>
+<tr class="even">
+<td>Tarea · para qué</td>
+<td>Ordenar los países y comparar los dos primeros.</td>
+</tr>
+<tr class="odd">
+<td>Representación · cómo</td>
+<td>Posición sobre una escala común, orden descendente y valores legibles.</td>
+</tr>
+</tbody>
+</table>
+<p>Este recorrido adapta el marco de Tamara Munzner. Si la tarea cambia a explorar la relación con el ingreso, vuelve a tener sentido la dispersión.</p>
+<p><a href="https://www.cs.ubc.ca/~tmm/vadbook/" class="referencia" target="_blank">Munzner · Visualization Analysis and Design</a></p>
+</section>
+<section id="del-encargo-al-boceto" class="slide level2">
+<h2>Del encargo al boceto</h2>
+<table class="caption-top">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Zona de la pantalla</th>
+<th>Contenido</th>
+<th>Qué permite leer</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Contexto compartido</td>
+<td>Continente y año, visibles al entrar</td>
+<td>A qué población se refiere la página.</td>
+</tr>
+<tr class="even">
+<td>Resumen</td>
+<td>Número de países y mediana en años</td>
+<td>Tamaño del grupo y valor central.</td>
+</tr>
+<tr class="odd">
+<td>Comparación principal</td>
+<td>Ranking ordenado</td>
+<td>Qué país encabeza el grupo y quién le sigue.</td>
+</tr>
+<tr class="even">
+<td>Detalle bajo demanda</td>
+<td>Tabla completa en el acordeón</td>
+<td>El valor exacto de cualquier país.</td>
+</tr>
+</tbody>
+</table>
+<p>Se dibuja primero esta composición en papel. La tabla se despliega al necesitarla y el filtro que afecta a toda la página conserva una posición estable.</p>
+<p><a href="https://dashboarddesignpatterns.github.io/" class="referencia" target="_blank">Bach et al.&nbsp;· Dashboard Design Patterns</a></p>
+</section>
 <section id="la-vista-inicial" class="slide level2">
 <h2>La vista inicial</h2>
 <p><img data-src="assets/paises/dashboard.png" alt="Dashboard ejecutado con Europa seleccionado, 30 países, mediana y ranking." height="500"></p>
@@ -405,6 +478,51 @@ Diplomado en Data Science, MatPUC
 <p>En el ranking, el tono más intenso identifica al país con mayor esperanza de vida. La posición y la longitud de las barras muestran el orden y la magnitud.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href=""></a>colores <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fu">rep</span>(<span class="st">"#C4D7D6"</span>, <span class="fu">nrow</span>(cinco) <span class="sc">-</span> <span class="dv">1</span>), <span class="st">"#176B68"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Las filas se dibujan de abajo hacia arriba. Con Oceanía, la misma regla pinta una barra clara y una de acento.</p>
+</section>
+<section id="el-mismo-ranking-dos-mensajes" class="slide level2">
+<h2>El mismo ranking, dos mensajes</h2>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure>
+<p><img data-src="slides-03_files/figure-revealjs/foco-europa-1.png" alt="Dos gráficos con los mismos cinco países. A la izquierda aparecen por nombre y en cinco colores. A la derecha se ordenan por esperanza de vida y se destaca Islandia." width="1152"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Se conservan los cinco valores y la escala desde cero. Al ordenar, retirar colores redundantes y etiquetar los valores, se percibe la cercanía entre Islandia y Suiza.</p>
+<p><a href="https://www.storytellingwithdata.com/blog/two-tips-for-better-graphs" class="referencia" target="_blank">Knaflic · Reducir ruido y dirigir la atención</a></p>
+</section>
+<section id="del-título-descriptivo-al-hallazgo" class="slide level2">
+<h2>Del título descriptivo al hallazgo</h2>
+<table class="caption-top">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>En el dashboard</th>
+<th>En la ficha de Europa</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>«Mayor esperanza de vida por país» sigue siendo válido al cambiar el filtro.</td>
+<td>«Islandia y Suiza encabezan el grupo, separadas por 0,06 años» expresa el resultado de esta selección.</td>
+</tr>
+</tbody>
+</table>
+<p>La diferencia se calcula con los valores originales, 81,757 y 81,701. Después se redondea para el titular. El color identifica al primero y las cifras muestran el tamaño de la diferencia.</p>
+</section>
+<section id="prueba-de-lectura-en-clase" class="slide level2">
+<h2>Prueba de lectura en clase</h2>
+<ol type="1">
+<li>Se comparte la vista de Europa durante diez segundos. Cada participante anota el país que encabeza el grupo y la unidad.</li>
+<li>Se abre el detalle y se verifica el margen respecto del segundo país. Se registra qué hubo que buscar.</li>
+<li>Se cambia a Oceanía. Se comprueba que el título, el contador y las dos barras describen la nueva selección.</li>
+</ol>
+<p>Si se reconoce al líder pero se interpreta la cifra como porcentaje, se corrige la etiqueta. Si el lector tiene que abrir la tabla para encontrar al líder, se revisa el orden de la vista.</p>
 </section>
 <section id="el-tema-del-dashboard" class="slide level2">
 <h2>El tema del dashboard</h2>

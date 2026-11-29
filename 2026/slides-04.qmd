@@ -115,11 +115,123 @@ observeEvent(input$redactar, {
 
 El botón inicia la solicitud. Al cambiar el continente se limpia el borrador anterior. Con un proveedor configurado se comparte únicamente el resumen calculado. La app también funciona con la frase producida en R.
 
-## Publicar y comprobar la descarga
+## Elegir dónde se ejecuta la app
 
-En el entorno de despliegue se incluyen `app.R`, `datos.R`, `paises.csv`, `ficha.qmd` y `_brand.yml`. La descarga requiere Quarto CLI y los paquetes de renderizado. La credencial del proveedor, cuando se usa, se configura en el servidor.
+| Destino | Dónde se calcula | Ejemplo del curso |
+|---|---|---|
+| Red local | En el equipo del docente | Una prueba entre equipos conectados a la misma red. |
+| shinyapps.io o Connect Cloud | En un proceso del servicio | Una URL que sigue disponible al cerrar RStudio. |
+| Servidor de la organización | En infraestructura propia | Una app interna con acceso y dependencias administrados por el equipo. |
+| Shinylive en GitHub Pages | En el navegador de cada participante | Una demo breve con paquetes compatibles. |
+| HTML descargado | La selección ya se calculó | Una ficha que el lector abre y conserva. |
 
-Se abre una segunda sesión, se selecciona otro continente y se descarga la ficha. Cada HTML debe conservar su propia selección.
+La app que genera la ficha necesita Quarto CLI durante la descarga. La versión con ellmer también necesita un entorno que pueda guardar la credencial del proveedor.
+
+## Compartir en la red local
+
+Desde la carpeta `2026/` se inicia el dashboard en la dirección de red del equipo. Se reemplaza la dirección del ejemplo por la IPv4 que aparece en la configuración de red.
+
+```r
+shiny::runApp(
+  "apps/07-dashboard-paises",
+  host = "192.168.1.46",
+  port = 3838
+)
+```
+
+Desde otro equipo de la misma red se abre `http://192.168.1.46:3838`. El proceso de R debe seguir activo y la red debe permitir la conexión. En una clase por Zoom, una URL alojada en un servicio permite el acceso desde distintas redes.
+
+## Publicar en shinyapps.io
+
+1. Se crea la cuenta y se conecta desde el panel de publicación de RStudio con las instrucciones de shinyapps.io.
+2. Desde `2026/` se revisa el paquete de publicación de la app de países. Debe contener `app.R` y `paises.csv`.
+3. Se despliega la carpeta y se prueba el filtro desde la URL que devuelve el servicio.
+
+```r
+rsconnect::listDeploymentFiles("apps/02-paises")
+rsconnect::deployApp(appDir = "apps/02-paises", appName = "paises-2007")
+```
+
+Al actualizar la app se vuelve a publicar desde la misma carpeta y cuenta. Los registros del despliegue ayudan a identificar una dependencia ausente.
+
+[Posit · Publicación con rsconnect](https://rstudio.github.io/rsconnect/reference/deployApp.html){.referencia target="_blank"}
+
+## Connect Cloud y un servidor propio
+
+En Connect Cloud se puede publicar desde GitHub. Se seleccionan el repositorio, la rama, el tipo de contenido y el archivo de entrada. Para el flujo desde GitHub, se ejecuta `rsconnect::writeManifest(appDir = "apps/02-paises")` y se sube el manifiesto con la app.
+
+En infraestructura propia, el equipo administra el proceso, los paquetes, el acceso y las actualizaciones. Shiny Server permite servir apps R. Posit Connect también publica otros tipos de contenido.
+
+Para la app del reporte se prueba una descarga completa en el destino. Que cargue la interfaz solo confirma el primer paso.
+
+[Connect Cloud · App R desde un repositorio](https://docs.posit.co/connect-cloud/how-to/r/shiny-r.html){.referencia target="_blank"} · [Shiny Server](https://posit.co/products/open-source/shiny-server/){.referencia target="_blank"}
+
+## Shinylive y GitHub Pages
+
+```r
+shinylive::export("apps/layout-sidebar", "sitio")
+httpuv::runStaticServer("sitio")
+```
+
+Se exporta la app de histograma y se prueba desde la dirección local que imprime R. Para compartirla se publica el contenido de `sitio/` en GitHub Pages, conservando sus subcarpetas.
+
+Los cálculos se ejecutan en el navegador y los archivos distribuidos son accesibles al visitante. El histograma es un buen candidato. La generación del reporte con Quarto CLI y el uso de una clave privada requieren un servidor.
+
+[Shinylive · Exportación y publicación](https://posit-dev.github.io/r-shinylive/){.referencia target="_blank"}
+
+## Shiny para Python · La misma selección
+
+Se abre el proyecto de países en Python. Contiene `app.py`, el CSV utilizado en R y un `requirements.txt` con Shiny y pandas. En la carpeta descomprimida se ejecuta:
+
+```bash
+python -m pip install -r requirements.txt
+python -m shiny run --reload app.py
+```
+
+El selector parte en Europa. Al pasar a Américas, la tarjeta cambia de 30 a 25 países y Canadá aparece primero en la tabla.
+
+[Descargar la app Python (.zip)](assets/paises/paises-python.zip){.referencia target="_blank"} · [Galería de Shiny para Python](https://shiny.posit.co/py/gallery/){.referencia target="_blank"}
+
+## Shiny para Python · Interfaz y servidor
+
+:::: {.columns}
+::: {.column width="48%"}
+Interfaz · `app.py`
+
+```python
+ui.input_select(
+    "continente", "Continente",
+    continentes, selected="Europa"
+)
+ui.output_text("cantidad")
+```
+:::
+::: {.column width="52%"}
+Servidor · `app.py`
+
+```python
+@reactive.calc
+def seleccion():
+    return paises.loc[
+        paises["continente"] == input.continente()
+    ]
+
+@render.text
+def cantidad():
+    return str(len(seleccion()))
+```
+:::
+::::
+
+En Shiny Core, el nombre de la función `cantidad` coincide con el ID de la salida. `App(app_ui, server)` reúne las dos partes. La tabla reutiliza `seleccion()` con `@render.data_frame`.
+
+## Publicar la versión Python
+
+En el flujo de Connect Cloud desde GitHub se suben `app.py`, `requirements.txt` y `paises.csv` juntos. Se elige **Shiny for Python** y se indica el archivo de entrada. En el repositorio del curso está en `2026/apps/paises-python/app.py`.
+
+Se abre la URL publicada desde otra sesión, se selecciona Oceanía y se comprueba que aparecen dos países. Si falla el inicio, se revisa primero el registro de instalación de paquetes y la ruta del CSV.
+
+[Posit · Publicar una app Shiny para Python](https://docs.posit.co/connect-cloud/how-to/python/shiny-python.html){.referencia target="_blank"}
 
 ## Taller · Dos reportes, una plantilla
 
