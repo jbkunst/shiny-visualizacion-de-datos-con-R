@@ -96,7 +96,7 @@ codigo_widget("DT")
 ## {leaflet} {.widget-ejemplo}
 
 ::::: {.columns}
-:::: {.column width="65%"}
+:::: {.column width="60%"}
 ```{r}
 #| echo: false
 #| warning: false
@@ -104,7 +104,7 @@ codigo_widget("DT")
 mostrar_widget("leaflet")
 ```
 ::::
-:::: {.column width="35%"}
+:::: {.column width="40%"}
 ```{r}
 #| echo: false
 #| results: asis

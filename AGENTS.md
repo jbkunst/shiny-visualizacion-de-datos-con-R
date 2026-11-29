@@ -16,7 +16,7 @@ Para Shiny, bslib y Quarto, parte de sus referencias oficiales. Para los grafos 
 
 En los títulos de las apps, escribe primero «App NN», con dos dígitos. Usa solo «App NN» para la demo. Para las demás láminas usa «App NN · sección», por ejemplo «App 04 · `server`», «App 04 · `ui`», «App 04 · Repaso» y «App 05 · Reactividad». En secuencias animadas, mantén el título de sección y explica el cambio puntual bajo el código.
 
-En los ejemplos de DT, escribe un argumento por línea y ajusta el ancho de las columnas para que el código, incluidas las rutas literales, quepa sin saltos automáticos.
+En los ejemplos de DT y Leaflet, escribe un argumento por línea y ajusta el ancho de las columnas para que el código, incluidas las rutas literales, quepa sin saltos automáticos.
 
 Usa títulos técnicos y descriptivos. En títulos, comentarios y transiciones, describe el paso y su efecto con frases declarativas («se agrega», «se usa», «se conserva»). Evita las preguntas didácticas y las instrucciones en segunda persona.
 

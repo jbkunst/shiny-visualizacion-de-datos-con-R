@@ -51,12 +51,16 @@ paises <- read.csv(
 )
 
 leaflet(paises) |>
-  addProviderTiles("Esri.WorldGrayCanvas") |>
+  addProviderTiles(
+    "Esri.WorldGrayCanvas"
+  ) |>
   addMarkers(
     lng = ~longitud,
     lat = ~latitud,
     label = ~pais,
     popup = ~paste(
-      pais, esperanza_de_vida, "años"
+      pais,
+      esperanza_de_vida,
+      "años"
     )
   )
