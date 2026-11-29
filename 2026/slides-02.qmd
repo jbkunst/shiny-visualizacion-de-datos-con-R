@@ -254,3 +254,50 @@ Las tarjetas 2 y 3 ocupan cada una las 12 columnas de la grilla interior. Por es
 {{< include _layouts-pasajeros.qmd >}}
 
 {{< include _htmlwidgets.qmd >}}
+
+## Ejercicio 01 · Explorador de países
+
+Con los datos de Gapminder 2007 se construye un dashboard para explorar cómo se relacionan el ingreso, la población y la esperanza de vida.
+
+- Se selecciona un continente y un rango de esperanza de vida. Tres indicadores resumen la selección: países, población total y esperanza de vida mediana.
+- Cada burbuja representa un país. El PIB per cápita va en X, la esperanza de vida en Y y la población determina el tamaño.
+- En el mapa se colorea el territorio de cada país por esperanza de vida o PIB per cápita. La tabla queda plegada para consultar el detalle.
+
+La interfaz está preparada. En clase se escribe el servidor que conecta las vistas. [Abrir app-ejercicio-01 en GitHub](https://github.com/jbkunst/shiny-visualizacion-de-datos-con-R/tree/main/2026/apps/app-ejercicio-01){.referencia}
+
+## Ejercicio 01 · Pistas
+
+Desde la carpeta del ejercicio, se prueban los bloques en la consola con una selección fija. En clase se reemplaza esa selección por los datos filtrados en el servidor.
+
+::::: {.columns}
+:::: {.column width="49%"}
+
+```r
+source("pistas.R")
+datos <- subset(paises, continente == "Américas")
+
+bslib::value_box("Países", nrow(datos))
+
+hchart(datos, "bubble",
+       hcaes(x = pib_per_capita, y = esperanza_de_vida,
+             z = poblacion, group = continente))
+```
+::::
+:::: {.column width="49%"}
+
+```r
+zonas <- subset(territorios, pais %in% datos$pais)
+color <- interpolate(
+  column = "esperanza_de_vida",
+  values = c(40, 65, 85),
+  stops = c("#e0f3db", "#66c2a4", "#005824")
+)
+
+maplibre() |>
+  add_fill_layer("paises", source = zonas,
+                 fill_color = color, tooltip = "pais")
+```
+::::
+:::::
+
+[Ver cómo se pinta cada polígono con MapLibre](https://github.com/jbkunst/shiny-visualizacion-de-datos-con-R/blob/main/2026/apps/app-ejercicio-01/pistas.R){.referencia}
