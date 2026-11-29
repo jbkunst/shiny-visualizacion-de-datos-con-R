@@ -1,5 +1,5 @@
 (() => {
-  const container = document.querySelector("#layouts #animacion-componentes");
+  const container = document.getElementById("animacion-componentes");
   if (!container || !window.lottie) return;
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
   const animation = lottie.loadAnimation({
@@ -15,7 +15,7 @@
     if (Reveal.getCurrentSlide()?.contains(container) && !reducedMotion.matches) {
       animation.goToAndPlay(0, true);
     } else {
-      animation.goToAndStop(0, true);
+      animation.goToAndStop(reducedMotion.matches ? animation.totalFrames - 1 : 0, true);
     }
   }
 

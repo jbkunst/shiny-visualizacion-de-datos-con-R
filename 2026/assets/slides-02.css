@@ -321,6 +321,10 @@
 }
 .reveal .widget-explicacion p { margin: 0; }
 
+.reveal .grilla-paso {
+  align-content: center;
+}
+
 .reveal .grilla-paso > .columns {
   align-items: center;
   justify-content: space-between;

@@ -24,12 +24,15 @@
 </div>
 
 <script src="assets/cover.js"></script>
+<script src="assets/slide-links.js"></script>
 
 <script defer src="assets/layout-demo.js?v=plain-native-table-4"></script>
 <script src="assets/code-highlights.js"></script>
 <script src="assets/widgets-highlights.js"></script>
 <script src="assets/code-tooltips.js"></script>
 <script>
+
+
   for (const block of document.querySelectorAll("[data-app-marks]")) {
     const lines = block.querySelectorAll("code > span");
     for (const entry of block.dataset.appMarks.split(" ")) {
