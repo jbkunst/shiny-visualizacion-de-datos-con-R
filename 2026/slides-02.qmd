@@ -113,257 +113,152 @@ server <- function(input, output, session) {}
 shinyApp(ui, server)
 ```
 
-## `layout_columns()` · Columnas {.layout-ejemplo}
-
-
+## `layout_columns()` · Columnas {auto-animate="true" auto-animate-id="grillas" .grilla-paso}
 
 ::::: {.columns}
-:::: {.column width="43%"}
+:::: {.column width="52%"}
 
-![](assets/2025/columns.png){.legacy-image}
+```{=html}
+<div class="vista-grilla">
+  <div class="tarjeta-grilla" data-id="tarjeta-1" style="grid-column: span 4">Card 1</div>
+  <div class="tarjeta-grilla" data-id="tarjeta-2" style="grid-column: span 4">Card 2</div>
+  <div class="tarjeta-grilla" data-id="tarjeta-3" style="grid-column: span 4">Card 3</div>
+</div>
+```
 
 ::::
+:::: {.column width="46%"}
 
-
-
-:::: {.column width="54%"}
-
-```r
+```{.r code-line-numbers="2"}
 ui <- page_fillable(
-
   layout_columns(
-     card(card_header("Card 1")),
-     card(card_header("Card 2")),
-     card(card_header("Card 3"))
+    card(card_header("Card 1")),
+    card(card_header("Card 2")),
+    card(card_header("Card 3"))
   )
-  
 )
 ```
 
 ::::
 :::::
 
-## `layout_columns()` · Columnas {.demo-layout}
+Las tres tarjetas comparten la fila en partes iguales.
 
-```{shinylive-r}
-#| standalone: true
-#| components: [viewer]
-#| viewerHeight: 560
-
-library(shiny)
-library(bslib)
-
-ui <- page_fillable(
-
-  layout_columns(
-     card(card_header("Card 1")),
-     card(card_header("Card 2")),
-     card(card_header("Card 3"))
-  )
-  
-)
-
-server <- function(input, output, session) {}
-
-shinyApp(ui, server)
-```
-
-## `layout_columns()` · Anchos {.layout-ejemplo}
-
-
+## `layout_columns()` · Anchos {auto-animate="true" auto-animate-id="grillas" .grilla-paso}
 
 ::::: {.columns}
-:::: {.column width="43%"}
+:::: {.column width="52%"}
 
-![](assets/2025/column-widths.png){.legacy-image}
+```{=html}
+<div class="vista-grilla">
+  <div class="tarjeta-grilla" data-id="tarjeta-1" style="grid-column: span 4">Card 1</div>
+  <div class="tarjeta-grilla" data-id="tarjeta-2" style="grid-column: span 6">Card 2</div>
+  <div class="tarjeta-grilla" data-id="tarjeta-3" style="grid-column: span 2">Card 3</div>
+</div>
+```
 
 ::::
+:::: {.column width="46%"}
 
-
-
-:::: {.column width="54%"}
-
-```r
+```{.r code-line-numbers="6"}
 ui <- page_fillable(
-
   layout_columns(
-     card(card_header("Card 1")),
-     card(card_header("Card 2")),
-     card(card_header("Card 3")),
-     col_widths = c(4, 6, 2)
+    card(card_header("Card 1")),
+    card(card_header("Card 2")),
+    card(card_header("Card 3")),
+    col_widths = c(4, 6, 2)
   )
-  
 )
 ```
 
 ::::
 :::::
 
-## `layout_columns()` · Anchos {.demo-layout}
+La tarjeta 2 ocupa 6 de las 12 columnas: la mitad de la fila.
 
-```{shinylive-r}
-#| standalone: true
-#| components: [viewer]
-#| viewerHeight: 560
-
-library(shiny)
-library(bslib)
-
-ui <- page_fillable(
-
-  layout_columns(
-     card(card_header("Card 1")),
-     card(card_header("Card 2")),
-     card(card_header("Card 3")),
-     col_widths = c(4, 6, 2)
-  )
-  
-)
-
-server <- function(input, output, session) {}
-
-shinyApp(ui, server)
-```
-
-## `layout_columns()` · Salto de fila {.layout-ejemplo}
-
+## `layout_columns()` · Salto de fila {auto-animate="true" auto-animate-id="grillas" .grilla-paso}
 
 ::::: {.columns}
-:::: {.column width="43%"}
+:::: {.column width="52%"}
 
-![](assets/2025/column-wrap.png){.legacy-image}
-
-::::
-
-
-
-:::: {.column width="54%"}
-
-```r
-ui <- page_fillable(
-
-  layout_columns(
-     card(card_header("Card 1")),
-     card(card_header("Card 2")),
-     card(card_header("Card 3")),
-     col_widths = c(6, 6, 8)
-  )
-  
-)
+```{=html}
+<div class="vista-grilla">
+  <div class="tarjeta-grilla" data-id="tarjeta-1" style="grid-column: span 6">Card 1</div>
+  <div class="tarjeta-grilla" data-id="tarjeta-2" style="grid-column: span 6">Card 2</div>
+  <div class="tarjeta-grilla" data-id="tarjeta-3" style="grid-column: span 8">Card 3</div>
+</div>
 ```
 
-Si los elementos superan las 12 unidades de ancho, automáticamente pasan a una nueva fila.
+::::
+:::: {.column width="46%"}
 
+```{.r code-line-numbers="6"}
+ui <- page_fillable(
+  layout_columns(
+    card(card_header("Card 1")),
+    card(card_header("Card 2")),
+    card(card_header("Card 3")),
+    col_widths = c(6, 6, 8)
+  )
+)
+```
 
 ::::
 :::::
 
-## `layout_columns()` · Salto de fila {.demo-layout}
+Las tarjetas 1 y 2 completan la primera fila. La tercera baja y ocupa 8 de las 12 columnas.
 
-```{shinylive-r}
-#| standalone: true
-#| components: [viewer]
-#| viewerHeight: 560
-
-library(shiny)
-library(bslib)
-
-ui <- page_fillable(
-
-  layout_columns(
-     card(card_header("Card 1")),
-     card(card_header("Card 2")),
-     card(card_header("Card 3")),
-     col_widths = c(6, 6, 8)
-  )
-  
-)
-
-server <- function(input, output, session) {}
-
-shinyApp(ui, server)
-```
-
-## `layout_columns()` · Alturas {.layout-ejemplo}
-
-
+## `layout_columns()` · Alturas {auto-animate="true" auto-animate-id="grillas" .grilla-paso}
 
 ::::: {.columns}
-:::: {.column width="43%"}
+:::: {.column width="52%"}
 
-![](assets/2025/row-heights.png){.legacy-image}
-
-::::
-
-
-
-:::: {.column width="54%"}
-
-```r
-ui <- page_fillable(
-
-  layout_columns(
-     card(card_header("Card 1")),
-     card(card_header("Card 2")),
-     card(card_header("Card 3")),
-     col_widths = c(6, 6, 8),
-     row_heights = c(1, 2)
-  )
-  
-)
+```{=html}
+<div class="vista-grilla" style="grid-template-rows: 1fr 2fr">
+  <div class="tarjeta-grilla" data-id="tarjeta-1" style="grid-column: span 6">Card 1</div>
+  <div class="tarjeta-grilla" data-id="tarjeta-2" style="grid-column: span 6">Card 2</div>
+  <div class="tarjeta-grilla" data-id="tarjeta-3" style="grid-column: span 8">Card 3</div>
+</div>
 ```
 
-Si los elementos superan las 12 unidades de ancho, automáticamente pasan a una nueva fila.
+::::
+:::: {.column width="46%"}
 
+```{.r code-line-numbers="7"}
+ui <- page_fillable(
+  layout_columns(
+    card(card_header("Card 1")),
+    card(card_header("Card 2")),
+    card(card_header("Card 3")),
+    col_widths = c(6, 6, 8),
+    row_heights = c(1, 2)
+  )
+)
+```
 
 ::::
 :::::
 
-## `layout_columns()` · Alturas {.demo-layout}
+La segunda fila recibe el doble de altura que la primera. El ancho de las tarjetas se conserva.
 
-```{shinylive-r}
-#| standalone: true
-#| components: [viewer]
-#| viewerHeight: 560
-
-library(shiny)
-library(bslib)
-
-ui <- page_fillable(
-
-  layout_columns(
-     card(card_header("Card 1")),
-     card(card_header("Card 2")),
-     card(card_header("Card 3")),
-     col_widths = c(6, 6, 8),
-     row_heights = c(1, 2)
-  )
-  
-)
-
-server <- function(input, output, session) {}
-
-shinyApp(ui, server)
-```
-
-## `layout_columns()` · Anidación {.layout-ejemplo}
-
-
+## `layout_columns()` · Anidación {auto-animate="true" auto-animate-id="grillas" .grilla-paso}
 
 ::::: {.columns}
-:::: {.column width="43%"}
+:::: {.column width="52%"}
 
-![](assets/2025/mixed.png){.legacy-image}
+```{=html}
+<div class="vista-grilla" style="grid-template-rows: 1fr 1fr 2fr">
+  <div class="tarjeta-grilla" data-id="tarjeta-1" style="grid-area: 1 / 1 / 3 / 7">Card 1</div>
+  <div class="tarjeta-grilla" data-id="tarjeta-2" style="grid-area: 1 / 7 / 2 / 13">Card 2</div>
+  <div class="tarjeta-grilla" data-id="tarjeta-3" style="grid-area: 2 / 7 / 3 / 13">Card 3</div>
+  <div class="tarjeta-grilla" data-id="tarjeta-4" style="grid-area: 3 / 1 / 4 / 13">Card 4</div>
+</div>
+```
 
 ::::
+:::: {.column width="46%"}
 
-
-
-:::: {.column width="54%"}
-
-Se pueden combinar y anidar contenedores para crear diseños personalizados basados en grillas.
-
-```r
+```{.r code-line-numbers="4,7"}
 ui <- page_fillable(
   layout_columns(
     card(card_header("Card 1")),
@@ -371,7 +266,7 @@ ui <- page_fillable(
       card(card_header("Card 2")),
       card(card_header("Card 3")),
       col_widths = c(12, 12)
-      )
+    )
   ),
   card(card_header("Card 4"))
 )
@@ -380,32 +275,7 @@ ui <- page_fillable(
 ::::
 :::::
 
-## `layout_columns()` · Anidación {.demo-layout}
-
-```{shinylive-r}
-#| standalone: true
-#| components: [viewer]
-#| viewerHeight: 560
-
-library(shiny)
-library(bslib)
-
-ui <- page_fillable(
-  layout_columns(
-    card(card_header("Card 1")),
-    layout_columns(
-      card(card_header("Card 2")),
-      card(card_header("Card 3")),
-      col_widths = c(12, 12)
-      )
-  ),
-  card(card_header("Card 4"))
-)
-
-server <- function(input, output, session) {}
-
-shinyApp(ui, server)
-```
+Las tarjetas 2 y 3 ocupan cada una las 12 columnas de la grilla interior. Por eso se apilan a la derecha.
 
 {{< include _layouts-referencias.qmd >}}
 

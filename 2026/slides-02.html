@@ -737,235 +737,114 @@ Diplomado en Data Science, MatPUC
 <span id="cb10-20"><a href="" aria-label="20"></a></span>
 <span id="cb10-21"><a href="" aria-label="21"></a>shinyApp(ui, server)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
-<section id="layout_columns-columnas" class="slide level2 layout-ejemplo">
-<h2><code>layout_columns()</code> · Columnas</h2>
+<section id="layout_columns-columnas" class="slide level2 grilla-paso" data-auto-animate="true" data-auto-animate-id="grillas">
+<h2 data-id="quarto-animate-title"><code>layout_columns()</code> · Columnas</h2>
 <div class="columns">
-<div class="column" style="width:43%;">
-<p><img data-src="assets/2025/columns.png" class="legacy-image"></p>
-</div><div class="column" style="width:54%;">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="" aria-label="1"></a>ui <span class="ot">&lt;-</span> <span class="fu">page_fillable</span>(</span>
-<span id="cb11-2"><a href="" aria-label="2"></a></span>
-<span id="cb11-3"><a href="" aria-label="3"></a>  <span class="fu">layout_columns</span>(</span>
-<span id="cb11-4"><a href="" aria-label="4"></a>     <span class="fu">card</span>(<span class="fu">card_header</span>(<span class="st">"Card 1"</span>)),</span>
-<span id="cb11-5"><a href="" aria-label="5"></a>     <span class="fu">card</span>(<span class="fu">card_header</span>(<span class="st">"Card 2"</span>)),</span>
-<span id="cb11-6"><a href="" aria-label="6"></a>     <span class="fu">card</span>(<span class="fu">card_header</span>(<span class="st">"Card 3"</span>))</span>
-<span id="cb11-7"><a href="" aria-label="7"></a>  )</span>
-<span id="cb11-8"><a href="" aria-label="8"></a>  </span>
-<span id="cb11-9"><a href="" aria-label="9"></a>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="column" style="width:52%;">
+<div class="vista-grilla">
+  <div class="tarjeta-grilla" data-id="tarjeta-1" style="grid-column: span 4">Card 1</div>
+  <div class="tarjeta-grilla" data-id="tarjeta-2" style="grid-column: span 4">Card 2</div>
+  <div class="tarjeta-grilla" data-id="tarjeta-3" style="grid-column: span 4">Card 3</div>
+</div>
+</div><div class="column" style="width:46%;">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11" data-code-line-numbers="2"><pre data-id="quarto-animate-code" class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r hljs"><span id="cb11-1" class="hljs-ln-code"><a href="" aria-label="1"></a>ui <span class="ot">&lt;-</span> <span class="fu">page_fillable</span>(</span>
+<span id="cb11-2" class="hljs-ln-code"><a href="" aria-label="2"></a>  <span class="fu">layout_columns</span>(</span>
+<span id="cb11-3" class="hljs-ln-code"><a href="" aria-label="3"></a>    <span class="fu">card</span>(<span class="fu">card_header</span>(<span class="st">"Card 1"</span>)),</span>
+<span id="cb11-4" class="hljs-ln-code"><a href="" aria-label="4"></a>    <span class="fu">card</span>(<span class="fu">card_header</span>(<span class="st">"Card 2"</span>)),</span>
+<span id="cb11-5" class="hljs-ln-code"><a href="" aria-label="5"></a>    <span class="fu">card</span>(<span class="fu">card_header</span>(<span class="st">"Card 3"</span>))</span>
+<span id="cb11-6" class="hljs-ln-code"><a href="" aria-label="6"></a>  )</span>
+<span id="cb11-7" class="hljs-ln-code"><a href="" aria-label="7"></a>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 </div></div>
+<p>Las tres tarjetas comparten la fila en partes iguales.</p>
 </section>
-<section id="layout_columns-columnas-1" class="slide level2 demo-layout">
-<h2><code>layout_columns()</code> · Columnas</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12" data-engine="r"><pre class="sourceCode numberSource shinylive-r number-lines code-with-copy"><code class="sourceCode"><span id="cb12-1"><a href="" aria-label="1"></a>#| '!! shinylive warning !!': |</span>
-<span id="cb12-2"><a href="" aria-label="2"></a>#|   shinylive does not work in self-contained HTML documents.</span>
-<span id="cb12-3"><a href="" aria-label="3"></a>#|   Please set `embed-resources: false` in your metadata.</span>
-<span id="cb12-4"><a href="" aria-label="4"></a>#| standalone: true</span>
-<span id="cb12-5"><a href="" aria-label="5"></a>#| components: [viewer]</span>
-<span id="cb12-6"><a href="" aria-label="6"></a>#| viewerHeight: 560</span>
-<span id="cb12-7"><a href="" aria-label="7"></a></span>
-<span id="cb12-8"><a href="" aria-label="8"></a>library(shiny)</span>
-<span id="cb12-9"><a href="" aria-label="9"></a>library(bslib)</span>
-<span id="cb12-10"><a href="" aria-label="10"></a></span>
-<span id="cb12-11"><a href="" aria-label="11"></a>ui &lt;- page_fillable(</span>
-<span id="cb12-12"><a href="" aria-label="12"></a></span>
-<span id="cb12-13"><a href="" aria-label="13"></a>  layout_columns(</span>
-<span id="cb12-14"><a href="" aria-label="14"></a>     card(card_header("Card 1")),</span>
-<span id="cb12-15"><a href="" aria-label="15"></a>     card(card_header("Card 2")),</span>
-<span id="cb12-16"><a href="" aria-label="16"></a>     card(card_header("Card 3"))</span>
-<span id="cb12-17"><a href="" aria-label="17"></a>  )</span>
-<span id="cb12-18"><a href="" aria-label="18"></a>  </span>
-<span id="cb12-19"><a href="" aria-label="19"></a>)</span>
-<span id="cb12-20"><a href="" aria-label="20"></a></span>
-<span id="cb12-21"><a href="" aria-label="21"></a>server &lt;- function(input, output, session) {}</span>
-<span id="cb12-22"><a href="" aria-label="22"></a></span>
-<span id="cb12-23"><a href="" aria-label="23"></a>shinyApp(ui, server)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
-</section>
-<section id="layout_columns-anchos" class="slide level2 layout-ejemplo">
-<h2><code>layout_columns()</code> · Anchos</h2>
+<section id="layout_columns-anchos" class="slide level2 grilla-paso" data-auto-animate="true" data-auto-animate-id="grillas">
+<h2 data-id="quarto-animate-title"><code>layout_columns()</code> · Anchos</h2>
 <div class="columns">
-<div class="column" style="width:43%;">
-<p><img data-src="assets/2025/column-widths.png" class="legacy-image"></p>
-</div><div class="column" style="width:54%;">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="" aria-label="1"></a>ui <span class="ot">&lt;-</span> <span class="fu">page_fillable</span>(</span>
-<span id="cb13-2"><a href="" aria-label="2"></a></span>
-<span id="cb13-3"><a href="" aria-label="3"></a>  <span class="fu">layout_columns</span>(</span>
-<span id="cb13-4"><a href="" aria-label="4"></a>     <span class="fu">card</span>(<span class="fu">card_header</span>(<span class="st">"Card 1"</span>)),</span>
-<span id="cb13-5"><a href="" aria-label="5"></a>     <span class="fu">card</span>(<span class="fu">card_header</span>(<span class="st">"Card 2"</span>)),</span>
-<span id="cb13-6"><a href="" aria-label="6"></a>     <span class="fu">card</span>(<span class="fu">card_header</span>(<span class="st">"Card 3"</span>)),</span>
-<span id="cb13-7"><a href="" aria-label="7"></a>     <span class="at">col_widths =</span> <span class="fu">c</span>(<span class="dv">4</span>, <span class="dv">6</span>, <span class="dv">2</span>)</span>
-<span id="cb13-8"><a href="" aria-label="8"></a>  )</span>
-<span id="cb13-9"><a href="" aria-label="9"></a>  </span>
-<span id="cb13-10"><a href="" aria-label="10"></a>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="column" style="width:52%;">
+<div class="vista-grilla">
+  <div class="tarjeta-grilla" data-id="tarjeta-1" style="grid-column: span 4">Card 1</div>
+  <div class="tarjeta-grilla" data-id="tarjeta-2" style="grid-column: span 6">Card 2</div>
+  <div class="tarjeta-grilla" data-id="tarjeta-3" style="grid-column: span 2">Card 3</div>
+</div>
+</div><div class="column" style="width:46%;">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13" data-code-line-numbers="6"><pre data-id="quarto-animate-code" class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r hljs"><span id="cb13-1" class="hljs-ln-code"><a href="" aria-label="1"></a>ui <span class="ot">&lt;-</span> <span class="fu">page_fillable</span>(</span>
+<span id="cb13-2" class="hljs-ln-code"><a href="" aria-label="2"></a>  <span class="fu">layout_columns</span>(</span>
+<span id="cb13-3" class="hljs-ln-code"><a href="" aria-label="3"></a>    <span class="fu">card</span>(<span class="fu">card_header</span>(<span class="st">"Card 1"</span>)),</span>
+<span id="cb13-4" class="hljs-ln-code"><a href="" aria-label="4"></a>    <span class="fu">card</span>(<span class="fu">card_header</span>(<span class="st">"Card 2"</span>)),</span>
+<span id="cb13-5" class="hljs-ln-code"><a href="" aria-label="5"></a>    <span class="fu">card</span>(<span class="fu">card_header</span>(<span class="st">"Card 3"</span>)),</span>
+<span id="cb13-6" class="hljs-ln-code"><a href="" aria-label="6"></a>    <span class="at">col_widths =</span> <span class="fu">c</span>(<span class="dv">4</span>, <span class="dv">6</span>, <span class="dv">2</span>)</span>
+<span id="cb13-7" class="hljs-ln-code"><a href="" aria-label="7"></a>  )</span>
+<span id="cb13-8" class="hljs-ln-code"><a href="" aria-label="8"></a>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 </div></div>
+<p>La tarjeta 2 ocupa 6 de las 12 columnas: la mitad de la fila.</p>
 </section>
-<section id="layout_columns-anchos-1" class="slide level2 demo-layout">
-<h2><code>layout_columns()</code> · Anchos</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14" data-engine="r"><pre class="sourceCode numberSource shinylive-r number-lines code-with-copy"><code class="sourceCode"><span id="cb14-1"><a href="" aria-label="1"></a>#| '!! shinylive warning !!': |</span>
-<span id="cb14-2"><a href="" aria-label="2"></a>#|   shinylive does not work in self-contained HTML documents.</span>
-<span id="cb14-3"><a href="" aria-label="3"></a>#|   Please set `embed-resources: false` in your metadata.</span>
-<span id="cb14-4"><a href="" aria-label="4"></a>#| standalone: true</span>
-<span id="cb14-5"><a href="" aria-label="5"></a>#| components: [viewer]</span>
-<span id="cb14-6"><a href="" aria-label="6"></a>#| viewerHeight: 560</span>
-<span id="cb14-7"><a href="" aria-label="7"></a></span>
-<span id="cb14-8"><a href="" aria-label="8"></a>library(shiny)</span>
-<span id="cb14-9"><a href="" aria-label="9"></a>library(bslib)</span>
-<span id="cb14-10"><a href="" aria-label="10"></a></span>
-<span id="cb14-11"><a href="" aria-label="11"></a>ui &lt;- page_fillable(</span>
-<span id="cb14-12"><a href="" aria-label="12"></a></span>
-<span id="cb14-13"><a href="" aria-label="13"></a>  layout_columns(</span>
-<span id="cb14-14"><a href="" aria-label="14"></a>     card(card_header("Card 1")),</span>
-<span id="cb14-15"><a href="" aria-label="15"></a>     card(card_header("Card 2")),</span>
-<span id="cb14-16"><a href="" aria-label="16"></a>     card(card_header("Card 3")),</span>
-<span id="cb14-17"><a href="" aria-label="17"></a>     col_widths = c(4, 6, 2)</span>
-<span id="cb14-18"><a href="" aria-label="18"></a>  )</span>
-<span id="cb14-19"><a href="" aria-label="19"></a>  </span>
-<span id="cb14-20"><a href="" aria-label="20"></a>)</span>
-<span id="cb14-21"><a href="" aria-label="21"></a></span>
-<span id="cb14-22"><a href="" aria-label="22"></a>server &lt;- function(input, output, session) {}</span>
-<span id="cb14-23"><a href="" aria-label="23"></a></span>
-<span id="cb14-24"><a href="" aria-label="24"></a>shinyApp(ui, server)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
-</section>
-<section id="layout_columns-salto-de-fila" class="slide level2 layout-ejemplo">
-<h2><code>layout_columns()</code> · Salto de fila</h2>
+<section id="layout_columns-salto-de-fila" class="slide level2 grilla-paso" data-auto-animate="true" data-auto-animate-id="grillas">
+<h2 data-id="quarto-animate-title"><code>layout_columns()</code> · Salto de fila</h2>
 <div class="columns">
-<div class="column" style="width:43%;">
-<p><img data-src="assets/2025/column-wrap.png" class="legacy-image"></p>
-</div><div class="column" style="width:54%;">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="" aria-label="1"></a>ui <span class="ot">&lt;-</span> <span class="fu">page_fillable</span>(</span>
-<span id="cb15-2"><a href="" aria-label="2"></a></span>
-<span id="cb15-3"><a href="" aria-label="3"></a>  <span class="fu">layout_columns</span>(</span>
-<span id="cb15-4"><a href="" aria-label="4"></a>     <span class="fu">card</span>(<span class="fu">card_header</span>(<span class="st">"Card 1"</span>)),</span>
-<span id="cb15-5"><a href="" aria-label="5"></a>     <span class="fu">card</span>(<span class="fu">card_header</span>(<span class="st">"Card 2"</span>)),</span>
-<span id="cb15-6"><a href="" aria-label="6"></a>     <span class="fu">card</span>(<span class="fu">card_header</span>(<span class="st">"Card 3"</span>)),</span>
-<span id="cb15-7"><a href="" aria-label="7"></a>     <span class="at">col_widths =</span> <span class="fu">c</span>(<span class="dv">6</span>, <span class="dv">6</span>, <span class="dv">8</span>)</span>
-<span id="cb15-8"><a href="" aria-label="8"></a>  )</span>
-<span id="cb15-9"><a href="" aria-label="9"></a>  </span>
-<span id="cb15-10"><a href="" aria-label="10"></a>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Si los elementos superan las 12 unidades de ancho, automáticamente pasan a una nueva fila.</p>
+<div class="column" style="width:52%;">
+<div class="vista-grilla">
+  <div class="tarjeta-grilla" data-id="tarjeta-1" style="grid-column: span 6">Card 1</div>
+  <div class="tarjeta-grilla" data-id="tarjeta-2" style="grid-column: span 6">Card 2</div>
+  <div class="tarjeta-grilla" data-id="tarjeta-3" style="grid-column: span 8">Card 3</div>
+</div>
+</div><div class="column" style="width:46%;">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15" data-code-line-numbers="6"><pre data-id="quarto-animate-code" class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r hljs"><span id="cb15-1" class="hljs-ln-code"><a href="" aria-label="1"></a>ui <span class="ot">&lt;-</span> <span class="fu">page_fillable</span>(</span>
+<span id="cb15-2" class="hljs-ln-code"><a href="" aria-label="2"></a>  <span class="fu">layout_columns</span>(</span>
+<span id="cb15-3" class="hljs-ln-code"><a href="" aria-label="3"></a>    <span class="fu">card</span>(<span class="fu">card_header</span>(<span class="st">"Card 1"</span>)),</span>
+<span id="cb15-4" class="hljs-ln-code"><a href="" aria-label="4"></a>    <span class="fu">card</span>(<span class="fu">card_header</span>(<span class="st">"Card 2"</span>)),</span>
+<span id="cb15-5" class="hljs-ln-code"><a href="" aria-label="5"></a>    <span class="fu">card</span>(<span class="fu">card_header</span>(<span class="st">"Card 3"</span>)),</span>
+<span id="cb15-6" class="hljs-ln-code"><a href="" aria-label="6"></a>    <span class="at">col_widths =</span> <span class="fu">c</span>(<span class="dv">6</span>, <span class="dv">6</span>, <span class="dv">8</span>)</span>
+<span id="cb15-7" class="hljs-ln-code"><a href="" aria-label="7"></a>  )</span>
+<span id="cb15-8" class="hljs-ln-code"><a href="" aria-label="8"></a>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 </div></div>
+<p>Las tarjetas 1 y 2 completan la primera fila. La tercera baja y ocupa 8 de las 12 columnas.</p>
 </section>
-<section id="layout_columns-salto-de-fila-1" class="slide level2 demo-layout">
-<h2><code>layout_columns()</code> · Salto de fila</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16" data-engine="r"><pre class="sourceCode numberSource shinylive-r number-lines code-with-copy"><code class="sourceCode"><span id="cb16-1"><a href="" aria-label="1"></a>#| '!! shinylive warning !!': |</span>
-<span id="cb16-2"><a href="" aria-label="2"></a>#|   shinylive does not work in self-contained HTML documents.</span>
-<span id="cb16-3"><a href="" aria-label="3"></a>#|   Please set `embed-resources: false` in your metadata.</span>
-<span id="cb16-4"><a href="" aria-label="4"></a>#| standalone: true</span>
-<span id="cb16-5"><a href="" aria-label="5"></a>#| components: [viewer]</span>
-<span id="cb16-6"><a href="" aria-label="6"></a>#| viewerHeight: 560</span>
-<span id="cb16-7"><a href="" aria-label="7"></a></span>
-<span id="cb16-8"><a href="" aria-label="8"></a>library(shiny)</span>
-<span id="cb16-9"><a href="" aria-label="9"></a>library(bslib)</span>
-<span id="cb16-10"><a href="" aria-label="10"></a></span>
-<span id="cb16-11"><a href="" aria-label="11"></a>ui &lt;- page_fillable(</span>
-<span id="cb16-12"><a href="" aria-label="12"></a></span>
-<span id="cb16-13"><a href="" aria-label="13"></a>  layout_columns(</span>
-<span id="cb16-14"><a href="" aria-label="14"></a>     card(card_header("Card 1")),</span>
-<span id="cb16-15"><a href="" aria-label="15"></a>     card(card_header("Card 2")),</span>
-<span id="cb16-16"><a href="" aria-label="16"></a>     card(card_header("Card 3")),</span>
-<span id="cb16-17"><a href="" aria-label="17"></a>     col_widths = c(6, 6, 8)</span>
-<span id="cb16-18"><a href="" aria-label="18"></a>  )</span>
-<span id="cb16-19"><a href="" aria-label="19"></a>  </span>
-<span id="cb16-20"><a href="" aria-label="20"></a>)</span>
-<span id="cb16-21"><a href="" aria-label="21"></a></span>
-<span id="cb16-22"><a href="" aria-label="22"></a>server &lt;- function(input, output, session) {}</span>
-<span id="cb16-23"><a href="" aria-label="23"></a></span>
-<span id="cb16-24"><a href="" aria-label="24"></a>shinyApp(ui, server)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
-</section>
-<section id="layout_columns-alturas" class="slide level2 layout-ejemplo">
-<h2><code>layout_columns()</code> · Alturas</h2>
+<section id="layout_columns-alturas" class="slide level2 grilla-paso" data-auto-animate="true" data-auto-animate-id="grillas">
+<h2 data-id="quarto-animate-title"><code>layout_columns()</code> · Alturas</h2>
 <div class="columns">
-<div class="column" style="width:43%;">
-<p><img data-src="assets/2025/row-heights.png" class="legacy-image"></p>
-</div><div class="column" style="width:54%;">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="" aria-label="1"></a>ui <span class="ot">&lt;-</span> <span class="fu">page_fillable</span>(</span>
-<span id="cb17-2"><a href="" aria-label="2"></a></span>
-<span id="cb17-3"><a href="" aria-label="3"></a>  <span class="fu">layout_columns</span>(</span>
-<span id="cb17-4"><a href="" aria-label="4"></a>     <span class="fu">card</span>(<span class="fu">card_header</span>(<span class="st">"Card 1"</span>)),</span>
-<span id="cb17-5"><a href="" aria-label="5"></a>     <span class="fu">card</span>(<span class="fu">card_header</span>(<span class="st">"Card 2"</span>)),</span>
-<span id="cb17-6"><a href="" aria-label="6"></a>     <span class="fu">card</span>(<span class="fu">card_header</span>(<span class="st">"Card 3"</span>)),</span>
-<span id="cb17-7"><a href="" aria-label="7"></a>     <span class="at">col_widths =</span> <span class="fu">c</span>(<span class="dv">6</span>, <span class="dv">6</span>, <span class="dv">8</span>),</span>
-<span id="cb17-8"><a href="" aria-label="8"></a>     <span class="at">row_heights =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>)</span>
-<span id="cb17-9"><a href="" aria-label="9"></a>  )</span>
-<span id="cb17-10"><a href="" aria-label="10"></a>  </span>
-<span id="cb17-11"><a href="" aria-label="11"></a>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Si los elementos superan las 12 unidades de ancho, automáticamente pasan a una nueva fila.</p>
+<div class="column" style="width:52%;">
+<div class="vista-grilla" style="grid-template-rows: 1fr 2fr">
+  <div class="tarjeta-grilla" data-id="tarjeta-1" style="grid-column: span 6">Card 1</div>
+  <div class="tarjeta-grilla" data-id="tarjeta-2" style="grid-column: span 6">Card 2</div>
+  <div class="tarjeta-grilla" data-id="tarjeta-3" style="grid-column: span 8">Card 3</div>
+</div>
+</div><div class="column" style="width:46%;">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17" data-code-line-numbers="7"><pre data-id="quarto-animate-code" class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r hljs"><span id="cb17-1" class="hljs-ln-code"><a href="" aria-label="1"></a>ui <span class="ot">&lt;-</span> <span class="fu">page_fillable</span>(</span>
+<span id="cb17-2" class="hljs-ln-code"><a href="" aria-label="2"></a>  <span class="fu">layout_columns</span>(</span>
+<span id="cb17-3" class="hljs-ln-code"><a href="" aria-label="3"></a>    <span class="fu">card</span>(<span class="fu">card_header</span>(<span class="st">"Card 1"</span>)),</span>
+<span id="cb17-4" class="hljs-ln-code"><a href="" aria-label="4"></a>    <span class="fu">card</span>(<span class="fu">card_header</span>(<span class="st">"Card 2"</span>)),</span>
+<span id="cb17-5" class="hljs-ln-code"><a href="" aria-label="5"></a>    <span class="fu">card</span>(<span class="fu">card_header</span>(<span class="st">"Card 3"</span>)),</span>
+<span id="cb17-6" class="hljs-ln-code"><a href="" aria-label="6"></a>    <span class="at">col_widths =</span> <span class="fu">c</span>(<span class="dv">6</span>, <span class="dv">6</span>, <span class="dv">8</span>),</span>
+<span id="cb17-7" class="hljs-ln-code"><a href="" aria-label="7"></a>    <span class="at">row_heights =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>)</span>
+<span id="cb17-8" class="hljs-ln-code"><a href="" aria-label="8"></a>  )</span>
+<span id="cb17-9" class="hljs-ln-code"><a href="" aria-label="9"></a>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 </div></div>
+<p>La segunda fila recibe el doble de altura que la primera. El ancho de las tarjetas se conserva.</p>
 </section>
-<section id="layout_columns-alturas-1" class="slide level2 demo-layout">
-<h2><code>layout_columns()</code> · Alturas</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18" data-engine="r"><pre class="sourceCode numberSource shinylive-r number-lines code-with-copy"><code class="sourceCode"><span id="cb18-1"><a href="" aria-label="1"></a>#| '!! shinylive warning !!': |</span>
-<span id="cb18-2"><a href="" aria-label="2"></a>#|   shinylive does not work in self-contained HTML documents.</span>
-<span id="cb18-3"><a href="" aria-label="3"></a>#|   Please set `embed-resources: false` in your metadata.</span>
-<span id="cb18-4"><a href="" aria-label="4"></a>#| standalone: true</span>
-<span id="cb18-5"><a href="" aria-label="5"></a>#| components: [viewer]</span>
-<span id="cb18-6"><a href="" aria-label="6"></a>#| viewerHeight: 560</span>
-<span id="cb18-7"><a href="" aria-label="7"></a></span>
-<span id="cb18-8"><a href="" aria-label="8"></a>library(shiny)</span>
-<span id="cb18-9"><a href="" aria-label="9"></a>library(bslib)</span>
-<span id="cb18-10"><a href="" aria-label="10"></a></span>
-<span id="cb18-11"><a href="" aria-label="11"></a>ui &lt;- page_fillable(</span>
-<span id="cb18-12"><a href="" aria-label="12"></a></span>
-<span id="cb18-13"><a href="" aria-label="13"></a>  layout_columns(</span>
-<span id="cb18-14"><a href="" aria-label="14"></a>     card(card_header("Card 1")),</span>
-<span id="cb18-15"><a href="" aria-label="15"></a>     card(card_header("Card 2")),</span>
-<span id="cb18-16"><a href="" aria-label="16"></a>     card(card_header("Card 3")),</span>
-<span id="cb18-17"><a href="" aria-label="17"></a>     col_widths = c(6, 6, 8),</span>
-<span id="cb18-18"><a href="" aria-label="18"></a>     row_heights = c(1, 2)</span>
-<span id="cb18-19"><a href="" aria-label="19"></a>  )</span>
-<span id="cb18-20"><a href="" aria-label="20"></a>  </span>
-<span id="cb18-21"><a href="" aria-label="21"></a>)</span>
-<span id="cb18-22"><a href="" aria-label="22"></a></span>
-<span id="cb18-23"><a href="" aria-label="23"></a>server &lt;- function(input, output, session) {}</span>
-<span id="cb18-24"><a href="" aria-label="24"></a></span>
-<span id="cb18-25"><a href="" aria-label="25"></a>shinyApp(ui, server)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
-</section>
-<section id="layout_columns-anidación" class="slide level2 layout-ejemplo">
-<h2><code>layout_columns()</code> · Anidación</h2>
+<section id="layout_columns-anidación" class="slide level2 grilla-paso" data-auto-animate="true" data-auto-animate-id="grillas">
+<h2 data-id="quarto-animate-title"><code>layout_columns()</code> · Anidación</h2>
 <div class="columns">
-<div class="column" style="width:43%;">
-<p><img data-src="assets/2025/mixed.png" class="legacy-image"></p>
-</div><div class="column" style="width:54%;">
-<p>Se pueden combinar y anidar contenedores para crear diseños personalizados basados en grillas.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="" aria-label="1"></a>ui <span class="ot">&lt;-</span> <span class="fu">page_fillable</span>(</span>
-<span id="cb19-2"><a href="" aria-label="2"></a>  <span class="fu">layout_columns</span>(</span>
-<span id="cb19-3"><a href="" aria-label="3"></a>    <span class="fu">card</span>(<span class="fu">card_header</span>(<span class="st">"Card 1"</span>)),</span>
-<span id="cb19-4"><a href="" aria-label="4"></a>    <span class="fu">layout_columns</span>(</span>
-<span id="cb19-5"><a href="" aria-label="5"></a>      <span class="fu">card</span>(<span class="fu">card_header</span>(<span class="st">"Card 2"</span>)),</span>
-<span id="cb19-6"><a href="" aria-label="6"></a>      <span class="fu">card</span>(<span class="fu">card_header</span>(<span class="st">"Card 3"</span>)),</span>
-<span id="cb19-7"><a href="" aria-label="7"></a>      <span class="at">col_widths =</span> <span class="fu">c</span>(<span class="dv">12</span>, <span class="dv">12</span>)</span>
-<span id="cb19-8"><a href="" aria-label="8"></a>      )</span>
-<span id="cb19-9"><a href="" aria-label="9"></a>  ),</span>
-<span id="cb19-10"><a href="" aria-label="10"></a>  <span class="fu">card</span>(<span class="fu">card_header</span>(<span class="st">"Card 4"</span>))</span>
-<span id="cb19-11"><a href="" aria-label="11"></a>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="column" style="width:52%;">
+<div class="vista-grilla" style="grid-template-rows: 1fr 1fr 2fr">
+  <div class="tarjeta-grilla" data-id="tarjeta-1" style="grid-area: 1 / 1 / 3 / 7">Card 1</div>
+  <div class="tarjeta-grilla" data-id="tarjeta-2" style="grid-area: 1 / 7 / 2 / 13">Card 2</div>
+  <div class="tarjeta-grilla" data-id="tarjeta-3" style="grid-area: 2 / 7 / 3 / 13">Card 3</div>
+  <div class="tarjeta-grilla" data-id="tarjeta-4" style="grid-area: 3 / 1 / 4 / 13">Card 4</div>
+</div>
+</div><div class="column" style="width:46%;">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19" data-code-line-numbers="4,7"><pre data-id="quarto-animate-code" class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r hljs"><span id="cb19-1" class="hljs-ln-code"><a href="" aria-label="1"></a>ui <span class="ot">&lt;-</span> <span class="fu">page_fillable</span>(</span>
+<span id="cb19-2" class="hljs-ln-code"><a href="" aria-label="2"></a>  <span class="fu">layout_columns</span>(</span>
+<span id="cb19-3" class="hljs-ln-code"><a href="" aria-label="3"></a>    <span class="fu">card</span>(<span class="fu">card_header</span>(<span class="st">"Card 1"</span>)),</span>
+<span id="cb19-4" class="hljs-ln-code"><a href="" aria-label="4"></a>    <span class="fu">layout_columns</span>(</span>
+<span id="cb19-5" class="hljs-ln-code"><a href="" aria-label="5"></a>      <span class="fu">card</span>(<span class="fu">card_header</span>(<span class="st">"Card 2"</span>)),</span>
+<span id="cb19-6" class="hljs-ln-code"><a href="" aria-label="6"></a>      <span class="fu">card</span>(<span class="fu">card_header</span>(<span class="st">"Card 3"</span>)),</span>
+<span id="cb19-7" class="hljs-ln-code"><a href="" aria-label="7"></a>      <span class="at">col_widths =</span> <span class="fu">c</span>(<span class="dv">12</span>, <span class="dv">12</span>)</span>
+<span id="cb19-8" class="hljs-ln-code"><a href="" aria-label="8"></a>    )</span>
+<span id="cb19-9" class="hljs-ln-code"><a href="" aria-label="9"></a>  ),</span>
+<span id="cb19-10" class="hljs-ln-code"><a href="" aria-label="10"></a>  <span class="fu">card</span>(<span class="fu">card_header</span>(<span class="st">"Card 4"</span>))</span>
+<span id="cb19-11" class="hljs-ln-code"><a href="" aria-label="11"></a>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 </div></div>
-</section>
-<section id="layout_columns-anidación-1" class="slide level2 demo-layout">
-<h2><code>layout_columns()</code> · Anidación</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20" data-engine="r"><pre class="sourceCode numberSource shinylive-r number-lines code-with-copy"><code class="sourceCode"><span id="cb20-1"><a href="" aria-label="1"></a>#| '!! shinylive warning !!': |</span>
-<span id="cb20-2"><a href="" aria-label="2"></a>#|   shinylive does not work in self-contained HTML documents.</span>
-<span id="cb20-3"><a href="" aria-label="3"></a>#|   Please set `embed-resources: false` in your metadata.</span>
-<span id="cb20-4"><a href="" aria-label="4"></a>#| standalone: true</span>
-<span id="cb20-5"><a href="" aria-label="5"></a>#| components: [viewer]</span>
-<span id="cb20-6"><a href="" aria-label="6"></a>#| viewerHeight: 560</span>
-<span id="cb20-7"><a href="" aria-label="7"></a></span>
-<span id="cb20-8"><a href="" aria-label="8"></a>library(shiny)</span>
-<span id="cb20-9"><a href="" aria-label="9"></a>library(bslib)</span>
-<span id="cb20-10"><a href="" aria-label="10"></a></span>
-<span id="cb20-11"><a href="" aria-label="11"></a>ui &lt;- page_fillable(</span>
-<span id="cb20-12"><a href="" aria-label="12"></a>  layout_columns(</span>
-<span id="cb20-13"><a href="" aria-label="13"></a>    card(card_header("Card 1")),</span>
-<span id="cb20-14"><a href="" aria-label="14"></a>    layout_columns(</span>
-<span id="cb20-15"><a href="" aria-label="15"></a>      card(card_header("Card 2")),</span>
-<span id="cb20-16"><a href="" aria-label="16"></a>      card(card_header("Card 3")),</span>
-<span id="cb20-17"><a href="" aria-label="17"></a>      col_widths = c(12, 12)</span>
-<span id="cb20-18"><a href="" aria-label="18"></a>      )</span>
-<span id="cb20-19"><a href="" aria-label="19"></a>  ),</span>
-<span id="cb20-20"><a href="" aria-label="20"></a>  card(card_header("Card 4"))</span>
-<span id="cb20-21"><a href="" aria-label="21"></a>)</span>
-<span id="cb20-22"><a href="" aria-label="22"></a></span>
-<span id="cb20-23"><a href="" aria-label="23"></a>server &lt;- function(input, output, session) {}</span>
-<span id="cb20-24"><a href="" aria-label="24"></a></span>
-<span id="cb20-25"><a href="" aria-label="25"></a>shinyApp(ui, server)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Las tarjetas 2 y 3 ocupan cada una las 12 columnas de la grilla interior. Por eso se apilan a la derecha.</p>
 </section>
 <section id="referencias-visuales-de-layouts" class="slide level2 course-links referencias lista-centrada">
 <h2>Referencias visuales de layouts</h2>
