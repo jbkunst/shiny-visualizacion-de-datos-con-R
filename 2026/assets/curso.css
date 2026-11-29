@@ -812,3 +812,14 @@ body:has(.reveal .captura-app.present) {
   font-size: 24px;
   line-height: 1.2;
 }
+
+.reveal .consigna {
+  color: #0f766e;
+  font-weight: 500;
+}
+
+.reveal .codigo-app .id-compartido {
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.12em;
+}

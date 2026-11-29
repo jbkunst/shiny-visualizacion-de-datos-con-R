@@ -2,6 +2,8 @@
 
 Trabaja por defecto en el directorio del año más reciente disponible. Consulta ediciones anteriores como referencia solo cuando el usuario lo solicite. Limita los cambios a las presentaciones indicadas y a los recursos que utilizan.
 
+Busca primero en los fuentes de la edición activa: archivos .qmd, R/, apps/ y estilos en assets/. Consulta los HTML generados y slides-*_files/ para comprobar el render o diagnosticar lo que ocurre en el navegador.
+
 En secuencias de código con auto-animate, conserva visibles los números de línea desde el primer paso. Resalta las líneas que cambian y acompaña cada paso con una frase que explique su efecto en la app.
 
 # Contenido del curso

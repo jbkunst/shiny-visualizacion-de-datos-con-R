@@ -433,14 +433,14 @@ codigo_app(c(
 ```
 :::::
 
-## Elementos de la app · [Registro de la salida `serie`]{.app-subtitulo} {.captura-app}
+## Elementos de la app · [Registro de la salida `serie`]{.app-subtitulo} {.captura-app data-output-id="serie"}
 
 ::::: {.app-vista-codigo}
 :::: {.app-vista-imagen}
 ![](assets/airpassengers/serie-24.png){fig-alt="El borde amarillo señala la salida serie con el pronóstico a 24 meses"}
 
 ::: {.comentario-elemento}
-`plotOutput("serie")` declara el ID en la interfaz y `output$serie <- renderPlot(...)` registra la salida en el servidor.
+Elige un ID y úsalo en ambos lados. Si cambias `"serie"` por `"pasajeros"` en la interfaz, escribe `output$pasajeros` en el servidor.
 :::
 ::::
 
@@ -497,11 +497,11 @@ Partimos con `output$serie`. `forecast()` usa el horizonte y `plot()` aplica el 
 ```{r}
 #| echo: false
 #| results: asis
-cat('```{.r code-line-numbers="11-15"}',
+cat('```{.r code-line-numbers="11,13-14"}',
     servidor[1], "", grafico, "", tabla, "", servidor[14], '```', sep = "\n")
 ```
 
-Agregamos `output$pronosticos` junto a `output$serie`. La tabla muestra el pronóstico y los límites de predicción por mes.
+Dentro de `renderTable()`, `ajuste` guarda el cálculo intermedio. La última expresión, `as.data.frame(ajuste)`, entrega los datos que verá el usuario.
 
 ## Agregando más inputs/outputs · Servidor {auto-animate="true" auto-animate-id="ampliacion-servidor" .codigo-animado}
 
@@ -549,7 +549,7 @@ cat('```{.r code-line-numbers="14-18"}',
     interfaz, '```', sep = "\n")
 ```
 
-`tableOutput("pronosticos")` reserva un lugar para la tabla que genera el servidor.
+Cada salida tiene un ID único. `plotOutput("serie")` muestra `output$serie` y `tableOutput("pronosticos")` muestra `output$pronosticos`.
 
 ## App 02 {.demo-airpassengers}
 
@@ -575,7 +575,7 @@ code_block("apps/02-airpassengers/app.R", c(
   "10-11" = "El deslizador nivel permite elegir de 80 % a 95 %, de 5 en 5. Shiny entrega el valor como número.",
   "15-22" = "El gráfico y la tabla ocupan tarjetas separadas. tableOutput reserva el espacio de pronosticos.",
   "26-31" = "El gráfico lee horizonte, nivel y color. forecast recibe input$nivel directamente.",
-  "33-37" = "renderTable registra la segunda salida con el ID pronosticos. La tabla lee horizonte y nivel."
+  "33-37" = "renderTable usa horizonte y nivel para calcular ajuste. La última expresión, as.data.frame(ajuste), entrega la tabla."
 ))
 ```
 
@@ -822,6 +822,11 @@ code_block("apps/03-airpassengers/app.R", c(
 
 ## Reactividad en la App 03
 
+[Si cambias solo el color, ¿se vuelve a calcular el pronóstico? ¿Qué salida se redibuja?]{.consigna}
+
+::: {.fragment}
+
 ![](assets/airpassengers/calculo-compartido.svg){width="100%" fig-alt="El horizonte y el nivel actualizan un cálculo compartido, pronostico(), que alimenta el gráfico y la tabla. El color solo se conecta al gráfico."}
 
 Cambiar el color solo redibuja el gráfico. Cambiar el horizonte o el nivel recalcula el pronóstico una vez para ambas salidas.
+:::

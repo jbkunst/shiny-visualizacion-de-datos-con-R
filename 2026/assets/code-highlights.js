@@ -86,6 +86,31 @@
     });
   }
 
+  function emphasizeOutputIds() {
+    for (const slide of document.querySelectorAll("section[data-output-id]")) {
+      const id = slide.dataset.outputId;
+      const block = slide.querySelector("[data-app-marks]");
+      const lines = block.querySelectorAll("code > span");
+      for (const number of block.dataset.appMarks.split(" ")) {
+        const line = lines[Number(number) - 1];
+        if (!line || line.querySelector(".id-compartido")) continue;
+        const walker = document.createTreeWalker(line, NodeFilter.SHOW_TEXT);
+        while (walker.nextNode()) {
+          const node = walker.currentNode;
+          const start = node.data.indexOf(id);
+          if (start < 0) continue;
+          const range = document.createRange();
+          range.setStart(node, start);
+          range.setEnd(node, start + id.length);
+          const token = document.createElement("span");
+          token.className = "id-compartido";
+          range.surroundContents(token);
+          break;
+        }
+      }
+    }
+  }
+
   function connectReveal() {
     if (!window.Reveal) {
       requestAnimationFrame(connectReveal);
@@ -94,6 +119,7 @@
     const deck = window.Reveal;
     const update = () => updateSlide(deck.getCurrentSlide(), true);
     const ready = () => {
+      emphasizeOutputIds();
       orderAnnotations(deck);
       updateSlide(deck.getCurrentSlide());
     };

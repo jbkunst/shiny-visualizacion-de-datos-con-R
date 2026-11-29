@@ -1425,13 +1425,13 @@ Dec 1963       476.2570 295.7027 656.8113</code></pre>
 </div>
 </div>
 </section>
-<section id="elementos-de-la-app-registro-de-la-salida-serie" class="slide level2 captura-app">
+<section id="elementos-de-la-app-registro-de-la-salida-serie" class="slide level2 captura-app" data-output-id="serie">
 <h2>Elementos de la app · <span class="app-subtitulo">Registro de la salida <code>serie</code></span></h2>
 <div class="app-vista-codigo">
 <div class="app-vista-imagen">
 <p><img data-src="assets/airpassengers/serie-24.png" alt="El borde amarillo señala la salida serie con el pronóstico a 24 meses"></p>
 <div class="comentario-elemento">
-<p><code>plotOutput("serie")</code> declara el ID en la interfaz y <code>output$serie &lt;- renderPlot(...)</code> registra la salida en el servidor.</p>
+<p>Elige un ID y úsalo en ambos lados. Si cambias <code>"serie"</code> por <code>"pasajeros"</code> en la interfaz, escribe <code>output$pasajeros</code> en el servidor.</p>
 </div>
 </div>
 <div class="codewindow r codewindow-app" data-chrome="none">
@@ -1565,7 +1565,7 @@ Dec 1963       476.2570 295.7027 656.8113</code></pre>
 </section>
 <section id="agregando-más-inputsoutputs-servidor-1" class="slide level2 codigo-animado" data-auto-animate="true" data-auto-animate-id="ampliacion-servidor">
 <h2 data-id="quarto-animate-title">Agregando más inputs/outputs · Servidor</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb46" data-code-line-numbers="11-15"><pre class="sourceCode numberSource r number-lines code-with-copy" data-id="quarto-animate-code"><code class="sourceCode r hljs"><span id="cb46-1" class="hljs-ln-code"><a href="" aria-label="1"></a>server <span class="ot">&lt;-</span> <span class="cf">function</span>(input, output, session) {</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb46" data-code-line-numbers="11,13-14"><pre class="sourceCode numberSource r number-lines code-with-copy" data-id="quarto-animate-code"><code class="sourceCode r hljs"><span id="cb46-1" class="hljs-ln-code"><a href="" aria-label="1"></a>server <span class="ot">&lt;-</span> <span class="cf">function</span>(input, output, session) {</span>
 <span id="cb46-2" class="hljs-ln-code"><a href="" aria-label="2"></a></span>
 <span id="cb46-3" class="hljs-ln-code"><a href="" aria-label="3"></a>  output<span class="sc">$</span>serie <span class="ot">&lt;-</span> <span class="fu">renderPlot</span>({</span>
 <span id="cb46-4" class="hljs-ln-code"><a href="" aria-label="4"></a></span>
@@ -1582,7 +1582,7 @@ Dec 1963       476.2570 295.7027 656.8113</code></pre>
 <span id="cb46-15" class="hljs-ln-code"><a href="" aria-label="15"></a>  })</span>
 <span id="cb46-16" class="hljs-ln-code"><a href="" aria-label="16"></a></span>
 <span id="cb46-17" class="hljs-ln-code"><a href="" aria-label="17"></a>}</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Agregamos <code>output$pronosticos</code> junto a <code>output$serie</code>. La tabla muestra el pronóstico y los límites de predicción por mes.</p>
+<p>Dentro de <code>renderTable()</code>, <code>ajuste</code> guarda el cálculo intermedio. La última expresión, <code>as.data.frame(ajuste)</code>, entrega los datos que verá el usuario.</p>
 </section>
 <section id="agregando-más-inputsoutputs-servidor-2" class="slide level2 codigo-animado" data-auto-animate="true" data-auto-animate-id="ampliacion-servidor">
 <h2 data-id="quarto-animate-title">Agregando más inputs/outputs · Servidor</h2>
@@ -1662,7 +1662,7 @@ Dec 1963       476.2570 295.7027 656.8113</code></pre>
 <span id="cb50-17" class="hljs-ln-code"><a href="" aria-label="17"></a>    <span class="fu">tableOutput</span>(<span class="st">"pronosticos"</span>)</span>
 <span id="cb50-18" class="hljs-ln-code"><a href="" aria-label="18"></a>  )</span>
 <span id="cb50-19" class="hljs-ln-code"><a href="" aria-label="19"></a>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
-<p><code>tableOutput(&quot;pronosticos&quot;)</code> reserva un lugar para la tabla que genera el servidor.</p>
+<p>Cada salida tiene un ID único. <code>plotOutput("serie")</code> muestra <code>output$serie</code> y <code>tableOutput("pronosticos")</code> muestra <code>output$pronosticos</code>.</p>
 </section>
 <section id="app-02" class="slide level2 demo-airpassengers">
 <h2>App 02</h2>
@@ -1771,7 +1771,7 @@ Dec 1963       476.2570 295.7027 656.8113</code></pre>
 </dd>
 <dt data-target-cell="annotated-cell-15" data-target-annotation="4">4</dt>
 <dd>
-<span data-code-cell="annotated-cell-15" data-code-lines="33" data-code-annotation="4"><strong>4.</strong> renderTable registra la segunda salida con el ID pronosticos. La tabla lee horizonte y nivel.</span>
+<span data-code-cell="annotated-cell-15" data-code-lines="33" data-code-annotation="4"><strong>4.</strong> renderTable usa horizonte y nivel para calcular ajuste. La última expresión, as.data.frame(ajuste), entrega la tabla.</span>
 </dd>
 </dl>
 </section></section>
@@ -2147,8 +2147,11 @@ Indicador
 </section>
 <section id="reactividad-en-la-app-03" class="slide level2">
 <h2>Reactividad en la App 03</h2>
+<p><span class="consigna">Si cambias solo el color, ¿se vuelve a calcular el pronóstico? ¿Qué salida se redibuja?</span></p>
+<div class="fragment">
 <p><img data-src="assets/airpassengers/calculo-compartido.svg" style="width:100.0%" alt="El horizonte y el nivel actualizan un cálculo compartido, pronostico(), que alimenta el gráfico y la tabla. El color solo se conecta al gráfico."></p>
 <p>Cambiar el color solo redibuja el gráfico. Cambiar el horizonte o el nivel recalcula el pronóstico una vez para ambas salidas.</p>
+</div>
 
 </section></section>
     </div>

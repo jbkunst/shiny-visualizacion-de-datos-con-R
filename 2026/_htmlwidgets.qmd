@@ -159,7 +159,9 @@ codigo_widget_shiny("serie")
 ```
 
 ::: {.widget-explicacion}
-Serie: `highchartOutput()` y `renderHighchart()` reemplazan el par anterior. `hchart()` recibe `pronostico()`.
+El gráfico pasa a Highcharter con `highchartOutput()` y `renderHighchart()`. El ID `serie` sigue conectando la tarjeta con `output$serie`.
+
+[Ahora convierte la tabla a DT. ¿Qué dos funciones cambiarías para conservar el ID `pronosticos`?]{.consigna}
 :::
 
 ## HTMLWidgets en Shiny {auto-animate="true" auto-animate-id="widgets-shiny" .widget-cambio}
@@ -171,7 +173,7 @@ codigo_widget_shiny("tabla")
 ```
 
 ::: {.widget-explicacion}
-Tabla: `DTOutput()` y `renderDT()` muestran el mismo `resumen()` como tabla interactiva.
+`DTOutput("pronosticos")` reserva el espacio y `output$pronosticos <- renderDT(...)` muestra `resumen()` como tabla interactiva.
 :::
 
 ## HTMLWidgets en Shiny {auto-animate="true" auto-animate-id="widgets-shiny" .widget-cambio}
