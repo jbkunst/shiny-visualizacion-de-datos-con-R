@@ -74,7 +74,7 @@ local({
   titulos <- c(
     "Interfaz, servidor y primera app",
     "Layouts, gráficos y mapas",
-    "Diseño visual y reportes",
+    "Construcción de dashboards y reportes",
     "Del dashboard al reporte"
   )
   temas <- c(

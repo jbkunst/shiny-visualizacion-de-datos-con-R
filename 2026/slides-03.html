@@ -10,7 +10,7 @@
   <meta name="generator" content="quarto-1.8.26">
 
   <meta name="author" content="Diplomado en Data Science, MatPUC">
-  <title>Aplicaciones y visualización de datos</title>
+  <title>Construcción de dashboards y reportes</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
@@ -97,6 +97,7 @@
   </style>
   <link rel="stylesheet" href="slides-03_files/libs/revealjs/dist/theme/quarto-a8b63fc2da33050cc4e386bde4554cf2.css">
   <link rel="stylesheet" href="assets/curso.css">
+  <link rel="stylesheet" href="assets/teoria-dashboard.css">
   <link href="slides-03_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="slides-03_files/libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
   <link href="slides-03_files/libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
@@ -195,8 +196,8 @@
     <div class="slides">
 
 <section id="title-slide" class="quarto-title-block">
-  <h1 class="title">Aplicaciones y visualización de datos</h1>
-  <p class="subtitle">Diseño visual y reportes</p>
+  <h1 class="title">Construcción de dashboards y reportes</h1>
+  <p class="subtitle">Aplicaciones y visualización de datos</p>
 
 <div class="quarto-title-authors">
 <div class="quarto-title-author">
@@ -206,6 +207,134 @@ Diplomado en Data Science, MatPUC
 </div>
 </div>
 
+</section>
+<section id="tipos-de-dashboard" class="slide level2 teoria03">
+<h2>Tipos de dashboard</h2>
+<p>La puntualidad de una red de buses se puede observar a tres escalas. En cada una cambia la decisión que interesa tomar.</p>
+<div class="cuadros03">
+<div class="cuadro03">
+<h3>
+Estratégico
+</h3>
+<p><strong>82 % de puntualidad</strong></p>
+<p>Se compara el mes con la meta del 90 % y con los meses anteriores. Dirección revisa si se sostiene la mejora.</p>
+</div>
+<div class="cuadro03">
+<h3>
+Operacional
+</h3>
+<p><strong>Servicio B12 · +14 min</strong></p>
+<p>Se listan los servicios atrasados del turno, con su última actualización. Despacho identifica cuál requiere atención.</p>
+</div>
+<div class="cuadro03">
+<h3>
+Analítico
+</h3>
+<p><strong>Ruta × franja horaria</strong></p>
+<p>Se comparan las rutas por hora para localizar dónde se concentra el atraso. Planificación investiga el patrón.</p>
+</div>
+</div>
+<p>Caso ilustrativo. <a href="https://pure.tudelft.nl/ws/portalfiles/portal/97631515/Dissertation_Smart_campus_tools_WEB.pdf" class="referencia" target="_blank">Few (2006) · Clasificación por función, tabla 2.1</a></p>
+</section>
+<section id="indicadores-y-referencias" class="slide level2 teoria03">
+<h2>Indicadores y referencias</h2>
+<div class="cuadros03 dos03">
+<div class="cuadro03">
+<h3>
+Puntualidad mensual
+</h3>
+<p><strong>82 %</strong></p>
+<p>82 de 100 servicios evaluados llegaron a la hora acordada.</p>
+</div>
+<div class="cuadro03 fragment">
+<h3>
+Referencia
+</h3>
+<p><strong>8 puntos bajo la meta</strong></p>
+<p>La meta mensual es 90 %. El porcentaje y la meta se calculan para la misma red y el mismo período.</p>
+</div>
+</div>
+<p>Primero se lee el nivel. Al incorporar la referencia se puede dimensionar la brecha. Las cifras del ejemplo son ilustrativas.</p>
+</section>
+<section id="funciones-del-color" class="slide level2 teoria03">
+<h2>Funciones del color</h2>
+<div class="cuadros03">
+<div class="cuadro03">
+<h3>
+Distinguir
+</h3>
+<p><span class="muestra03" style="--tono:#26648b">A</span> <span class="muestra03" style="--tono:#99551e">B</span> <span class="muestra03" style="--tono:#685183">C</span></p>
+<p>Un tono por ruta permite reconocerla en distintas vistas.</p>
+</div>
+<div class="cuadro03">
+<h3>
+Representar
+</h3>
+<p><span class="muestra03" style="--tono:#e2efed;color:#234">2</span> <span class="muestra03" style="--tono:#a4c8c4;color:#234">7</span> <span class="muestra03" style="--tono:#176b68">14</span></p>
+<p>Una escala ordenada representa los minutos de atraso.</p>
+</div>
+<div class="cuadro03">
+<h3>
+Destacar
+</h3>
+<p><span class="muestra03" style="--tono:#e2e7e9;color:#345">A</span> <span class="muestra03" style="--tono:#176b68">B</span> <span class="muestra03" style="--tono:#e2e7e9;color:#345">C</span></p>
+<p>El acento y la etiqueta identifican la selección: ruta B.</p>
+</div>
+</div>
+<p><a href="https://clauswilke.com/dataviz/color-basics.html" class="referencia" target="_blank">Wilke · Color scales</a></p>
+</section>
+<section id="jerarquía-visual-y-filtros" class="slide level2 teoria03">
+<h2>Jerarquía visual y filtros</h2>
+<div class="cuadros03 alcance03">
+<div class="cuadro03">
+<h3>
+Toda la vista
+</h3>
+<p><strong>Período · Octubre</strong></p>
+<p>Se aplica al indicador, al gráfico y al detalle.</p>
+</div>
+<div class="cuadro03">
+<h3>
+Puntualidad de la red
+</h3>
+<p><strong>82 %</strong> · Meta mensual 90 %</p>
+<h4>
+Atraso por hora
+</h4>
+<p>Ruta seleccionada: <strong>B</strong>. El selector pertenece a este gráfico.</p>
+<h4>
+Detalle de servicios
+</h4>
+<p>Se despliega para consultar la llegada de un servicio.</p>
+</div>
+</div>
+<p>La posición de los dos controles anticipa qué resultados se actualizarán. <a href="https://dashboarddesignpatterns.github.io/patterns.html" class="referencia" target="_blank">Bach et al.&nbsp;· Dashboard Design Patterns</a></p>
+</section>
+<section id="títulos-y-anotaciones" class="slide level2 teoria03">
+<h2>Títulos y anotaciones</h2>
+<div class="cuadros03 dos03">
+<div class="cuadro03">
+<h3>
+Dashboard
+</h3>
+<p><strong>Puntualidad mensual</strong></p>
+<div class="puntualidad03" role="img" aria-label="Octubre, 82 por ciento">
+<span>82 %</span>
+</div>
+<p>El título identifica la medida y sigue siendo válido al cambiar el período.</p>
+</div>
+<div class="cuadro03">
+<h3>
+Reporte de octubre
+</h3>
+<p><strong>La puntualidad quedó 8 puntos bajo la meta</strong></p>
+<div class="puntualidad03" role="img" aria-label="Octubre, 82 por ciento frente a la meta de 90 por ciento">
+<span>82 %</span><i>Meta 90 %</i>
+</div>
+<p>La marca señala la meta. La distancia entre la barra y la marca muestra cuánto falta para alcanzarla.</p>
+</div>
+</div>
+<p>El reporte conserva el período y expresa el resultado de la selección. <a href="https://www.storytellingwithdata.com/blog/2020/7/1/words-are-your-friendbut-only-if-you-choose-them-wisely" class="referencia" target="_blank">Storytelling with Data · Texto y contexto</a></p>
 </section>
 <section id="programa" class="slide level2">
 <h2>Programa</h2>
@@ -297,7 +426,7 @@ Diplomado en Data Science, MatPUC
       <a href="#programa" aria-current="step">
         <span class="programa-numero">03</span>
         <span>
-          <span class="programa-titulo">Diseño visual y reportes</span>
+          <span class="programa-titulo">Construcción de dashboards y reportes</span>
           <span class="programa-temas">Jerarquía visual, indicadores y reporte de una página</span>
         </span>
       </a>
@@ -370,7 +499,7 @@ Diplomado en Data Science, MatPUC
 <p><a href="https://www.cs.ubc.ca/~tmm/vadbook/" class="referencia" target="_blank">Munzner · Visualization Analysis and Design</a></p>
 </section>
 <section id="del-encargo-al-boceto" class="slide level2">
-<h2>Del encargo al boceto</h2>
+<h2>Estructura del dashboard</h2>
 <table class="caption-top">
 <colgroup>
 <col style="width: 33%">
@@ -441,7 +570,7 @@ Diplomado en Data Science, MatPUC
 <p>Al cambiar de continente se recalculan ambos indicadores. Una media ponderada por población respondería a otra pregunta.</p>
 </section>
 <section id="de-la-selección-a-los-indicadores" class="slide level2">
-<h2>De la selección a los indicadores</h2>
+<h2>Indicadores reactivos</h2>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href=""></a>seleccion <span class="ot">&lt;-</span> <span class="fu">reactive</span>(<span class="fu">seleccionar</span>(input<span class="sc">$</span>continente))</span>
 <span id="cb1-2"><a href=""></a></span>
 <span id="cb1-3"><a href=""></a>output<span class="sc">$</span>cantidad <span class="ot">&lt;-</span> <span class="fu">renderText</span>(<span class="fu">nrow</span>(<span class="fu">seleccion</span>()))</span>
@@ -494,7 +623,7 @@ Diplomado en Data Science, MatPUC
 <p><a href="https://www.storytellingwithdata.com/blog/two-tips-for-better-graphs" class="referencia" target="_blank">Knaflic · Reducir ruido y dirigir la atención</a></p>
 </section>
 <section id="del-título-descriptivo-al-hallazgo" class="slide level2">
-<h2>Del título descriptivo al hallazgo</h2>
+<h2>Titular del reporte</h2>
 <table class="caption-top">
 <colgroup>
 <col style="width: 50%">
@@ -562,7 +691,7 @@ Diplomado en Data Science, MatPUC
 </div></div>
 </section>
 <section id="del-dashboard-a-una-página" class="slide level2">
-<h2>Del dashboard a una página</h2>
+<h2>Ficha de resultados</h2>
 <p>Europa · 2007</p>
 <blockquote>
 <p>Islandia registra la mayor esperanza de vida entre los 30 países europeos incluidos, con 81,8 años.</p>
