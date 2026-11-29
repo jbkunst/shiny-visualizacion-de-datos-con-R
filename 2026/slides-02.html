@@ -274,6 +274,7 @@
 
   <script src="slides-02_files/libs/leaflet-providers-plugin-2.2.3/leaflet-providers-plugin.js"></script>
 
+<script src="assets/slide-anchors.js"></script>
 </head>
 <body class="quarto-light">
   <div class="reveal">
@@ -832,8 +833,8 @@ Diplomado en Data Science, MatPUC
 <li><a href="https://rstudio.github.io/bslib/reference/page_navbar.html">bslib · Páginas con navegación</a>: estructura de la página, paneles y componentes.</li>
 </ul>
 </section>
-<section id="agregando-outputs" class="slide level2 introduccion-pasajeros">
-<h2>Agregando outputs</h2>
+<section id="app-04-nuevos-outputs" class="slide level2 introduccion-pasajeros">
+<h2>App 04 · Nuevos outputs</h2>
 <p>Agregamos tres outputs:</p>
 <ul>
 <li>Pasajeros previstos acumulados: un value box con icono de personas.</li>
@@ -841,15 +842,15 @@ Diplomado en Data Science, MatPUC
 <li>Pasajeros previstos por mes: un gráfico de barras.</li>
 </ul>
 </section>
-<section id="agregando-outputs-pronostico" class="slide level2 codigo-animado servidor-progresivo" data-auto-animate="true" data-auto-animate-id="layout-servidor">
-<h2 data-id="quarto-animate-title">Agregando outputs · <code>pronostico()</code></h2>
+<section id="app-04-server" class="slide level2 codigo-animado servidor-progresivo" data-auto-animate="true" data-auto-animate-id="layout-servidor">
+<h2 data-id="quarto-animate-title">App 04 · <code>server</code></h2>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb21" data-code-line-numbers="1-3"><pre class="sourceCode numberSource r number-lines code-with-copy" data-id="quarto-animate-code"><code class="sourceCode r hljs"><span id="cb21-1" class="hljs-ln-code"><a href="" aria-label="1"></a>  pronostico <span class="ot">&lt;-</span> <span class="fu">reactive</span>({</span>
 <span id="cb21-2" class="hljs-ln-code"><a href="" aria-label="2"></a>    <span class="fu">forecast</span>(AirPassengers, <span class="at">h =</span> input<span class="sc">$</span>horizonte, <span class="at">level =</span> input<span class="sc">$</span>nivel)</span>
 <span id="cb21-3" class="hljs-ln-code"><a href="" aria-label="3"></a>  })</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 <p><code>pronostico()</code> calcula la proyección para el horizonte y el nivel elegidos.</p>
 </section>
-<section id="agregando-outputs-dataframe-del-pronóstico" class="slide level2 codigo-animado servidor-progresivo" data-auto-animate="true" data-auto-animate-id="layout-servidor">
-<h2 data-id="quarto-animate-title">Agregando outputs · Dataframe del pronóstico</h2>
+<section id="app-04-server-1" class="slide level2 codigo-animado servidor-progresivo" data-auto-animate="true" data-auto-animate-id="layout-servidor">
+<h2 data-id="quarto-animate-title">App 04 · <code>server</code></h2>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb22" data-code-line-numbers="5-9"><pre class="sourceCode numberSource r number-lines code-with-copy" data-id="quarto-animate-code"><code class="sourceCode r hljs"><span id="cb22-1" class="hljs-ln-code"><a href="" aria-label="1"></a>  pronostico <span class="ot">&lt;-</span> <span class="fu">reactive</span>({</span>
 <span id="cb22-2" class="hljs-ln-code"><a href="" aria-label="2"></a>    <span class="fu">forecast</span>(AirPassengers, <span class="at">h =</span> input<span class="sc">$</span>horizonte, <span class="at">level =</span> input<span class="sc">$</span>nivel)</span>
 <span id="cb22-3" class="hljs-ln-code"><a href="" aria-label="3"></a>  })</span>
@@ -861,8 +862,8 @@ Diplomado en Data Science, MatPUC
 <span id="cb22-9" class="hljs-ln-code"><a href="" aria-label="9"></a>  })</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 <p><code>resumen()</code> organiza la proyección y sus límites en una fila por mes.</p>
 </section>
-<section id="agregando-outputs-acumulado" class="slide level2 codigo-animado servidor-progresivo" data-auto-animate="true" data-auto-animate-id="layout-servidor">
-<h2 data-id="quarto-animate-title">Agregando outputs · Acumulado</h2>
+<section id="app-04-server-2" class="slide level2 codigo-animado servidor-progresivo" data-auto-animate="true" data-auto-animate-id="layout-servidor">
+<h2 data-id="quarto-animate-title">App 04 · <code>server</code></h2>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb23" data-code-line-numbers="11-14"><pre class="sourceCode numberSource r number-lines code-with-copy" data-id="quarto-animate-code"><code class="sourceCode r hljs"><span id="cb23-1" class="hljs-ln-code"><a href="" aria-label="1"></a>  pronostico <span class="ot">&lt;-</span> <span class="fu">reactive</span>({</span>
 <span id="cb23-2" class="hljs-ln-code"><a href="" aria-label="2"></a>    <span class="fu">forecast</span>(AirPassengers, <span class="at">h =</span> input<span class="sc">$</span>horizonte, <span class="at">level =</span> input<span class="sc">$</span>nivel)</span>
 <span id="cb23-3" class="hljs-ln-code"><a href="" aria-label="3"></a>  })</span>
@@ -877,10 +878,10 @@ Diplomado en Data Science, MatPUC
 <span id="cb23-12" class="hljs-ln-code"><a href="" aria-label="12"></a>    <span class="fu">format</span>(<span class="fu">round</span>(<span class="fu">sum</span>(<span class="fu">resumen</span>()<span class="sc">$</span>pasajeros) <span class="sc">*</span> <span class="dv">1000</span>),</span>
 <span id="cb23-13" class="hljs-ln-code"><a href="" aria-label="13"></a>           <span class="at">big.mark =</span> <span class="st">"."</span>, <span class="at">decimal.mark =</span> <span class="st">","</span>, <span class="at">scientific =</span> <span class="cn">FALSE</span>, <span class="at">trim =</span> <span class="cn">TRUE</span>)</span>
 <span id="cb23-14" class="hljs-ln-code"><a href="" aria-label="14"></a>  })</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
-<p>El indicador suma los meses proyectados y convierte los miles de pasajeros a pasajeros.</p>
+<p>El acumulado suma los pasajeros previstos para todo el horizonte. Multiplicamos por 1.000 porque la serie está expresada en miles de pasajeros.</p>
 </section>
-<section id="agregando-outputs-mes-del-máximo-esperado" class="slide level2 codigo-animado servidor-progresivo" data-auto-animate="true" data-auto-animate-id="layout-servidor">
-<h2 data-id="quarto-animate-title">Agregando outputs · Mes del máximo esperado</h2>
+<section id="app-04-server-3" class="slide level2 codigo-animado servidor-progresivo" data-auto-animate="true" data-auto-animate-id="layout-servidor">
+<h2 data-id="quarto-animate-title">App 04 · <code>server</code></h2>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb24" data-code-line-numbers="16-19"><pre class="sourceCode numberSource r number-lines code-with-copy" data-id="quarto-animate-code"><code class="sourceCode r hljs"><span id="cb24-1" class="hljs-ln-code"><a href="" aria-label="1"></a>  pronostico <span class="ot">&lt;-</span> <span class="fu">reactive</span>({</span>
 <span id="cb24-2" class="hljs-ln-code"><a href="" aria-label="2"></a>    <span class="fu">forecast</span>(AirPassengers, <span class="at">h =</span> input<span class="sc">$</span>horizonte, <span class="at">level =</span> input<span class="sc">$</span>nivel)</span>
 <span id="cb24-3" class="hljs-ln-code"><a href="" aria-label="3"></a>  })</span>
@@ -902,8 +903,8 @@ Diplomado en Data Science, MatPUC
 <span id="cb24-19" class="hljs-ln-code"><a href="" aria-label="19"></a>  })</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 <p><code>which.max()</code> identifica la fila de mayor demanda y el indicador muestra el mes correspondiente.</p>
 </section>
-<section id="agregando-outputs-barras-por-mes" class="slide level2 codigo-animado servidor-progresivo" data-auto-animate="true" data-auto-animate-id="layout-servidor">
-<h2 data-id="quarto-animate-title">Agregando outputs · Barras por mes</h2>
+<section id="app-04-server-4" class="slide level2 codigo-animado servidor-progresivo" data-auto-animate="true" data-auto-animate-id="layout-servidor">
+<h2 data-id="quarto-animate-title">App 04 · <code>server</code></h2>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb25" data-code-line-numbers="21-25"><pre class="sourceCode numberSource r number-lines code-with-copy" data-id="quarto-animate-code"><code class="sourceCode r hljs"><span id="cb25-1" class="hljs-ln-code"><a href="" aria-label="1"></a>  pronostico <span class="ot">&lt;-</span> <span class="fu">reactive</span>({</span>
 <span id="cb25-2" class="hljs-ln-code"><a href="" aria-label="2"></a>    <span class="fu">forecast</span>(AirPassengers, <span class="at">h =</span> input<span class="sc">$</span>horizonte, <span class="at">level =</span> input<span class="sc">$</span>nivel)</span>
 <span id="cb25-3" class="hljs-ln-code"><a href="" aria-label="3"></a>  })</span>
@@ -931,8 +932,8 @@ Diplomado en Data Science, MatPUC
 <span id="cb25-25" class="hljs-ln-code"><a href="" aria-label="25"></a>  })</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Cada barra representa los pasajeros previstos para un mes del horizonte.</p>
 </section>
-<section id="agregando-outputs-luego-todo-lo-que-ya-teníamos" class="slide level2 codigo-animado servidor-progresivo servidor-completo" data-auto-animate="true" data-auto-animate-id="layout-servidor">
-<h2 data-id="quarto-animate-title">Agregando outputs · Luego, todo lo que ya teníamos</h2>
+<section id="app-04-server-5" class="slide level2 codigo-animado servidor-progresivo servidor-completo" data-auto-animate="true" data-auto-animate-id="layout-servidor">
+<h2 data-id="quarto-animate-title">App 04 · <code>server</code></h2>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb26" data-code-line-numbers="27-34"><pre class="sourceCode numberSource r number-lines code-with-copy" data-id="quarto-animate-code"><code class="sourceCode r hljs"><span id="cb26-1" class="hljs-ln-code"><a href="" aria-label="1"></a>  pronostico <span class="ot">&lt;-</span> <span class="fu">reactive</span>({</span>
 <span id="cb26-2" class="hljs-ln-code"><a href="" aria-label="2"></a>    <span class="fu">forecast</span>(AirPassengers, <span class="at">h =</span> input<span class="sc">$</span>horizonte, <span class="at">level =</span> input<span class="sc">$</span>nivel)</span>
 <span id="cb26-3" class="hljs-ln-code"><a href="" aria-label="3"></a>  })</span>
@@ -969,8 +970,8 @@ Diplomado en Data Science, MatPUC
 <span id="cb26-34" class="hljs-ln-code"><a href="" aria-label="34"></a>  }, <span class="at">digits =</span> <span class="dv">1</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 <p>El gráfico usa el pronóstico completo y la tabla muestra los valores mensuales de <code>resumen()</code>.</p>
 </section>
-<section id="agregando-outputs-server" class="slide level2 codigo-animado servidor-progresivo servidor-completo" data-auto-animate="true" data-auto-animate-id="layout-servidor">
-<h2 data-id="quarto-animate-title">Agregando outputs · <code>server</code></h2>
+<section id="app-04-server-6" class="slide level2 codigo-animado servidor-progresivo servidor-completo" data-auto-animate="true" data-auto-animate-id="layout-servidor">
+<h2 data-id="quarto-animate-title">App 04 · <code>server</code></h2>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb27" data-code-line-numbers="1,36"><pre class="sourceCode numberSource r number-lines code-with-copy" data-id="quarto-animate-code"><code class="sourceCode r hljs"><span id="cb27-1" class="hljs-ln-code"><a href="" aria-label="1"></a>server <span class="ot">&lt;-</span> <span class="cf">function</span>(input, output, session) {</span>
 <span id="cb27-2" class="hljs-ln-code"><a href="" aria-label="2"></a>  pronostico <span class="ot">&lt;-</span> <span class="fu">reactive</span>({</span>
 <span id="cb27-3" class="hljs-ln-code"><a href="" aria-label="3"></a>    <span class="fu">forecast</span>(AirPassengers, <span class="at">h =</span> input<span class="sc">$</span>horizonte, <span class="at">level =</span> input<span class="sc">$</span>nivel)</span>
@@ -1009,8 +1010,8 @@ Diplomado en Data Science, MatPUC
 <span id="cb27-36" class="hljs-ln-code"><a href="" aria-label="36"></a>}</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 <p>La función <code>server</code> reúne los cálculos y las salidas de cada sesión.</p>
 </section>
-<section id="agregando-outputs-ui" class="slide level2 layout-paso" data-auto-animate="true" data-auto-animate-id="layout-interfaz">
-<h2 data-id="quarto-animate-title">Agregando outputs · <code>ui</code></h2>
+<section id="app-04-ui" class="slide level2 layout-paso" data-auto-animate="true" data-auto-animate-id="layout-interfaz">
+<h2 data-id="quarto-animate-title">App 04 · <code>ui</code></h2>
 <div class="columns">
 <div class="column" style="width:54%;">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb28"><pre class="sourceCode numberSource r number-lines code-with-copy" data-id="quarto-animate-code"><code class="sourceCode r hljs"><span id="cb28-1" class="hljs-ln-code"><a href="" aria-label="1"></a><span class="co"># version simplificada</span></span>
@@ -1027,8 +1028,8 @@ Diplomado en Data Science, MatPUC
 </div></div>
 <p>La interfaz de partida muestra la serie y la tabla junto al panel de controles.</p>
 </section>
-<section id="agregando-outputs-ui-value-boxes" class="slide level2 layout-paso" data-auto-animate="true" data-auto-animate-id="layout-interfaz">
-<h2 data-id="quarto-animate-title">Agregando outputs · <code>ui</code> · Value boxes</h2>
+<section id="app-04-ui-1" class="slide level2 layout-paso" data-auto-animate="true" data-auto-animate-id="layout-interfaz">
+<h2 data-id="quarto-animate-title">App 04 · <code>ui</code></h2>
 <div class="columns">
 <div class="column" style="width:54%;">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb29" data-code-line-numbers="4-5"><pre class="sourceCode numberSource r number-lines code-with-copy" data-id="quarto-animate-code"><code class="sourceCode r hljs"><span id="cb29-1" class="hljs-ln-code"><a href="" aria-label="1"></a><span class="co"># version simplificada</span></span>
@@ -1049,8 +1050,8 @@ Diplomado en Data Science, MatPUC
 </div></div>
 <p>Los dos indicadores muestran el total previsto y el mes de mayor demanda.</p>
 </section>
-<section id="agregando-outputs-ui-tarjeta-de-barras" class="slide level2 layout-paso" data-auto-animate="true" data-auto-animate-id="layout-interfaz">
-<h2 data-id="quarto-animate-title">Agregando outputs · <code>ui</code> · Tarjeta de barras</h2>
+<section id="app-04-ui-2" class="slide level2 layout-paso" data-auto-animate="true" data-auto-animate-id="layout-interfaz">
+<h2 data-id="quarto-animate-title">App 04 · <code>ui</code></h2>
 <div class="columns">
 <div class="column" style="width:54%;">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb30" data-code-line-numbers="8"><pre class="sourceCode numberSource r number-lines code-with-copy" data-id="quarto-animate-code"><code class="sourceCode r hljs"><span id="cb30-1" class="hljs-ln-code"><a href="" aria-label="1"></a><span class="co"># version simplificada</span></span>
@@ -1073,8 +1074,8 @@ Diplomado en Data Science, MatPUC
 </div></div>
 <p>La nueva tarjeta reserva espacio para el gráfico de barras.</p>
 </section>
-<section id="agregando-outputs-ui-indicadores-y-gráfico" class="slide level2 layout-paso" data-auto-animate="true" data-auto-animate-id="layout-interfaz">
-<h2 data-id="quarto-animate-title">Agregando outputs · <code>ui</code> · Indicadores y gráfico</h2>
+<section id="app-04-ui-3" class="slide level2 layout-paso" data-auto-animate="true" data-auto-animate-id="layout-interfaz">
+<h2 data-id="quarto-animate-title">App 04 · <code>ui</code></h2>
 <div class="columns">
 <div class="column" style="width:54%;">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb31" data-code-line-numbers="4-5,8-9,12"><pre class="sourceCode numberSource r number-lines code-with-copy" data-id="quarto-animate-code"><code class="sourceCode r hljs"><span id="cb31-1" class="hljs-ln-code"><a href="" aria-label="1"></a><span class="co"># version simplificada</span></span>
@@ -1104,8 +1105,8 @@ Diplomado en Data Science, MatPUC
 </div></div>
 <p>La grilla interior apila los indicadores. La exterior les asigna 4 columnas y deja 8 para la serie.</p>
 </section>
-<section id="agregando-outputs-ui-tabla-y-barras" class="slide level2 layout-paso" data-auto-animate="true" data-auto-animate-id="layout-interfaz">
-<h2 data-id="quarto-animate-title">Agregando outputs · <code>ui</code> · Tabla y barras</h2>
+<section id="app-04-ui-4" class="slide level2 layout-paso" data-auto-animate="true" data-auto-animate-id="layout-interfaz">
+<h2 data-id="quarto-animate-title">App 04 · <code>ui</code></h2>
 <div class="columns">
 <div class="column" style="width:54%;">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb32" data-code-line-numbers="14,17"><pre class="sourceCode numberSource r number-lines code-with-copy" data-id="quarto-animate-code"><code class="sourceCode r hljs"><span id="cb32-1" class="hljs-ln-code"><a href="" aria-label="1"></a><span class="co"># version simplificada</span></span>
@@ -2161,7 +2162,7 @@ Diplomado en Data Science, MatPUC
 
     <script src="assets/cover.js"></script>
 
-    <script defer="" src="assets/slide-anchors.js"></script>
+    
 
     <script defer="" src="assets/layout-demo.js?v=plain-native-table-4"></script>
 

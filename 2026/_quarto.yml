@@ -3,6 +3,8 @@ project:
   render: ["slides-*.qmd"]
 lang: es
 author: "Diplomado en Data Science, MatPUC"
+include-in-header:
+  text: <script src="assets/slide-anchors.js"></script>
 include-after-body: assets/cover.html
 resources:
   - assets/**

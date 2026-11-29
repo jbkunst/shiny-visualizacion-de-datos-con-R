@@ -202,6 +202,7 @@
       margin-right: 0; 
     }
   </style>
+<script src="assets/slide-anchors.js"></script>
 </head>
 <body class="quarto-light">
   <div class="reveal">
@@ -1229,8 +1230,8 @@ Diplomado en Data Science, MatPUC
 </dd>
 </dl>
 </section>
-<section id="continuación-del-desarrollo" class="slide level2 contenido-centrado">
-<h2>Continuación del desarrollo</h2>
+<section id="app-02-nuevos-inputs-y-outputs" class="slide level2 contenido-centrado">
+<h2>App 02 · Nuevos inputs y outputs</h2>
 <div class="motivos-shiny">
 <ul>
 <li class="fragment">Podemos agregar inputs para ajustar más parámetros. Ya elegimos el horizonte y el color. Ahora vamos a poder elegir también el nivel del intervalo de predicción.</li>
@@ -1239,8 +1240,8 @@ Diplomado en Data Science, MatPUC
 </ul>
 </div>
 </section>
-<section id="agregando-más-inputsoutputs-server" class="slide level2 codigo-animado" data-auto-animate="true" data-auto-animate-id="ampliacion-servidor">
-<h2 data-id="quarto-animate-title">Agregando más inputs/outputs · <code>server</code></h2>
+<section id="app-02-server" class="slide level2 codigo-animado" data-auto-animate="true" data-auto-animate-id="ampliacion-servidor">
+<h2 data-id="quarto-animate-title">App 02 · <code>server</code></h2>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb45"><pre class="sourceCode numberSource r number-lines code-with-copy" data-id="quarto-animate-code"><code class="sourceCode r hljs"><span id="cb45-1" class="hljs-ln-code"><a href="" aria-label="1"></a>server <span class="ot">&lt;-</span> <span class="cf">function</span>(input, output, session) {</span>
 <span id="cb45-2" class="hljs-ln-code"><a href="" aria-label="2"></a></span>
 <span id="cb45-3" class="hljs-ln-code"><a href="" aria-label="3"></a>  output<span class="sc">$</span>serie <span class="ot">&lt;-</span> <span class="fu">renderPlot</span>({</span>
@@ -1254,8 +1255,8 @@ Diplomado en Data Science, MatPUC
 <span id="cb45-11" class="hljs-ln-code"><a href="" aria-label="11"></a>}</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Partimos con <code>output$serie</code>. <code>forecast()</code> usa el horizonte y <code>plot()</code> aplica el color elegido.</p>
 </section>
-<section id="agregando-más-inputsoutputs-server-1" class="slide level2 codigo-animado" data-auto-animate="true" data-auto-animate-id="ampliacion-servidor">
-<h2 data-id="quarto-animate-title">Agregando más inputs/outputs · <code>server</code></h2>
+<section id="app-02-server-1" class="slide level2 codigo-animado" data-auto-animate="true" data-auto-animate-id="ampliacion-servidor">
+<h2 data-id="quarto-animate-title">App 02 · <code>server</code></h2>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb46" data-code-line-numbers="11-15"><pre class="sourceCode numberSource r number-lines code-with-copy" data-id="quarto-animate-code"><code class="sourceCode r hljs"><span id="cb46-1" class="hljs-ln-code"><a href="" aria-label="1"></a>server <span class="ot">&lt;-</span> <span class="cf">function</span>(input, output, session) {</span>
 <span id="cb46-2" class="hljs-ln-code"><a href="" aria-label="2"></a></span>
 <span id="cb46-3" class="hljs-ln-code"><a href="" aria-label="3"></a>  output<span class="sc">$</span>serie <span class="ot">&lt;-</span> <span class="fu">renderPlot</span>({</span>
@@ -1275,8 +1276,8 @@ Diplomado en Data Science, MatPUC
 <span id="cb46-17" class="hljs-ln-code"><a href="" aria-label="17"></a>}</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Dentro de <code>renderTable()</code>, <code>ajuste</code> guarda el cálculo intermedio. La última expresión, <code>as.data.frame(ajuste)</code>, entrega los datos que verá el usuario.</p>
 </section>
-<section id="agregando-más-inputsoutputs-server-2" class="slide level2 codigo-animado" data-auto-animate="true" data-auto-animate-id="ampliacion-servidor">
-<h2 data-id="quarto-animate-title">Agregando más inputs/outputs · <code>server</code></h2>
+<section id="app-02-server-2" class="slide level2 codigo-animado" data-auto-animate="true" data-auto-animate-id="ampliacion-servidor">
+<h2 data-id="quarto-animate-title">App 02 · <code>server</code></h2>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb47" data-code-line-numbers="5,13"><pre class="sourceCode numberSource r number-lines code-with-copy" data-id="quarto-animate-code"><code class="sourceCode r hljs"><span id="cb47-1" class="hljs-ln-code"><a href="" aria-label="1"></a>server <span class="ot">&lt;-</span> <span class="cf">function</span>(input, output, session) {</span>
 <span id="cb47-2" class="hljs-ln-code"><a href="" aria-label="2"></a></span>
 <span id="cb47-3" class="hljs-ln-code"><a href="" aria-label="3"></a>  output<span class="sc">$</span>serie <span class="ot">&lt;-</span> <span class="fu">renderPlot</span>({</span>
@@ -1296,8 +1297,8 @@ Diplomado en Data Science, MatPUC
 <span id="cb47-17" class="hljs-ln-code"><a href="" aria-label="17"></a>}</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Pasamos <code>input$nivel</code> a las dos llamadas a <code>forecast()</code> para que el gráfico y la tabla usen el mismo nivel para los intervalos.</p>
 </section>
-<section id="agregando-más-inputsoutputs-ui" class="slide level2 codigo-animado" data-auto-animate="true" data-auto-animate-id="ampliacion-interfaz">
-<h2 data-id="quarto-animate-title">Agregando más inputs/outputs · <code>ui</code></h2>
+<section id="app-02-ui" class="slide level2 codigo-animado" data-auto-animate="true" data-auto-animate-id="ampliacion-interfaz">
+<h2 data-id="quarto-animate-title">App 02 · <code>ui</code></h2>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb48"><pre class="sourceCode numberSource r number-lines code-with-copy" data-id="quarto-animate-code"><code class="sourceCode r hljs"><span id="cb48-1" class="hljs-ln-code"><a href="" aria-label="1"></a>ui <span class="ot">&lt;-</span> <span class="fu">page_sidebar</span>(</span>
 <span id="cb48-2" class="hljs-ln-code"><a href="" aria-label="2"></a>  <span class="at">title =</span> <span class="st">"Pasajeros aéreos"</span>,</span>
 <span id="cb48-3" class="hljs-ln-code"><a href="" aria-label="3"></a>  <span class="at">sidebar =</span> <span class="fu">sidebar</span>(</span>
@@ -1313,8 +1314,8 @@ Diplomado en Data Science, MatPUC
 <span id="cb48-13" class="hljs-ln-code"><a href="" aria-label="13"></a>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 <p>El panel lateral controla el horizonte y el color del gráfico.</p>
 </section>
-<section id="agregando-más-inputsoutputs-ui-1" class="slide level2 codigo-animado" data-auto-animate="true" data-auto-animate-id="ampliacion-interfaz">
-<h2 data-id="quarto-animate-title">Agregando más inputs/outputs · <code>ui</code></h2>
+<section id="app-02-ui-1" class="slide level2 codigo-animado" data-auto-animate="true" data-auto-animate-id="ampliacion-interfaz">
+<h2 data-id="quarto-animate-title">App 02 · <code>ui</code></h2>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb49" data-code-line-numbers="6-7"><pre class="sourceCode numberSource r number-lines code-with-copy" data-id="quarto-animate-code"><code class="sourceCode r hljs"><span id="cb49-1" class="hljs-ln-code"><a href="" aria-label="1"></a>ui <span class="ot">&lt;-</span> <span class="fu">page_sidebar</span>(</span>
 <span id="cb49-2" class="hljs-ln-code"><a href="" aria-label="2"></a>  <span class="at">title =</span> <span class="st">"Pasajeros aéreos"</span>,</span>
 <span id="cb49-3" class="hljs-ln-code"><a href="" aria-label="3"></a>  <span class="at">sidebar =</span> <span class="fu">sidebar</span>(</span>
@@ -1332,8 +1333,8 @@ Diplomado en Data Science, MatPUC
 <span id="cb49-15" class="hljs-ln-code"><a href="" aria-label="15"></a>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 <p>El nuevo deslizador envía el nivel de predicción al servidor mediante <code>input$nivel</code>.</p>
 </section>
-<section id="agregando-más-inputsoutputs-ui-2" class="slide level2 codigo-animado" data-auto-animate="true" data-auto-animate-id="ampliacion-interfaz">
-<h2 data-id="quarto-animate-title">Agregando más inputs/outputs · <code>ui</code></h2>
+<section id="app-02-ui-2" class="slide level2 codigo-animado" data-auto-animate="true" data-auto-animate-id="ampliacion-interfaz">
+<h2 data-id="quarto-animate-title">App 02 · <code>ui</code></h2>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb50" data-code-line-numbers="14-18"><pre class="sourceCode numberSource r number-lines code-with-copy" data-id="quarto-animate-code"><code class="sourceCode r hljs"><span id="cb50-1" class="hljs-ln-code"><a href="" aria-label="1"></a>ui <span class="ot">&lt;-</span> <span class="fu">page_sidebar</span>(</span>
 <span id="cb50-2" class="hljs-ln-code"><a href="" aria-label="2"></a>  <span class="at">title =</span> <span class="st">"Pasajeros aéreos"</span>,</span>
 <span id="cb50-3" class="hljs-ln-code"><a href="" aria-label="3"></a>  <span class="at">sidebar =</span> <span class="fu">sidebar</span>(</span>
@@ -2115,7 +2116,7 @@ Indicador
 
     <script src="assets/cover.js"></script>
 
-    <script defer="" src="assets/slide-anchors.js"></script>
+    
 
     <script defer="" src="assets/layout-demo.js?v=verified-main-height"></script>
 

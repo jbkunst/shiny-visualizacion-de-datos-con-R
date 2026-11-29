@@ -14,6 +14,9 @@
         window.location.replace(`#/${mapping[id]}`);
       }
     }
+    if (document.readyState === "loading") {
+      await new Promise(resolve => document.addEventListener("DOMContentLoaded", resolve, { once: true }));
+    }
     redirect(initialURL);
     window.addEventListener("hashchange", event => redirect(event.newURL));
   }
