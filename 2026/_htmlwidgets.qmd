@@ -273,7 +273,7 @@ page_sidebar(
 
 </div>
 
-Se definen los controles y se reserva el espacio para el gráfico `serie`.
+Cuando crece la interfaz, se pueden reunir sus controles, tarjetas y gráficos en `ui.R`.
 ::::
 
 :::: {.archivo-fila}
@@ -295,5 +295,5 @@ function(input, output, session) {
 
 </div>
 
-Cada sesión calcula su pronóstico con el horizonte y el nivel seleccionados.
+Cuando crecen los cálculos reactivos y las salidas, se pueden organizar en `server.R`.
 ::::
