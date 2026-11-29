@@ -170,6 +170,8 @@
     "repaso-app-06": "app-06-repaso",
     "reactividad-en-la-app-05": "app-05-reactividad"
   },
-  "slides-03.html": {},
+  "slides-03.html": {
+    "indicadores-y-referencias": "qué-es-un-dashboard"
+  },
   "slides-04.html": {}
 }

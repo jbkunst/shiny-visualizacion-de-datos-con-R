@@ -6,34 +6,9 @@ params:
   presentacion: 3
 ---
 
-## Tipos de dashboard {.teoria03}
+## Qué es un dashboard {.teoria03}
 
-La puntualidad de una red de buses se puede observar a tres escalas. En cada una cambia la decisión que interesa tomar.
-
-::: {.cuadros03}
-::: {.cuadro03}
-<h3>Estratégico</h3>
-**82 % de puntualidad**
-
-Se compara el mes con la meta del 90 % y con los meses anteriores. Dirección revisa si se sostiene la mejora.
-:::
-::: {.cuadro03}
-<h3>Operacional</h3>
-**Servicio B12 · +14 min**
-
-Se listan los servicios atrasados del turno, con su última actualización. Despacho identifica cuál requiere atención.
-:::
-::: {.cuadro03}
-<h3>Analítico</h3>
-**Ruta × franja horaria**
-
-Se comparan las rutas por hora para localizar dónde se concentra el atraso. Planificación investiga el patrón.
-:::
-:::
-
-Caso ilustrativo. [Few (2006) · Clasificación por función, tabla 2.1](https://pure.tudelft.nl/ws/portalfiles/portal/97631515/Dissertation_Smart_campus_tools_WEB.pdf){.referencia target="_blank"}
-
-## Indicadores y referencias {.teoria03}
+Un **dashboard** o **tablero** reúne en una vista indicadores, gráficos o tablas elegidos para una tarea. En una empresa de buses, un tablero de puntualidad permite revisar si el servicio cumple la meta del mes.
 
 ::: {.cuadros03 .dos03}
 ::: {.cuadro03}
@@ -44,13 +19,40 @@ Caso ilustrativo. [Few (2006) · Clasificación por función, tabla 2.1](https:/
 :::
 ::: {.cuadro03 .fragment}
 <h3>Referencia</h3>
-**8 puntos bajo la meta**
+**8 puntos porcentuales bajo la meta**
 
 La meta mensual es 90 %. El porcentaje y la meta se calculan para la misma red y el mismo período.
 :::
 :::
 
-Primero se lee el nivel. Al incorporar la referencia se puede dimensionar la brecha. Las cifras del ejemplo son ilustrativas.
+En este ejemplo, 82 de 100 servicios llegaron a tiempo. Para cumplir la meta debían llegar a tiempo 90. Faltaron ocho servicios.
+
+## Tipos de dashboard {.teoria03}
+
+En la misma empresa, la dirección revisa el cumplimiento mensual, despacho atiende los atrasos del turno y planificación busca en qué rutas se repiten. Cada equipo necesita una vista distinta.
+
+::: {.cuadros03}
+::: {.cuadro03}
+<h3>Estratégico</h3>
+**82 % de puntualidad**
+
+Se compara el mes con la meta del 90 % y con los meses anteriores. Dirección revisa si se sostiene la mejora.
+:::
+::: {.cuadro03}
+<h3>Operacional</h3>
+**Servicio B12 · 14 min de atraso**
+
+Se listan los servicios atrasados del turno, con su última actualización. Despacho identifica cuál requiere atención.
+:::
+::: {.cuadro03}
+<h3>Analítico</h3>
+**Atrasos por ruta y hora**
+
+Se comparan las rutas por hora para localizar dónde se concentra el atraso. Planificación investiga el patrón.
+:::
+:::
+
+Caso ilustrativo. [Few (2006) · Clasificación por función, tabla 2.1](https://pure.tudelft.nl/ws/portalfiles/portal/97631515/Dissertation_Smart_campus_tools_WEB.pdf){.referencia target="_blank"}
 
 ## Funciones del color {.teoria03}
 
