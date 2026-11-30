@@ -11,27 +11,32 @@ ui <- page_sidebar(
   # Controles
   sidebar = sidebar(
     resizable = FALSE,
-    sliderInput("horizonte", "Meses de pronóstico", 1, 24, 12),
+    sliderInput("horizonte", "Meses de pronóstico", 6, 48, 12, step = 6),
     sliderInput("nivel", "Nivel del intervalo", 80, 99, 95,
                 step = 5, post = "%")
   ),
-  # Indicadores
+  # Distribución
   layout_columns(
+    # Indicadores
     layout_columns(
-      value_box("Pasajeros previstos acumulados", textOutput("acumulado"),
-        showcase = bsicons::bs_icon("people", size = "2rem")),
-      value_box("Mes del máximo esperado", textOutput("mes_maximo"),
-        showcase = bsicons::bs_icon("calendar-event", size = "2rem")),
-      col_widths = c(12, 12), gap = 16
+      layout_columns(
+        value_box("Pasajeros previstos acumulados", textOutput("acumulado"),
+          showcase = bsicons::bs_icon("people", size = "2rem")),
+        value_box("Mes del máximo esperado", textOutput("mes_maximo"),
+          showcase = bsicons::bs_icon("calendar-event", size = "2rem")),
+        col_widths = c(12, 12), gap = 16
+      ),
+      # Tarjetas
+      card(card_header("Pasajeros y pronóstico"), plotOutput("serie", height = "100%")),
+      col_widths = c(4, 8)
     ),
-    # Tarjetas
-    card(card_header("Pasajeros y pronóstico"), plotOutput("serie", height = "100%")),
-    col_widths = c(4, 8)
-  ),
-  layout_columns(
-    card(card_header("Pronóstico por mes"), tableOutput("pronosticos")),
-    card(card_header("Pasajeros previstos por mes"), plotOutput("barras", height = "100%")),
-    col_widths = c(6, 6)
+    layout_columns(
+      card(card_header("Pronóstico por mes"), tableOutput("pronosticos")),
+      card(card_header("Pasajeros previstos por mes"), plotOutput("barras", height = "100%")),
+      col_widths = c(6, 6)
+    ),
+    col_widths = c(12, 12),
+    row_heights = "minmax(0, 1fr)"
   )
 )
 

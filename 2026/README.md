@@ -64,6 +64,8 @@ Uso interno. ✅ indica contenido de 2025 que se mantiene o se actualizó. Los p
 
 Los ejemplos están en `apps/`. Cada carpeta tiene instrucciones de ejecución. Las demos de navegador reutilizan su código con Shinylive. Reactlog y el chat con ellmer se ejecutan en R local.
 
+Las once demos Shinylive embebidas tienen un enlace junto al título para abrirlas en otra pestaña. Sus versiones independientes se generan desde `2026/` con `Rscript R/exportar-apps.R`: cada app queda en `live/<carpeta>/` y todas comparten el runtime y los paquetes en `live/shinylive/`. El script usa los fuentes de `apps/` y conserva los manifiestos de dependencias. El atributo `data-app-url` del encabezado de la demo define el destino del icono. Se debe volver a exportar al cambiar el código de una app. [Exportación de varias apps con recursos compartidos](https://posit-dev.github.io/r-shinylive/#multiple-applications).
+
 Para preparar el render más adelante, instala R, Quarto y los paquetes que indica cada app. Desde `2026/`, ejecuta `quarto add quarto-ext/shinylive` si la extensión falta y luego `quarto render`.
 
 La slide 1 usa el [fork de flipbookr para Quarto](https://kjhealy.github.io/flipbookr-quarto/). Instálalo una vez desde R con `remotes::install_github("kjhealy/flipbookr@078523610e44afdf5d3b0d705b8e0b6753920636", upgrade = "never")`.

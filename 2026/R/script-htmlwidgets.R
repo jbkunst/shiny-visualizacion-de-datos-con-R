@@ -32,7 +32,10 @@ serie <- ts(
 
 modelo <- forecast(auto.arima(serie))
 hchart(modelo) |>
-  hc_add_theme(hc_theme("carbon")) |>
+  hc_add_theme(hc_theme("hcrt")) |>
+  hc_rangeSelector(enabled = TRUE) |>
+  hc_navigator(enabled = FALSE) |>
+  hc_scrollbar(enabled = FALSE) |>
   hc_title(text = "Proyección")
 
 ## ---- Ames ----
@@ -41,10 +44,12 @@ library(dplyr)
 set.seed(2026)
 casas <- modeldata::ames |>
   slice_sample(n = 1000) |>
-  select(barrio = Neighborhood,
-         precio = Sale_Price,
-         lat = Latitude,
-         lon = Longitude)
+  select(
+    barrio = Neighborhood,
+    precio = Sale_Price,
+    lat = Latitude,
+    lon = Longitude
+  )
 
 ## ---- DT ----
 library(DT)
@@ -52,16 +57,33 @@ library(DT)
 datatable(
   casas,
   rownames = FALSE,
-  options = list(pageLength = 10)
-)
+  options = list(
+    pageLength = 10
+  )
+) |>
+  formatCurrency(
+    "precio",
+    currency = "$",
+    digits = 0,
+    mark = "."
+  ) |>
+  formatRound(
+    c("lat", "lon"),
+    digits = 4
+  )
 
 ## ---- leaflet ----
 library(leaflet)
 
-color <- colorNumeric("viridis", casas$precio)
+color <- colorNumeric(
+  "viridis",
+  casas$precio
+)
 
 leaflet(casas) |>
-  addProviderTiles("Esri.WorldGrayCanvas") |>
+  addProviderTiles(
+    "Esri.WorldGrayCanvas"
+  ) |>
   addCircleMarkers(
     lng = ~lon,
     lat = ~lat,
@@ -69,7 +91,14 @@ leaflet(casas) |>
     stroke = FALSE,
     fillColor = ~color(precio),
     fillOpacity = 0.85,
-    label = ~paste(barrio, "· USD", precio)
+    label = ~paste(
+      barrio,
+      "· USD",
+      precio
+    )
   ) |>
-  addLegend(pal = color, values = ~precio,
-            title = "Precio (USD)")
+  addLegend(
+    pal = color,
+    values = ~precio,
+    title = "Precio (USD)"
+  )

@@ -101,10 +101,12 @@ layout_pasajeros <- function(paso) {
   ui <- ui_pasajeros()
   tarjetas <- llamadas_ui(ui, "card")
   indicadores <- llamadas_ui(ui, "value_box")
+  grilla <- tail(as.list(ui), 1L)[[1L]]
+  filas <- Filter(function(x) is.call(x) && identical(x[[1]], as.name("layout_columns")), as.list(grilla)[-1L])
   if (paso == "anidado") {
-    contenido <- tail(as.list(ui), 2L)
+    contenido <- list(grilla)
   } else if (paso == "superior") {
-    contenido <- c(list(ui[[length(ui) - 1L]]), tarjetas[2:3])
+    contenido <- c(list(filas[[1L]]), tarjetas[2:3])
   } else {
     contenido <- switch(paso,
       inicial = tarjetas[1:2],
@@ -117,7 +119,7 @@ layout_pasajeros <- function(paso) {
   codigo <- formato_layout(pagina)
   codigo[1] <- paste0("ui <- ", codigo[1])
   rango <- switch(paso, inicial = "true", indicadores = "4-5", barras = "8",
-                  superior = "4-5,8-9,12", anidado = "14,17")
+                  superior = "4-5,8-9,12", anidado = paste0("4-", length(codigo)))
   cat(sprintf('```{.r code-line-numbers="%s"}', rango), "# version simplificada", codigo, "```", sep = "\n")
 }
 

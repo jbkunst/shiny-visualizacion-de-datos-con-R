@@ -14,3 +14,5 @@ python -m shiny run 01-airpassengers/app.py
 ```
 
 Desde la raíz del repositorio, ejecuta `Rscript 2026/R/capturar-airpassengers.R` para regenerar las capturas de la presentación. El script requiere Chrome o Chromium, `chromote` y `processx`. Abre la app localmente y agrega los bordes solo en el navegador que toma las capturas.
+
+El horizonte de pronóstico va de 6 a 48 meses, en pasos de 6, con 12 meses como valor inicial.

@@ -13,7 +13,7 @@ codigo_ui_layout("apps/layout-accordion/app.R", foco = "  accordion(")
 ::::
 :::::
 
-## `accordion()` {.demo-layout}
+## `accordion()` {.demo-layout data-app-url="live/layout-accordion/"}
 
 Los paneles agrupan secciones plegables. En la zona principal, `multiple = FALSE` mantiene un solo gráfico abierto.
 

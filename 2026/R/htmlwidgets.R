@@ -42,7 +42,10 @@ codigo_widget <- function(tipo) {
                paste0("  ", codigo_iris), "", "ggplotly(p)"),
     highcharter = c("library(highcharter)", "library(forecast)", "",
       "modelo <- forecast(auto.arima(serie))", "",
-      "hchart(modelo) |>", "  hc_add_theme(hc_theme(\"carbon\")) |>",
+      "hchart(modelo) |>", "  hc_add_theme(hc_theme(\"hcrt\")) |>",
+      "  hc_rangeSelector(enabled = TRUE) |>",
+      "  hc_navigator(enabled = FALSE) |>",
+      "  hc_scrollbar(enabled = FALSE) |>",
       "  hc_title(text = \"Proyección\")"),
     DT = c(ejemplo_widget("Ames"), "", ejemplo_widget(tipo)),
     leaflet = ejemplo_widget(tipo)
@@ -54,7 +57,10 @@ mostrar_widget <- function(tipo) {
   switch(tipo,
     plotly = plotly::ggplotly(grafico_iris(), height = 470),
     highcharter = highcharter::hchart(forecast::forecast(forecast::auto.arima(serie))) |>
-      highcharter::hc_add_theme(highcharter::hc_theme("carbon")) |>
+      highcharter::hc_add_theme(highcharter::hc_theme("hcrt")) |>
+      highcharter::hc_rangeSelector(enabled = TRUE) |>
+      highcharter::hc_navigator(enabled = FALSE) |>
+      highcharter::hc_scrollbar(enabled = FALSE) |>
       highcharter::hc_title(text = "Proyección") |>
       highcharter::hc_size(height = 470),
     DT =, leaflet = eval(parse(text = c(ejemplo_widget("Ames"), ejemplo_widget(tipo))))

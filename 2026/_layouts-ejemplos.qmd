@@ -17,7 +17,7 @@ codigo_ui_layout("apps/layout-sidebar/app.R", "3-6")
 ::::
 :::::
 
-## `page_sidebar()` {.demo-layout}
+## `page_sidebar()` {.demo-layout data-app-url="live/layout-sidebar/"}
 
 El panel lateral puede contraerse. Al cerrarlo, la zona principal aprovecha el ancho liberado.
 
@@ -41,7 +41,7 @@ shiny_demo("apps/layout-sidebar/app.R", height = 560)
 codigo_ui_layout("apps/layout-navbar/app.R", "3-11")
 ```
 
-## `page_navbar()` {.demo-layout}
+## `page_navbar()` {.demo-layout data-app-url="live/layout-navbar/"}
 
 La barra superior alterna entre paneles de la página. El menú Links agrupa enlaces adicionales.
 
@@ -70,7 +70,7 @@ codigo_ui_layout("apps/layout-navset/app.R", foco = "  navset_card_underline(")
 ::::
 :::::
 
-## `navset_card_underline()` {.demo-layout}
+## `navset_card_underline()` {.demo-layout data-app-url="live/layout-navset/"}
 
 Las pestañas alternan el contenido dentro de una tarjeta y mantienen la estructura de la página.
 

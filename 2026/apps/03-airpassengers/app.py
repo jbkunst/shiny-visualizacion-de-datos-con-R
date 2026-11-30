@@ -5,7 +5,7 @@ from airpassengers_python import calcular_pronostico, dibujar_pronostico
 
 app_ui = ui.page_sidebar(
     ui.sidebar(
-        ui.input_slider("horizonte", "Meses de pronóstico", 1, 24, 12, step=1, ticks=True),
+        ui.input_slider("horizonte", "Meses de pronóstico", 6, 48, 12, step=6, ticks=True),
         ui.input_slider(
             "nivel", "Nivel del intervalo de predicción", 80, 95, 95, step=5, post="%",
         ),

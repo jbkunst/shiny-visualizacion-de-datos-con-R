@@ -22,7 +22,7 @@ ui <- page_sidebar(
   # Controles
   sidebar = sidebar(
     resizable = FALSE,
-    sliderInput("horizonte", "Meses de pronóstico", 1, 24, 12),
+    sliderInput("horizonte", "Meses de pronóstico", 6, 48, 12, step = 6),
     sliderInput("nivel", "Nivel del intervalo", 80, 95, 95,
                 step = 5, post = "%")
   ),

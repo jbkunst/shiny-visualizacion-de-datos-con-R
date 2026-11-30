@@ -1,5 +1,7 @@
 {
   "slides-01.html": {
+    "inputs-y-valores-en-r": "cada-input-entrega-un-valor",
+    "bcch-studio": "aestudio",
     "un-análisis-como-punto-de-partida": "un-análisis-existente",
     "nuevos-requerimientos-para-el-análisis": "nuevos-requerimientos",
     "miremos-el-código": "un-análisis-existente",
@@ -12,7 +14,6 @@
     "configuracion-ui-server": "construcción-de-una-app-shiny",
     "construcción-de-una-app-shiny": "construcción-de-una-app-shiny-1",
     "construcción-de-una-app-shiny-1": "construcción-de-una-app-shiny-2",
-    "construcción-de-una-app-shiny-2": "construcción-de-una-app-shiny-3",
     "vista-general-de-la-app": "elementos-de-la-app-vista-general",
     "layout-de-la-app": "elementos-de-la-app-página-y-layout",
     "el-sidebar-reúne-los-controles": "elementos-de-la-app-sidebar-y-controles",
@@ -178,8 +179,10 @@
     "reactividad-en-la-app-05": "app-0405-reactividad"
   },
   "slides-03.html": {
-    "indicadores-y-referencias": "definición-de-dashboard",
-    "qué-es-un-dashboard": "definición-de-dashboard"
+    "indicadores-y-referencias": "dashboards-en-la-analítica-actual",
+    "qué-es-un-dashboard": "dashboards-en-la-analítica-actual",
+    "definición-de-dashboard": "dashboards-en-la-analítica-actual",
+    "dashboard": "dashboards-en-la-analítica-actual"
   },
   "slides-04.html": {}
 }

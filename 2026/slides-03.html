@@ -7,13 +7,13 @@
 <link href="libs/quarto-html/tippy.css" rel="stylesheet">
 <link href="libs/quarto-html/light-border.css" rel="stylesheet">
 <link href="libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
-  <meta name="generator" content="quarto-1.10.18">
+  <meta name="generator" content="quarto-1.11.9">
 
   <meta name="author" content="Diplomado en Data Science, MatPUC">
   <title>Aplicaciones y visualización de datos</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="stylesheet" href="libs/revealjs/dist/reset.css">
   <link rel="stylesheet" href="libs/revealjs/dist/reveal.css">
   <style>
@@ -214,26 +214,181 @@ Diplomado en Data Science, MatPUC
 </div>
 
 </section>
-<section id="definición-de-dashboard" class="slide level2 teoria03">
-<h2>Definición de dashboard</h2>
-<p>Un <strong>dashboard</strong> o <strong>tablero</strong> reúne indicadores, gráficos o tablas para seguir una situación y decidir qué necesita atención.</p>
-<p>En octubre, una empresa revisa si sus buses llegaron a tiempo. Su tablero mensual muestra dos cifras:</p>
-<div class="cuadros03 dos03">
-<div class="cuadro03">
-<h3>
-Puntualidad de la red
-</h3>
-<p><strong>82 %</strong> · Llegaron a tiempo 82 de 100 servicios.</p>
+<section id="programa" class="slide level2">
+<h2>Programa</h2>
+<style>
+  .reveal #programa.present {
+    display: flex !important;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .reveal #programa ol {
+    display: grid;
+    gap: 28px;
+    width: min(100%, 1120px);
+    margin: 0 auto;
+    padding: 0;
+  }
+
+  .reveal #programa li {
+    margin: 0;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .reveal #programa li:last-child {
+    border-bottom: 0;
+  }
+
+  .reveal #programa a {
+    display: grid;
+    grid-template-columns: 68px minmax(0, 1fr);
+    align-items: center;
+    gap: 26px;
+    padding: 22px 26px;
+    text-decoration: none;
+  }
+
+  .reveal #programa a:is(:hover, :focus-visible) .programa-titulo {
+    text-decoration: underline;
+    text-underline-offset: .15em;
+  }
+
+  .reveal #programa .programa-numero {
+    color: var(--blue);
+    font-size: 34px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .reveal #programa .programa-titulo {
+    display: block;
+    font-size: 32px;
+    line-height: 1.16;
+  }
+
+  .reveal #programa .programa-temas {
+    display: block;
+    margin-top: 6px;
+    color: var(--muted);
+    font-size: 21px;
+    line-height: 1.2;
+  }
+</style>
+<nav class="programa-presentaciones" aria-label="Presentaciones del curso">
+  <ol style="list-style: none;">
+    <li>
+      <a href="slides-01.html">
+        <span class="programa-numero">01</span>
+        <span>
+          <span class="programa-titulo">Interfaz, servidor y primera app</span>
+          <span class="programa-temas">Pasajeros internacionales, inputs, outputs y expresiones reactivas</span>
+        </span>
+      </a>
+    </li>
+    <li>
+      <a href="slides-02.html">
+        <span class="programa-numero">02</span>
+        <span>
+          <span class="programa-titulo">Layouts, gráficos y mapas</span>
+          <span class="programa-temas">bslib, gráficos interactivos y app de países</span>
+        </span>
+      </a>
+    </li>
+    <li>
+      <a href="#programa" aria-current="step">
+        <span class="programa-numero">03</span>
+        <span>
+          <span class="programa-titulo">Construcción de dashboards y reportes</span>
+          <span class="programa-temas">Jerarquía visual, indicadores y reporte de una página</span>
+        </span>
+      </a>
+    </li>
+    <li>
+      <a href="slides-04.html">
+        <span class="programa-numero">04</span>
+        <span>
+          <span class="programa-titulo">Reportes parametrizados y publicación de apps</span>
+          <span class="programa-temas">Reactlog, descarga con Quarto y borrador con ellmer</span>
+        </span>
+      </a>
+    </li>
+  </ol>
+</nav>
+
+</section>
+<section>
+<section id="dashboards" class="title-slide slide level1 section-slide">
+<h1>Dashboards</h1>
+
+</section>
+<section id="dashboards-en-la-analítica-actual" class="slide level2 resumen-dashboard">
+<h2>Dashboards en la analítica actual</h2>
+<ul>
+<li>Reúnen métricas en una interfaz visual para seguir el desempeño.</li>
+<li>Coordinan a los equipos con métricas compartidas, destacan situaciones que requieren atención y apoyan decisiones.</li>
+<li>Su utilidad depende de un propósito claro, usuarios definidos y datos consistentes.</li>
+<li>La IA amplía la consulta de datos; la confianza requiere fuentes y definiciones compartidas.</li>
+</ul>
+<div class="referencia">
+<p><a href="https://www.databricks.com/blog/what-are-dashboards" target="_blank" rel="noopener">Databricks · Resumen y relevancia para la analítica actual</a></p>
 </div>
-<div class="cuadro03 fragment">
-<h3>
-Meta mensual
-</h3>
-<p><strong>90 %</strong> · Faltaron ocho llegadas puntuales para cumplirla.</p>
-</div>
+</section>
+<section id="tipos-de-dashboard" class="slide level2 tabla-dashboard clasificacion-dashboard">
+<h2>Tipos de dashboard</h2>
+<p>Los tipos se distinguen por su uso y pueden combinarse en una misma app.</p>
+<table class="caption-top">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Tipo</th>
+<th>Usuarios</th>
+<th>Horizonte</th>
+<th>Actualización</th>
+<th>Indicadores</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Operacional</td>
+<td>Operación y supervisión</td>
+<td>Hoy</td>
+<td>Continua o frecuente</td>
+<td>Pedidos, disponibilidad y cola de soporte.</td>
+</tr>
+<tr class="even">
+<td>Analítico</td>
+<td>Analistas y equipos de datos</td>
+<td>Días a meses</td>
+<td>Diaria o bajo demanda</td>
+<td>Conversión, retención y factores asociados.</td>
+</tr>
+<tr class="odd">
+<td>Estratégico</td>
+<td>Dirección</td>
+<td>Trimestres y años</td>
+<td>Semanal o mensual</td>
+<td>Ingresos frente al plan, participación y clientes.</td>
+</tr>
+<tr class="even">
+<td>Táctico</td>
+<td>Jefaturas de área</td>
+<td>Semanas a un trimestre</td>
+<td>Diaria o semanal</td>
+<td>Campañas, entregas y metas regionales.</td>
+</tr>
+</tbody>
+</table>
+<div class="referencia">
+<p><a href="https://www.databricks.com/blog/what-are-dashboards" target="_blank" rel="noopener">Databricks · Tipos de dashboard</a></p>
 </div>
 <aside class="notes">
-<p>Se presenta el indicador antes de revelar la meta. Los datos de transporte son ficticios. Para saber dónde se concentra la brecha, se necesita el detalle por ruta.</p>
+<p>Esta lámina adapta la clasificación de cuatro tipos del artículo de Databricks. Los horizontes y las frecuencias son orientativos. Se presenta como un marco de uso, no como una norma internacional ni como categorías excluyentes. La clasificación de Few (2006) distingue estratégico, analítico y operacional; el cuarto tipo de esta tabla no se atribuye a Few.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -246,46 +401,157 @@ Meta mensual
           display:block!important;
       }</style></aside>
 </section>
-<section id="tipos-de-dashboard" class="slide level2 teoria03">
-<h2>Tipos de dashboard</h2>
-<p>Los mismos registros de llegada sirven a tres equipos. La tarea de cada equipo determina qué se muestra primero.</p>
-<table class="caption-top">
-<colgroup>
-<col style="width: 33%">
-<col style="width: 33%">
-<col style="width: 33%">
-</colgroup>
+<section id="componentes-de-un-dashboard" class="slide level2 tabla-dashboard componentes-dashboard">
+<h2>Componentes de un dashboard</h2>
+<table class="caption-top" aria-label="Componentes de un dashboard, su función y una representación visual">
 <thead>
 <tr class="header">
-<th>Tipo</th>
-<th>Quién lo usa</th>
-<th>Qué se muestra primero</th>
+<th data-quarto-table-cell-role="th">Componente</th>
+<th data-quarto-table-cell-role="th">Función</th>
+<th data-quarto-table-cell-role="th">Vista</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>Estratégico</td>
-<td>Dirección revisa el cumplimiento mensual.</td>
-<td>El 82 % de octubre, la meta del 90 % y la tendencia.</td>
+<td>Indicador o KPI</td>
+<td>Resume una medida relevante.</td>
+<td><svg class="mini-componente" viewbox="0 0 184 48" role="img" aria-label="Tarjeta con una cifra">
+<rect class="mini-marco" x="1" y="1" width="182" height="46" rx="5"></rect><text x="12" y="18" class="mini-etiqueta">Indicador</text><text x="12" y="40" class="mini-valor">128</text>
+</svg></td>
 </tr>
 <tr class="even">
-<td>Operacional</td>
-<td>Despacho coordina el turno en curso.</td>
-<td>Los buses atrasados, su ubicación y los minutos de demora.</td>
+<td>Gráfico</td>
+<td>Muestra patrones y relaciones.</td>
+<td><svg class="mini-componente" viewbox="0 0 184 48" role="img" aria-label="Gráfico de cuatro columnas">
+<path class="mini-trazo" d="M9 43H175"></path><rect class="mini-relleno" x="22" y="26" width="25" height="17"></rect><rect class="mini-relleno" x="60" y="15" width="25" height="28"></rect><rect class="mini-relleno" x="98" y="23" width="25" height="20"></rect><rect class="mini-relleno" x="136" y="5" width="25" height="38"></rect>
+</svg></td>
 </tr>
 <tr class="odd">
-<td>Analítico</td>
-<td>Planificación investiga la brecha de octubre.</td>
-<td>La puntualidad de cada ruta durante el mes.</td>
+<td>Filtro</td>
+<td>Delimita los datos visibles.</td>
+<td><svg class="mini-componente" viewbox="0 0 184 48" role="img" aria-label="Selector desplegable">
+<rect class="mini-marco" x="1" y="6" width="182" height="36" rx="5"></rect><text x="12" y="30" class="mini-texto">Todas</text><path class="mini-trazo" d="m157 21 7 7 7-7"></path>
+</svg></td>
+</tr>
+<tr class="even">
+<td>Detalle</td>
+<td>Desglosa un resultado seleccionado.</td>
+<td><svg class="mini-componente" viewbox="0 0 184 48" role="img" aria-label="Acceso del resumen al detalle">
+<rect class="mini-marco" x="1" y="9" width="72" height="30" rx="4"></rect><text x="8" y="29" class="mini-etiqueta">Resumen</text><path class="mini-trazo" d="M81 24h22m-6-6 6 6-6 6"></path><path class="mini-trazo" d="M115 13h65m-65 11h65m-65 11h65"></path>
+</svg></td>
+</tr>
+<tr class="odd">
+<td>Umbral</td>
+<td>Señala un límite de atención.</td>
+<td><svg class="mini-componente" viewbox="0 0 184 48" role="img" aria-label="Indicador con un límite señalado">
+<rect class="mini-fondo" x="9" y="22" width="166" height="14" rx="3"></rect><rect class="mini-relleno" x="9" y="22" width="94" height="14" rx="3"></rect><path class="mini-trazo" d="M129 15v28"></path><text x="109" y="12" class="mini-etiqueta">Límite</text>
+</svg></td>
+</tr>
+<tr class="even">
+<td>Anotación</td>
+<td>Aporta contexto a un evento.</td>
+<td><svg class="mini-componente" viewbox="0 0 184 48" role="img" aria-label="Línea con una nota sobre un evento">
+<path class="mini-trazo" d="m8 42 31-9 29 4 31-17 35 12 42-9"></path><rect class="mini-marco" x="67" y="1" width="65" height="20" rx="4"></rect><text x="75" y="16" class="mini-etiqueta">Evento</text>
+</svg></td>
+</tr>
+<tr class="odd">
+<td>Referencia</td>
+<td>Permite comparar un resultado.</td>
+<td><svg class="mini-componente" viewbox="0 0 184 48" role="img" aria-label="Resultado comparado con una meta">
+<rect class="mini-relleno" x="9" y="23" width="112" height="15"></rect><path class="mini-trazo mini-discontinuo" d="M148 16v28"></path><text x="132" y="12" class="mini-etiqueta">Meta</text>
+</svg></td>
 </tr>
 </tbody>
 </table>
-<p>Vamos a construir la <strong>vista analítica</strong> en papel: primero se comparan las rutas y después se consulta el detalle de la que requiere atención.</p>
-<p><a href="https://pure.tudelft.nl/ws/portalfiles/portal/97631515/Dissertation_Smart_campus_tools_WEB.pdf" class="referencia" target="_blank">Clasificación por función · Few (2006), resumida en la tabla 2.1</a></p>
+<div class="referencia">
+<p><a href="https://www.databricks.com/blog/what-are-dashboards" target="_blank" rel="noopener">Databricks · Componentes de un dashboard</a></p>
+</div>
+</section>
+<section id="dashboard-reporte-scorecard-y-visualización" class="slide level2 tabla-dashboard formatos-dashboard">
+<h2>Dashboard, reporte, scorecard y visualización</h2>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th>Producto</th>
+<th>Propósito</th>
+<th>Forma habitual</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Dashboard</td>
+<td>Seguimiento del desempeño.</td>
+<td>Vistas y filtros.</td>
+</tr>
+<tr class="even">
+<td>Reporte</td>
+<td>Explicación de un período.</td>
+<td>Texto, tablas y gráficos.</td>
+</tr>
+<tr class="odd">
+<td>Scorecard</td>
+<td>Cumplimiento de metas.</td>
+<td>Indicadores y objetivos.</td>
+</tr>
+<tr class="even">
+<td>Visualización</td>
+<td>Comunicación de un patrón.</td>
+<td>Un gráfico.</td>
+</tr>
+</tbody>
+</table>
+<p>Los formatos pueden combinarse según el propósito.</p>
+<div class="referencia">
+<p><a href="https://www.databricks.com/blog/what-are-dashboards" target="_blank" rel="noopener">Databricks · Diferencias entre formatos</a></p>
+</div>
+</section>
+<section id="información-que-debe-aportar-un-dashboard" class="slide level2 tabla-dashboard informacion-dashboard">
+<h2>Información que debe aportar un dashboard</h2>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th>Aspecto</th>
+<th>Contenido</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Resultado</td>
+<td>Estado actual del indicador.</td>
+</tr>
+<tr class="even">
+<td>Tiempo</td>
+<td>Período y evolución.</td>
+</tr>
+<tr class="odd">
+<td>Magnitud</td>
+<td>Tamaño del resultado y del cambio.</td>
+</tr>
+<tr class="even">
+<td>Referencia</td>
+<td>Meta, período anterior o grupo comparable.</td>
+</tr>
+<tr class="odd">
+<td>Explicación</td>
+<td>Desglose de factores asociados.</td>
+</tr>
+<tr class="even">
+<td>Responsable</td>
+<td>Persona o equipo que debe actuar.</td>
+</tr>
+<tr class="odd">
+<td>Acción</td>
+<td>Siguiente paso a evaluar.</td>
+</tr>
+</tbody>
+</table>
+<div class="referencia">
+<p><a href="https://www.databricks.com/blog/what-are-dashboards" target="_blank" rel="noopener">Databricks · Información para interpretar y actuar</a></p>
+</div>
 </section>
 <section id="jerarquía-visual-y-filtros" class="slide level2 teoria03">
 <h2>Jerarquía visual y filtros</h2>
-<p>Para localizar la brecha del 82 % conviene tener a la vista <strong>todas las rutas del mes</strong>. El boceto separa la comparación del detalle.</p>
+<p>En octubre, llegaron a tiempo 82 de 100 servicios de una red de buses, frente a una meta del 90 %. Para localizar la brecha, el dashboard analítico muestra todas las rutas del mes y permite consultar su detalle.</p>
 <div class="cuadros03 dos03">
 <div class="cuadro03">
 <h3>
@@ -665,113 +931,6 @@ Reporte de octubre
           display:block!important;
       }</style></aside>
 </section>
-<section id="programa" class="slide level2">
-<h2>Programa</h2>
-<style>
-  .reveal #programa.present {
-    display: flex !important;
-    flex-direction: column;
-    justify-content: center;
-  }
-
-  .reveal #programa ol {
-    display: grid;
-    gap: 28px;
-    width: min(100%, 1120px);
-    margin: 0 auto;
-    padding: 0;
-  }
-
-  .reveal #programa li {
-    margin: 0;
-    border-bottom: 1px solid var(--rule);
-  }
-
-  .reveal #programa li:last-child {
-    border-bottom: 0;
-  }
-
-  .reveal #programa a {
-    display: grid;
-    grid-template-columns: 68px minmax(0, 1fr);
-    align-items: center;
-    gap: 26px;
-    padding: 22px 26px;
-    text-decoration: none;
-  }
-
-  .reveal #programa a[aria-current="step"] {
-    border-radius: 6px;
-    background: var(--paper-raised);
-    box-shadow: inset 4px 0 var(--blue);
-  }
-
-  .reveal #programa a:is(:hover, :focus-visible) .programa-titulo {
-    text-decoration: underline;
-    text-underline-offset: .15em;
-  }
-
-  .reveal #programa .programa-numero {
-    color: var(--blue);
-    font-size: 34px;
-    font-variant-numeric: tabular-nums;
-  }
-
-  .reveal #programa .programa-titulo {
-    display: block;
-    font-size: 32px;
-    line-height: 1.16;
-  }
-
-  .reveal #programa .programa-temas {
-    display: block;
-    margin-top: 6px;
-    color: var(--muted);
-    font-size: 21px;
-    line-height: 1.2;
-  }
-</style>
-<nav class="programa-presentaciones" aria-label="Presentaciones del curso">
-  <ol style="list-style: none;">
-    <li>
-      <a href="slides-01.html">
-        <span class="programa-numero">01</span>
-        <span>
-          <span class="programa-titulo">Interfaz, servidor y primera app</span>
-          <span class="programa-temas">Pasajeros internacionales, inputs, outputs y expresiones reactivas</span>
-        </span>
-      </a>
-    </li>
-    <li>
-      <a href="slides-02.html">
-        <span class="programa-numero">02</span>
-        <span>
-          <span class="programa-titulo">Layouts, gráficos y mapas</span>
-          <span class="programa-temas">bslib, gráficos interactivos y app de países</span>
-        </span>
-      </a>
-    </li>
-    <li>
-      <a href="#programa" aria-current="step">
-        <span class="programa-numero">03</span>
-        <span>
-          <span class="programa-titulo">Construcción de dashboards y reportes</span>
-          <span class="programa-temas">Jerarquía visual, indicadores y reporte de una página</span>
-        </span>
-      </a>
-    </li>
-    <li>
-      <a href="slides-04.html">
-        <span class="programa-numero">04</span>
-        <span>
-          <span class="programa-titulo">Reportes parametrizados y publicación de apps</span>
-          <span class="programa-temas">Reactlog, descarga con Quarto y borrador con ellmer</span>
-        </span>
-      </a>
-    </li>
-  </ol>
-</nav>
-
 </section>
     </div>
   <div class="quarto-auto-generated-content" style="display: none;">
@@ -808,7 +967,7 @@ Reporte de octubre
 'autoAnimateDuration': 1,
 'autoAnimateUnmatched': true,
 'jumpToSlide': true,
-'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"<i class=\"fas fa-gear\"></i>","content":"<ul class=\"slide-menu-items\">\n<li class=\"slide-tool-item active\" data-item=\"0\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\"><kbd>f</kbd> Fullscreen</a></li>\n<li class=\"slide-tool-item\" data-item=\"1\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\"><kbd>s</kbd> Speaker View</a></li>\n<li class=\"slide-tool-item\" data-item=\"2\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\"><kbd>o</kbd> Slide Overview</a></li>\n<li class=\"slide-tool-item\" data-item=\"3\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\"><kbd>e</kbd> PDF Export Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"4\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\"><kbd>r</kbd> Scroll View Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"5\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\"><kbd>?</kbd> Keyboard Help</a></li>\n</ul>"}],"openButton":true},
+'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"\u003ci class=\"fas fa-gear\">\u003c/i>","content":"\u003cul class=\"slide-menu-items\">\n\u003cli class=\"slide-tool-item active\" data-item=\"0\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\">\u003ckbd>f\u003c/kbd> Fullscreen\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"1\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\">\u003ckbd>s\u003c/kbd> Speaker View\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"2\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\">\u003ckbd>o\u003c/kbd> Slide Overview\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"3\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\">\u003ckbd>e\u003c/kbd> PDF Export Mode\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"4\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\">\u003ckbd>r\u003c/kbd> Scroll View Mode\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"5\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\">\u003ckbd>?\u003c/kbd> Keyboard Help\u003c/a>\u003c/li>\n\u003c/ul>"}],"openButton":true,"openButtonLabel":"Slide menu"},
 'smaller': false,
  
         // Display controls in the bottom right corner
@@ -1237,7 +1396,8 @@ Reporte de octubre
               return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
           }
           // Inspect non-navigation links and adorn them if external
-         var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+          window.quartoDecorateExternalLinks = function (root) {
+         var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
           for (var i=0; i<links.length; i++) {
             const link = links[i];
             if (!isInternal(link.href)) {
@@ -1246,8 +1406,69 @@ Reporte de octubre
               if (link.dataset.originalHref !== undefined) {
                 link.href = link.dataset.originalHref;
               }
+              if (!link.classList.contains('no-external-icon')) {
+              }
             }
           }
+          };
+          window.quartoDecorateExternalLinks(window.document);
+        // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+        // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+        const hideOnEscAndFocusOut = {
+          name: 'hideOnEscAndFocusOut',
+          defaultValue: true,
+          fn(instance) {
+            const dismiss = () => {
+              // A show scheduled by the trigger delay would otherwise reopen it
+              instance.clearDelayTimeouts();
+              instance.hide();
+            };
+            const onKeyDown = (event) => {
+              if (event.key !== 'Escape') {
+                return;
+              }
+              // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+              // except an open reveal.js slide menu, which Esc should close too.
+              // The menu handles keys only when its keyboard option is on.
+              const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+                window.Reveal.getConfig().menu?.keyboard !== false;
+              if (!menuHandlesEsc) {
+                event.stopPropagation();
+              }
+              if (instance.popper.contains(window.document.activeElement)) {
+                // Disabled while refocusing so the focus trigger does not reopen it
+                instance.disable();
+                instance.reference.focus();
+                instance.enable();
+              }
+              dismiss();
+            };
+            const onFocusOut = (event) => {
+              const target = event.relatedTarget;
+              if (target && !instance.reference.contains(target) &&
+                  !instance.popper.contains(target)) {
+                dismiss();
+              }
+            };
+            // On the trigger too: a click trigger (code-annotations: select) has no
+            // blur handling. Attached for the instance's lifetime so leaving the
+            // trigger also cancels a show still pending on the trigger delay.
+            instance.reference.addEventListener('focusout', onFocusOut);
+            return {
+              onShow() {
+                window.document.addEventListener('keydown', onKeyDown, true);
+                instance.popper.addEventListener('focusout', onFocusOut);
+              },
+              onHide() {
+                window.document.removeEventListener('keydown', onKeyDown, true);
+                instance.popper.removeEventListener('focusout', onFocusOut);
+              },
+              onDestroy() {
+                instance.reference.removeEventListener('focusout', onFocusOut);
+              },
+            };
+          },
+        };
         function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
           const config = {
             allowHTML: true,
@@ -1261,6 +1482,7 @@ Reporte de octubre
             interactiveBorder: 10,
             theme: 'light-border',
             placement: 'bottom-start',
+            plugins: [hideOnEscAndFocusOut],
           };
           if (contentFn) {
             config.content = contentFn;
@@ -1307,44 +1529,54 @@ Reporte de octubre
               const lineIds = lines.map((line) => {
                 return targetCell + "-" + line;
               })
-              let top = null;
-              let height = null;
-              let parent = null;
+              // Each band is positioned against its own containing block, which is
+              // not the offsetParent of the lines, so place it from client rects.
+              const placeBand = (band, firstEl, lastEl, codeBlock) => {
+                const container = band.offsetParent;
+                if (container === null) {
+                  return;
+                }
+                const containerRect = container.getBoundingClientRect();
+                // Reveal.js scales slides with a transform, so convert client
+                // pixels back to the CSS pixels of the container.
+                const scale = containerRect.height / container.offsetHeight || 1;
+                const firstRect = firstEl.getBoundingClientRect();
+                const lastRect = lastEl.getBoundingClientRect();
+                const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+                const height = (lastRect.bottom - firstRect.top) / scale;
+                band.style.top = top - 2 + "px";
+                band.style.height = height + 4 + "px";
+                if (codeBlock) {
+                  // Without the copy button wrapper, the containing block is wider
+                  // than the code block, so span the code block explicitly.
+                  const blockRect = codeBlock.getBoundingClientRect();
+                  band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+                  band.style.width = blockRect.width / scale + "px";
+                }
+              };
               if (lineIds.length > 0) {
-                  //compute the position of the single el (top and bottom and make a div)
-                  const el = window.document.getElementById(lineIds[0]);
-                  top = el.offsetTop;
-                  height = el.offsetHeight;
-                  parent = el.parentElement.parentElement;
-                if (lineIds.length > 1) {
-                  const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-                  const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-                  height = bottom - top;
+                const el = window.document.getElementById(lineIds[0]);
+                const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+                const parent = el.parentElement.parentElement;
+                // cook up a div (if necessary) and position it
+                let div = window.document.getElementById("code-annotation-line-highlight");
+                if (div === null) {
+                  div = window.document.createElement("div");
+                  div.setAttribute("id", "code-annotation-line-highlight");
+                  div.style.position = 'absolute';
+                  parent.appendChild(div);
                 }
-                if (top !== null && height !== null && parent !== null) {
-                  // cook up a div (if necessary) and position it 
-                  let div = window.document.getElementById("code-annotation-line-highlight");
-                  if (div === null) {
-                    div = window.document.createElement("div");
-                    div.setAttribute("id", "code-annotation-line-highlight");
-                    div.style.position = 'absolute';
-                    parent.appendChild(div);
-                  }
-                  div.style.top = top - 2 + "px";
-                  div.style.height = height + 4 + "px";
-                  div.style.left = 0;
-                  let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-                  if (gutterDiv === null) {
-                    gutterDiv = window.document.createElement("div");
-                    gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                    gutterDiv.style.position = 'absolute';
-                    const codeCell = window.document.getElementById(targetCell);
-                    const gutter = codeCell.querySelector('.code-annotation-gutter');
-                    gutter.appendChild(gutterDiv);
-                  }
-                  gutterDiv.style.top = top - 2 + "px";
-                  gutterDiv.style.height = height + 4 + "px";
+                placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+                let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+                if (gutterDiv === null) {
+                  gutterDiv = window.document.createElement("div");
+                  gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                  gutterDiv.style.position = 'absolute';
+                  const codeCell = window.document.getElementById(targetCell);
+                  const gutter = codeCell.querySelector('.code-annotation-gutter');
+                  gutter.appendChild(gutterDiv);
                 }
+                placeBand(gutterDiv, el, lastEl);
                 selectedAnnoteEl = annoteEl;
               }
             };
@@ -1422,6 +1654,7 @@ Reporte de octubre
                 interactiveBorder: 10,
                 theme: 'light-border',
                 placement: 'right',
+                plugins: [hideOnEscAndFocusOut],
                 positionFixed: true,
                 popperOptions: {
                   modifiers: [

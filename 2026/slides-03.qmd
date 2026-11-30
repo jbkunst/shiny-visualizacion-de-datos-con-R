@@ -11,46 +11,96 @@ params:
 if (.Platform$OS.type == "windows") Sys.setlocale("LC_CTYPE", ".UTF-8")
 ```
 
-## Definición de dashboard {.teoria03}
+{{< include _programa-slides.qmd >}}
 
-Un **dashboard** o **tablero** reúne indicadores, gráficos o tablas para seguir una situación y decidir qué necesita atención.
+# Dashboards {.section-slide}
 
-En octubre, una empresa revisa si sus buses llegaron a tiempo. Su tablero mensual muestra dos cifras:
+## Dashboards en la analítica actual {.resumen-dashboard}
 
-::: {.cuadros03 .dos03}
-::: {.cuadro03}
-<h3>Puntualidad de la red</h3>
+- Reúnen métricas en una interfaz visual para seguir el desempeño.
+- Coordinan a los equipos con métricas compartidas, destacan situaciones que requieren atención y apoyan decisiones.
+- Su utilidad depende de un propósito claro, usuarios definidos y datos consistentes.
+- La IA amplía la consulta de datos; la confianza requiere fuentes y definiciones compartidas.
 
-**82 %** · Llegaron a tiempo 82 de 100 servicios.
+::: {.referencia}
+[Databricks · Resumen y relevancia para la analítica actual](https://www.databricks.com/blog/what-are-dashboards){target="_blank" rel="noopener"}
 :::
-::: {.cuadro03 .fragment}
-<h3>Meta mensual</h3>
 
-**90 %** · Faltaron ocho llegadas puntuales para cumplirla.
-:::
+## Tipos de dashboard {.tabla-dashboard .clasificacion-dashboard}
+
+Los tipos se distinguen por su uso y pueden combinarse en una misma app.
+
+| Tipo | Usuarios | Horizonte | Actualización | Indicadores |
+|---|---|---|---|---|
+| Operacional | Operación y supervisión | Hoy | Continua o frecuente | Pedidos, disponibilidad y cola de soporte. |
+| Analítico | Analistas y equipos de datos | Días a meses | Diaria o bajo demanda | Conversión, retención y factores asociados. |
+| Estratégico | Dirección | Trimestres y años | Semanal o mensual | Ingresos frente al plan, participación y clientes. |
+| Táctico | Jefaturas de área | Semanas a un trimestre | Diaria o semanal | Campañas, entregas y metas regionales. |
+
+::: {.referencia}
+[Databricks · Tipos de dashboard](https://www.databricks.com/blog/what-are-dashboards){target="_blank" rel="noopener"}
 :::
 
 ::: {.notes}
-Se presenta el indicador antes de revelar la meta. Los datos de transporte son ficticios. Para saber dónde se concentra la brecha, se necesita el detalle por ruta.
+Esta lámina adapta la clasificación de cuatro tipos del artículo de Databricks. Los horizontes y las frecuencias son orientativos. Se presenta como un marco de uso, no como una norma internacional ni como categorías excluyentes. La clasificación de Few (2006) distingue estratégico, analítico y operacional; el cuarto tipo de esta tabla no se atribuye a Few.
 :::
 
-## Tipos de dashboard {.teoria03}
+## Componentes de un dashboard {.tabla-dashboard .componentes-dashboard}
 
-Los mismos registros de llegada sirven a tres equipos. La tarea de cada equipo determina qué se muestra primero.
+```{=html}
+<table aria-label="Componentes de un dashboard, su función y una representación visual">
+  <colgroup><col><col><col></colgroup>
+  <thead><tr><th>Componente</th><th>Función</th><th>Vista</th></tr></thead>
+  <tbody>
+    <tr><td>Indicador o KPI</td><td>Resume una medida relevante.</td><td><svg class="mini-componente" viewBox="0 0 184 48" role="img" aria-label="Tarjeta con una cifra"><rect class="mini-marco" x="1" y="1" width="182" height="46" rx="5"/><text x="12" y="18" class="mini-etiqueta">Indicador</text><text x="12" y="40" class="mini-valor">128</text></svg></td></tr>
+    <tr><td>Gráfico</td><td>Muestra patrones y relaciones.</td><td><svg class="mini-componente" viewBox="0 0 184 48" role="img" aria-label="Gráfico de cuatro columnas"><path class="mini-trazo" d="M9 43H175"/><rect class="mini-relleno" x="22" y="26" width="25" height="17"/><rect class="mini-relleno" x="60" y="15" width="25" height="28"/><rect class="mini-relleno" x="98" y="23" width="25" height="20"/><rect class="mini-relleno" x="136" y="5" width="25" height="38"/></svg></td></tr>
+    <tr><td>Filtro</td><td>Delimita los datos visibles.</td><td><svg class="mini-componente" viewBox="0 0 184 48" role="img" aria-label="Selector desplegable"><rect class="mini-marco" x="1" y="6" width="182" height="36" rx="5"/><text x="12" y="30" class="mini-texto">Todas</text><path class="mini-trazo" d="m157 21 7 7 7-7"/></svg></td></tr>
+    <tr><td>Detalle</td><td>Desglosa un resultado seleccionado.</td><td><svg class="mini-componente" viewBox="0 0 184 48" role="img" aria-label="Acceso del resumen al detalle"><rect class="mini-marco" x="1" y="9" width="72" height="30" rx="4"/><text x="8" y="29" class="mini-etiqueta">Resumen</text><path class="mini-trazo" d="M81 24h22m-6-6 6 6-6 6"/><path class="mini-trazo" d="M115 13h65m-65 11h65m-65 11h65"/></svg></td></tr>
+    <tr><td>Umbral</td><td>Señala un límite de atención.</td><td><svg class="mini-componente" viewBox="0 0 184 48" role="img" aria-label="Indicador con un límite señalado"><rect class="mini-fondo" x="9" y="22" width="166" height="14" rx="3"/><rect class="mini-relleno" x="9" y="22" width="94" height="14" rx="3"/><path class="mini-trazo" d="M129 15v28"/><text x="109" y="12" class="mini-etiqueta">Límite</text></svg></td></tr>
+    <tr><td>Anotación</td><td>Aporta contexto a un evento.</td><td><svg class="mini-componente" viewBox="0 0 184 48" role="img" aria-label="Línea con una nota sobre un evento"><path class="mini-trazo" d="m8 42 31-9 29 4 31-17 35 12 42-9"/><rect class="mini-marco" x="67" y="1" width="65" height="20" rx="4"/><text x="75" y="16" class="mini-etiqueta">Evento</text></svg></td></tr>
+    <tr><td>Referencia</td><td>Permite comparar un resultado.</td><td><svg class="mini-componente" viewBox="0 0 184 48" role="img" aria-label="Resultado comparado con una meta"><rect class="mini-relleno" x="9" y="23" width="112" height="15"/><path class="mini-trazo mini-discontinuo" d="M148 16v28"/><text x="132" y="12" class="mini-etiqueta">Meta</text></svg></td></tr>
+  </tbody>
+</table>
+```
 
-| Tipo | Quién lo usa | Qué se muestra primero |
+::: {.referencia}
+[Databricks · Componentes de un dashboard](https://www.databricks.com/blog/what-are-dashboards){target="_blank" rel="noopener"}
+:::
+
+## Dashboard, reporte, scorecard y visualización {.tabla-dashboard .formatos-dashboard}
+
+| Producto | Propósito | Forma habitual |
 |---|---|---|
-| Estratégico | Dirección revisa el cumplimiento mensual. | El 82 % de octubre, la meta del 90 % y la tendencia. |
-| Operacional | Despacho coordina el turno en curso. | Los buses atrasados, su ubicación y los minutos de demora. |
-| Analítico | Planificación investiga la brecha de octubre. | La puntualidad de cada ruta durante el mes. |
+| Dashboard | Seguimiento del desempeño. | Vistas y filtros. |
+| Reporte | Explicación de un período. | Texto, tablas y gráficos. |
+| Scorecard | Cumplimiento de metas. | Indicadores y objetivos. |
+| Visualización | Comunicación de un patrón. | Un gráfico. |
 
-Vamos a construir la **vista analítica** en papel: primero se comparan las rutas y después se consulta el detalle de la que requiere atención.
+Los formatos pueden combinarse según el propósito.
 
-[Clasificación por función · Few (2006), resumida en la tabla 2.1](https://pure.tudelft.nl/ws/portalfiles/portal/97631515/Dissertation_Smart_campus_tools_WEB.pdf){.referencia target="_blank"}
+::: {.referencia}
+[Databricks · Diferencias entre formatos](https://www.databricks.com/blog/what-are-dashboards){target="_blank" rel="noopener"}
+:::
+
+## Información que debe aportar un dashboard {.tabla-dashboard .informacion-dashboard}
+
+| Aspecto | Contenido |
+|---|---|
+| Resultado | Estado actual del indicador. |
+| Tiempo | Período y evolución. |
+| Magnitud | Tamaño del resultado y del cambio. |
+| Referencia | Meta, período anterior o grupo comparable. |
+| Explicación | Desglose de factores asociados. |
+| Responsable | Persona o equipo que debe actuar. |
+| Acción | Siguiente paso a evaluar. |
+
+::: {.referencia}
+[Databricks · Información para interpretar y actuar](https://www.databricks.com/blog/what-are-dashboards){target="_blank" rel="noopener"}
+:::
 
 ## Jerarquía visual y filtros {.teoria03}
 
-Para localizar la brecha del 82 % conviene tener a la vista **todas las rutas del mes**. El boceto separa la comparación del detalle.
+En octubre, llegaron a tiempo 82 de 100 servicios de una red de buses, frente a una meta del 90 %. Para localizar la brecha, el dashboard analítico muestra todas las rutas del mes y permite consultar su detalle.
 
 ::: {.cuadros03 .dos03}
 ::: {.cuadro03}
@@ -369,5 +419,3 @@ Se cierra con una decisión de diseño por grupo: qué componente merece más es
 ::: {.notes}
 Se destinan 15 minutos a editar el layout en parejas y 5 minutos a comparar dos pantallas. Se abre la presentación 04 con Américas seleccionado.
 :::
-
-{{< include _programa-slides.qmd >}}

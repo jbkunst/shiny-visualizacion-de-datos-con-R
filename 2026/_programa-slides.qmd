@@ -34,12 +34,6 @@
     text-decoration: none;
   }
 
-  .reveal #programa a[aria-current="step"] {
-    border-radius: 6px;
-    background: var(--paper-raised);
-    box-shadow: inset 4px 0 var(--blue);
-  }
-
   .reveal #programa a:is(:hover, :focus-visible) .programa-titulo {
     text-decoration: underline;
     text-underline-offset: .15em;

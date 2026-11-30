@@ -50,9 +50,13 @@ codigo_app <- function(patron, siguientes = 0L) {
 - Paquetes para seguir los ejemplos del curso.
 
   ```r
-  install.packages(c("tidyverse", "shiny", "bslib", "forecast",
-                     "DT", "leaflet", "plotly", "janitor",
-                     "modeldata", "remotes"))
+  install.packages(c(
+    "tidyverse", "shiny", "bslib", "bsicons", "forecast",
+    "DT", "leaflet", "plotly", "janitor", "modeldata",
+    "palmerpenguins", "countrycode", "maps", "brand.yml",
+    "reactlog", "quarto", "rsconnect", "shinylive",
+    "shinychat", "remotes"
+  ))
   remotes::install_github("jbkunst/highcharter")
   ```
 :::
@@ -95,28 +99,45 @@ Shiny es un framework de código abierto para crear aplicaciones web interactiva
 - Cuando cambia un input, Shiny actualiza automáticamente los outputs que dependen de él.
 :::
 
-## Ejemplos para motivarse {.course-links}
+## Ejemplos para motivarse {.course-links .motivacion}
 
 ::: {.columns}
 ::: {.column width="48%"}
 ### [CensoLab](https://censolab.cl/)
 
-[![](assets/inspiracion/censolab.png){fig-alt="CensoLab, mapa de escolaridad" height="190px"}](https://censolab.cl/)
+[![](assets/inspiracion/censolab.png){fig-alt="CensoLab, mapa de escolaridad" height="320px" style="height: 320px; width: auto;"}](https://censolab.cl/)
 
 Explora datos del Censo 2024 por territorio.
 :::
 ::: {.column width="48%"}
-### [BCCh Studio](https://jbkunst-bcch-studio.share.connect.posit.cloud/)
+### [AEStudio](https://jbkunst-aestudio.share.connect.posit.cloud/)
 
-[![](assets/inspiracion/bcch-studio.png){fig-alt="BCCh Studio, análisis de una serie del PIB" height="190px"}](https://jbkunst-bcch-studio.share.connect.posit.cloud/)
+[![](assets/inspiracion/bcch-studio.png){fig-alt="AEStudio, análisis de una serie del PIB" height="320px" style="height: 320px; width: auto;"}](https://jbkunst-aestudio.share.connect.posit.cloud/)
 
-Busca y compara series del Banco Central de Chile.
+Explora series del Banco Central de Chile.
 :::
 :::
 
-- [Índice de Digitalización Comunal](https://indice.nudos.cl/) · Compara indicadores de digitalización entre comunas.
-- [Benchmark Bancario](https://01a21d9a-d545-952d-21f6-fc505ded9417.share.connect.posit.cloud/) · Compara indicadores bancarios.
-- [Sesgo y varianza](https://jbkunst.shinyapps.io/bias-variance/) · Explora cómo cambia el ajuste de un modelo.
+[Benchmark Bancario](https://01a21d9a-d545-952d-21f6-fc505ded9417.share.connect.posit.cloud/) · Compara indicadores bancarios.
+
+## Visual Data Lab {.course-links .visual-data-lab}
+
+[Visual Data Lab](https://jkunst.com/visual-data-lab/?utm_source=chatgpt.com) reúne aplicaciones Shiny para explorar modelos y algoritmos. Estos tres ejemplos retoman temas del diplomado.
+
+- [Regiones de decisión multiclase](https://jbkunst-multiclass-decision-regions.share.connect.posit.cloud/?utm_source=chatgpt.com) · Compara nueve clasificadores sobre los mismos datos. ¿En qué regiones predicen clases distintas? (Sesiones 34–37).
+- [Reducción de dimensionalidad](https://jbkunst-dimensionality-reduction.share.connect.posit.cloud/) · Compara PCA y t-SNE. ¿Qué puntos siguen siendo vecinos? (Sesión 32).
+- [Explorador SHAP](https://jbkunst-shap-explorer.share.connect.posit.cloud/) · Muestra el aporte de cada variable a la predicción de un cliente. ¿Qué variables elevan o reducen el riesgo estimado respecto del valor base? (Sesión 5).
+
+## Aplicaciones que conectan con el diplomado {.course-links .aplicaciones-diplomado}
+
+| Sesión | Aplicación Shiny | Qué permite explorar |
+|---|---|---|
+| **5 · Herramientas para ciencia de datos** | [Explorador SHAP](https://jbkunst-shap-explorer.share.connect.posit.cloud/) | El aporte de cada variable a una predicción individual. SHAP se mencionó en clase. |
+| **26 · Series de tiempo** | [Simulación ARMA](https://jkunst.com/visual-data-lab/live/standard/arma-process/index.html?utm_source=chatgpt.com) | Cómo cambian la serie y su autocorrelación al variar el coeficiente del AR(1) que vieron en clase. |
+| **32 · Reducción de dimensionalidad** | [Reducción de dimensionalidad](https://jbkunst-dimensionality-reduction.share.connect.posit.cloud/) | Cómo representan PCA y t-SNE las mismas observaciones en dos dimensiones. |
+| **34–37 · Modelos de clasificación** | [Regiones de decisión multiclase](https://jbkunst-multiclass-decision-regions.share.connect.posit.cloud/?utm_source=chatgpt.com) | Dónde coinciden y dónde discrepan las fronteras de distintos clasificadores. |
+| **38 · Evaluación de modelos** | [Subajuste y sobreajuste](https://jkunst.com/visual-data-lab/live/standard/underfitting-overfitting/) | Qué ocurre con los datos de prueba al aumentar la flexibilidad del modelo. |
+| **39 · Clustering** | [K-means en imágenes](https://jbkunst-kmeans-images.share.connect.posit.cloud/) | Cuánto detalle conserva una imagen al reducir su paleta a $k$ colores. |
 
 ## La estructura de una ShinyApp
 
@@ -210,59 +231,95 @@ flipbook("R/pronostico-parametros.R", output_title = "Consola",
 #| echo: false
 #| results: asis
 app_inicial <- readLines("apps/01-airpassengers/app.R", encoding = "UTF-8")
-app_completa <- app_inicial
-# En los fragmentos se omite la preparación de la serie, ya explicada.
 inicio_datos <- grep("^pasajeros <- read[.]csv", app_inicial)
 inicio_ui <- match("ui <- page_sidebar(", app_inicial)
-app_inicial <- app_inicial[-seq.int(inicio_datos, inicio_ui - 1L)]
-interfaz_minima <- c(app_inicial[5], app_inicial[7], sub(",$", "", app_inicial[12]), app_inicial[17])
-cat('```r', app_inicial[1:2], "", interfaz_minima, "", app_inicial[c(19, 29)],
-    "", app_inicial[31], '```', sep = "\n")
-```
-
-Definimos la interfaz y el servidor por separado. `shinyApp(ui, server)` los reúne.
-
-## Construcción de una app Shiny {auto-animate="true" auto-animate-id="construccion-app" .codigo-animado}
-
-```{r}
-#| echo: false
-#| results: asis
-servidor_inicial <- app_inicial[19:29]
+inicio_server <- match("server <- function(input, output, session) {", app_inicial)
+inicio_app <- match("shinyApp(ui, server)", app_inicial)
+preparacion <- head(app_inicial, inicio_ui - 1L)
+interfaz_completa <- app_inicial[inicio_ui:(inicio_server - 2L)]
+for (i in rev(grep("^    (sliderInput|selectInput)\\(", interfaz_completa))) {
+  interfaz_completa[i] <- paste(trimws(interfaz_completa[i], which = "right"),
+                                trimws(interfaz_completa[i + 1L]))
+  interfaz_completa <- interfaz_completa[-(i + 1L)]
+}
+inicio_tarjeta <- match("  card(", interfaz_completa)
+interfaz_minima <- c(
+  interfaz_completa[1:2], "  sidebar = sidebar(resizable = FALSE)", ")"
+)
+interfaz_controles <- head(interfaz_completa, inicio_tarjeta - 1L)
+interfaz_controles[length(interfaz_controles)] <- sub(",$", "", tail(interfaz_controles, 1L))
+interfaz_controles <- c(interfaz_controles, ")")
+servidor_inicial <- app_inicial[inicio_server:(inicio_app - 2L)]
 servidor_fijo <- sub("input$horizonte", "12", servidor_inicial, fixed = TRUE)
 servidor_fijo <- sub("input$color", '"steelblue"', servidor_fijo, fixed = TRUE)
-cat('```{.r code-line-numbers="3,12-18"}', app_inicial[1:4], interfaz_minima,
-    "", servidor_fijo, "", app_inicial[31], '```', sep = "\n")
+codigo_fijo <- c(preparacion, interfaz_minima, "", servidor_fijo, "", app_inicial[inicio_app])
+codigo_inputs <- c(preparacion, interfaz_minima, "", servidor_inicial, "", app_inicial[inicio_app])
+codigo_controles <- c(preparacion, interfaz_controles, "", servidor_inicial, "", app_inicial[inicio_app])
+codigo_completo <- c(preparacion, interfaz_completa, "", servidor_inicial, "", app_inicial[inicio_app])
+codigo_base <- c(
+  app_inicial[1:2], "", interfaz_completa[1:2],
+  "  sidebar = sidebar(resizable = FALSE)", ")", "",
+  app_inicial[inicio_server], "", "}", "", app_inicial[inicio_app]
+)
+cat('```{.r .numberLines}', codigo_base, '```', sep = "\n")
 ```
 
-El servidor registra el gráfico en `output$serie`. Partimos con 12 meses y un color fijo.
+Se define una `ui` mínima y un `server` vacío. `shinyApp(ui, server)` reúne ambas partes.
 
 ## Construcción de una app Shiny {auto-animate="true" auto-animate-id="construccion-app" .codigo-animado}
 
 ```{r}
 #| echo: false
 #| results: asis
-cat('```{.r code-line-numbers="5-17"}', app_inicial, '```', sep = "\n")
+inicio_render <- match("  output$serie <- renderPlot({", codigo_fijo)
+fin_render <- match("  })", codigo_fijo)
+cat(sprintf('```{.r code-line-numbers="3,%d-%d,%d-%d"}',
+            inicio_datos, inicio_ui - 1L, inicio_render, fin_render),
+    codigo_fijo, '```', sep = "\n")
 ```
 
-Se agregan los controles de horizonte y color en la `ui`. El servidor usa ambos valores para dibujar el pronóstico.
+Se incorpora la carga de datos del análisis y se agrega `renderPlot()` al servidor, con horizonte y color fijos. La `ui` se conserva mínima.
 
-## Construcción de una app Shiny {auto-animate="true" auto-animate-id="construccion-app" .codigo-animado .con-datos}
+## Construcción de una app Shiny {auto-animate="true" auto-animate-id="construccion-app" .codigo-animado}
 
 ```{r}
 #| echo: false
 #| results: asis
-datos_compactos <- app_completa[inicio_datos:(inicio_datos + 1L)]
-resto_app <- tail(app_completa, -(inicio_ui - 1L))
-inicio_server <- match("server <- function(input, output, session) {", resto_app)
-resto_app <- resto_app[nzchar(resto_app) | seq_along(resto_app) < inicio_server]
-cat(sprintf('```{.r code-line-numbers="%d-%d"}', inicio_datos, inicio_datos + 1L),
-    head(app_completa, inicio_datos - 1L), datos_compactos, "",
-    resto_app, '```', sep = "\n")
+lineas_inputs <- c(grep("input$horizonte", codigo_inputs, fixed = TRUE),
+                   grep("input$color", codigo_inputs, fixed = TRUE))
+cat(sprintf('```{.r code-line-numbers="%s"}', paste(lineas_inputs, collapse = ",")),
+    codigo_inputs, '```', sep = "\n")
 ```
 
-Se carga el CSV y se construye la serie mensual de pasajeros internacionales antes de definir la `ui`.
+Se reemplazan `h = 12` y `fcol = "steelblue"` por `input$horizonte` e `input$color`. Los controles se agregan en el paso siguiente.
 
-## App 01 {.demo-airpassengers}
+## Construcción de una app Shiny {auto-animate="true" auto-animate-id="construccion-app" .codigo-animado}
+
+```{r}
+#| echo: false
+#| results: asis
+inicio_controles <- match("  sidebar = sidebar(resizable = FALSE,", codigo_controles)
+fin_controles <- length(preparacion) + length(interfaz_controles) - 1L
+cat(sprintf('```{.r code-line-numbers="%d-%d"}', inicio_controles, fin_controles),
+    codigo_controles, '```', sep = "\n")
+```
+
+Se agregan el deslizador y el selector a la `ui`. Sus IDs coinciden con `input$horizonte` e `input$color` en el servidor.
+
+## Construcción de una app Shiny {auto-animate="true" auto-animate-id="construccion-app" .codigo-animado}
+
+```{r}
+#| echo: false
+#| results: asis
+inicio_salida <- match("  card(", codigo_completo)
+fin_salida <- match("  )", codigo_completo)
+cat(sprintf('```{.r code-line-numbers="%d-%d"}', inicio_salida - 1L, fin_salida),
+    codigo_completo, '```', sep = "\n")
+```
+
+`card()` reúne el encabezado y `plotOutput("serie")`, conectado con `output$serie`.
+
+## App 01 {.demo-airpassengers data-app-url="live/01-airpassengers/"}
 
 ```{r}
 #| echo: false
@@ -584,7 +641,7 @@ cat('```{.r code-line-numbers="14-18"}',
 
 Cada salida tiene un ID único. `plotOutput("serie")` muestra `output$serie` y `tableOutput("pronosticos")` muestra `output$pronosticos`.
 
-## App 02 {.demo-airpassengers}
+## App 02 {.demo-airpassengers data-app-url="live/02-airpassengers/"}
 
 ```{r}
 #| echo: false
@@ -692,7 +749,7 @@ actionButton("accion", "Action Button",
 :::
 ::::
 
-## Inputs y valores en R {.demo-inputs-showcase}
+## Cada input entrega un valor {.demo-inputs-showcase data-app-url="live/app-inputs-showcase/"}
 
 ```{r}
 #| echo: false
@@ -845,7 +902,7 @@ cat('```{.r code-line-numbers="8,13"}', servidor_compartido, '```', sep = "\n")
 
 Ahora el gráfico y la tabla leen `pronostico()`. Shiny comparte el resultado entre las dos salidas.
 
-## App 03 {.demo-airpassengers}
+## App 03 {.demo-airpassengers data-app-url="live/03-airpassengers/"}
 
 ```{r}
 #| echo: false

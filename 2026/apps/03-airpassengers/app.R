@@ -9,7 +9,7 @@ ui <- page_sidebar(
   title = "Pasajeros aéreos",
   sidebar = sidebar(
     sliderInput("horizonte", "Meses de pronóstico",
-                min = 1, max = 24, value = 12, step = 1, ticks = TRUE),
+                min = 6, max = 48, value = 12, step = 6, ticks = TRUE),
     sliderInput("nivel", "Nivel del intervalo de predicción",
                 min = 80, max = 99, value = 95, step = 5, post = "%"),
     selectInput("color", "Color",

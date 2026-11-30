@@ -7,9 +7,66 @@
   font-family: "IBM Plex Mono", ui-monospace, Consolas, monospace !important;
 }
 
+.reveal .slides h2 > a.app-standalone-link {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  margin-left: 14px;
+  border-radius: 4px;
+  text-decoration: none;
+}
+
+.reveal .app-standalone-link svg {
+  width: 28px;
+  height: 28px;
+}
+
+.reveal .app-standalone-link:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 4px;
+}
+
 .reveal .legacy-center {
   text-align: center;
 }
+
+.reveal .slides section.slide.visual-data-lab:not(.quarto-title-block):not(.section-slide) > ul {
+  display: grid;
+  gap: 40px;
+  width: 100%;
+  margin: 40px 0 0;
+}
+
+.reveal .slides section.slide.visual-data-lab:not(.quarto-title-block):not(.section-slide) > ul > li {
+  margin: 0;
+}
+
+.reveal .slides section.slide.aplicaciones-diplomado table {
+  width: 100%;
+  table-layout: fixed;
+  font-size: 25px;
+  line-height: 1.3;
+  color: var(--muted);
+  border: 0;
+  border-collapse: collapse;
+}
+
+.reveal .aplicaciones-diplomado table :is(a, strong) { color: var(--muted) !important; }
+.reveal .aplicaciones-diplomado :is(thead, tbody, tr, th, td) { border: 0; }
+.reveal .aplicaciones-diplomado :is(th, td) {
+  padding: 12px 16px;
+  font-size: inherit;
+  line-height: inherit;
+  vertical-align: middle;
+}
+.reveal .aplicaciones-diplomado thead { border-bottom: 1px solid var(--rule); }
+.reveal .aplicaciones-diplomado th { font-weight: 500; }
+.reveal .aplicaciones-diplomado col:first-child { width: 30% !important; }
+.reveal .aplicaciones-diplomado col:nth-child(2) { width: 22% !important; }
+.reveal .aplicaciones-diplomado col:nth-child(3) { width: 48% !important; }
 
 .reveal .legacy-image {
   max-height: 490px;

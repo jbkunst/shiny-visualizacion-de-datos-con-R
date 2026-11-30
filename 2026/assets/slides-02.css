@@ -118,7 +118,7 @@
 .reveal #navset_card_underline { --layout-icon: url("layouts/tabset-tab-card.png"); }
 .reveal #page_fillable { --layout-icon: url("layouts/two-cards.png"); }
 .reveal #accordion { --layout-icon: url("layouts/accordion.png"); }
-.reveal :is(#page_fillable-filas, #layout_columns-columnas, #layout_columns-anchos, #layout_columns-salto-de-fila, #layout_columns-alturas) {
+.reveal :is(#page_fillable-filas, #layout_columns-columnas, #layout_columns-anchos, #layout_columns-salto-de-fila, #layout_columns-alturas, #layout_columns-alturas-iguales) {
   --layout-icon: url("layouts/grid-layout.png");
 }
 .reveal #layout_columns-anidación { --layout-icon: url("layouts/column-nesting.png"); }
@@ -126,7 +126,7 @@
 .reveal .slides section:is(
   #page_sidebar, #page_navbar, #navset_card_underline,
   #page_fillable, #accordion, #page_fillable-filas, #layout_columns-columnas,
-  #layout_columns-anchos, #layout_columns-salto-de-fila, #layout_columns-alturas, #layout_columns-anidación
+  #layout_columns-anchos, #layout_columns-salto-de-fila, #layout_columns-alturas, #layout_columns-alturas-iguales, #layout_columns-anidación
 )::after {
   content: "";
   position: absolute;
@@ -269,6 +269,11 @@
 .reveal .widget-ejemplo .html-widget { width: 100% !important; }
 .reveal :is(.widget-ejemplo, .widget-cambio) pre > code.sourceCode { white-space: pre-wrap; }
 .reveal :is(.widget-ejemplo, .widget-cambio) pre > code.sourceCode > span { white-space: inherit; }
+.reveal .slides section.slide:is(#dt, #leaflet) pre > code.sourceCode {
+  font-size: 16px;
+  line-height: 1.2;
+  white-space: pre;
+}
 .reveal .widget-ejemplo .dataTables_wrapper { font-size: 15px; line-height: 1.3; }
 .reveal .widget-ejemplo table.dataTable { font-size: 14px; line-height: 1.3; width: 100% !important; }
 .reveal .widget-ejemplo table.dataTable :is(th, td) { font-size: inherit; }

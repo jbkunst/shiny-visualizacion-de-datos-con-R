@@ -215,6 +215,39 @@ ui <- page_fillable(
 
 La segunda fila recibe el doble de altura que la primera. El ancho de las tarjetas se conserva.
 
+## `layout_columns()` · Alturas iguales {auto-animate="true" auto-animate-id="grillas" .grilla-paso}
+
+::::: {.columns}
+:::: {.column width="52%"}
+
+```{=html}
+<div class="vista-grilla" style="grid-template-rows: repeat(2, minmax(0, 1fr))">
+  <div class="tarjeta-grilla" data-id="tarjeta-1" style="grid-column: span 6">Card 1</div>
+  <div class="tarjeta-grilla" data-id="tarjeta-2" style="grid-column: span 6">Card 2</div>
+  <div class="tarjeta-grilla" data-id="tarjeta-3" style="grid-column: span 8">Card 3</div>
+</div>
+```
+
+::::
+:::: {.column width="46%"}
+
+```{.r code-line-numbers="7"}
+ui <- page_fillable(
+  layout_columns(
+    card(card_header("Card 1")),
+    card(card_header("Card 2")),
+    card(card_header("Card 3")),
+    col_widths = c(6, 6, 8),
+    row_heights = "minmax(0, 1fr)"
+  )
+)
+```
+
+::::
+:::::
+
+Las dos filas reciben la misma altura. `minmax(0, 1fr)` evita que el mínimo del contenido cambie el reparto.
+
 ## `layout_columns()` · Anidación {auto-animate="true" auto-animate-id="grillas" .grilla-paso}
 
 ::::: {.columns}

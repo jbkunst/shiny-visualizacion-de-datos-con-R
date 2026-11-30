@@ -180,9 +180,9 @@ esquema_pasajeros("anidado")
 ::::
 :::::
 
-La segunda grilla reparte el ancho por mitades entre la tabla y las barras.
+Se conserva el ancho 4/8 arriba y 6/6 abajo. `minmax(0, 1fr)` iguala las alturas de las dos filas.
 
-## App 04 {.demo-layout}
+## App 04 {.demo-layout data-app-url="live/04-airpassengers-layouts/"}
 
 ```{r}
 #| echo: false
@@ -199,17 +199,17 @@ shiny_demo("apps/04-airpassengers-layouts/app.R", height = 700, viewer_css = est
 #| results: asis
 code_block("apps/04-airpassengers-layouts/app.R", c(
   "12-17" = "El sidebar conserva los controles de horizonte y nivel.",
-  "19-34" = "Una grilla reúne los indicadores y el gráfico; otra coloca la tabla y las barras lado a lado.",
-  "41-50" = "pronostico() calcula el forecast; resumen() lo transforma en el dataframe mensual.",
-  "53-62" = "Los value boxes muestran el acumulado y el mes de mayor demanda prevista.",
-  "65-79" = "El gráfico, las barras y la tabla leen las variables reactivas.",
-  "82" = "shinyApp() reúne ui y server."
+  "19-40" = "La grilla exterior iguala las dos filas; dentro se conservan los anchos 4/8 arriba y 6/6 abajo.",
+  "46-55" = "pronostico() calcula el forecast; resumen() lo transforma en el dataframe mensual.",
+  "58-67" = "Los value boxes muestran el acumulado y el mes de mayor demanda prevista.",
+  "70-84" = "El gráfico, las barras y la tabla leen las variables reactivas.",
+  "87" = "shinyApp() reúne ui y server."
 ))
 ```
 
 </div>
 
-## App 05 {.demo-layout}
+## App 05 {.demo-layout data-app-url="live/05-airpassengers-layouts/"}
 
 ```{r}
 #| echo: false

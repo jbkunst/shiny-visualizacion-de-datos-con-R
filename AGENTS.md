@@ -25,6 +25,8 @@ Para Shiny, bslib y Quarto, parte de sus referencias oficiales. Para los grafos 
 
 En las cuatro portadas, usa exactamente «Aplicaciones y visualización de datos» como `title`. Escribe el tema particular de cada clase en `subtitle` y usa ese tema en el programa.
 
+Las cuatro presentaciones comienzan con el programa inmediatamente después de la portada, antes de cualquier sección o contenido. Se incluye `_programa-slides.qmd` una sola vez al inicio; no se deja el programa al final.
+
 En los títulos de las apps, escribe primero «App NN», con dos dígitos. Usa solo «App NN» para la demo. Para las demás láminas usa «App NN · sección», por ejemplo «App 04 · `server`», «App 04 · `ui`», «App 04 · Repaso» y «App 05 · Reactividad». En secuencias animadas, mantén el título de sección y explica el cambio puntual bajo el código.
 
 Usa títulos técnicos y descriptivos. Nunca uses títulos con la fórmula «De X a Y» ni sus variantes con artículos o verbos («Del ejercicio al dashboard», «De explorar a comunicar»). Nombra directamente el tema, la tarea o el resultado. En títulos, comentarios y transiciones, describe el paso y su efecto con frases declarativas («se agrega», «se usa», «se conserva»). Nunca formules preguntas en los títulos ni en el resto de la presentación (texto, comentarios, consignas, transiciones y notas), incluso si se omiten los signos de interrogación. Usa títulos nominales como «Definición de dashboard» y frases declarativas en el desarrollo. Evita las instrucciones en segunda persona.
@@ -85,6 +87,11 @@ En el material de 2026, usa las funciones actuales de bslib para layouts. Omite 
 - En el recorrido de pasajeros usa «máximo» o «mes de mayor demanda prevista» en comentarios, variables y texto. La construcción de UI agrega primero los value boxes, después la tarjeta de barras y luego las grillas: indicadores y gráfico arriba; tabla y barras lado a lado debajo. La app ejecutable debe conservar esa misma estructura.
 
 - En la conversión a HTMLWidgets muestra un solo bloque de código con UI simplificada (las tres tarjetas) y server simplificado (los tres outputs), sin envolturas. Conserva los tres visibles durante toda la secuencia: base, conversión de serie, conversión de tabla y conversión de columnas. Usa auto-animate entre estados y amarillo en las líneas de UI y server del widget que cambia. Cada cambio se acumula sobre los anteriores y lleva una explicación breve. No aísles los widgets en bloques separados ni conviertas los tres simultáneamente.
+
+## Demos Shinylive independientes de 2026
+
+- Cada demo Shinylive embebida tiene una versión independiente en `2026/live/<carpeta-de-la-app>/`. En el encabezado de su lámina se usa `data-app-url="live/<carpeta-de-la-app>/"`; `assets/slide-links.js` agrega junto al título el icono de ventana con flecha, con etiqueta accesible, `target="_blank"` y `rel="noopener"`. Se conserva el título y su identificador automático. El enlace se agrega a la demo, no a las láminas de código ni a los repasos.
+- Las versiones independientes se generan desde `2026/` con `Rscript R/exportar-apps.R`, usando los mismos fuentes de `apps/`, sin el CSS que ajusta el visor embebido. Se exportan con `shinylive::export(..., destdir = "live", subdir = <carpeta>)` para compartir un único runtime y los paquetes en `live/shinylive/`. Al incorporar una demo, se agrega al script de exportación y se conserva su manifiesto `_shinylive-dependencies.R` cuando exista. Se comprueba que cada enlace resuelva a un `index.html`, que `app.json` incluya el código actualizado y que los recursos compartidos carguen. Si no hay navegador disponible, la revisión visual y de interacción queda pendiente.
 
 ## Flipbooks y reactividad de 2026
 

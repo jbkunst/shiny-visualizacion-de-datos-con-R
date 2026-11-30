@@ -7,7 +7,7 @@ ui <- page_fillable(
     fill = FALSE,
     card_header("Pasajeros aéreos · Controles"),
     sliderInput("horizonte", "Meses de pronóstico",
-                min = 1, max = 24, value = 12)
+                min = 6, max = 48, value = 12, step = 6)
   ),
   layout_columns(
     card(card_header("Pronóstico"), plotOutput("serie")),
