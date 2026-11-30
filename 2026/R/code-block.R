@@ -18,6 +18,25 @@ code_block <- function(path, descriptions = NULL, single_copy = TRUE, line_range
     code <- code[seq.int(line_range[1], line_range[2])]
   }
 
+  # En los repasos se reúnen las expresiones del preámbulo ya presentado.
+  inicio <- match("url <- paste0(", code)
+  if (!is.na(inicio) && grepl("-airpassengers[^/]*/app[.]R$", path)) {
+    lectura <- match("pasajeros <- read.csv(url)", code)
+    fin <- lectura + match(")", tail(code, -lectura))
+    direccion <- trimws(code[(inicio + 1L):(lectura - 2L)])
+    direccion <- gsub('[",]', "", direccion)
+    compacto <- c(sprintf('url <- "%s"', paste0(direccion, collapse = "")),
+                  code[lectura], deparse1(parse(text = code[(lectura + 1L):fin])[[1]]))
+    equivalencia <- c(seq_len(inicio - 1L), rep(inicio, lectura - inicio),
+                      inicio + 1L, rep(inicio + 2L, fin - lectura),
+                      seq_along(tail(code, -fin)) + inicio + 2L)
+    if (length(descriptions)) {
+      names(descriptions) <- vapply(strsplit(names(descriptions), "-", fixed = TRUE),
+        function(r) paste(equivalencia[as.integer(r)], collapse = "-"), character(1))
+    }
+    code <- c(head(code, inicio - 1L), compacto, tail(code, -fin))
+  }
+
   if (is.null(descriptions)) {
     return(cat("```{.r .workshop-code}", paste(code, collapse = "\n"), "```", sep = "\n"))
   }
