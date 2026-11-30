@@ -2,7 +2,7 @@ library(forecast)
 
 horizonte <- 36
 
-nivel <- 90
+nivel <- 99.99
 
 fct <- forecast(
   serie, h = horizonte, level = nivel

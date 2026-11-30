@@ -159,7 +159,7 @@ esquema_pasajeros("superior")
 ::::
 :::::
 
-La grilla interior apila los indicadores. La exterior les asigna 4 columnas y deja 8 para la serie.
+La grilla interior apila los indicadores; `gap = 16` deja 16 px entre ellos. La exterior les asigna 4 columnas y deja 8 para la serie.
 
 ## App 04 · `ui` {auto-animate="true" auto-animate-id="layout-interfaz" .layout-paso}
 
@@ -198,12 +198,12 @@ shiny_demo("apps/04-airpassengers-layouts/app.R", height = 700, viewer_css = est
 #| echo: false
 #| results: asis
 code_block("apps/04-airpassengers-layouts/app.R", c(
-  "21-26" = "El sidebar conserva los controles de horizonte y nivel.",
-  "28-43" = "Una grilla reúne los indicadores y el gráfico; otra coloca la tabla y las barras lado a lado.",
-  "50-59" = "pronostico() calcula el forecast; resumen() lo transforma en el dataframe mensual.",
-  "62-71" = "Los value boxes muestran el acumulado y el mes de mayor demanda prevista.",
-  "74-88" = "El gráfico, las barras y la tabla leen las variables reactivas.",
-  "91" = "shinyApp() reúne ui y server."
+  "12-17" = "El sidebar conserva los controles de horizonte y nivel.",
+  "19-34" = "Una grilla reúne los indicadores y el gráfico; otra coloca la tabla y las barras lado a lado.",
+  "41-50" = "pronostico() calcula el forecast; resumen() lo transforma en el dataframe mensual.",
+  "53-62" = "Los value boxes muestran el acumulado y el mes de mayor demanda prevista.",
+  "65-79" = "El gráfico, las barras y la tabla leen las variables reactivas.",
+  "82" = "shinyApp() reúne ui y server."
 ))
 ```
 
@@ -229,7 +229,7 @@ repaso_pasajeros("05", "ui")
 
 </div>
 
-## App 05 · Reactividad
+## App 04/05 · Reactividad
 
 ![](assets/airpassengers/reactividad-app-05.svg){width="100%" fig-alt="Horizonte y nivel alimentan pronostico(). La serie usa ese cálculo directamente. El acumulado, el mes máximo, la tabla y las barras usan resumen()."}
 

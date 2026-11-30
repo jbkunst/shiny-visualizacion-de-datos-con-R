@@ -1,26 +1,32 @@
 <!DOCTYPE html>
 <html lang="es"><head>
-<script src="slides-04_files/libs/clipboard/clipboard.min.js"></script>
-<script src="slides-04_files/libs/quarto-html/tabby.min.js"></script>
-<script src="slides-04_files/libs/quarto-html/popper.min.js"></script>
-<script src="slides-04_files/libs/quarto-html/tippy.umd.min.js"></script>
-<link href="slides-04_files/libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="slides-04_files/libs/quarto-html/light-border.css" rel="stylesheet">
-<link href="slides-04_files/libs/quarto-html/quarto-syntax-highlighting-587c61ba64f3a5504c4d52d930310e48.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
-  <meta name="generator" content="quarto-1.8.26">
+<script src="libs/clipboard/clipboard.min.js"></script>
+<script src="libs/quarto-html/tabby.min.js"></script>
+<script src="libs/quarto-html/popper.min.js"></script>
+<script src="libs/quarto-html/tippy.umd.min.js"></script>
+<link href="libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="libs/quarto-html/light-border.css" rel="stylesheet">
+<link href="libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
+  <meta name="generator" content="quarto-1.10.18">
 
   <meta name="author" content="Diplomado en Data Science, MatPUC">
   <title>Aplicaciones y visualización de datos</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
-  <link rel="stylesheet" href="slides-04_files/libs/revealjs/dist/reset.css">
-  <link rel="stylesheet" href="slides-04_files/libs/revealjs/dist/reveal.css">
+  <link rel="stylesheet" href="libs/revealjs/dist/reset.css">
+  <link rel="stylesheet" href="libs/revealjs/dist/reveal.css">
   <style>
-    code{white-space: pre-wrap;}
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
     span.smallcaps{font-variant: small-caps;}
-    div.columns{display: flex; gap: min(4vw, 1.5em);}
-    div.column{flex: auto; overflow-x: auto;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
     div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
     ul.task-list{list-style: none;}
     ul.task-list li input[type="checkbox"] {
@@ -95,12 +101,12 @@
     code span.vs { color: #20794d; } /* VerbatimString */
     code span.wa { color: #5e5e5e; font-style: italic; } /* Warning */
   </style>
-  <link rel="stylesheet" href="slides-04_files/libs/revealjs/dist/theme/quarto-a8b63fc2da33050cc4e386bde4554cf2.css">
+  <link rel="stylesheet" href="libs/revealjs/dist/theme/quarto-3c534713565e5c5aa98c3a30411bc951.css">
   <link rel="stylesheet" href="assets/curso.css">
-  <link href="slides-04_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
-  <link href="slides-04_files/libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
-  <link href="slides-04_files/libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
-  <link href="slides-04_files/libs/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
+  <link href="libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
+  <link href="libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
+  <link href="libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
+  <link href="libs/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
   <style type="text/css">
     .reveal div.sourceCode {
       margin: 0;
@@ -201,7 +207,7 @@
 <div class="quarto-title-authors">
 <div class="quarto-title-author">
 <div class="quarto-title-author-name">
-Diplomado en Data Science, MatPUC 
+Diplomado en Data Science, MatPUC
 </div>
 </div>
 </div>
@@ -280,7 +286,7 @@ Diplomado en Data Science, MatPUC
         <span class="programa-numero">01</span>
         <span>
           <span class="programa-titulo">Interfaz, servidor y primera app</span>
-          <span class="programa-temas">AirPassengers, inputs, outputs y expresiones reactivas</span>
+          <span class="programa-temas">Pasajeros internacionales, inputs, outputs y expresiones reactivas</span>
         </span>
       </a>
     </li>
@@ -288,8 +294,8 @@ Diplomado en Data Science, MatPUC
       <a href="slides-02.html">
         <span class="programa-numero">02</span>
         <span>
-          <span class="programa-titulo">Layouts, gráficos y mapas</span>
-          <span class="programa-temas">bslib, gráficos interactivos y app de países</span>
+          <span class="programa-titulo">Layouts, gr&lt;U+00E1&gt;ficos y mapas</span>
+          <span class="programa-temas">bslib, gr&lt;U+00E1&gt;ficos interactivos y app de pa&lt;U+00ED&gt;ses</span>
         </span>
       </a>
     </li>
@@ -297,8 +303,8 @@ Diplomado en Data Science, MatPUC
       <a href="slides-03.html">
         <span class="programa-numero">03</span>
         <span>
-          <span class="programa-titulo">Construcción de dashboards y reportes</span>
-          <span class="programa-temas">Jerarquía visual, indicadores y reporte de una página</span>
+          <span class="programa-titulo">Construcci&lt;U+00F3&gt;n de dashboards y reportes</span>
+          <span class="programa-temas">Jerarqu&lt;U+00ED&gt;a visual, indicadores y reporte de una p&lt;U+00E1&gt;gina</span>
         </span>
       </a>
     </li>
@@ -306,7 +312,7 @@ Diplomado en Data Science, MatPUC
       <a href="#programa" aria-current="step">
         <span class="programa-numero">04</span>
         <span>
-          <span class="programa-titulo">Reportes parametrizados y publicación de apps</span>
+          <span class="programa-titulo">Reportes parametrizados y publicaci&lt;U+00F3&gt;n de apps</span>
           <span class="programa-temas">Reactlog, descarga con Quarto y borrador con ellmer</span>
         </span>
       </a>
@@ -326,11 +332,11 @@ Diplomado en Data Science, MatPUC
 </section>
 <section id="un-único-filtro-alimenta-tres-vistas" class="slide level2">
 <h2>Un único filtro alimenta tres vistas</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href=""></a>seleccionar <span class="ot">&lt;-</span> <span class="cf">function</span>(continente) {</span>
-<span id="cb1-2"><a href=""></a>  paises[paises<span class="sc">$</span>continente <span class="sc">==</span> continente, ]</span>
-<span id="cb1-3"><a href=""></a>}</span>
-<span id="cb1-4"><a href=""></a></span>
-<span id="cb1-5"><a href=""></a>seleccion <span class="ot">&lt;-</span> <span class="fu">reactive</span>(<span class="fu">seleccionar</span>(input<span class="sc">$</span>continente))</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="" aria-label="1"></a>seleccionar <span class="ot">&lt;-</span> <span class="cf">function</span>(continente) {</span>
+<span id="cb1-2"><a href="" aria-label="2"></a>  paises[paises<span class="sc">$</span>continente <span class="sc">==</span> continente, ]</span>
+<span id="cb1-3"><a href="" aria-label="3"></a>}</span>
+<span id="cb1-4"><a href="" aria-label="4"></a></span>
+<span id="cb1-5"><a href="" aria-label="5"></a>seleccion <span class="ot">&lt;-</span> <span class="fu">reactive</span>(<span class="fu">seleccionar</span>(input<span class="sc">$</span>continente))</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Los indicadores, el ranking y la tabla leen <code>seleccion()</code>. La ficha usa la misma función con el continente que recibe como parámetro.</p>
 </section>
 <section id="reactividad-del-cambio-al-resultado" class="slide level2">
@@ -344,8 +350,8 @@ Diplomado en Data Science, MatPUC
 </section>
 <section id="reactlog-seguir-una-interacción" class="slide level2">
 <h2>Reactlog · Seguir una interacción</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href=""></a>reactlog<span class="sc">::</span><span class="fu">reactlog_enable</span>()</span>
-<span id="cb2-2"><a href=""></a>shiny<span class="sc">::</span><span class="fu">runApp</span>(<span class="st">"apps/07-dashboard-paises"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="" aria-label="1"></a>reactlog<span class="sc">::</span><span class="fu">reactlog_enable</span>()</span>
+<span id="cb2-2"><a href="" aria-label="2"></a>shiny<span class="sc">::</span><span class="fu">runApp</span>(<span class="st">"apps/07-dashboard-paises"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Desde la carpeta de 2026 se inicia la app, se cambia el continente una vez y se abre el visor con Ctrl + F3 (Cmd + F3 en macOS). Se sigue la conexión entre el input, la selección y el gráfico.</p>
 <p><a href="https://rstudio.github.io/reactlog/" class="referencia" target="_blank">Visor de reactlog</a></p>
 <aside class="notes">
@@ -364,48 +370,48 @@ Diplomado en Data Science, MatPUC
 </section>
 <section id="calcular-el-hallazgo-en-r" class="slide level2">
 <h2>Calcular el hallazgo en R</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href=""></a>datos <span class="ot">&lt;-</span> <span class="fu">seleccionar</span>(<span class="st">"Américas"</span>)</span>
-<span id="cb3-2"><a href=""></a>lider <span class="ot">&lt;-</span> <span class="fu">ranking</span>(datos)[<span class="dv">1</span>, ]</span>
-<span id="cb3-3"><a href=""></a></span>
-<span id="cb3-4"><a href=""></a><span class="fu">nrow</span>(datos)</span>
-<span id="cb3-5"><a href=""></a>lider[, <span class="fu">c</span>(<span class="st">"pais"</span>, <span class="st">"esperanza_de_vida"</span>)]</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="" aria-label="1"></a>datos <span class="ot">&lt;-</span> <span class="fu">seleccionar</span>(<span class="st">"Américas"</span>)</span>
+<span id="cb3-2"><a href="" aria-label="2"></a>lider <span class="ot">&lt;-</span> <span class="fu">ranking</span>(datos)[<span class="dv">1</span>, ]</span>
+<span id="cb3-3"><a href="" aria-label="3"></a></span>
+<span id="cb3-4"><a href="" aria-label="4"></a><span class="fu">nrow</span>(datos)</span>
+<span id="cb3-5"><a href="" aria-label="5"></a>lider[, <span class="fu">c</span>(<span class="st">"pais"</span>, <span class="st">"esperanza_de_vida"</span>)]</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 <p>El resultado contiene 25 países. Canadá encabeza el grupo con 80,653 años, que se muestran como 80,7. La función <code>hechos()</code> conserva el continente, el año y el tamaño del grupo al redactar la frase.</p>
 </section>
 <section id="la-ficha-recibe-un-parámetro" class="slide level2">
 <h2>La ficha recibe un parámetro</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode numberSource yaml number-lines code-with-copy"><code class="sourceCode yaml"><span id="cb4-1"><a href=""></a><span class="fu">params</span><span class="kw">:</span></span>
-<span id="cb4-2"><a href=""></a><span class="at">  </span><span class="fu">continente</span><span class="kw">:</span><span class="at"> Europa</span></span>
-<span id="cb4-3"><a href=""></a><span class="fu">format</span><span class="kw">:</span></span>
-<span id="cb4-4"><a href=""></a><span class="at">  </span><span class="fu">html</span><span class="kw">:</span></span>
-<span id="cb4-5"><a href=""></a><span class="at">    </span><span class="fu">embed-resources</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href=""></a><span class="fu">source</span>(<span class="st">"datos.R"</span>)</span>
-<span id="cb5-2"><a href=""></a>datos <span class="ot">&lt;-</span> <span class="fu">seleccionar</span>(params<span class="sc">$</span>continente)</span>
-<span id="cb5-3"><a href=""></a><span class="fu">dibujar_ranking</span>(datos)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode numberSource yaml number-lines code-with-copy"><code class="sourceCode yaml"><span id="cb4-1"><a href="" aria-label="1"></a><span class="fu">params</span><span class="kw">:</span></span>
+<span id="cb4-2"><a href="" aria-label="2"></a><span class="at">  </span><span class="fu">continente</span><span class="kw">:</span><span class="at"> Europa</span></span>
+<span id="cb4-3"><a href="" aria-label="3"></a><span class="fu">format</span><span class="kw">:</span></span>
+<span id="cb4-4"><a href="" aria-label="4"></a><span class="at">  </span><span class="fu">html</span><span class="kw">:</span></span>
+<span id="cb4-5"><a href="" aria-label="5"></a><span class="at">    </span><span class="fu">embed-resources</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="" aria-label="1"></a><span class="fu">source</span>(<span class="st">"datos.R"</span>)</span>
+<span id="cb5-2"><a href="" aria-label="2"></a>datos <span class="ot">&lt;-</span> <span class="fu">seleccionar</span>(params<span class="sc">$</span>continente)</span>
+<span id="cb5-3"><a href="" aria-label="3"></a><span class="fu">dibujar_ranking</span>(datos)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 <p>El parámetro tiene un valor inicial para probar la plantilla por separado. Desde la carpeta del ejercicio se puede ejecutar <code>quarto render ficha.qmd -P continente:Asia</code>.</p>
 </section>
 <section id="descargar-desde-shiny" class="slide level2">
 <h2>Descargar desde Shiny</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href=""></a><span class="fu">downloadButton</span>(<span class="st">"reporte"</span>, <span class="st">"Descargar reporte HTML"</span>)</span>
-<span id="cb6-2"><a href=""></a></span>
-<span id="cb6-3"><a href=""></a>output<span class="sc">$</span>reporte <span class="ot">&lt;-</span> <span class="fu">downloadHandler</span>(</span>
-<span id="cb6-4"><a href=""></a>  <span class="at">filename =</span> <span class="cf">function</span>() <span class="fu">paste0</span>(<span class="st">"reporte-"</span>, input<span class="sc">$</span>continente, <span class="st">"-2007.html"</span>),</span>
-<span id="cb6-5"><a href=""></a>  <span class="at">content =</span> <span class="cf">function</span>(file) {</span>
-<span id="cb6-6"><a href=""></a>    <span class="co"># Se prepara la plantilla en una carpeta temporal de esta descarga.</span></span>
-<span id="cb6-7"><a href=""></a>    quarto<span class="sc">::</span><span class="fu">quarto_render</span>(plantilla,</span>
-<span id="cb6-8"><a href=""></a>      <span class="at">execute_params =</span> <span class="fu">list</span>(<span class="at">continente =</span> input<span class="sc">$</span>continente))</span>
-<span id="cb6-9"><a href=""></a>    <span class="fu">file.copy</span>(html_generado, file, <span class="at">overwrite =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb6-10"><a href=""></a>  }</span>
-<span id="cb6-11"><a href=""></a>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="" aria-label="1"></a><span class="fu">downloadButton</span>(<span class="st">"reporte"</span>, <span class="st">"Descargar reporte HTML"</span>)</span>
+<span id="cb6-2"><a href="" aria-label="2"></a></span>
+<span id="cb6-3"><a href="" aria-label="3"></a>output<span class="sc">$</span>reporte <span class="ot">&lt;-</span> <span class="fu">downloadHandler</span>(</span>
+<span id="cb6-4"><a href="" aria-label="4"></a>  <span class="at">filename =</span> <span class="cf">function</span>() <span class="fu">paste0</span>(<span class="st">"reporte-"</span>, input<span class="sc">$</span>continente, <span class="st">"-2007.html"</span>),</span>
+<span id="cb6-5"><a href="" aria-label="5"></a>  <span class="at">content =</span> <span class="cf">function</span>(file) {</span>
+<span id="cb6-6"><a href="" aria-label="6"></a>    <span class="co"># Se prepara la plantilla en una carpeta temporal de esta descarga.</span></span>
+<span id="cb6-7"><a href="" aria-label="7"></a>    quarto<span class="sc">::</span><span class="fu">quarto_render</span>(plantilla,</span>
+<span id="cb6-8"><a href="" aria-label="8"></a>      <span class="at">execute_params =</span> <span class="fu">list</span>(<span class="at">continente =</span> input<span class="sc">$</span>continente))</span>
+<span id="cb6-9"><a href="" aria-label="9"></a>    <span class="fu">file.copy</span>(html_generado, file, <span class="at">overwrite =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb6-10"><a href="" aria-label="10"></a>  }</span>
+<span id="cb6-11"><a href="" aria-label="11"></a>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 <p>El ID <code>reporte</code> coincide en la interfaz y el servidor. En el proyecto descargable se incluyen la preparación de la carpeta, los datos, la marca y la limpieza al terminar.</p>
 </section>
 <section id="un-borrador-con-ellmer" class="slide level2">
 <h2>Un borrador con ellmer</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href=""></a><span class="fu">observeEvent</span>(input<span class="sc">$</span>redactar, {</span>
-<span id="cb7-2"><a href=""></a>  chat <span class="ot">&lt;-</span> ellmer<span class="sc">::</span><span class="fu">chat_openai</span>(</span>
-<span id="cb7-3"><a href=""></a>    <span class="at">system_prompt =</span> <span class="st">"Redacta una frase. Conserva país, año, cifra y unidad."</span></span>
-<span id="cb7-4"><a href=""></a>  )</span>
-<span id="cb7-5"><a href=""></a>  <span class="fu">borrador</span>(chat<span class="sc">$</span><span class="fu">chat</span>(<span class="fu">hechos</span>(<span class="fu">seleccion</span>())))</span>
-<span id="cb7-6"><a href=""></a>})</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="" aria-label="1"></a><span class="fu">observeEvent</span>(input<span class="sc">$</span>redactar, {</span>
+<span id="cb7-2"><a href="" aria-label="2"></a>  chat <span class="ot">&lt;-</span> ellmer<span class="sc">::</span><span class="fu">chat_openai</span>(</span>
+<span id="cb7-3"><a href="" aria-label="3"></a>    <span class="at">system_prompt =</span> <span class="st">"Redacta una frase. Conserva país, año, cifra y unidad."</span></span>
+<span id="cb7-4"><a href="" aria-label="4"></a>  )</span>
+<span id="cb7-5"><a href="" aria-label="5"></a>  <span class="fu">borrador</span>(chat<span class="sc">$</span><span class="fu">chat</span>(<span class="fu">hechos</span>(<span class="fu">seleccion</span>())))</span>
+<span id="cb7-6"><a href="" aria-label="6"></a>})</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 <p>El botón inicia la solicitud. Al cambiar el continente se limpia el borrador anterior. Con un proveedor configurado se comparte únicamente el resumen calculado. La app también funciona con la frase producida en R.</p>
 </section>
 <section id="elegir-dónde-se-ejecuta-la-app" class="slide level2">
@@ -456,11 +462,11 @@ Diplomado en Data Science, MatPUC
 <section id="compartir-en-la-red-local" class="slide level2">
 <h2>Compartir en la red local</h2>
 <p>Desde la carpeta <code>2026/</code> se inicia el dashboard en la dirección de red del equipo. Se reemplaza la dirección del ejemplo por la IPv4 que aparece en la configuración de red.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href=""></a>shiny<span class="sc">::</span><span class="fu">runApp</span>(</span>
-<span id="cb8-2"><a href=""></a>  <span class="st">"apps/07-dashboard-paises"</span>,</span>
-<span id="cb8-3"><a href=""></a>  <span class="at">host =</span> <span class="st">"192.168.1.46"</span>,</span>
-<span id="cb8-4"><a href=""></a>  <span class="at">port =</span> <span class="dv">3838</span></span>
-<span id="cb8-5"><a href=""></a>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="" aria-label="1"></a>shiny<span class="sc">::</span><span class="fu">runApp</span>(</span>
+<span id="cb8-2"><a href="" aria-label="2"></a>  <span class="st">"apps/07-dashboard-paises"</span>,</span>
+<span id="cb8-3"><a href="" aria-label="3"></a>  <span class="at">host =</span> <span class="st">"192.168.1.46"</span>,</span>
+<span id="cb8-4"><a href="" aria-label="4"></a>  <span class="at">port =</span> <span class="dv">3838</span></span>
+<span id="cb8-5"><a href="" aria-label="5"></a>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Desde otro equipo de la misma red se abre <code>http://192.168.1.46:3838</code>. El proceso de R debe seguir activo y la red debe permitir la conexión. En una clase por Zoom, una URL alojada en un servicio permite el acceso desde distintas redes.</p>
 </section>
 <section id="publicar-en-shinyapps.io" class="slide level2">
@@ -470,8 +476,8 @@ Diplomado en Data Science, MatPUC
 <li>Desde <code>2026/</code> se revisa el paquete de publicación de la app de países. Debe contener <code>app.R</code> y <code>paises.csv</code>.</li>
 <li>Se despliega la carpeta y se prueba el filtro desde la URL que devuelve el servicio.</li>
 </ol>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href=""></a>rsconnect<span class="sc">::</span><span class="fu">listDeploymentFiles</span>(<span class="st">"apps/02-paises"</span>)</span>
-<span id="cb9-2"><a href=""></a>rsconnect<span class="sc">::</span><span class="fu">deployApp</span>(<span class="at">appDir =</span> <span class="st">"apps/02-paises"</span>, <span class="at">appName =</span> <span class="st">"paises-2007"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="" aria-label="1"></a>rsconnect<span class="sc">::</span><span class="fu">listDeploymentFiles</span>(<span class="st">"apps/02-paises"</span>)</span>
+<span id="cb9-2"><a href="" aria-label="2"></a>rsconnect<span class="sc">::</span><span class="fu">deployApp</span>(<span class="at">appDir =</span> <span class="st">"apps/02-paises"</span>, <span class="at">appName =</span> <span class="st">"paises-2007"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Al actualizar la app se vuelve a publicar desde la misma carpeta y cuenta. Los registros del despliegue ayudan a identificar una dependencia ausente.</p>
 <p><a href="https://rstudio.github.io/rsconnect/reference/deployApp.html" class="referencia" target="_blank">Posit · Publicación con rsconnect</a></p>
 </section>
@@ -484,8 +490,8 @@ Diplomado en Data Science, MatPUC
 </section>
 <section id="shinylive-y-github-pages" class="slide level2">
 <h2>Shinylive y GitHub Pages</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href=""></a>shinylive<span class="sc">::</span><span class="fu">export</span>(<span class="st">"apps/layout-sidebar"</span>, <span class="st">"sitio"</span>)</span>
-<span id="cb10-2"><a href=""></a>httpuv<span class="sc">::</span><span class="fu">runStaticServer</span>(<span class="st">"sitio"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="" aria-label="1"></a>shinylive<span class="sc">::</span><span class="fu">export</span>(<span class="st">"apps/layout-sidebar"</span>, <span class="st">"sitio"</span>)</span>
+<span id="cb10-2"><a href="" aria-label="2"></a>httpuv<span class="sc">::</span><span class="fu">runStaticServer</span>(<span class="st">"sitio"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Se exporta la app de histograma y se prueba desde la dirección local que imprime R. Para compartirla se publica el contenido de <code>sitio/</code> en GitHub Pages, conservando sus subcarpetas.</p>
 <p>Los cálculos se ejecutan en el navegador y los archivos distribuidos son accesibles al visitante. El histograma es un buen candidato. La generación del reporte con Quarto CLI y el uso de una clave privada requieren un servidor.</p>
 <p><a href="https://posit-dev.github.io/r-shinylive/" class="referencia" target="_blank">Shinylive · Exportación y publicación</a></p>
@@ -493,8 +499,8 @@ Diplomado en Data Science, MatPUC
 <section id="shiny-para-python-la-misma-selección" class="slide level2">
 <h2>Shiny para Python · La misma selección</h2>
 <p>Se abre el proyecto de países en Python. Contiene <code>app.py</code>, el CSV utilizado en R y un <code>requirements.txt</code> con Shiny y pandas. En la carpeta descomprimida se ejecuta:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb11-1"><a href=""></a><span class="ex">python</span> <span class="at">-m</span> pip install <span class="at">-r</span> requirements.txt</span>
-<span id="cb11-2"><a href=""></a><span class="ex">python</span> <span class="at">-m</span> shiny run <span class="at">--reload</span> app.py</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb11-1"><a href="" aria-label="1"></a><span class="ex">python</span> <span class="at">-m</span> pip install <span class="at">-r</span> requirements.txt</span>
+<span id="cb11-2"><a href="" aria-label="2"></a><span class="ex">python</span> <span class="at">-m</span> shiny run <span class="at">--reload</span> app.py</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 <p>El selector parte en Europa. Al pasar a Américas, la tarjeta cambia de 30 a 25 países y Canadá aparece primero en la tabla.</p>
 <p><a href="assets/paises/paises-python.zip" class="referencia" target="_blank">Descargar la app Python (.zip)</a> · <a href="https://shiny.posit.co/py/gallery/" class="referencia" target="_blank">Galería de Shiny para Python</a></p>
 </section>
@@ -503,22 +509,22 @@ Diplomado en Data Science, MatPUC
 <div class="columns">
 <div class="column" style="width:48%;">
 <p>Interfaz · <code>app.py</code></p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href=""></a>ui.input_select(</span>
-<span id="cb12-2"><a href=""></a>    <span class="st">"continente"</span>, <span class="st">"Continente"</span>,</span>
-<span id="cb12-3"><a href=""></a>    continentes, selected<span class="op">=</span><span class="st">"Europa"</span></span>
-<span id="cb12-4"><a href=""></a>)</span>
-<span id="cb12-5"><a href=""></a>ui.output_text(<span class="st">"cantidad"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="" aria-label="1"></a>ui.input_select(</span>
+<span id="cb12-2"><a href="" aria-label="2"></a>    <span class="st">"continente"</span>, <span class="st">"Continente"</span>,</span>
+<span id="cb12-3"><a href="" aria-label="3"></a>    continentes, selected<span class="op">=</span><span class="st">"Europa"</span></span>
+<span id="cb12-4"><a href="" aria-label="4"></a>)</span>
+<span id="cb12-5"><a href="" aria-label="5"></a>ui.output_text(<span class="st">"cantidad"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 </div><div class="column" style="width:52%;">
 <p>Servidor · <code>app.py</code></p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href=""></a><span class="at">@reactive.calc</span></span>
-<span id="cb13-2"><a href=""></a><span class="kw">def</span> seleccion():</span>
-<span id="cb13-3"><a href=""></a>    <span class="cf">return</span> paises.loc[</span>
-<span id="cb13-4"><a href=""></a>        paises[<span class="st">"continente"</span>] <span class="op">==</span> <span class="bu">input</span>.continente()</span>
-<span id="cb13-5"><a href=""></a>    ]</span>
-<span id="cb13-6"><a href=""></a></span>
-<span id="cb13-7"><a href=""></a><span class="at">@render.text</span></span>
-<span id="cb13-8"><a href=""></a><span class="kw">def</span> cantidad():</span>
-<span id="cb13-9"><a href=""></a>    <span class="cf">return</span> <span class="bu">str</span>(<span class="bu">len</span>(seleccion()))</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="" aria-label="1"></a><span class="at">@reactive.calc</span></span>
+<span id="cb13-2"><a href="" aria-label="2"></a><span class="kw">def</span> seleccion():</span>
+<span id="cb13-3"><a href="" aria-label="3"></a>    <span class="cf">return</span> paises.loc[</span>
+<span id="cb13-4"><a href="" aria-label="4"></a>        paises[<span class="st">"continente"</span>] <span class="op">==</span> <span class="bu">input</span>.continente()</span>
+<span id="cb13-5"><a href="" aria-label="5"></a>    ]</span>
+<span id="cb13-6"><a href="" aria-label="6"></a></span>
+<span id="cb13-7"><a href="" aria-label="7"></a><span class="at">@render.text</span></span>
+<span id="cb13-8"><a href="" aria-label="8"></a><span class="kw">def</span> cantidad():</span>
+<span id="cb13-9"><a href="" aria-label="9"></a>    <span class="cf">return</span> <span class="bu">str</span>(<span class="bu">len</span>(seleccion()))</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 </div></div>
 <p>En Shiny Core, el nombre de la función <code>cantidad</code> coincide con el ID de la salida. <code>App(app_ui, server)</code> reúne las dos partes. La tabla reutiliza <code>seleccion()</code> con <code>@render.data_frame</code>.</p>
 </section>
@@ -589,19 +595,19 @@ Diplomado en Data Science, MatPUC
 </div></div>
 
   <script>window.backupDefine = window.define; window.define = undefined;</script>
-  <script src="slides-04_files/libs/revealjs/dist/reveal.js"></script>
+  <script src="libs/revealjs/dist/reveal.js"></script>
   <!-- reveal.js plugins -->
-  <script src="slides-04_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.js"></script>
-  <script src="slides-04_files/libs/revealjs/plugin/pdf-export/pdfexport.js"></script>
-  <script src="slides-04_files/libs/revealjs/plugin/reveal-menu/menu.js"></script>
-  <script src="slides-04_files/libs/revealjs/plugin/reveal-menu/quarto-menu.js"></script>
-  <script src="slides-04_files/libs/revealjs/plugin/quarto-support/support.js"></script>
+  <script src="libs/revealjs/plugin/quarto-line-highlight/line-highlight.js"></script>
+  <script src="libs/revealjs/plugin/pdf-export/pdfexport.js"></script>
+  <script src="libs/revealjs/plugin/reveal-menu/menu.js"></script>
+  <script src="libs/revealjs/plugin/reveal-menu/quarto-menu.js"></script>
+  <script src="libs/revealjs/plugin/quarto-support/support.js"></script>
   
 
-  <script src="slides-04_files/libs/revealjs/plugin/notes/notes.js"></script>
-  <script src="slides-04_files/libs/revealjs/plugin/search/search.js"></script>
-  <script src="slides-04_files/libs/revealjs/plugin/zoom/zoom.js"></script>
-  <script src="slides-04_files/libs/revealjs/plugin/math/math.js"></script>
+  <script src="libs/revealjs/plugin/notes/notes.js"></script>
+  <script src="libs/revealjs/plugin/search/search.js"></script>
+  <script src="libs/revealjs/plugin/zoom/zoom.js"></script>
+  <script src="libs/revealjs/plugin/math/math.js"></script>
   <script>window.define = window.backupDefine; window.backupDefine = undefined;</script>
 
   <script>
@@ -797,91 +803,178 @@ Diplomado en Data Science, MatPUC
       });
     </script>
     <div class="workshop-cover" aria-hidden="true">
+
       <div class="browser-frame">
+
         <div class="browser-bar">
+
           <span class="browser-address">jkunst.com/shiny-visualizacion-de-datos-con-R/2026/</span>
+
         </div>
+
         <div class="shiny-shell">
+
           <aside class="shiny-sidebar">
+
             <div class="cover-controls">
+
               <div><span class="cover-placeholder"></span><span class="cover-select"></span></div>
+
               <div><span class="cover-placeholder"></span><span class="cover-range"></span></div>
+
               <div><span class="cover-placeholder"></span><span class="cover-colors"><i></i><i></i><i></i></span></div>
+
             </div>
+
           </aside>
+
           <main class="shiny-main">
+
             <div class="visual-header">
+
               <span id="workshop-action">01 · Introducción</span>
+
               <strong id="workshop-scene">Interfaz y servidor</strong>
+
             </div>
+
             <canvas id="workshop-canvas"></canvas>
+
             <div class="tool-call"><code id="workshop-tool">input$horizonte</code></div>
+
           </main>
+
         </div>
+
       </div>
+
     </div>
 
+    
+
     <script src="assets/cover.js"></script>
+
     <script src="assets/slide-links.js"></script>
 
+    
+
     <script defer="" src="assets/layout-demo.js?v=plain-native-table-4"></script>
+
     <script src="assets/code-highlights.js"></script>
+
     <script src="assets/widgets-highlights.js"></script>
+
     <script src="assets/code-tooltips.js"></script>
+
     <script>
 
+    
+
+    
 
       for (const block of document.querySelectorAll("[data-app-marks]")) {
+
         const lines = block.querySelectorAll("code > span");
+
         for (const entry of block.dataset.appMarks.split(" ")) {
+
           const [number, name] = entry.split(":");
+
           const line = lines[Number(number) - 1];
+
           if (!line || line.querySelector(":scope > mark")) continue;
 
-          const mark = document.createElement("mark");
-          if (name) mark.className = `marca-${name}`;
-          mark.append(...line.childNodes);
-          line.append(mark);
-        }
-      }
-    </script>
     
-    <script>
-      // htmlwidgets need to know to resize themselves when slides are shown/hidden.
-      // Fire the "slideenter" event (handled by htmlwidgets.js) when the current
-      // slide changes (different for each slide format).
-      (function () {
-        // dispatch for htmlwidgets
-        function fireSlideEnter() {
-          const event = window.document.createEvent("Event");
-          event.initEvent("slideenter", true, true);
-          window.document.dispatchEvent(event);
+
+          const mark = document.createElement("mark");
+
+          if (name) mark.className = `marca-${name}`;
+
+          mark.append(...line.childNodes);
+
+          line.append(mark);
+
         }
+
+      }
+
+    </script>
+
+    
+
+    <script>
+
+      // htmlwidgets need to know to resize themselves when slides are shown/hidden.
+
+      // Fire the "slideenter" event (handled by htmlwidgets.js) when the current
+
+      // slide changes (different for each slide format).
+
+      (function () {
+
+        // dispatch for htmlwidgets
+
+        function fireSlideEnter() {
+
+          const event = window.document.createEvent("Event");
+
+          event.initEvent("slideenter", true, true);
+
+          window.document.dispatchEvent(event);
+
+        }
+
+    
 
         function fireSlideChanged(previousSlide, currentSlide) {
+
           fireSlideEnter();
 
+    
+
           // dispatch for shiny
+
           if (window.jQuery) {
+
             if (previousSlide) {
+
               window.jQuery(previousSlide).trigger("hidden");
+
             }
+
             if (currentSlide) {
+
               window.jQuery(currentSlide).trigger("shown");
+
             }
+
           }
+
         }
+
+    
 
         // hookup for slidy
+
         if (window.w3c_slidy) {
+
           window.w3c_slidy.add_observer(function (slide_num) {
+
             // slide_num starts at position 1
+
             fireSlideChanged(null, w3c_slidy.slides[slide_num - 1]);
+
           });
+
         }
 
+    
+
       })();
+
     </script>
+
+    
 
     <script id="quarto-html-after-body" type="application/javascript">
       window.document.addEventListener("DOMContentLoaded", function (event) {

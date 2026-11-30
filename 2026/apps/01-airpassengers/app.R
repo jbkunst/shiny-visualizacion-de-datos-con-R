@@ -2,23 +2,14 @@ library(shiny)
 library(bslib)
 library(forecast)
 
-url <- paste0(
-  "https://jkunst.com/",
-  "shiny-visualizacion-de-datos-con-R/",
-  "2026/datos/passengers.csv"
-)
-pasajeros <- read.csv(url)
-serie <- ts(
-  pasajeros$internacional,
-  start = c(2010, 1),
-  frequency = 12
-)
+pasajeros <- read.csv("https://jkunst.com/shiny-visualizacion-de-datos-con-R/2026/datos/passengers.csv")
+serie <- ts(pasajeros$internacional, start = c(2010, 1), frequency = 12)
 
 ui <- page_sidebar(
   title = "Pasajeros aéreos",
-  sidebar = sidebar(
+  sidebar = sidebar(resizable = FALSE,
     sliderInput("horizonte", "Meses de pronóstico",
-                min = 1, max = 24, value = 12, step = 1, ticks = TRUE),
+                min = 6, max = 48, value = 12, step = 6, ticks = TRUE),
     selectInput("color", "Color",
                 c("Azul" = "steelblue", "Coral" = "coral3", "Verde" = "seagreen"))
   ),

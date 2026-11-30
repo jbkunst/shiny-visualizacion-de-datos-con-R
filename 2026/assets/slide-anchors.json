@@ -1,5 +1,11 @@
 {
   "slides-01.html": {
+    "un-análisis-como-punto-de-partida": "un-análisis-existente",
+    "nuevos-requerimientos-para-el-análisis": "nuevos-requerimientos",
+    "miremos-el-código": "un-análisis-existente",
+    "miremos-el-código-v2": "nuevos-requerimientos",
+    "análisis-y-pronóstico-de-pasajeros": "un-análisis-existente",
+    "ajuste-de-los-parámetros-del-pronóstico": "nuevos-requerimientos",
     "seccion-shiny": "shiny",
     "aplicación-web-1": "aplicación-web",
     "shiny": "shiny-1",
@@ -56,7 +62,8 @@
     "reactividad-en-la-app-03": "app-03-reactividad"
   },
   "slides-02.html": {
-    "reactividad-en-la-app-de-pasajeros": "app-05-reactividad",
+    "reactividad-en-la-app-de-pasajeros": "app-0405-reactividad",
+    "app-05-reactividad": "app-0405-reactividad",
     "introduccion-layouts": "layouts",
     "galeria-layouts": "galería-de-layouts",
     "page-sidebar-ejemplo": "page_sidebar",
@@ -168,7 +175,7 @@
     "repaso-app-05": "app-05-repaso",
     "app-06-estructura-de-archivos": "una-app-en-varios-archivos",
     "repaso-app-06": "app-06-repaso",
-    "reactividad-en-la-app-05": "app-05-reactividad"
+    "reactividad-en-la-app-05": "app-0405-reactividad"
   },
   "slides-03.html": {
     "indicadores-y-referencias": "definición-de-dashboard",

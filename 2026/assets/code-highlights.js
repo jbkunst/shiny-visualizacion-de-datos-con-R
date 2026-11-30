@@ -86,13 +86,13 @@
     });
   }
 
-  function emphasizeOutputIds() {
-    for (const slide of document.querySelectorAll("section[data-output-id]")) {
-      const id = slide.dataset.outputId;
+  function emphasizeSharedIds() {
+    for (const slide of document.querySelectorAll("section[data-output-id], section[data-input-id]")) {
+      const id = slide.dataset.outputId || slide.dataset.inputId;
       const block = slide.querySelector("[data-app-marks]");
       const lines = block.querySelectorAll("code > span");
       for (const number of block.dataset.appMarks.split(" ")) {
-        const line = lines[Number(number) - 1];
+        const line = lines[Number(number.split(":")[0]) - 1];
         if (!line || line.querySelector(".id-compartido")) continue;
         const walker = document.createTreeWalker(line, NodeFilter.SHOW_TEXT);
         while (walker.nextNode()) {
@@ -119,7 +119,7 @@
     const deck = window.Reveal;
     const update = () => updateSlide(deck.getCurrentSlide(), true);
     const ready = () => {
-      emphasizeOutputIds();
+      emphasizeSharedIds();
       orderAnnotations(deck);
       updateSlide(deck.getCurrentSlide());
     };

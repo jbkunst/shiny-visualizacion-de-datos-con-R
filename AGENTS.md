@@ -74,7 +74,7 @@ En el material de 2026, usa las funciones actuales de bslib para layouts. Omite 
 
 - Escribe las apps de pasajeros con la estructura habitual `ui <- page_sidebar(...)`, `server <- function(...)` y `shinyApp(ui, server)`. Define sidebar, value boxes y tarjetas directamente dentro de `ui`; no extraigas controles ni componentes a variables externas para abreviar los ejemplos. Los fragmentos didácticos pueden usar `sidebar(...)` para omitir argumentos ya explicados.
 
-- Al recordar la reactividad en la sección de layouts, menciona `pronostico()` directamente. Puedes recordar la definición de la variable reactiva `pronostico()` al empezar la secuencia, sin añadirle etiquetas conceptuales. Durante la construcción progresiva muestra las expresiones y outputs; al final reúne el gráfico y la tabla existentes y agrega la envoltura `server <- function(...)` antes de pasar a la UI.
+- Al recordar la reactividad en la sección de layouts, menciona `pronostico()` directamente. Puedes recordar la definición de la variable reactiva `pronostico()` al empezar la secuencia, sin añadirle etiquetas conceptuales. No uses la expresión «cálculos compartidos». Durante la construcción progresiva muestra las expresiones y outputs; al final reúne el gráfico y la tabla existentes y agrega la envoltura `server <- function(...)` antes de pasar a la UI.
 
 - En «App 04 · `server`», el código se construye hacia abajo en una sola columna. No uses columnas CSS para repartir el código; conserva el orden vertical durante toda la animación.
 

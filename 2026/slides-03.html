@@ -1,26 +1,32 @@
 <!DOCTYPE html>
 <html lang="es"><head>
-<script src="slides-03_files/libs/clipboard/clipboard.min.js"></script>
-<script src="slides-03_files/libs/quarto-html/tabby.min.js"></script>
-<script src="slides-03_files/libs/quarto-html/popper.min.js"></script>
-<script src="slides-03_files/libs/quarto-html/tippy.umd.min.js"></script>
-<link href="slides-03_files/libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="slides-03_files/libs/quarto-html/light-border.css" rel="stylesheet">
-<link href="slides-03_files/libs/quarto-html/quarto-syntax-highlighting-587c61ba64f3a5504c4d52d930310e48.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
-  <meta name="generator" content="quarto-1.8.26">
+<script src="libs/clipboard/clipboard.min.js"></script>
+<script src="libs/quarto-html/tabby.min.js"></script>
+<script src="libs/quarto-html/popper.min.js"></script>
+<script src="libs/quarto-html/tippy.umd.min.js"></script>
+<link href="libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="libs/quarto-html/light-border.css" rel="stylesheet">
+<link href="libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
+  <meta name="generator" content="quarto-1.10.18">
 
   <meta name="author" content="Diplomado en Data Science, MatPUC">
   <title>Aplicaciones y visualización de datos</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
-  <link rel="stylesheet" href="slides-03_files/libs/revealjs/dist/reset.css">
-  <link rel="stylesheet" href="slides-03_files/libs/revealjs/dist/reveal.css">
+  <link rel="stylesheet" href="libs/revealjs/dist/reset.css">
+  <link rel="stylesheet" href="libs/revealjs/dist/reveal.css">
   <style>
-    code{white-space: pre-wrap;}
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
     span.smallcaps{font-variant: small-caps;}
-    div.columns{display: flex; gap: min(4vw, 1.5em);}
-    div.column{flex: auto; overflow-x: auto;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
     div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
     ul.task-list{list-style: none;}
     ul.task-list li input[type="checkbox"] {
@@ -95,13 +101,13 @@
     code span.vs { color: #20794d; } /* VerbatimString */
     code span.wa { color: #5e5e5e; font-style: italic; } /* Warning */
   </style>
-  <link rel="stylesheet" href="slides-03_files/libs/revealjs/dist/theme/quarto-a8b63fc2da33050cc4e386bde4554cf2.css">
+  <link rel="stylesheet" href="libs/revealjs/dist/theme/quarto-3c534713565e5c5aa98c3a30411bc951.css">
   <link rel="stylesheet" href="assets/curso.css">
   <link rel="stylesheet" href="assets/teoria-dashboard.css">
-  <link href="slides-03_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
-  <link href="slides-03_files/libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
-  <link href="slides-03_files/libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
-  <link href="slides-03_files/libs/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
+  <link href="libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
+  <link href="libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
+  <link href="libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
+  <link href="libs/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
   <style type="text/css">
     .reveal div.sourceCode {
       margin: 0;
@@ -202,7 +208,7 @@
 <div class="quarto-title-authors">
 <div class="quarto-title-author">
 <div class="quarto-title-author-name">
-Diplomado en Data Science, MatPUC 
+Diplomado en Data Science, MatPUC
 </div>
 </div>
 </div>
@@ -488,7 +494,7 @@ Reporte de octubre
 <div class="cell-output-display">
 <div>
 <figure>
-<p><img data-src="slides-03_files/figure-revealjs/unnamed-chunk-1-1.png" alt="A la izquierda, ingreso y esperanza de vida en Europa. A la derecha, los cinco países con mayor esperanza de vida." width="1152"></p>
+<p><img data-src="slides-03_files/figure-revealjs/unnamed-chunk-2-1.png" alt="A la izquierda, ingreso y esperanza de vida en Europa. A la derecha, los cinco países con mayor esperanza de vida." width="1152"></p>
 </figure>
 </div>
 </div>
@@ -509,22 +515,22 @@ Reporte de octubre
 </section>
 <section id="de-la-selección-a-los-indicadores" class="slide level2">
 <h2>Indicadores reactivos</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href=""></a>seleccion <span class="ot">&lt;-</span> <span class="fu">reactive</span>(<span class="fu">seleccionar</span>(input<span class="sc">$</span>continente))</span>
-<span id="cb1-2"><a href=""></a></span>
-<span id="cb1-3"><a href=""></a>output<span class="sc">$</span>cantidad <span class="ot">&lt;-</span> <span class="fu">renderText</span>(<span class="fu">nrow</span>(<span class="fu">seleccion</span>()))</span>
-<span id="cb1-4"><a href=""></a></span>
-<span id="cb1-5"><a href=""></a>output<span class="sc">$</span>mediana <span class="ot">&lt;-</span> <span class="fu">renderText</span>({</span>
-<span id="cb1-6"><a href=""></a>  <span class="fu">sprintf</span>(<span class="st">"%.1f años"</span>, <span class="fu">median</span>(<span class="fu">seleccion</span>()<span class="sc">$</span>esperanza_de_vida))</span>
-<span id="cb1-7"><a href=""></a>})</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="" aria-label="1"></a>seleccion <span class="ot">&lt;-</span> <span class="fu">reactive</span>(<span class="fu">seleccionar</span>(input<span class="sc">$</span>continente))</span>
+<span id="cb1-2"><a href="" aria-label="2"></a></span>
+<span id="cb1-3"><a href="" aria-label="3"></a>output<span class="sc">$</span>cantidad <span class="ot">&lt;-</span> <span class="fu">renderText</span>(<span class="fu">nrow</span>(<span class="fu">seleccion</span>()))</span>
+<span id="cb1-4"><a href="" aria-label="4"></a></span>
+<span id="cb1-5"><a href="" aria-label="5"></a>output<span class="sc">$</span>mediana <span class="ot">&lt;-</span> <span class="fu">renderText</span>({</span>
+<span id="cb1-6"><a href="" aria-label="6"></a>  <span class="fu">sprintf</span>(<span class="st">"%.1f años"</span>, <span class="fu">median</span>(<span class="fu">seleccion</span>()<span class="sc">$</span>esperanza_de_vida))</span>
+<span id="cb1-7"><a href="" aria-label="7"></a>})</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Se reutiliza la misma selección en el gráfico y la tabla. Así las cifras de las tarjetas describen exactamente los países que se ven debajo.</p>
 </section>
 <section id="jerarquía-en-la-página" class="slide level2">
 <h2>Jerarquía en la página</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href=""></a><span class="fu">layout_columns</span>(</span>
-<span id="cb2-2"><a href=""></a>  <span class="fu">value_box</span>(<span class="st">"Países incluidos"</span>, <span class="fu">textOutput</span>(<span class="st">"cantidad"</span>)),</span>
-<span id="cb2-3"><a href=""></a>  <span class="fu">value_box</span>(<span class="st">"Mediana entre países"</span>, <span class="fu">textOutput</span>(<span class="st">"mediana"</span>)),</span>
-<span id="cb2-4"><a href=""></a>  <span class="at">col_widths =</span> <span class="fu">c</span>(<span class="dv">5</span>, <span class="dv">7</span>)</span>
-<span id="cb2-5"><a href=""></a>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="" aria-label="1"></a><span class="fu">layout_columns</span>(</span>
+<span id="cb2-2"><a href="" aria-label="2"></a>  <span class="fu">value_box</span>(<span class="st">"Países incluidos"</span>, <span class="fu">textOutput</span>(<span class="st">"cantidad"</span>)),</span>
+<span id="cb2-3"><a href="" aria-label="3"></a>  <span class="fu">value_box</span>(<span class="st">"Mediana entre países"</span>, <span class="fu">textOutput</span>(<span class="st">"mediana"</span>)),</span>
+<span id="cb2-4"><a href="" aria-label="4"></a>  <span class="at">col_widths =</span> <span class="fu">c</span>(<span class="dv">5</span>, <span class="dv">7</span>)</span>
+<span id="cb2-5"><a href="" aria-label="5"></a>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Se lee primero el tamaño del grupo y después su mediana. A continuación se reserva una tarjeta completa para el ranking. La tabla de detalle queda dentro de un acordeón.</p>
 <aside class="notes">
 <p>Se reduce el ancho del navegador, se abre la tabla y se cambia a Oceanía. Allí aparecen dos barras y el indicador muestra dos países.</p>
@@ -543,7 +549,7 @@ Reporte de octubre
 <section id="una-decisión-de-color" class="slide level2">
 <h2>Una decisión de color</h2>
 <p>En el ranking, el tono más intenso identifica al país con mayor esperanza de vida. La posición y la longitud de las barras muestran el orden y la magnitud.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href=""></a>colores <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fu">rep</span>(<span class="st">"#C4D7D6"</span>, <span class="fu">nrow</span>(cinco) <span class="sc">-</span> <span class="dv">1</span>), <span class="st">"#176B68"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="" aria-label="1"></a>colores <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fu">rep</span>(<span class="st">"#C4D7D6"</span>, <span class="fu">nrow</span>(cinco) <span class="sc">-</span> <span class="dv">1</span>), <span class="st">"#176B68"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Las filas se dibujan de abajo hacia arriba. Con Oceanía, la misma regla pinta una barra clara y una de acento.</p>
 </section>
 <section id="el-mismo-ranking-dos-mensajes" class="slide level2">
@@ -593,12 +599,12 @@ Reporte de octubre
 </section>
 <section id="el-tema-del-dashboard" class="slide level2">
 <h2>El tema del dashboard</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href=""></a>ui <span class="ot">&lt;-</span> <span class="fu">page_sidebar</span>(</span>
-<span id="cb4-2"><a href=""></a>  <span class="at">title =</span> <span class="st">"Esperanza de vida por continente · 2007"</span>,</span>
-<span id="cb4-3"><a href=""></a>  <span class="at">theme =</span> <span class="fu">bs_theme</span>(<span class="at">primary =</span> <span class="st">"#176B68"</span>),</span>
-<span id="cb4-4"><a href=""></a>  <span class="at">sidebar =</span> <span class="fu">sidebar</span>(controles),</span>
-<span id="cb4-5"><a href=""></a>  contenido</span>
-<span id="cb4-6"><a href=""></a>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="" aria-label="1"></a>ui <span class="ot">&lt;-</span> <span class="fu">page_sidebar</span>(</span>
+<span id="cb4-2"><a href="" aria-label="2"></a>  <span class="at">title =</span> <span class="st">"Esperanza de vida por continente · 2007"</span>,</span>
+<span id="cb4-3"><a href="" aria-label="3"></a>  <span class="at">theme =</span> <span class="fu">bs_theme</span>(<span class="at">primary =</span> <span class="st">"#176B68"</span>),</span>
+<span id="cb4-4"><a href="" aria-label="4"></a>  <span class="at">sidebar =</span> <span class="fu">sidebar</span>(controles),</span>
+<span id="cb4-5"><a href="" aria-label="5"></a>  contenido</span>
+<span id="cb4-6"><a href="" aria-label="6"></a>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 <p>El tema define el acento de los componentes Bootstrap. El gráfico base recibe su paleta al dibujarse. En clase se modifica <code>primary</code> y se observa el botón de descarga.</p>
 </section>
 <section id="una-identidad-compartida" class="slide level2">
@@ -606,11 +612,11 @@ Reporte de octubre
 <div class="columns">
 <div class="column" style="width:52%;">
 <p><code>_brand.yml</code></p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode numberSource yaml number-lines code-with-copy"><code class="sourceCode yaml"><span id="cb5-1"><a href=""></a><span class="fu">color</span><span class="kw">:</span></span>
-<span id="cb5-2"><a href=""></a><span class="at">  </span><span class="fu">primary</span><span class="kw">:</span><span class="at"> </span><span class="st">"#176B68"</span></span>
-<span id="cb5-3"><a href=""></a><span class="fu">typography</span><span class="kw">:</span></span>
-<span id="cb5-4"><a href=""></a><span class="at">  </span><span class="fu">base</span><span class="kw">:</span><span class="at"> Arial</span></span>
-<span id="cb5-5"><a href=""></a><span class="at">  </span><span class="fu">headings</span><span class="kw">:</span><span class="at"> Arial</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode numberSource yaml number-lines code-with-copy"><code class="sourceCode yaml"><span id="cb5-1"><a href="" aria-label="1"></a><span class="fu">color</span><span class="kw">:</span></span>
+<span id="cb5-2"><a href="" aria-label="2"></a><span class="at">  </span><span class="fu">primary</span><span class="kw">:</span><span class="at"> </span><span class="st">"#176B68"</span></span>
+<span id="cb5-3"><a href="" aria-label="3"></a><span class="fu">typography</span><span class="kw">:</span></span>
+<span id="cb5-4"><a href="" aria-label="4"></a><span class="at">  </span><span class="fu">base</span><span class="kw">:</span><span class="at"> Arial</span></span>
+<span id="cb5-5"><a href="" aria-label="5"></a><span class="at">  </span><span class="fu">headings</span><span class="kw">:</span><span class="at"> Arial</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 </div><div class="column" style="width:48%;">
 <p>En la app se aplica el archivo con <code>bs_theme(brand = "_brand.yml")</code>.</p>
 <p>Al renderizar la ficha HTML, Quarto lee la marca de la carpeta. Se pueden actualizar el color y la tipografía en un solo lugar.</p>
@@ -732,7 +738,7 @@ Reporte de octubre
         <span class="programa-numero">01</span>
         <span>
           <span class="programa-titulo">Interfaz, servidor y primera app</span>
-          <span class="programa-temas">AirPassengers, inputs, outputs y expresiones reactivas</span>
+          <span class="programa-temas">Pasajeros internacionales, inputs, outputs y expresiones reactivas</span>
         </span>
       </a>
     </li>
@@ -775,19 +781,19 @@ Reporte de octubre
 </div></div>
 
   <script>window.backupDefine = window.define; window.define = undefined;</script>
-  <script src="slides-03_files/libs/revealjs/dist/reveal.js"></script>
+  <script src="libs/revealjs/dist/reveal.js"></script>
   <!-- reveal.js plugins -->
-  <script src="slides-03_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.js"></script>
-  <script src="slides-03_files/libs/revealjs/plugin/pdf-export/pdfexport.js"></script>
-  <script src="slides-03_files/libs/revealjs/plugin/reveal-menu/menu.js"></script>
-  <script src="slides-03_files/libs/revealjs/plugin/reveal-menu/quarto-menu.js"></script>
-  <script src="slides-03_files/libs/revealjs/plugin/quarto-support/support.js"></script>
+  <script src="libs/revealjs/plugin/quarto-line-highlight/line-highlight.js"></script>
+  <script src="libs/revealjs/plugin/pdf-export/pdfexport.js"></script>
+  <script src="libs/revealjs/plugin/reveal-menu/menu.js"></script>
+  <script src="libs/revealjs/plugin/reveal-menu/quarto-menu.js"></script>
+  <script src="libs/revealjs/plugin/quarto-support/support.js"></script>
   
 
-  <script src="slides-03_files/libs/revealjs/plugin/notes/notes.js"></script>
-  <script src="slides-03_files/libs/revealjs/plugin/search/search.js"></script>
-  <script src="slides-03_files/libs/revealjs/plugin/zoom/zoom.js"></script>
-  <script src="slides-03_files/libs/revealjs/plugin/math/math.js"></script>
+  <script src="libs/revealjs/plugin/notes/notes.js"></script>
+  <script src="libs/revealjs/plugin/search/search.js"></script>
+  <script src="libs/revealjs/plugin/zoom/zoom.js"></script>
+  <script src="libs/revealjs/plugin/math/math.js"></script>
   <script>window.define = window.backupDefine; window.backupDefine = undefined;</script>
 
   <script>
@@ -983,91 +989,178 @@ Reporte de octubre
       });
     </script>
     <div class="workshop-cover" aria-hidden="true">
+
       <div class="browser-frame">
+
         <div class="browser-bar">
+
           <span class="browser-address">jkunst.com/shiny-visualizacion-de-datos-con-R/2026/</span>
+
         </div>
+
         <div class="shiny-shell">
+
           <aside class="shiny-sidebar">
+
             <div class="cover-controls">
+
               <div><span class="cover-placeholder"></span><span class="cover-select"></span></div>
+
               <div><span class="cover-placeholder"></span><span class="cover-range"></span></div>
+
               <div><span class="cover-placeholder"></span><span class="cover-colors"><i></i><i></i><i></i></span></div>
+
             </div>
+
           </aside>
+
           <main class="shiny-main">
+
             <div class="visual-header">
+
               <span id="workshop-action">01 · Introducción</span>
+
               <strong id="workshop-scene">Interfaz y servidor</strong>
+
             </div>
+
             <canvas id="workshop-canvas"></canvas>
+
             <div class="tool-call"><code id="workshop-tool">input$horizonte</code></div>
+
           </main>
+
         </div>
+
       </div>
+
     </div>
 
+    
+
     <script src="assets/cover.js"></script>
+
     <script src="assets/slide-links.js"></script>
 
+    
+
     <script defer="" src="assets/layout-demo.js?v=plain-native-table-4"></script>
+
     <script src="assets/code-highlights.js"></script>
+
     <script src="assets/widgets-highlights.js"></script>
+
     <script src="assets/code-tooltips.js"></script>
+
     <script>
 
+    
+
+    
 
       for (const block of document.querySelectorAll("[data-app-marks]")) {
+
         const lines = block.querySelectorAll("code > span");
+
         for (const entry of block.dataset.appMarks.split(" ")) {
+
           const [number, name] = entry.split(":");
+
           const line = lines[Number(number) - 1];
+
           if (!line || line.querySelector(":scope > mark")) continue;
 
-          const mark = document.createElement("mark");
-          if (name) mark.className = `marca-${name}`;
-          mark.append(...line.childNodes);
-          line.append(mark);
-        }
-      }
-    </script>
     
-    <script>
-      // htmlwidgets need to know to resize themselves when slides are shown/hidden.
-      // Fire the "slideenter" event (handled by htmlwidgets.js) when the current
-      // slide changes (different for each slide format).
-      (function () {
-        // dispatch for htmlwidgets
-        function fireSlideEnter() {
-          const event = window.document.createEvent("Event");
-          event.initEvent("slideenter", true, true);
-          window.document.dispatchEvent(event);
+
+          const mark = document.createElement("mark");
+
+          if (name) mark.className = `marca-${name}`;
+
+          mark.append(...line.childNodes);
+
+          line.append(mark);
+
         }
+
+      }
+
+    </script>
+
+    
+
+    <script>
+
+      // htmlwidgets need to know to resize themselves when slides are shown/hidden.
+
+      // Fire the "slideenter" event (handled by htmlwidgets.js) when the current
+
+      // slide changes (different for each slide format).
+
+      (function () {
+
+        // dispatch for htmlwidgets
+
+        function fireSlideEnter() {
+
+          const event = window.document.createEvent("Event");
+
+          event.initEvent("slideenter", true, true);
+
+          window.document.dispatchEvent(event);
+
+        }
+
+    
 
         function fireSlideChanged(previousSlide, currentSlide) {
+
           fireSlideEnter();
 
+    
+
           // dispatch for shiny
+
           if (window.jQuery) {
+
             if (previousSlide) {
+
               window.jQuery(previousSlide).trigger("hidden");
+
             }
+
             if (currentSlide) {
+
               window.jQuery(currentSlide).trigger("shown");
+
             }
+
           }
+
         }
+
+    
 
         // hookup for slidy
+
         if (window.w3c_slidy) {
+
           window.w3c_slidy.add_observer(function (slide_num) {
+
             // slide_num starts at position 1
+
             fireSlideChanged(null, w3c_slidy.slides[slide_num - 1]);
+
           });
+
         }
 
+    
+
       })();
+
     </script>
+
+    
 
     <script id="quarto-html-after-body" type="application/javascript">
       window.document.addEventListener("DOMContentLoaded", function (event) {

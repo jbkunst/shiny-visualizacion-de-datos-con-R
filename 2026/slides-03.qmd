@@ -6,6 +6,11 @@ params:
   presentacion: 3
 ---
 
+```{r}
+#| include: false
+if (.Platform$OS.type == "windows") Sys.setlocale("LC_CTYPE", ".UTF-8")
+```
+
 ## Definición de dashboard {.teoria03}
 
 Un **dashboard** o **tablero** reúne indicadores, gráficos o tablas para seguir una situación y decidir qué necesita atención.

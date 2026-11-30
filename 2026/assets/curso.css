@@ -108,7 +108,9 @@
   background: var(--blue);
   color: white;
 }
-.reveal .course-links a {
+.reveal .course-links a,
+.reveal .slides a.referencia,
+.reveal .slides .referencia a {
   text-decoration: underline;
   text-decoration-color: #91a9bd;
   text-underline-offset: .15em;
@@ -120,7 +122,6 @@
   font-size: 22px !important;
   font-weight: 400;
   line-height: 1.3;
-  text-decoration-color: var(--rule);
 }
 
 .reveal .codigo-completo pre,
@@ -220,8 +221,7 @@
 }
 
 .reveal .codigo-animado.con-datos[data-auto-animate-id="construccion-app"] pre > code.sourceCode {
-  max-height: 595px;
-  overflow-y: auto;
+  max-height: none;
 }
 
 .reveal .slide-number,
@@ -406,9 +406,8 @@ body:has(.reveal .captura-app.present) {
   background: transparent;
 }
 
-.reveal .secuencia-reactiva:not(:has(> .fragment.current-fragment)) .marca-entrada,
-.reveal .secuencia-reactiva:has(> .vista-calculo.current-fragment) .marca-entrada,
-.reveal .secuencia-reactiva:has(> .vista-calculo.current-fragment) .marca-calculo,
+.reveal .secuencia-reactiva .codigo-app .marca-entrada,
+.reveal .secuencia-reactiva .codigo-app .marca-calculo,
 .reveal .secuencia-reactiva:has(> .vista-salida.current-fragment) .marca-salida {
   background: var(--codigo-resaltado);
 }

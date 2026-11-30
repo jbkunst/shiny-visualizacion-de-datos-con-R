@@ -1,6 +1,7 @@
 project:
   type: default
   render: ["slides-*.qmd"]
+  lib-dir: libs
 lang: es
 author: "Diplomado en Data Science, MatPUC"
 include-in-header:

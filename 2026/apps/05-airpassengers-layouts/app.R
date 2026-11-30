@@ -2,17 +2,8 @@ library(shiny)
 library(bslib)
 library(forecast)
 
-url <- paste0(
-  "https://jkunst.com/",
-  "shiny-visualizacion-de-datos-con-R/",
-  "2026/datos/passengers.csv"
-)
-pasajeros <- read.csv(url)
-serie <- ts(
-  pasajeros$internacional,
-  start = c(2010, 1),
-  frequency = 12
-)
+pasajeros <- read.csv("https://jkunst.com/shiny-visualizacion-de-datos-con-R/2026/datos/passengers.csv")
+serie <- ts(pasajeros$internacional, start = c(2010, 1), frequency = 12)
 
 # Layout
 ui <- page_sidebar(
@@ -21,7 +12,7 @@ ui <- page_sidebar(
   sidebar = sidebar(
     resizable = FALSE,
     sliderInput("horizonte", "Meses de pronóstico", 1, 24, 12),
-    sliderInput("nivel", "Nivel del intervalo", 80, 95, 95,
+    sliderInput("nivel", "Nivel del intervalo", 80, 99, 95,
                 step = 5, post = "%")
   ),
   # Indicadores
