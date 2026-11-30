@@ -2104,46 +2104,35 @@ Diplomado en Data Science, MatPUC
 <p>Cuando crecen los cálculos reactivos y las salidas, se pueden organizar en <code>server.R</code>.</p>
 </div>
 </section>
-<section id="ejercicio-01-explorador-de-países" class="slide level2">
-<h2>Ejercicio 01 · Explorador de países</h2>
-<p>Con los datos de Gapminder 2007 se construye un dashboard para explorar cómo se relacionan el ingreso, la población y la esperanza de vida.</p>
+<section id="ejercicio-01-ventas-de-viviendas-en-ames" class="slide level2">
+<h2>Ejercicio 01 · Ventas de viviendas en Ames</h2>
+<p>La app inicial muestra las 2.930 ventas, un contador y una tabla con el barrio, el precio y las plazas de garaje.</p>
 <ul>
-<li>Se selecciona un continente y un rango de esperanza de vida. Tres indicadores resumen la selección: países, población total y esperanza de vida mediana.</li>
-<li>Cada burbuja representa un país. El PIB per cápita va en X, la esperanza de vida en Y y la población determina el tamaño.</li>
-<li>En la tarjeta del mapa se elige «Colorear por»: esperanza de vida o PIB per cápita. El selector cambia solo esa vista. La tabla queda plegada para consultar el detalle.</li>
+<li>Se usa el precio máximo para seleccionar las viviendas que entran en el presupuesto.</li>
+<li>Al marcar «Solo viviendas con garaje», se conservan las que tienen al menos una plaza.</li>
+<li>El contador y la tabla usan la misma selección. Al cambiar un control, ambos se actualizan.</li>
 </ul>
-<p>Se comparte un solo archivo, que lee los datos por URL. En clase se escribe el servidor que conecta las vistas. <a href="https://raw.githubusercontent.com/jbkunst/shiny-visualizacion-de-datos-con-R/main/2026/apps/app-ejercicio-01/app.R" class="referencia" target="_blank">Abrir app.R</a></p>
+<p>Se completan los filtros en <code>seleccion()</code>. <a href="https://raw.githubusercontent.com/jbkunst/shiny-visualizacion-de-datos-con-R/main/2026/apps/app-ejercicio-01/app.R" class="referencia" target="_blank">Abrir app.R</a></p>
 </section>
-<section id="ejercicio-01-pistas" class="slide level2 pistas-paises">
+<section id="ejercicio-01-pistas" class="slide level2 pistas-ames">
 <h2>Ejercicio 01 · Pistas</h2>
-<p>Dentro de cada render, se usa <code>datos &lt;- paises_filtrados()</code>. El mapa conserva los polígonos y usa el indicador elegido en su tarjeta.</p>
+<p>Se prueban los filtros con valores fijos y luego se usan los valores de los controles dentro de <code>reactive()</code>.</p>
 <div class="columns">
 <div class="column" style="width:49%;">
-<p>Indicador de países · <code>renderText()</code></p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb41"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb41-1"><a href="" aria-label="1"></a><span class="fu">nrow</span>(datos)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Burbujas · <code>renderHighchart()</code></p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb42"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb42-1"><a href="" aria-label="1"></a>tabla <span class="ot">&lt;-</span> sf<span class="sc">::</span><span class="fu">st_drop_geometry</span>(datos)</span>
-<span id="cb42-2"><a href="" aria-label="2"></a><span class="fu">hchart</span>(tabla, <span class="st">"bubble"</span>, <span class="fu">hcaes</span>(</span>
-<span id="cb42-3"><a href="" aria-label="3"></a>  <span class="at">x =</span> pib_per_capita,</span>
-<span id="cb42-4"><a href="" aria-label="4"></a>  <span class="at">y =</span> esperanza_de_vida,</span>
-<span id="cb42-5"><a href="" aria-label="5"></a>  <span class="at">z =</span> poblacion,</span>
-<span id="cb42-6"><a href="" aria-label="6"></a>  <span class="at">group =</span> continente,</span>
-<span id="cb42-7"><a href="" aria-label="7"></a>  <span class="at">name =</span> pais</span>
-<span id="cb42-8"><a href="" aria-label="8"></a>))</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Precio máximo</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb41"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb41-1"><a href="" aria-label="1"></a>precio_maximo <span class="ot">&lt;-</span> <span class="dv">200000</span></span>
+<span id="cb41-2"><a href="" aria-label="2"></a>datos <span class="ot">&lt;-</span> <span class="fu">filter</span>(casas,</span>
+<span id="cb41-3"><a href="" aria-label="3"></a>  precio <span class="sc">&lt;=</span> precio_maximo</span>
+<span id="cb41-4"><a href="" aria-label="4"></a>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<p>El deslizador entrega el límite en <code>input$precio</code>.</p>
 </div><div class="column" style="width:49%;">
-<p>Mapa · <code>renderMaplibre()</code></p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb43"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb43-1"><a href="" aria-label="1"></a>var <span class="ot">&lt;-</span> input<span class="sc">$</span>indicador</span>
-<span id="cb43-2"><a href="" aria-label="2"></a>cortes <span class="ot">&lt;-</span> <span class="fu">quantile</span>(paises[[var]],</span>
-<span id="cb43-3"><a href="" aria-label="3"></a>                   <span class="fu">c</span>(<span class="dv">0</span>, <span class="fl">0.5</span>, <span class="dv">1</span>))</span>
-<span id="cb43-4"><a href="" aria-label="4"></a>color <span class="ot">&lt;-</span> <span class="fu">interpolate</span>(</span>
-<span id="cb43-5"><a href="" aria-label="5"></a>  <span class="at">column =</span> var,</span>
-<span id="cb43-6"><a href="" aria-label="6"></a>  <span class="at">values =</span> <span class="fu">unname</span>(cortes),</span>
-<span id="cb43-7"><a href="" aria-label="7"></a>  <span class="at">stops =</span> <span class="fu">c</span>(<span class="st">"#ded"</span>, <span class="st">"#6ba"</span>, <span class="st">"#063"</span>)</span>
-<span id="cb43-8"><a href="" aria-label="8"></a>)</span>
-<span id="cb43-9"><a href="" aria-label="9"></a></span>
-<span id="cb43-10"><a href="" aria-label="10"></a><span class="fu">maplibre</span>() <span class="sc">|&gt;</span></span>
-<span id="cb43-11"><a href="" aria-label="11"></a>  <span class="fu">add_fill_layer</span>(<span class="st">"paises"</span>, <span class="at">source =</span> datos,</span>
-<span id="cb43-12"><a href="" aria-label="12"></a>                 <span class="at">fill_color =</span> color)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Viviendas con garaje</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb42"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb42-1"><a href="" aria-label="1"></a>solo_garaje <span class="ot">&lt;-</span> <span class="cn">TRUE</span></span>
+<span id="cb42-2"><a href="" aria-label="2"></a><span class="cf">if</span> (solo_garaje) {</span>
+<span id="cb42-3"><a href="" aria-label="3"></a>  datos <span class="ot">&lt;-</span> <span class="fu">filter</span>(datos, plazas_garaje <span class="sc">&gt;</span> <span class="dv">0</span>)</span>
+<span id="cb42-4"><a href="" aria-label="4"></a>}</span>
+<span id="cb42-5"><a href="" aria-label="5"></a>datos</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<p>La casilla entrega <code>TRUE</code> o <code>FALSE</code> en <code>input$garaje</code>.</p>
 </div></div>
 
 </section></section>

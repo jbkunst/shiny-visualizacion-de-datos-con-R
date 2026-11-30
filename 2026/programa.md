@@ -1,6 +1,6 @@
 # Visualización de datos con R y Shiny · Programa 2026
 
-Diplomado en Data Science UC. Clases online con demostraciones en vivo sobre la serie internacional de Passengers y Gapminder.
+Diplomado en Data Science UC. Clases online con demostraciones en vivo sobre la serie internacional de Passengers y las ventas de viviendas de Ames.
 
 ## Martes 1 de diciembre · Dashboards interactivos con R/Shiny
 

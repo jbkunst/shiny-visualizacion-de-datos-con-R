@@ -257,59 +257,46 @@ Las tarjetas 2 y 3 ocupan cada una las 12 columnas de la grilla interior. Por es
 
 {{< include _htmlwidgets.qmd >}}
 
-## Ejercicio 01 · Explorador de países
+## Ejercicio 01 · Ventas de viviendas en Ames
 
-Con los datos de Gapminder 2007 se construye un dashboard para explorar cómo se relacionan el ingreso, la población y la esperanza de vida.
+La app inicial muestra las 2.930 ventas, un contador y una tabla con el barrio, el precio y las plazas de garaje.
 
-- Se selecciona un continente y un rango de esperanza de vida. Tres indicadores resumen la selección: países, población total y esperanza de vida mediana.
-- Cada burbuja representa un país. El PIB per cápita va en X, la esperanza de vida en Y y la población determina el tamaño.
-- En la tarjeta del mapa se elige «Colorear por»: esperanza de vida o PIB per cápita. El selector cambia solo esa vista. La tabla queda plegada para consultar el detalle.
+- Se usa el precio máximo para seleccionar las viviendas que entran en el presupuesto.
+- Al marcar «Solo viviendas con garaje», se conservan las que tienen al menos una plaza.
+- El contador y la tabla usan la misma selección. Al cambiar un control, ambos se actualizan.
 
-Se comparte un solo archivo, que lee los datos por URL. En clase se escribe el servidor que conecta las vistas. [Abrir app.R](https://raw.githubusercontent.com/jbkunst/shiny-visualizacion-de-datos-con-R/main/2026/apps/app-ejercicio-01/app.R){.referencia target="_blank"}
+Se completan los filtros en `seleccion()`. [Abrir app.R](https://raw.githubusercontent.com/jbkunst/shiny-visualizacion-de-datos-con-R/main/2026/apps/app-ejercicio-01/app.R){.referencia target="_blank"}
 
-## Ejercicio 01 · Pistas {.pistas-paises}
+## Ejercicio 01 · Pistas {.pistas-ames}
 
-Dentro de cada render, se usa `datos <- paises_filtrados()`. El mapa conserva los polígonos y usa el indicador elegido en su tarjeta.
+Se prueban los filtros con valores fijos y luego se usan los valores de los controles dentro de `reactive()`.
 
 ::::: {.columns}
 :::: {.column width="49%"}
 
-Indicador de países · `renderText()`
+Precio máximo
 
 ```r
-nrow(datos)
+precio_maximo <- 200000
+datos <- filter(casas,
+  precio <= precio_maximo
+)
 ```
 
-Burbujas · `renderHighchart()`
-
-```r
-tabla <- sf::st_drop_geometry(datos)
-hchart(tabla, "bubble", hcaes(
-  x = pib_per_capita,
-  y = esperanza_de_vida,
-  z = poblacion,
-  group = continente,
-  name = pais
-))
-```
+El deslizador entrega el límite en `input$precio`.
 ::::
 :::: {.column width="49%"}
 
-Mapa · `renderMaplibre()`
+Viviendas con garaje
 
 ```r
-var <- input$indicador
-cortes <- quantile(paises[[var]],
-                   c(0, 0.5, 1))
-color <- interpolate(
-  column = var,
-  values = unname(cortes),
-  stops = c("#ded", "#6ba", "#063")
-)
-
-maplibre() |>
-  add_fill_layer("paises", source = datos,
-                 fill_color = color)
+solo_garaje <- TRUE
+if (solo_garaje) {
+  datos <- filter(datos, plazas_garaje > 0)
+}
+datos
 ```
+
+La casilla entrega `TRUE` o `FALSE` en `input$garaje`.
 ::::
 :::::
