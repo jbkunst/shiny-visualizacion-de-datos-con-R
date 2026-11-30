@@ -248,7 +248,15 @@ cat('```{.r code-line-numbers="14,16"}', app_inicial[1:4], interfaz_minima,
 ```{r}
 #| echo: false
 #| results: asis
-cat('```{.r code-line-numbers="18,20-28"}', app_completa, '```', sep = "\n")
+codigo <- app_completa[inicio_ui:length(app_completa)]
+codigo <- sub("value = 12, ", "value = 12,\n                ", codigo, fixed = TRUE)
+codigo <- sub(', "Coral" =', ',\n                  "Coral" =', codigo, fixed = TRUE)
+codigo <- sub(', "Verde" =', ',\n                  "Verde" =', codigo, fixed = TRUE)
+codigo <- sub(", flwd = 4,", ",\n         flwd = 4,", codigo, fixed = TRUE)
+cat(":::: {.columns}", '::: {.column width="44%"}',
+    '```{.r .numberLines}', app_completa[seq_len(inicio_ui - 2L)], '```', ":::",
+    '::: {.column width="56%"}', '```{.r code-line-numbers="2,4-15"}',
+    codigo, '```', ":::", "::::", sep = "\n")
 ```
 
 El preámbulo carga la serie una vez. El sidebar reúne los controles. `plotOutput("serie")` reserva el lugar del gráfico.
