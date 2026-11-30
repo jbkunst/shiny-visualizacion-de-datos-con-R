@@ -8,6 +8,15 @@ En secuencias de código con auto-animate, conserva visibles los números de lí
 
 # Contenido del curso
 
+## Conocimientos previos del diplomado 2026
+
+Las clases 55 y 56 de Alonso Molina preceden a las sesiones de Joshua. Da sus contenidos por aprendidos. No prepares láminas de repaso, definiciones, catálogos ni ejercicios que vuelvan a enseñarlos.
+
+- Clase 55, *Fundamentos de visualización*: historia y principios de visualización, exploración y explicación, audiencia, narrativa y storytelling, títulos que comunican hallazgos, sesgos, arco narrativo, storyboard e IA de apoyo a la narrativa.
+- Clase 56, *Visualización estadística y exploratoria*: elección de gráficos por tarea y familia, color y paletas, accesibilidad cromática, Gestalt y análisis exploratorio aplicado al clima de Chile.
+
+Al planificar o revisar una lámina, identifica qué se aprende específicamente sobre Shiny, dashboards o reportes. Aplica los conocimientos previos dentro del caso. Por ejemplo, destaca con un acento la ruta seleccionada al cambiar un filtro o genera el titular del reporte con los datos de esa selección. La definición y los tipos de dashboard, los indicadores con referencias, el alcance de los filtros, la reactividad y los reportes parametrizados sí forman parte de estas sesiones.
+
 Cuando el usuario pida investigar, explicar o agregar contenido didáctico, consulta primero las páginas de documentación oficial pertinentes. Si aporta una URL de documentación, léela y úsala como referencia para la explicación y los ejemplos. Verifica las firmas, los argumentos y el comportamiento de las funciones. Incluye el enlace directo cuando ayude a consultar el material.
 
 Para Shiny, bslib y Quarto, parte de sus referencias oficiales. Para los grafos reactivos, usa también el capítulo correspondiente de Mastering Shiny.
