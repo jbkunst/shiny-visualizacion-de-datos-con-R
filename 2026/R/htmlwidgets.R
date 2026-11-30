@@ -27,7 +27,7 @@ codigo_ggplot <- function(paso) {
 }
 
 # El script descargable contiene los mismos ejemplos que se muestran y ejecutan.
-ejemplo_paises <- function(tipo) {
+ejemplo_widget <- function(tipo) {
   lineas <- readLines("R/script-htmlwidgets.R", encoding = "UTF-8")
   marcas <- grep("^## ---- ", lineas)
   i <- match(paste("## ----", tipo, "----"), lineas[marcas])
@@ -42,10 +42,10 @@ codigo_widget <- function(tipo) {
                paste0("  ", codigo_iris), "", "ggplotly(p)"),
     highcharter = c("library(highcharter)", "library(forecast)", "",
       "modelo <- forecast(auto.arima(serie))", "",
-      "hchart(modelo) |>", "  hc_add_theme(hc_theme(preset = \"hcrt\")) |>",
-      "  hc_navigator(enabled = TRUE) |>", "  hc_rangeSelector(enabled = TRUE) |>",
+      "hchart(modelo) |>", "  hc_add_theme(hc_theme(\"carbon\")) |>",
       "  hc_title(text = \"Proyección\")"),
-    DT =, leaflet = ejemplo_paises(tipo)
+    DT = c(ejemplo_widget("Ames"), "", ejemplo_widget(tipo)),
+    leaflet = ejemplo_widget(tipo)
   )
   cat("```r", codigo, "```", sep = "\n")
 }
@@ -54,12 +54,10 @@ mostrar_widget <- function(tipo) {
   switch(tipo,
     plotly = plotly::ggplotly(grafico_iris(), height = 470),
     highcharter = highcharter::hchart(forecast::forecast(forecast::auto.arima(serie))) |>
-      highcharter::hc_add_theme(highcharter::hc_theme(preset = "hcrt")) |>
-      highcharter::hc_navigator(enabled = TRUE) |>
-      highcharter::hc_rangeSelector(enabled = TRUE) |>
+      highcharter::hc_add_theme(highcharter::hc_theme("carbon")) |>
       highcharter::hc_title(text = "Proyección") |>
       highcharter::hc_size(height = 470),
-    DT =, leaflet = eval(parse(text = ejemplo_paises(tipo)))
+    DT =, leaflet = eval(parse(text = c(ejemplo_widget("Ames"), ejemplo_widget(tipo))))
   )
 }
 

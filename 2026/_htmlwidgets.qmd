@@ -90,7 +90,7 @@ codigo_widget("DT")
 :::::
 
 ::: {.referencia}
-[Gapminder 2007](https://jennybc.github.io/gapminder/reference/gapminder.html) · Una fila por país.
+[Ames Housing](https://modeldata.tidymodels.org/reference/ames.html) · Una fila por venta.
 :::
 
 ## {leaflet} {.widget-ejemplo}
@@ -114,7 +114,7 @@ codigo_widget("leaflet")
 :::::
 
 ::: {.referencia}
-[Coordenadas de referencia](https://developers.google.com/public-data/docs/canonical/countries_csv) · Un marcador por país.
+Se usan las mismas 1.000 ventas de la tabla. Cada punto representa una venta y su color indica el precio en dólares.
 :::
 
 ## HTMLWidgets en Shiny {.widget-funciones}

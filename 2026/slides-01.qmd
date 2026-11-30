@@ -51,7 +51,9 @@ codigo_app <- function(patron, siguientes = 0L) {
 
   ```r
   install.packages(c("tidyverse", "shiny", "bslib", "forecast",
-                     "DT", "leaflet", "plotly", "highcharter", "janitor"))
+                     "DT", "leaflet", "plotly", "janitor",
+                     "modeldata", "remotes"))
+  remotes::install_github("jbkunst/highcharter")
   ```
 :::
 

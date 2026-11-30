@@ -1,6 +1,7 @@
 # Ejemplos de HTMLWidgets · curso 2026
 # Ejecutar desde la carpeta 2026.
-# install.packages(c("ggplot2", "plotly", "highcharter", "forecast", "DT", "leaflet"))
+# install.packages(c("ggplot2", "plotly", "forecast", "DT", "leaflet", "dplyr", "modeldata", "remotes"))
+# remotes::install_github("jbkunst/highcharter")
 library(ggplot2)
 library(plotly)
 library(highcharter)
@@ -31,48 +32,44 @@ serie <- ts(
 
 modelo <- forecast(auto.arima(serie))
 hchart(modelo) |>
-  hc_add_theme(hc_theme(preset = "hcrt")) |>
-  hc_navigator(enabled = TRUE) |>
-  hc_rangeSelector(enabled = TRUE) |>
+  hc_add_theme(hc_theme("carbon")) |>
   hc_title(text = "Proyección")
+
+## ---- Ames ----
+library(dplyr)
+
+set.seed(2026)
+casas <- modeldata::ames |>
+  slice_sample(n = 1000) |>
+  select(barrio = Neighborhood,
+         precio = Sale_Price,
+         lat = Latitude,
+         lon = Longitude)
 
 ## ---- DT ----
 library(DT)
 
-paises <- read.csv(
-  "apps/02-paises/paises.csv",
-  fileEncoding = "UTF-8"
-)
-
 datatable(
-  paises,
+  casas,
   rownames = FALSE,
-  filter = "top",
-  options = list(
-    pageLength = 10,
-    lengthChange = FALSE
-  )
+  options = list(pageLength = 10)
 )
 
 ## ---- leaflet ----
 library(leaflet)
 
-paises <- read.csv(
-  "datos/paises-mapa.csv",
-  fileEncoding = "UTF-8"
-)
+color <- colorNumeric("viridis", casas$precio)
 
-leaflet(paises) |>
-  addProviderTiles(
-    "Esri.WorldGrayCanvas"
+leaflet(casas) |>
+  addProviderTiles("Esri.WorldGrayCanvas") |>
+  addCircleMarkers(
+    lng = ~lon,
+    lat = ~lat,
+    radius = 4,
+    stroke = FALSE,
+    fillColor = ~color(precio),
+    fillOpacity = 0.85,
+    label = ~paste(barrio, "· USD", precio)
   ) |>
-  addMarkers(
-    lng = ~longitud,
-    lat = ~latitud,
-    label = ~pais,
-    popup = ~paste(
-      pais,
-      esperanza_de_vida,
-      "años"
-    )
-  )
+  addLegend(pal = color, values = ~precio,
+            title = "Precio (USD)")
