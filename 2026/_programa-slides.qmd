@@ -75,7 +75,7 @@ local({
     "Interfaz, servidor y primera app",
     "Layouts, gráficos y mapas",
     "Construcción de dashboards y reportes",
-    "Del dashboard al reporte"
+    "Reportes parametrizados y publicación de apps"
   )
   temas <- c(
     "AirPassengers, inputs, outputs y expresiones reactivas",

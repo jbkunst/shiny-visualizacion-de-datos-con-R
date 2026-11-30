@@ -1,6 +1,6 @@
 ---
 title: "Aplicaciones y visualización de datos"
-subtitle: "Del dashboard al reporte"
+subtitle: "Reportes parametrizados y publicación de apps"
 params:
   presentacion: 4
 ---

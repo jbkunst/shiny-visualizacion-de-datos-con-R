@@ -1,12 +1,12 @@
 ---
-title: "Construcción de dashboards y reportes"
-subtitle: "Aplicaciones y visualización de datos"
+title: "Aplicaciones y visualización de datos"
+subtitle: "Construcción de dashboards y reportes"
 css: [assets/curso.css, assets/teoria-dashboard.css]
 params:
   presentacion: 3
 ---
 
-## Qué es un dashboard {.teoria03}
+## Definición de dashboard {.teoria03}
 
 Un **dashboard** o **tablero** reúne indicadores, gráficos o tablas para seguir una situación y decidir qué necesita atención.
 
