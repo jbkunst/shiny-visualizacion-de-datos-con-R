@@ -237,29 +237,21 @@ El servidor registra el gráfico en `output$serie`. Partimos con 12 meses y un c
 ```{r}
 #| echo: false
 #| results: asis
-cat('```{.r code-line-numbers="14,16"}', app_inicial[1:4], interfaz_minima,
-    "", servidor_inicial, "", app_inicial[31], '```', sep = "\n")
+cat('```{.r code-line-numbers="5-17"}', app_inicial, '```', sep = "\n")
 ```
 
-`renderPlot()` ahora lee `input$horizonte` e `input$color`. Esos valores vendrán de los controles.
+Se agregan los controles de horizonte y color en la `ui`. El servidor usa ambos valores para dibujar el pronóstico.
 
-## Construcción de una app Shiny {auto-animate="true" auto-animate-id="construccion-app" .codigo-animado}
+## Construcción de una app Shiny {auto-animate="true" auto-animate-id="construccion-app" .codigo-animado .con-datos}
 
 ```{r}
 #| echo: false
 #| results: asis
-codigo <- app_completa[inicio_ui:length(app_completa)]
-codigo <- sub("value = 12, ", "value = 12,\n                ", codigo, fixed = TRUE)
-codigo <- sub(', "Coral" =', ',\n                  "Coral" =', codigo, fixed = TRUE)
-codigo <- sub(', "Verde" =', ',\n                  "Verde" =', codigo, fixed = TRUE)
-codigo <- sub(", flwd = 4,", ",\n         flwd = 4,", codigo, fixed = TRUE)
-cat(":::: {.columns}", '::: {.column width="44%"}',
-    '```{.r .numberLines}', app_completa[seq_len(inicio_ui - 2L)], '```', ":::",
-    '::: {.column width="56%"}', '```{.r code-line-numbers="2,4-15"}',
-    codigo, '```', ":::", "::::", sep = "\n")
+cat(sprintf('```{.r code-line-numbers="%d-%d"}', inicio_datos, inicio_ui - 2L),
+    app_completa, '```', sep = "\n")
 ```
 
-El preámbulo carga la serie una vez. El sidebar reúne los controles. `plotOutput("serie")` reserva el lugar del gráfico.
+Se carga el CSV y se construye la serie mensual de pasajeros internacionales antes de definir la `ui`.
 
 ## App 01 {.demo-airpassengers}
 

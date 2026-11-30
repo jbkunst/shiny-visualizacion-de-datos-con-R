@@ -219,6 +219,11 @@
   line-height: inherit;
 }
 
+.reveal .codigo-animado.con-datos[data-auto-animate-id="construccion-app"] pre > code.sourceCode {
+  max-height: 595px;
+  overflow-y: auto;
+}
+
 .reveal .slide-number,
 .reveal .slide-number a {
   background: transparent;
