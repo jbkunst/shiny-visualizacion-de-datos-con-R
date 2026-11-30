@@ -1,0 +1,30 @@
+## `page_fillable()` {.layout-ejemplo}
+
+Los controles pueden ubicarse en una tarjeta superior. El gráfico y la tabla se distribuyen debajo mediante `layout_columns()`.
+
+::::: {.columns}
+:::: {.column width="54%"}
+```{r}
+#| echo: false
+#| results: asis
+fuente_sin_sidebar <- readLines("apps/layout-sin-sidebar/app.R", encoding = "UTF-8")
+inicio_ui <- which(fuente_sin_sidebar == "ui <- page_fillable(")
+fin_ui <- which(fuente_sin_sidebar == "server <- function(input, output, session) {") - 2L
+cat("```r", fuente_sin_sidebar[inicio_ui:fin_ui], "```", sep = "\n")
+```
+::::
+:::: {.column width="43%"}
+![](assets/layouts/sin-sidebar.svg){fig-alt="Esquema de una tarjeta de controles sobre dos tarjetas: pronóstico a la izquierda y tabla a la derecha"}
+::::
+:::::
+
+## `page_fillable()` {.demo-layout}
+
+La página ocupa el espacio disponible sin panel lateral. Las tarjetas se distribuyen mediante `layout_columns()`.
+
+```{r}
+#| echo: false
+#| results: asis
+shiny_demo("apps/layout-sin-sidebar/app.R", height = 560)
+```
+

@@ -1,5 +1,7 @@
-# App 02 · Países
+# 02-paises
 
-Desde `2026/`, ejecutar `shiny::runApp("apps/02-paises")`. Requiere shiny, bslib y highcharter. Gráfico y tabla comparten la selección de continente. El eje horizontal usa escala logarítmica.
+Filtra países y compara escala lineal y logarítmica. Para reactlog, activa reactlog::reactlog_enable() antes de arrancar. El mapa usa teselas de OpenStreetMap.
 
-[CSV original del taller](https://github.com/jbkunst/shiny-chat-patterns/blob/main/data/paises.csv), preparado a partir del último año de `datos::paises`.
+Paquetes: shiny, bslib, highcharter, leaflet, maps, countrycode; reactlog para la demo local.
+
+Desde `2026/`: `shiny::runApp("apps/02-paises")`.

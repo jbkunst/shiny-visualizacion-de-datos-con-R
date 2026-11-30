@@ -84,8 +84,7 @@ server <- function(input, output, session) {
 
   # Tabla
   output$pronosticos <- renderDT({
-    datatable(resumen(), rownames = FALSE,
-              options = list(pageLength = 3, dom = "tp")) |>
+    datatable(resumen(), rownames = FALSE, options = list(pageLength = 6, dom = "tp")) |>
       formatRound(columns = 2:4, digits = 1)
   }, server = FALSE)
 }
