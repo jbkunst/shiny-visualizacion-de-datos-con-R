@@ -17,7 +17,19 @@ p
 ggplotly(p)
 
 # highcharter: serie y pronóstico
-modelo <- forecast(auto.arima(AirPassengers))
+url <- paste0(
+  "https://jkunst.com/",
+  "shiny-visualizacion-de-datos-con-R/",
+  "2026/datos/passengers.csv"
+)
+pasajeros <- read.csv(url)
+serie <- ts(
+  pasajeros$internacional,
+  start = c(2010, 1),
+  frequency = 12
+)
+
+modelo <- forecast(auto.arima(serie))
 hchart(modelo) |>
   hc_add_theme(hc_theme(preset = "hcrt")) |>
   hc_navigator(enabled = TRUE) |>

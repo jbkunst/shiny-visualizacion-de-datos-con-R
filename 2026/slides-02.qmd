@@ -16,6 +16,8 @@ source("R/code-block.R", encoding = "UTF-8")
 source("R/layouts.R", encoding = "UTF-8")
 source("R/htmlwidgets.R", encoding = "UTF-8")
 library(ggplot2)
+pasajeros <- read.csv("datos/passengers.csv")
+serie <- ts(pasajeros$internacional, start = c(2010, 1), frequency = 12)
 ```
 
 {{< include _programa-slides.qmd >}}

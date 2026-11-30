@@ -1,5 +1,3 @@
-from pathlib import Path
-
 import pandas as pd
 from matplotlib.figure import Figure
 from numpy.random import default_rng
@@ -7,10 +5,10 @@ from statsmodels.tsa.exponential_smoothing.ets import ETSModel
 
 
 PASAJEROS = pd.read_csv(
-    Path(__file__).with_name("airpassengers.csv"),
-    index_col="mes",
-    parse_dates=["mes"],
-)["pasajeros"].asfreq("MS")
+    "https://jkunst.com/shiny-visualizacion-de-datos-con-R/2026/datos/passengers.csv",
+    index_col="fecha",
+    parse_dates=["fecha"],
+)["internacional"].asfreq("MS")
 
 
 def calcular_pronostico(horizonte: int, nivel: int | None = None) -> pd.DataFrame:
@@ -56,5 +54,5 @@ def dibujar_pronostico(pronostico: pd.DataFrame, color: str) -> Figure:
         pronostico.index, pronostico["Pronóstico"], color=color, linewidth=2.5,
         marker="o", markersize=2,
     )
-    eje.set(xlabel="Año", ylabel="Pasajeros (miles)")
+    eje.set(xlabel="Año", ylabel="Pasajeros")
     return figura

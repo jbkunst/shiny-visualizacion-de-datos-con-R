@@ -6,7 +6,7 @@ Paquetes: shiny, bslib, forecast.
 
 Desde `2026/`: `shiny::runApp("apps/01-airpassengers")`.
 
-La versión en Python usa los mismos datos de AirPassengers y un modelo ETS con statsmodels. Desde `2026/apps/`:
+La versión en Python usa los mismos datos de pasajeros internacionales del diplomado y un modelo ETS con statsmodels. Desde `2026/apps/`:
 
 ```powershell
 python -m pip install -r requirements-python.txt

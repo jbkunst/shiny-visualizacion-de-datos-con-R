@@ -1,10 +1,12 @@
 library(forecast)
 
-head(AirPassengers)
+horizonte <- 36
 
-plot(AirPassengers)
+nivel <- 90
 
-fct <- forecast(AirPassengers, h = 36, level = 90)
+fct <- forecast(
+  serie, h = horizonte, level = nivel
+)
 
 tail(as.data.frame(fct), 12)
 

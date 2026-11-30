@@ -41,7 +41,7 @@ codigo_widget <- function(tipo) {
     plotly = c("library(ggplot2)", "library(plotly)", "", "p <-",
                paste0("  ", codigo_iris), "", "ggplotly(p)"),
     highcharter = c("library(highcharter)", "library(forecast)", "",
-      "modelo <- forecast(auto.arima(AirPassengers))", "",
+      "modelo <- forecast(auto.arima(serie))", "",
       "hchart(modelo) |>", "  hc_add_theme(hc_theme(preset = \"hcrt\")) |>",
       "  hc_navigator(enabled = TRUE) |>", "  hc_rangeSelector(enabled = TRUE) |>",
       "  hc_title(text = \"Proyección\")"),
@@ -53,7 +53,7 @@ codigo_widget <- function(tipo) {
 mostrar_widget <- function(tipo) {
   switch(tipo,
     plotly = plotly::ggplotly(grafico_iris(), height = 470),
-    highcharter = highcharter::hchart(forecast::forecast(forecast::auto.arima(AirPassengers))) |>
+    highcharter = highcharter::hchart(forecast::forecast(forecast::auto.arima(serie))) |>
       highcharter::hc_add_theme(highcharter::hc_theme(preset = "hcrt")) |>
       highcharter::hc_navigator(enabled = TRUE) |>
       highcharter::hc_rangeSelector(enabled = TRUE) |>

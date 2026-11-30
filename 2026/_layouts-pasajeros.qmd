@@ -35,7 +35,7 @@ outputs_pasajeros("resumen")
 outputs_pasajeros("acumulado")
 ```
 
-El acumulado suma los pasajeros previstos para todo el horizonte. Multiplicamos por 1.000 porque la serie está expresada en miles de pasajeros.
+El acumulado suma los pasajeros previstos para todo el horizonte. La serie ya está expresada en pasajeros.
 
 ## App 04 · `server` {auto-animate="true" auto-animate-id="layout-servidor" .codigo-animado .servidor-progresivo}
 
@@ -198,12 +198,12 @@ shiny_demo("apps/04-airpassengers-layouts/app.R", height = 700, viewer_css = est
 #| echo: false
 #| results: asis
 code_block("apps/04-airpassengers-layouts/app.R", c(
-  "9-14" = "El sidebar conserva los controles de horizonte y nivel.",
-  "16-31" = "Una grilla reúne los indicadores y el gráfico; otra coloca la tabla y las barras lado a lado.",
-  "38-47" = "pronostico() calcula el forecast; resumen() lo transforma en el dataframe mensual.",
-  "50-59" = "Los value boxes muestran el acumulado y el mes de mayor demanda prevista.",
-  "62-76" = "El gráfico, las barras y la tabla leen las variables reactivas.",
-  "79" = "shinyApp() reúne ui y server."
+  "21-26" = "El sidebar conserva los controles de horizonte y nivel.",
+  "28-43" = "Una grilla reúne los indicadores y el gráfico; otra coloca la tabla y las barras lado a lado.",
+  "50-59" = "pronostico() calcula el forecast; resumen() lo transforma en el dataframe mensual.",
+  "62-71" = "Los value boxes muestran el acumulado y el mes de mayor demanda prevista.",
+  "74-88" = "El gráfico, las barras y la tabla leen las variables reactivas.",
+  "91" = "shinyApp() reúne ui y server."
 ))
 ```
 

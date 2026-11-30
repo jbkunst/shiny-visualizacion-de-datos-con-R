@@ -78,7 +78,7 @@ local({
     "Reportes parametrizados y publicación de apps"
   )
   temas <- c(
-    "AirPassengers, inputs, outputs y expresiones reactivas",
+    "Pasajeros internacionales, inputs, outputs y expresiones reactivas",
     "bslib, gráficos interactivos y app de países",
     "Jerarquía visual, indicadores y reporte de una página",
     "Reactlog, descarga con Quarto y borrador con ellmer"

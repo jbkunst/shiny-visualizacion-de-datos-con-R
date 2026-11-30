@@ -15,6 +15,10 @@ source("R/componentes-shiny.R", encoding = "UTF-8")
 
 codigo_app <- function(patron, siguientes = 0L) {
   fuente <- readLines("apps/01-airpassengers/app.R", encoding = "UTF-8")
+  # En esta vista se sigue la conexión entre controles y salidas.
+  inicio <- match("url <- paste0(", fuente)
+  ui <- match("ui <- page_sidebar(", fuente)
+  fuente <- fuente[-seq.int(inicio, ui - 1L)]
   marcas <- lapply(seq_along(patron), function(i) {
     linea <- grep(patron[[i]], fuente, fixed = TRUE)
     stopifnot(length(linea) == 1L)
@@ -172,11 +176,14 @@ En ambos lenguajes, la interfaz define la página, `server` recibe `input`, `out
 ```{r}
 #| echo: false
 #| results: asis
-flipbook("R/pronostico-airpassengers.R", output_title = "Consola",
+flipbook("R/pronostico-airpassengers.R", code_title = "pasajeros.R",
+         steps = list(1L, 2:4, 5:6, 7L, 8L, 9L), output_title = "Consola",
          number_lines = TRUE, code_size = 16, fig_size = c(7, 3.8))
 ```
 
 :::::::::
+
+Se toma la columna internacional y se construye una serie mensual que comienza en enero de 2010.
 
 ## Miremos el código v2
 
@@ -185,6 +192,8 @@ flipbook("R/pronostico-airpassengers.R", output_title = "Consola",
 ```{r}
 #| echo: false
 #| results: asis
+pasajeros <- read.csv("datos/passengers.csv")
+serie <- ts(pasajeros$internacional, start = c(2010, 1), frequency = 12)
 flipbook("R/pronostico-parametros.R", output_title = "Consola",
          number_lines = TRUE, code_size = 16, fig_size = c(7, 3.8))
 ```
@@ -197,6 +206,11 @@ flipbook("R/pronostico-parametros.R", output_title = "Consola",
 #| echo: false
 #| results: asis
 app_inicial <- readLines("apps/01-airpassengers/app.R", encoding = "UTF-8")
+app_completa <- app_inicial
+# En los fragmentos se omite la preparación de la serie, ya explicada.
+inicio_datos <- match("url <- paste0(", app_inicial)
+inicio_ui <- match("ui <- page_sidebar(", app_inicial)
+app_inicial <- app_inicial[-seq.int(inicio_datos, inicio_ui - 1L)]
 interfaz_minima <- c(app_inicial[5], app_inicial[7], sub(",$", "", app_inicial[12]), app_inicial[17])
 cat('```r', app_inicial[1:2], "", interfaz_minima, "", app_inicial[c(19, 29)],
     "", app_inicial[31], '```', sep = "\n")
@@ -234,10 +248,10 @@ cat('```{.r code-line-numbers="14,16"}', app_inicial[1:4], interfaz_minima,
 ```{r}
 #| echo: false
 #| results: asis
-cat('```{.r code-line-numbers="6,8-16"}', app_inicial, '```', sep = "\n")
+cat('```{.r code-line-numbers="18,20-28"}', app_completa, '```', sep = "\n")
 ```
 
-El sidebar reúne los controles. `plotOutput("serie")` reserva el lugar del gráfico.
+El preámbulo carga la serie una vez. El sidebar reúne los controles. `plotOutput("serie")` reserva el lugar del gráfico.
 
 ## App 01 {.demo-airpassengers}
 
@@ -433,7 +447,7 @@ codigo_app('plotOutput("serie")')
 #| results: asis
 codigo_app(c(
   entrada = '"horizonte", "Meses de pronóstico"',
-  calculo = "AirPassengers, h = input$horizonte",
+  calculo = "serie, h = input$horizonte",
   salida = "output$serie <- renderPlot("
 ))
 ```
@@ -465,14 +479,14 @@ codigo_app(c('plotOutput("serie")', "output$serie <- renderPlot("))
 #| echo: false
 #| results: asis
 code_block("apps/01-airpassengers/app.R", c(
-  "5-7" = "page_sidebar define la zona de controles y la zona principal.",
-  "8-9" = "sliderInput tiene el ID interno horizonte y la etiqueta visible Meses de pronóstico. min y max fijan el rango, value el valor inicial y step el paso.",
-  "10-11" = "selectInput tiene el ID interno color y la etiqueta visible Color. Las opciones vinculan el nombre visible con su valor interno. Coral entrega coral3.",
-  "13-16" = "La tarjeta agrupa el encabezado y plotOutput(\"serie\"), que reserva espacio para la salida con ID serie.",
-  "19-21" = "Dentro de server, renderPlot registra el gráfico en output$serie. El ID serie coincide con el de plotOutput en la interfaz. Las demás salidas se declaran en este mismo nivel.",
-  "23" = "forecast usa input$horizonte como h. Este valor numérico viene del sliderInput con ID horizonte.",
-  "25-26" = "plot usa input$color como fcol. Este valor viene del selectInput con ID color y define el color de la línea del pronóstico.",
-  "31" = "shinyApp combina ui y server para ejecutar la app."
+  "17-19" = "page_sidebar define la zona de controles y la zona principal.",
+  "20-21" = "sliderInput tiene el ID interno horizonte y la etiqueta visible Meses de pronóstico. min y max fijan el rango, value el valor inicial y step el paso.",
+  "22-23" = "selectInput tiene el ID interno color y la etiqueta visible Color. Las opciones vinculan el nombre visible con su valor interno. Coral entrega coral3.",
+  "25-28" = "La tarjeta agrupa el encabezado y plotOutput(\"serie\"), que reserva espacio para la salida con ID serie.",
+  "31-33" = "Dentro de server, renderPlot registra el gráfico en output$serie. El ID serie coincide con el de plotOutput en la interfaz. Las demás salidas se declaran en este mismo nivel.",
+  "35" = "forecast usa input$horizonte como h. Este valor numérico viene del sliderInput con ID horizonte.",
+  "37-38" = "plot usa input$color como fcol. Este valor viene del selectInput con ID color y define el color de la línea del pronóstico.",
+  "43" = "shinyApp combina ui y server para ejecutar la app."
 ))
 ```
 
@@ -491,7 +505,7 @@ code_block("apps/01-airpassengers/app.R", c(
 ```{r}
 #| echo: false
 #| results: asis
-servidor <- readLines("apps/02-airpassengers/app.R", encoding = "UTF-8")[25:38]
+servidor <- readLines("apps/02-airpassengers/app.R", encoding = "UTF-8")[37:50]
 calculo_nivel <- paste(trimws(servidor[3], which = "right"), trimws(servidor[4]))
 calculo_base <- sub(", level = input$nivel", "", calculo_nivel, fixed = TRUE)
 grafico <- c(servidor[2], "", calculo_base, "", servidor[5:7])
@@ -531,8 +545,8 @@ Pasamos `input$nivel` a las dos llamadas a `forecast()` para que el gráfico y l
 ```{r}
 #| echo: false
 #| results: asis
-interfaz_base <- readLines("apps/01-airpassengers/app.R", encoding = "UTF-8")[5:17]
-interfaz <- readLines("apps/02-airpassengers/app.R", encoding = "UTF-8")[5:23]
+interfaz_base <- readLines("apps/01-airpassengers/app.R", encoding = "UTF-8")[17:29]
+interfaz <- readLines("apps/02-airpassengers/app.R", encoding = "UTF-8")[17:35]
 cat('```r',
     interfaz_base, '```', sep = "\n")
 ```
@@ -584,10 +598,10 @@ shiny_demo("apps/02-airpassengers/app.R", height = 700, viewer_css = estilo_demo
 #| echo: false
 #| results: asis
 code_block("apps/02-airpassengers/app.R", c(
-  "10-11" = "El deslizador nivel permite elegir de 80 % a 95 %, de 5 en 5. Shiny entrega el valor como número.",
-  "15-22" = "El gráfico y la tabla ocupan tarjetas separadas. tableOutput reserva el espacio de pronosticos.",
-  "26-31" = "El gráfico lee horizonte, nivel y color. forecast recibe input$nivel directamente.",
-  "33-37" = "renderTable usa horizonte y nivel para calcular ajuste. La última expresión, as.data.frame(ajuste), entrega la tabla."
+  "22-23" = "El deslizador nivel permite elegir de 80 % a 95 %, de 5 en 5. Shiny entrega el valor como número.",
+  "27-34" = "El gráfico y la tabla ocupan tarjetas separadas. tableOutput reserva el espacio de pronosticos.",
+  "38-43" = "El gráfico lee horizonte, nivel y color. forecast recibe input$nivel directamente.",
+  "45-49" = "renderTable usa horizonte y nivel para calcular ajuste. La última expresión, as.data.frame(ajuste), entrega la tabla."
 ))
 ```
 
@@ -787,7 +801,7 @@ El gráfico y la tabla necesitan el mismo pronóstico. Cada salida lo calcula po
 ```{r}
 #| echo: false
 #| results: asis
-servidor_compartido <- readLines("apps/03-airpassengers/app.R", encoding = "UTF-8")[25:40]
+servidor_compartido <- readLines("apps/03-airpassengers/app.R", encoding = "UTF-8")[37:52]
 cat('```r', servidor_compartido[3:5], '```', sep = "\n")
 ```
 
@@ -830,9 +844,9 @@ shiny_demo("apps/03-airpassengers/app.R", height = 700, viewer_css = estilo_demo
 #| echo: false
 #| results: asis
 code_block("apps/03-airpassengers/app.R", c(
-  "27-29" = "pronostico depende del horizonte y del nivel. Shiny reutiliza su resultado mientras ambos inputs sigan iguales.",
-  "31-34" = "El gráfico lee pronostico() y el color. Si cambia el color, se redibuja con el pronóstico que ya está calculado.",
-  "36-38" = "La tabla lee pronostico() y convierte el resultado a un data frame."
+  "39-41" = "pronostico depende del horizonte y del nivel. Shiny reutiliza su resultado mientras ambos inputs sigan iguales.",
+  "43-46" = "El gráfico lee pronostico() y el color. Si cambia el color, se redibuja con el pronóstico que ya está calculado.",
+  "48-50" = "La tabla lee pronostico() y convierte el resultado a un data frame."
 ))
 ```
 

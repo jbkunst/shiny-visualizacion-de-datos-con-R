@@ -2,6 +2,18 @@ library(shiny)
 library(bslib)
 library(forecast)
 
+url <- paste0(
+  "https://jkunst.com/",
+  "shiny-visualizacion-de-datos-con-R/",
+  "2026/datos/passengers.csv"
+)
+pasajeros <- read.csv(url)
+serie <- ts(
+  pasajeros$internacional,
+  start = c(2010, 1),
+  frequency = 12
+)
+
 # Layout
 ui <- page_sidebar(
   title = "La app de pasajeros",
@@ -35,7 +47,7 @@ ui <- page_sidebar(
 server <- function(input, output, session) {
   # Pronóstico
   pronostico <- reactive({
-    forecast(AirPassengers, h = input$horizonte, level = input$nivel)
+    forecast(serie, h = input$horizonte, level = input$nivel)
   })
 
   # Resumen
@@ -47,7 +59,7 @@ server <- function(input, output, session) {
 
   # Acumulado
   output$acumulado <- renderText({
-    format(round(sum(resumen()$pasajeros) * 1000),
+    format(round(sum(resumen()$pasajeros)),
            big.mark = ".", decimal.mark = ",", scientific = FALSE, trim = TRUE)
   })
 
@@ -60,13 +72,13 @@ server <- function(input, output, session) {
   # Outputs del gráfico y la tabla
   output$serie <- renderPlot({
     plot(pronostico(), fcol = "#52717D", flwd = 3, shadecols = "grey90",
-         main = "", xlab = "Año", ylab = "Pasajeros (miles)")
+         main = "", xlab = "Año", ylab = "Pasajeros")
   })
   # Gráfico de barras
   output$barras <- renderPlot({
     datos <- resumen()
     barplot(datos$pasajeros, names.arg = seq_len(nrow(datos)),
-            xlab = "Mes del horizonte", ylab = "Pasajeros (miles)")
+            xlab = "Mes del horizonte", ylab = "Pasajeros")
   })
 
   # Tabla

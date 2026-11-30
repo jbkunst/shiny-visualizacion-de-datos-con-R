@@ -4,6 +4,18 @@ library(forecast)
 library(highcharter)
 library(DT)
 
+url <- paste0(
+  "https://jkunst.com/",
+  "shiny-visualizacion-de-datos-con-R/",
+  "2026/datos/passengers.csv"
+)
+pasajeros <- read.csv(url)
+serie <- ts(
+  pasajeros$internacional,
+  start = c(2010, 1),
+  frequency = 12
+)
+
 # Layout
 ui <- page_sidebar(
   title = "La app de pasajeros",
@@ -28,7 +40,7 @@ ui <- page_sidebar(
     col_widths = c(4, 8)
   ),
   layout_columns(
-    card(card_header("Pronóstico por mes · miles"), DTOutput("pronosticos")),
+    card(card_header("Pronóstico por mes"), DTOutput("pronosticos")),
     card(card_header("Pasajeros previstos por mes"), highchartOutput("barras", height = "100%")),
     col_widths = c(6, 6)
   )
@@ -38,7 +50,7 @@ ui <- page_sidebar(
 server <- function(input, output, session) {
   # Pronóstico
   pronostico <- reactive({
-    forecast(AirPassengers, h = input$horizonte, level = input$nivel)
+    forecast(serie, h = input$horizonte, level = input$nivel)
   })
 
   # Resumen
@@ -50,7 +62,7 @@ server <- function(input, output, session) {
 
   # Acumulado
   output$acumulado <- renderText({
-    format(round(sum(resumen()$pasajeros) * 1000),
+    format(round(sum(resumen()$pasajeros)),
            big.mark = ".", decimal.mark = ",", scientific = FALSE, trim = TRUE)
   })
 

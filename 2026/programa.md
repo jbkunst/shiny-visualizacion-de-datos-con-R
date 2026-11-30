@@ -1,12 +1,12 @@
 # Visualización de datos con R y Shiny · Programa 2026
 
-Diplomado en Data Science UC. Clases online con demostraciones en vivo sobre AirPassengers y Gapminder.
+Diplomado en Data Science UC. Clases online con demostraciones en vivo sobre la serie internacional de Passengers y Gapminder.
 
 ## Martes 1 de diciembre · Dashboards interactivos con R/Shiny
 
 ### 1. De un script de R a una app Shiny
 
-Mostrar dos apps de referencia. Graficar AirPassengers en consola, ajustar un modelo y comparar plot(pronostico) con autoplot(pronostico) y theme_minimal(). Llevar el mismo gráfico a renderPlot() y conectar horizonte y color. Seguir el recorrido de un input desde la interfaz al servidor.
+Mostrar dos apps de referencia. Graficar la serie internacional de Passengers en consola, ajustar un modelo y comparar plot(pronostico) con autoplot(pronostico) y theme_minimal(). Llevar el mismo gráfico a renderPlot() y conectar horizonte y color. Seguir el recorrido de un input desde la interfaz al servidor.
 
 ### 2. De la app al dashboard interactivo
 
@@ -27,7 +27,7 @@ Se sigue el cambio de continente con reactlog y se descarga una ficha Quarto con
 | Presentación de origen | Secciones actuales | Tratamiento para 2026 |
 |---|---|---|
 | 1 | Antes de partir, ayuda, por qué Shiny, aplicación web, inspiración | Fusionar logística y ayuda. Mostrar dos apps y la vista previa del caso. |
-| 1 | Repaso de R, estructura de Shiny, primera app | Empezar en consola con AirPassengers en lugar de la simulación normal. Mostrar la estructura después de conocer el script. |
+| 1 | Repaso de R, estructura de Shiny, primera app | Empezar en consola con la serie internacional de Passengers en lugar de la simulación normal. Mostrar la estructura después de conocer el script. |
 | 1 | App, layout, elementos, inputs, outputs, recorrido UI–servidor y código resaltado | Conservar el recorrido del horizonte con una sola captura anotada y una demostración en vivo. |
 | 1 | Más ejemplos, más outputs, calculadora y soluciones, reactividad | Dejar los enlaces en referencias, añadir la tabla, retirar la calculadora y plantear qué se recalcula al cambiar el color. |
 | 2 | Layouts, sidebar, navbar, pestañas, acordeón, filas, anchos y altos | Enseñar sidebar y dos composiciones con el mismo gráfico y tabla. Dejar las variantes para consulta. |

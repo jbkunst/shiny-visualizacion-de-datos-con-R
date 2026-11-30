@@ -2,6 +2,18 @@ library(shiny)
 library(bslib)
 library(forecast)
 
+url <- paste0(
+  "https://jkunst.com/",
+  "shiny-visualizacion-de-datos-con-R/",
+  "2026/datos/passengers.csv"
+)
+pasajeros <- read.csv(url)
+serie <- ts(
+  pasajeros$internacional,
+  start = c(2010, 1),
+  frequency = 12
+)
+
 ui <- page_sidebar(
   title = "Pasajeros aéreos",
   sidebar = sidebar(
@@ -20,10 +32,10 @@ server <- function(input, output, session) {
 
   output$serie <- renderPlot({
 
-    pronostico <- forecast(AirPassengers, h = input$horizonte)
+    pronostico <- forecast(serie, h = input$horizonte)
 
     plot(pronostico, fcol = input$color, flwd = 4, shadecols = grey(c(.94, .85)),
-         xlab = "Año", ylab = "Pasajeros (miles)")
+         xlab = "Año", ylab = "Pasajeros")
   })
 
 }
