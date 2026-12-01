@@ -1,6 +1,6 @@
 ---
 title: "Aplicaciones y visualización de datos"
-subtitle: "Interfaz, servidor y primera app"
+subtitle: 'Interfaz, servidor y primera app<span class="cover-byline">Joshua Kunst · <a href="https://jkunst.com/" target="_blank" rel="noopener">jkunst.com</a></span>'
 params:
   presentacion: 1
 revealjs-plugins: [codefrag, codewindow, flipbook]
@@ -12,6 +12,16 @@ if (.Platform$OS.type == "windows") Sys.setlocale("LC_CTYPE", ".UTF-8")
 source("R/code-block.R", encoding = "UTF-8")
 source("_extensions/flipbook/flipbook.R", encoding = "UTF-8")
 source("R/componentes-shiny.R", encoding = "UTF-8")
+
+codigo_onda <- function(lenguaje, estructura = FALSE) {
+  archivo <- if (estructura) {
+    if (lenguaje == "r") "R/anatomia-shiny.R" else "R/anatomia-shiny.py"
+  } else {
+    if (lenguaje == "r") "apps/onda-r/app.R" else "apps/onda-python/app.py"
+  }
+  cat(sprintf('```{.%s .codigo-onda code-line-numbers="false"}', lenguaje),
+      readLines(archivo, encoding = "UTF-8"), "```", sep = "\n")
+}
 
 codigo_app <- function(patron, siguientes = 0L) {
   fuente <- readLines("apps/01-airpassengers/app.R", encoding = "UTF-8")
@@ -41,25 +51,39 @@ codigo_app <- function(patron, siguientes = 0L) {
 
 {{< include _programa-slides.qmd >}}
 
-## Antes de partir
+## Antes de partir {.preparacion-lenguajes}
 
 ::: {.incremental .course-links}
 - [Presentaciones 2026](https://jkunst.com/shiny-visualizacion-de-datos-con-R/2026/) y [código fuente y apps](https://github.com/jbkunst/shiny-visualizacion-de-datos-con-R/tree/main/2026).
 - Asumimos conocimientos básicos de R, paquetes y funciones.
 - Usaremos `dplyr` y `ggplot2` para manipular y visualizar datos.
-- Paquetes para seguir los ejemplos del curso.
-
-  ```r
-  install.packages(c(
-    "tidyverse", "shiny", "bslib", "bsicons", "forecast",
-    "DT", "leaflet", "plotly", "janitor", "modeldata",
-    "palmerpenguins", "countrycode", "maps", "brand.yml",
-    "reactlog", "quarto", "rsconnect", "shinylive",
-    "shinychat", "remotes"
-  ))
-  remotes::install_github("jbkunst/highcharter")
-  ```
 :::
+
+:::: {.columns}
+::: {.column width="58%"}
+R · Consola de R
+
+```r
+install.packages(c(
+  "tidyverse", "shiny", "bslib", "bsicons", "forecast",
+  "DT", "leaflet", "plotly", "janitor", "modeldata",
+  "palmerpenguins", "countrycode", "maps", "brand.yml",
+  "reactlog", "quarto", "rsconnect", "shinylive",
+  "shinychat", "remotes"
+))
+remotes::install_github("jbkunst/highcharter")
+```
+:::
+::: {.column width="42%"}
+Python · Terminal
+
+```bash
+python -m pip install shiny numpy pandas matplotlib
+python -m pip install "shinywidgets[plotly,ipyleaflet]"
+python -m pip install pyarrow duckdb
+```
+:::
+::::
 
 ## Ayuda {.course-links}
 
@@ -160,7 +184,7 @@ code_block("R/anatomia-shiny.R", c(
 
 </div>
 
-## La estructura de una ShinyApp · R vs Python
+## La estructura de una ShinyApp · R vs Python {.onda-comparacion}
 
 ::::: {.columns}
 :::: {.column width="50%"}
@@ -170,7 +194,7 @@ app.R
 ```{r}
 #| echo: false
 #| results: asis
-code_block("R/anatomia-shiny.R")
+codigo_onda("r", estructura = TRUE)
 ```
 :::
 ::::
@@ -178,21 +202,93 @@ code_block("R/anatomia-shiny.R")
 ::: {.codewindow .python chrome="none"}
 app.py
 
-```python
-from shiny import App, ui
-
-app_ui = ui.page_sidebar(ui.sidebar())
-
-def server(input, output, session):
-    pass
-
-app = App(app_ui, server)
+```{r}
+#| echo: false
+#| results: asis
+codigo_onda("python", estructura = TRUE)
 ```
 :::
 ::::
 :::::
 
-En ambos lenguajes, la interfaz define la página, `server` recibe `input`, `output` y `session`, y la última línea une ambas partes.
+Ambas versiones reúnen una interfaz vacía, un servidor y el arranque de la app.
+
+## La estructura de una ShinyApp · R vs Python {.onda-comparacion}
+
+::::: {.columns}
+:::: {.column width="50%"}
+::: {.codewindow .r chrome="none"}
+app.R
+
+```{r}
+#| echo: false
+#| results: asis
+codigo_onda("r")
+```
+:::
+::::
+:::: {.column width="50%"}
+::: {.codewindow .python chrome="none"}
+app.py
+
+```{r}
+#| echo: false
+#| results: asis
+codigo_onda("python")
+```
+:::
+::::
+:::::
+
+Se agregan los controles y el gráfico. La onda responde a la amplitud y la frecuencia.
+
+## Primera ejecución · R {.onda-ejecucion}
+
+::::: {.columns}
+:::: {.column width="68%"}
+::: {.codewindow .r chrome="none"}
+app.R
+
+```{r}
+#| echo: false
+#| results: asis
+codigo_onda("r")
+```
+:::
+::::
+:::: {.column width="32%"}
+Se elige una de las dos versiones y se copia el código completo.
+
+El archivo se guarda como `app.R`. En RStudio se ejecuta con Run App.
+
+La amplitud cambia la altura de la onda; la frecuencia cambia la cantidad de ciclos. El botón de reproducción recorre las frecuencias.
+::::
+:::::
+
+## Primera ejecución · Python {.onda-ejecucion}
+
+::::: {.columns}
+:::: {.column width="68%"}
+::: {.codewindow .python chrome="none"}
+app.py
+
+```{r}
+#| echo: false
+#| results: asis
+codigo_onda("python")
+```
+:::
+::::
+:::: {.column width="32%"}
+El archivo se guarda como `app.py`. Desde su carpeta se ejecuta en la terminal:
+
+```bash
+shiny run --launch-browser app.py
+```
+
+Los controles producen los mismos cambios que en R. La onda se dibuja con NumPy y Matplotlib.
+::::
+:::::
 
 ## Un análisis existente
 
@@ -243,9 +339,7 @@ for (i in rev(grep("^    (sliderInput|selectInput)\\(", interfaz_completa))) {
   interfaz_completa <- interfaz_completa[-(i + 1L)]
 }
 inicio_tarjeta <- match("  card(", interfaz_completa)
-interfaz_minima <- c(
-  interfaz_completa[1:2], "  sidebar = sidebar(resizable = FALSE)", ")"
-)
+interfaz_minima <- "ui <- page_sidebar(sidebar = sidebar())"
 interfaz_controles <- head(interfaz_completa, inicio_tarjeta - 1L)
 interfaz_controles[length(interfaz_controles)] <- sub(",$", "", tail(interfaz_controles, 1L))
 interfaz_controles <- c(interfaz_controles, ")")
@@ -256,11 +350,7 @@ codigo_fijo <- c(preparacion, interfaz_minima, "", servidor_fijo, "", app_inicia
 codigo_inputs <- c(preparacion, interfaz_minima, "", servidor_inicial, "", app_inicial[inicio_app])
 codigo_controles <- c(preparacion, interfaz_controles, "", servidor_inicial, "", app_inicial[inicio_app])
 codigo_completo <- c(preparacion, interfaz_completa, "", servidor_inicial, "", app_inicial[inicio_app])
-codigo_base <- c(
-  app_inicial[1:2], "", interfaz_completa[1:2],
-  "  sidebar = sidebar(resizable = FALSE)", ")", "",
-  app_inicial[inicio_server], "", "}", "", app_inicial[inicio_app]
-)
+codigo_base <- readLines("R/anatomia-shiny.R", encoding = "UTF-8")
 cat('```{.r .numberLines}', codigo_base, '```', sep = "\n")
 ```
 
@@ -298,13 +388,13 @@ Se reemplazan `h = 12` y `fcol = "steelblue"` por `input$horizonte` e `input$col
 ```{r}
 #| echo: false
 #| results: asis
-inicio_controles <- match("  sidebar = sidebar(resizable = FALSE,", codigo_controles)
+inicio_controles <- match("ui <- page_sidebar(", codigo_controles) + 1L
 fin_controles <- length(preparacion) + length(interfaz_controles) - 1L
 cat(sprintf('```{.r code-line-numbers="%d-%d"}', inicio_controles, fin_controles),
     codigo_controles, '```', sep = "\n")
 ```
 
-Se agregan el deslizador y el selector a la `ui`. Sus IDs coinciden con `input$horizonte` e `input$color` en el servidor.
+Se agregan el título, el deslizador y el selector a la `ui`. Los IDs de los controles coinciden con `input$horizonte` e `input$color` en el servidor.
 
 ## Construcción de una app Shiny {auto-animate="true" auto-animate-id="construccion-app" .codigo-animado}
 
@@ -334,6 +424,52 @@ shiny_demo(
   )
 )
 ```
+
+## Entradas y salidas del servidor {.entradas-salidas}
+
+Los nombres describen la dirección de la información respecto del servidor.
+
+:::: {.columns}
+::: {.column width="50%"}
+`input` · Entradas
+
+Contiene los valores actuales que llegan desde los controles de la interfaz.
+:::
+::: {.column width="50%"}
+`output` · Salidas
+
+Registra las salidas que el servidor prepara para mostrar en la interfaz.
+:::
+::::
+
+:::::: {.fragment}
+En la App 01, el servidor recibe los meses seleccionados y prepara el gráfico.
+
+::::: {.correspondencias-servidor}
+:::: {.recorrido-servidor}
+::: {.correspondencia}
+`sliderInput("horizonte", ...)` → `input$horizonte`
+:::
+
+El servidor lee los meses seleccionados.
+::::
+:::: {.recorrido-servidor}
+::: {.correspondencia}
+`plotOutput("serie")` ← `output$serie <- renderPlot(...)`
+:::
+
+La interfaz reserva el espacio; el servidor registra el gráfico.
+::::
+:::::
+
+::::: {.fragment}
+El nombre después de `$` coincide con el ID definido en la `ui`.
+
+::: {.referencia}
+[Entradas y salidas en Shiny](https://shiny.posit.co/r/getstarted/shiny-basics/lesson4/){target="_blank" rel="noopener"}
+:::
+:::::
+::::::
 
 # Elementos de la app {.section-slide}
 

@@ -7,7 +7,7 @@ serie <- ts(pasajeros$internacional, start = c(2010, 1), frequency = 12)
 
 ui <- page_sidebar(
   title = "Pasajeros aéreos",
-  sidebar = sidebar(resizable = FALSE,
+  sidebar = sidebar(
     sliderInput("horizonte", "Meses de pronóstico",
                 min = 6, max = 48, value = 12, step = 6, ticks = TRUE),
     selectInput("color", "Color",
