@@ -1,0 +1,89 @@
+/* Composición compartida: se conserva el tamaño y se cambia la posición. */
+.reveal:not(.overview) .quarto-title-block.portada-posicion {
+  visibility: hidden;
+}
+
+.reveal:not(.overview):has(.quarto-title-block.portada-posicion.present) .slides {
+  pointer-events: none;
+}
+
+.reveal.overview .quarto-title-block.portada-posicion {
+  background: var(--night);
+}
+
+.reveal .workshop-cover.portada-posicion .cover-copy {
+  position: absolute;
+  left: 33%;
+  top: 67%;
+  width: calc(669.28px * var(--portada-escala, 1));
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+}
+
+/* Se conservan los tamaños de la portada original, incluida la escala de Reveal. */
+.reveal .workshop-cover.portada-posicion .cover-copy .quarto-title-authors {
+  order: -1;
+  width: 100%;
+  margin: 0 0 calc(18px * var(--portada-escala, 1));
+}
+
+.reveal .workshop-cover.portada-posicion .cover-copy .quarto-title-author {
+  padding: 0;
+}
+
+.reveal .workshop-cover.portada-posicion .cover-copy .quarto-title-author-name {
+  color: var(--blue-bright);
+  font-size: calc(18px * var(--portada-escala, 1));
+  font-weight: 500;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+
+.reveal .workshop-cover.portada-posicion .cover-copy .title {
+  width: 100%;
+  margin: 0;
+  color: #f2f6ff;
+  font-size: calc(94px * var(--portada-escala, 1));
+  font-weight: 300;
+  line-height: .94;
+  letter-spacing: -.055em;
+}
+
+.reveal .workshop-cover.portada-posicion .cover-copy .subtitle {
+  width: 89.36%;
+  margin: calc(24px * var(--portada-escala, 1)) 0 0;
+  color: #a9b9d2;
+  font-size: calc(31px * var(--portada-escala, 1));
+  font-weight: 300;
+  line-height: 1.28;
+}
+
+.reveal .workshop-cover.portada-posicion .cover-copy .cover-byline {
+  display: block;
+  margin-top: calc(24px * var(--portada-escala, 1));
+  color: #a9b9d2;
+  font-size: calc(20px * var(--portada-escala, 1));
+  font-weight: 300;
+  line-height: 1.3;
+}
+
+.reveal .workshop-cover.portada-posicion .cover-copy .cover-byline a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.reveal .workshop-cover.portada-posicion .cover-copy .cover-byline a:is(:hover, :focus-visible) {
+  text-decoration: underline;
+}
+
+/* El dashboard hereda íntegros sus 790 × 716 y sus componentes originales. */
+.reveal .workshop-cover.portada-posicion .browser-frame {
+  left: clamp(min(50%, var(--dashboard-mitad-ancho, 396px)), 66%, calc(100% - min(50%, var(--dashboard-mitad-ancho, 396px))));
+  top: clamp(min(50%, var(--dashboard-mitad-alto, 359px)), 34%, calc(100% - min(50%, var(--dashboard-mitad-alto, 359px))));
+  right: auto;
+  transform: translate(-50%, -50%);
+}

@@ -6,4 +6,7 @@ ui <- page_sidebar(sidebar = sidebar())
 server <- function(input, output, session) {
 }
 
-shinyApp(ui, server)
+app <- shinyApp(ui, server)
+
+# Se inicia la app.
+runApp(app)

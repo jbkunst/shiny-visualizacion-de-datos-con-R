@@ -4,6 +4,7 @@
   const selector = 'a[href]:not([href=""]):not([href^="#"])';
 
   function openInNewTab(link) {
+    if (link.closest(".programa-presentaciones") || link.getAttribute("role") === "button") return;
     link.setAttribute("target", "_blank");
     link.relList.add("noopener");
   }
@@ -28,6 +29,41 @@
   }
 
   update(slides);
+
+  function syncReferences() {
+    for (const slide of slides.querySelectorAll("section.slide:not(.referencias)")) {
+      const contentSteps = [...slide.querySelectorAll(".fragment")].filter(step =>
+        step.closest("section.slide") === slide && !step.closest(".referencia, .notes")
+      );
+      const lastStep = Math.max(-1, ...contentSteps.map(step =>
+        Number.parseInt(step.dataset.fragmentIndex, 10)
+      ).filter(Number.isFinite));
+      if (lastStep < 0) continue;
+
+      let changed = false;
+      for (const reference of slide.querySelectorAll(".referencia")) {
+        if (reference.closest("section.slide") !== slide || reference.closest(".notes")) continue;
+        // A reference already inside a fragment keeps the timing of its text.
+        if (reference.parentElement.closest(".fragment")) continue;
+        reference.classList.add("fragment");
+        reference.dataset.fragmentIndex = String(lastStep);
+        changed = true;
+      }
+      if (changed) window.Reveal.syncFragments(slide);
+    }
+  }
+
+  function prepareReferences() {
+    if (!window.Reveal) return;
+    if (window.Reveal.isReady()) syncReferences();
+    else window.Reveal.on("ready", syncReferences);
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", prepareReferences, { once: true });
+  } else {
+    prepareReferences();
+  }
+
   // Widgets such as Leaflet add their attribution links after the slide loads.
   new MutationObserver(records => {
     for (const record of records) record.addedNodes.forEach(update);

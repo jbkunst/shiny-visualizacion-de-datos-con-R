@@ -1,12 +1,12 @@
 ---
 title: "Aplicaciones y visualización de datos"
-subtitle: "Layouts, gráficos y mapas"
+subtitle: 'Layouts, gráficos y mapas<span class="cover-byline">Joshua Kunst · <a href="https://jkunst.com/" target="_blank" rel="noopener">jkunst.com</a></span>'
 params:
   presentacion: 2
 revealjs-plugins: [codefrag, codewindow]
 format:
   revealjs:
-    css: [assets/curso.css, assets/slides-02.css]
+    css: [assets/curso.css, assets/portada-posicion.css, assets/slides-02.css]
 ---
 
 ```{r}
@@ -32,7 +32,11 @@ serie <- ts(pasajeros$internacional, start = c(2010, 1), frequency = 12)
 <script defer src="assets/layouts/animacion.js"></script>
 ```
 
-Los inputs y outputs son las piezas de la app. El layout define cómo las distribuimos en la pantalla. [Galería de layouts de Shiny](https://shiny.posit.co/r/layouts/){.referencia}
+Los inputs y outputs son las piezas de la app. El layout define cómo las distribuimos en la pantalla.
+
+::: {.referencia}
+[Galería de layouts de Shiny](https://shiny.posit.co/r/layouts/){target="_blank" rel="noopener"}
+:::
 
 ## Galería de layouts
 
@@ -42,7 +46,11 @@ Los inputs y outputs son las piezas de la app. El layout define cómo las distri
 galeria_layouts()
 ```
 
-Paneles laterales, navegación, tarjetas y grillas. Los contenedores se pueden combinar y anidar. [Referencia visual de Shiny](https://shiny.posit.co/r/layouts/){.referencia}
+Paneles laterales, navegación, tarjetas y grillas. Los contenedores se pueden combinar y anidar.
+
+::: {.referencia}
+[Referencia visual de Shiny](https://shiny.posit.co/r/layouts/){target="_blank" rel="noopener"}
+:::
 
 ## {bslib} {.contenido-centrado .presentacion-bslib .lista-centrada}
 
@@ -298,7 +306,11 @@ La app inicial muestra las 2.930 ventas, un contador y una tabla con el barrio, 
 - Al marcar «Solo viviendas con garaje», se conservan las que tienen al menos una plaza.
 - El contador y la tabla usan la misma selección. Al cambiar un control, ambos se actualizan.
 
-Se completan los filtros en `seleccion()`. [Abrir app.R](https://raw.githubusercontent.com/jbkunst/shiny-visualizacion-de-datos-con-R/main/2026/apps/app-ejercicio-01/app.R){.referencia target="_blank"}
+Se completan los filtros en `seleccion()`.
+
+::: {.referencia}
+[Abrir app.R](https://raw.githubusercontent.com/jbkunst/shiny-visualizacion-de-datos-con-R/main/2026/apps/app-ejercicio-01/app.R){target="_blank" rel="noopener"}
+:::
 
 ## Ejercicio 01 · Pistas {.pistas-ames}
 

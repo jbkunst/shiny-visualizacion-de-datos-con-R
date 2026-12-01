@@ -1,6 +1,6 @@
 ---
 title: "Aplicaciones y visualización de datos"
-subtitle: "Reportes parametrizados y publicación de apps"
+subtitle: 'Reportes parametrizados y publicación de apps<span class="cover-byline">Joshua Kunst · <a href="https://jkunst.com/" target="_blank" rel="noopener">jkunst.com</a></span>'
 params:
   presentacion: 4
 ---
@@ -11,7 +11,9 @@ params:
 
 Se abre el dashboard de países, se selecciona Américas y se descarga la ficha. Al abrir el HTML en otra pestaña, siguen visibles el continente, el año, el número de países y la fuente.
 
-[Proyecto del taller (.zip)](assets/paises/dashboard-paises.zip){.referencia target="_blank"} · [Ficha de Europa (.zip)](assets/paises/ficha-europa.zip){.referencia target="_blank"}
+::: {.referencia}
+[Proyecto del taller (.zip)](assets/paises/dashboard-paises.zip){target="_blank" rel="noopener"} · [Ficha de Europa (.zip)](assets/paises/ficha-europa.zip){target="_blank" rel="noopener"}
+:::
 
 ## La ficha que recibe el lector
 
@@ -48,7 +50,9 @@ shiny::runApp("apps/07-dashboard-paises")
 
 Desde la carpeta de 2026 se inicia la app, se cambia el continente una vez y se abre el visor con Ctrl + F3 (Cmd + F3 en macOS). Se sigue la conexión entre el input, la selección y el gráfico.
 
-[Visor de reactlog](https://rstudio.github.io/reactlog/){.referencia target="_blank"}
+::: {.referencia}
+[Visor de reactlog](https://rstudio.github.io/reactlog/){target="_blank" rel="noopener"}
+:::
 
 ::: {.notes}
 Se muestra el grafo de una sesión local breve. Se detiene la app y se desactiva el registro con reactlog::reactlog_disable() al concluir la demo.
@@ -154,7 +158,9 @@ rsconnect::deployApp(appDir = "apps/02-paises", appName = "paises-2007")
 
 Al actualizar la app se vuelve a publicar desde la misma carpeta y cuenta. Los registros del despliegue ayudan a identificar una dependencia ausente.
 
-[Posit · Publicación con rsconnect](https://rstudio.github.io/rsconnect/reference/deployApp.html){.referencia target="_blank"}
+::: {.referencia}
+[Posit · Publicación con rsconnect](https://rstudio.github.io/rsconnect/reference/deployApp.html){target="_blank" rel="noopener"}
+:::
 
 ## Connect Cloud y un servidor propio
 
@@ -164,7 +170,9 @@ En infraestructura propia, el equipo administra el proceso, los paquetes, el acc
 
 Para la app del reporte se prueba una descarga completa en el destino. Que cargue la interfaz solo confirma el primer paso.
 
-[Connect Cloud · App R desde un repositorio](https://docs.posit.co/connect-cloud/how-to/r/shiny-r.html){.referencia target="_blank"} · [Shiny Server](https://posit.co/products/open-source/shiny-server/){.referencia target="_blank"}
+::: {.referencia}
+[Connect Cloud · App R desde un repositorio](https://docs.posit.co/connect-cloud/how-to/r/shiny-r.html){target="_blank" rel="noopener"} · [Shiny Server](https://posit.co/products/open-source/shiny-server/){target="_blank" rel="noopener"}
+:::
 
 ## Shinylive y GitHub Pages
 
@@ -177,7 +185,9 @@ Se exporta la app de histograma y se prueba desde la dirección local que imprim
 
 Los cálculos se ejecutan en el navegador y los archivos distribuidos son accesibles al visitante. El histograma es un buen candidato. La generación del reporte con Quarto CLI y el uso de una clave privada requieren un servidor.
 
-[Shinylive · Exportación y publicación](https://posit-dev.github.io/r-shinylive/){.referencia target="_blank"}
+::: {.referencia}
+[Shinylive · Exportación y publicación](https://posit-dev.github.io/r-shinylive/){target="_blank" rel="noopener"}
+:::
 
 ## Shiny para Python · La misma selección
 
@@ -190,7 +200,9 @@ python -m shiny run --reload app.py
 
 El selector parte en Europa. Al pasar a Américas, la tarjeta cambia de 30 a 25 países y Canadá aparece primero en la tabla.
 
-[Descargar la app Python (.zip)](assets/paises/paises-python.zip){.referencia target="_blank"} · [Galería de Shiny para Python](https://shiny.posit.co/py/gallery/){.referencia target="_blank"}
+::: {.referencia}
+[Descargar la app Python (.zip)](assets/paises/paises-python.zip){target="_blank" rel="noopener"} · [Galería de Shiny para Python](https://shiny.posit.co/py/gallery/){target="_blank" rel="noopener"}
+:::
 
 ## Shiny para Python · Interfaz y servidor
 
@@ -231,7 +243,9 @@ En el flujo de Connect Cloud desde GitHub se suben `app.py`, `requirements.txt` 
 
 Se abre la URL publicada desde otra sesión, se selecciona Oceanía y se comprueba que aparecen dos países. Si falla el inicio, se revisa primero el registro de instalación de paquetes y la ruta del CSV.
 
-[Posit · Publicar una app Shiny para Python](https://docs.posit.co/connect-cloud/how-to/python/shiny-python.html){.referencia target="_blank"}
+::: {.referencia}
+[Posit · Publicar una app Shiny para Python](https://docs.posit.co/connect-cloud/how-to/python/shiny-python.html){target="_blank" rel="noopener"}
+:::
 
 ## Taller · Dos reportes, una plantilla
 
@@ -247,9 +261,9 @@ Se generan dos fichas y se intercambian por chat. Cada grupo comprueba el títul
 Se destinan 20 minutos al taller. Para cerrar se muestra cómo regenerar la misma ficha desde la terminal con otro continente y cómo contrastar el borrador opcional contra los hechos.
 :::
 
-## Material de consulta
+## Material de consulta {.referencias}
 
-- [Temas compartidos entre Shiny y Quarto](https://rstudio.github.io/bslib/articles/brand-yml/){target="_blank"}
-- [Reportes parametrizados en Quarto](https://quarto.org/docs/computations/parameters.html){target="_blank"}
-- [Reactividad en Mastering Shiny](https://mastering-shiny.org/reactivity-objects.html){target="_blank"}
-- [Clientes de chat en ellmer](https://ellmer.tidyverse.org/){target="_blank"}
+- [Temas compartidos entre Shiny y Quarto](https://rstudio.github.io/bslib/articles/brand-yml/){target="_blank" rel="noopener"}
+- [Reportes parametrizados en Quarto](https://quarto.org/docs/computations/parameters.html){target="_blank" rel="noopener"}
+- [Reactividad en Mastering Shiny](https://mastering-shiny.org/reactivity-objects.html){target="_blank" rel="noopener"}
+- [Clientes de chat en ellmer](https://ellmer.tidyverse.org/){target="_blank" rel="noopener"}

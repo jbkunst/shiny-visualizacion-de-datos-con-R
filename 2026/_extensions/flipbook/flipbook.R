@@ -49,10 +49,13 @@ flipbook <- function(path, code_title = basename(path), output_title = "Console"
     grDevices::png(image, width = fig_size[1], height = fig_size[2], units = "in", res = 120)
     device <- grDevices::dev.cur()
     on.exit(if (device %in% grDevices::dev.list()) grDevices::dev.off(device), add = TRUE)
+    grDevices::dev.control(displaylist = "enable")
     printed <- capture.output({
       result <- withVisible(eval(parse(text = text), env))
       if (result$visible && !inherits(result$value, "htmlwidget")) print(result$value)
     })
+    # A new device has no recorded drawing calls, even if a package initializes grid.
+    has_plot <- !is.null(grDevices::recordPlot()[[1L]])
     grDevices::dev.off(device)
     env$.flipbook_value <- result$value
     if (result$visible && inherits(result$value, "htmlwidget")) {
@@ -60,7 +63,7 @@ flipbook <- function(path, code_title = basename(path), output_title = "Console"
       dependencies <<- c(dependencies, rendered$dependencies)
       return(as.character(rendered$html))
     }
-    if (file.exists(image) && file.size(image) > 0)
+    if (has_plot && file.exists(image) && file.size(image) > 0)
       return(as.character(htmltools::tags$img(alt = "R plot", src = base64enc::dataURI(file = image, mime = "image/png"))))
     if (length(printed)) return(as.character(htmltools::tags$pre(paste(printed, collapse = "\n"))))
     NULL

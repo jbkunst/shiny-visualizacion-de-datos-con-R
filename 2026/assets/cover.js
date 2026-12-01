@@ -10,8 +10,17 @@
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const revealRoot = document.querySelector(".reveal");
   const slides = revealRoot?.querySelector(":scope > .slides");
+  const coverTitle = slides?.querySelector(":scope > .quarto-title-block.portada-posicion");
+  const positionedCover = Boolean(coverTitle);
 
   if (revealRoot && slides) revealRoot.insertBefore(cover, slides);
+  if (positionedCover) {
+    cover.classList.add("portada-posicion");
+    const copy = document.createElement("div");
+    copy.className = "cover-copy";
+    for (const child of coverTitle.children) copy.append(child.cloneNode(true));
+    cover.append(copy);
+  }
 
   const scenes = [
     ["01 · Introducción", "Interfaz y servidor", "input$horizonte"],
@@ -34,6 +43,12 @@
     : 1 - Math.pow(-2 * value + 2, 3) / 2;
 
   function resize() {
+    if (positionedCover) {
+      cover.style.setProperty("--portada-escala", window.Reveal?.getScale() || 1);
+      const dashboard = cover.querySelector(".browser-frame");
+      cover.style.setProperty("--dashboard-mitad-ancho", `${dashboard.offsetWidth / 2}px`);
+      cover.style.setProperty("--dashboard-mitad-alto", `${dashboard.offsetHeight / 2}px`);
+    }
     const bounds = canvas.getBoundingClientRect();
     const pixelRatio = Math.min(devicePixelRatio || 1, 2);
     width = bounds.width;
@@ -132,8 +147,9 @@
 
   function updateVisibility() {
     const currentSlide = window.Reveal?.getCurrentSlide();
-    active = currentSlide?.id === "title-slide";
+    active = currentSlide?.id === "title-slide" && !(positionedCover && window.Reveal?.isOverview?.());
     cover.classList.toggle("is-visible", active);
+    if (positionedCover) cover.setAttribute("aria-hidden", String(!active));
 
     if (active) {
       resize();
@@ -152,12 +168,25 @@
 
     window.Reveal.on("ready", updateVisibility);
     window.Reveal.on("slidechanged", updateVisibility);
+    if (positionedCover) {
+      window.Reveal.on("overviewshown", updateVisibility);
+      window.Reveal.on("overviewhidden", updateVisibility);
+      window.Reveal.on("resize", () => {
+        if (active) resize();
+      });
+    }
     updateVisibility();
   }
 
   addEventListener("resize", () => {
     if (active) resize();
   }, { passive: true });
+
+  if (positionedCover) {
+    new ResizeObserver(() => {
+      if (active) resize();
+    }).observe(cover);
+  }
 
   connectReveal();
 })();

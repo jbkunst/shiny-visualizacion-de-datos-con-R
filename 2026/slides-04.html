@@ -6,14 +6,14 @@
 <script src="libs/quarto-html/tippy.umd.min.js"></script>
 <link href="libs/quarto-html/tippy.css" rel="stylesheet">
 <link href="libs/quarto-html/light-border.css" rel="stylesheet">
-<link href="libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
-  <meta name="generator" content="quarto-1.10.18">
+<link href="libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
+  <meta name="generator" content="quarto-1.11.9">
 
   <meta name="author" content="Diplomado en Data Science, MatPUC">
   <title>Aplicaciones y visualización de datos</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="stylesheet" href="libs/revealjs/dist/reset.css">
   <link rel="stylesheet" href="libs/revealjs/dist/reveal.css">
   <style>
@@ -101,8 +101,9 @@
     code span.vs { color: #20794d; } /* VerbatimString */
     code span.wa { color: #5e5e5e; font-style: italic; } /* Warning */
   </style>
-  <link rel="stylesheet" href="libs/revealjs/dist/theme/quarto-3c534713565e5c5aa98c3a30411bc951.css">
+  <link rel="stylesheet" href="libs/revealjs/dist/theme/quarto-91cf6306d372ac2623087400bb0ddc7a.css">
   <link rel="stylesheet" href="assets/curso.css">
+  <link rel="stylesheet" href="assets/portada-posicion.css">
   <link href="libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
   <link href="libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
@@ -200,9 +201,9 @@
   <div class="reveal">
     <div class="slides">
 
-<section id="title-slide" class="quarto-title-block">
+<section id="title-slide" class="quarto-title-block portada-posicion">
   <h1 class="title">Aplicaciones y visualización de datos</h1>
-  <p class="subtitle">Reportes parametrizados y publicación de apps</p>
+  <p class="subtitle">Reportes parametrizados y publicación de apps<span class="cover-byline">Joshua Kunst · <a href="https://jkunst.com/" target="_blank" rel="noopener">jkunst.com</a></span></p>
 
 <div class="quarto-title-authors">
 <div class="quarto-title-author">
@@ -215,70 +216,6 @@ Diplomado en Data Science, MatPUC
 </section>
 <section id="programa" class="slide level2">
 <h2>Programa</h2>
-<style>
-  .reveal #programa.present {
-    display: flex !important;
-    flex-direction: column;
-    justify-content: center;
-  }
-
-  .reveal #programa ol {
-    display: grid;
-    gap: 28px;
-    width: min(100%, 1120px);
-    margin: 0 auto;
-    padding: 0;
-  }
-
-  .reveal #programa li {
-    margin: 0;
-    border-bottom: 1px solid var(--rule);
-  }
-
-  .reveal #programa li:last-child {
-    border-bottom: 0;
-  }
-
-  .reveal #programa a {
-    display: grid;
-    grid-template-columns: 68px minmax(0, 1fr);
-    align-items: center;
-    gap: 26px;
-    padding: 22px 26px;
-    text-decoration: none;
-  }
-
-  .reveal #programa a[aria-current="step"] {
-    border-radius: 6px;
-    background: var(--paper-raised);
-    box-shadow: inset 4px 0 var(--blue);
-  }
-
-  .reveal #programa a:is(:hover, :focus-visible) .programa-titulo {
-    text-decoration: underline;
-    text-underline-offset: .15em;
-  }
-
-  .reveal #programa .programa-numero {
-    color: var(--blue);
-    font-size: 34px;
-    font-variant-numeric: tabular-nums;
-  }
-
-  .reveal #programa .programa-titulo {
-    display: block;
-    font-size: 32px;
-    line-height: 1.16;
-  }
-
-  .reveal #programa .programa-temas {
-    display: block;
-    margin-top: 6px;
-    color: var(--muted);
-    font-size: 21px;
-    line-height: 1.2;
-  }
-</style>
 <nav class="programa-presentaciones" aria-label="Presentaciones del curso">
   <ol style="list-style: none;">
     <li>
@@ -323,7 +260,9 @@ Diplomado en Data Science, MatPUC
 <section id="un-reporte-que-conserva-la-selección" class="slide level2">
 <h2>Un reporte que conserva la selección</h2>
 <p>Se abre el dashboard de países, se selecciona Américas y se descarga la ficha. Al abrir el HTML en otra pestaña, siguen visibles el continente, el año, el número de países y la fuente.</p>
-<p><a href="assets/paises/dashboard-paises.zip" class="referencia" target="_blank">Proyecto del taller (.zip)</a> · <a href="assets/paises/ficha-europa.zip" class="referencia" target="_blank">Ficha de Europa (.zip)</a></p>
+<div class="referencia">
+<p><a href="assets/paises/dashboard-paises.zip" target="_blank" rel="noopener">Proyecto del taller (.zip)</a> · <a href="assets/paises/ficha-europa.zip" target="_blank" rel="noopener">Ficha de Europa (.zip)</a></p>
+</div>
 </section>
 <section id="la-ficha-que-recibe-el-lector" class="slide level2">
 <h2>La ficha que recibe el lector</h2>
@@ -353,7 +292,9 @@ Diplomado en Data Science, MatPUC
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="" aria-label="1"></a>reactlog<span class="sc">::</span><span class="fu">reactlog_enable</span>()</span>
 <span id="cb2-2"><a href="" aria-label="2"></a>shiny<span class="sc">::</span><span class="fu">runApp</span>(<span class="st">"apps/07-dashboard-paises"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Desde la carpeta de 2026 se inicia la app, se cambia el continente una vez y se abre el visor con Ctrl + F3 (Cmd + F3 en macOS). Se sigue la conexión entre el input, la selección y el gráfico.</p>
-<p><a href="https://rstudio.github.io/reactlog/" class="referencia" target="_blank">Visor de reactlog</a></p>
+<div class="referencia">
+<p><a href="https://rstudio.github.io/reactlog/" target="_blank" rel="noopener">Visor de reactlog</a></p>
+</div>
 <aside class="notes">
 <p>Se muestra el grafo de una sesión local breve. Se detiene la app y se desactiva el registro con reactlog::reactlog_disable() al concluir la demo.</p>
 <style type="text/css">
@@ -479,14 +420,18 @@ Diplomado en Data Science, MatPUC
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="" aria-label="1"></a>rsconnect<span class="sc">::</span><span class="fu">listDeploymentFiles</span>(<span class="st">"apps/02-paises"</span>)</span>
 <span id="cb9-2"><a href="" aria-label="2"></a>rsconnect<span class="sc">::</span><span class="fu">deployApp</span>(<span class="at">appDir =</span> <span class="st">"apps/02-paises"</span>, <span class="at">appName =</span> <span class="st">"paises-2007"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Al actualizar la app se vuelve a publicar desde la misma carpeta y cuenta. Los registros del despliegue ayudan a identificar una dependencia ausente.</p>
-<p><a href="https://rstudio.github.io/rsconnect/reference/deployApp.html" class="referencia" target="_blank">Posit · Publicación con rsconnect</a></p>
+<div class="referencia">
+<p><a href="https://rstudio.github.io/rsconnect/reference/deployApp.html" target="_blank" rel="noopener">Posit · Publicación con rsconnect</a></p>
+</div>
 </section>
 <section id="connect-cloud-y-un-servidor-propio" class="slide level2">
 <h2>Connect Cloud y un servidor propio</h2>
 <p>En Connect Cloud se puede publicar desde GitHub. Se seleccionan el repositorio, la rama, el tipo de contenido y el archivo de entrada. Para el flujo desde GitHub, se ejecuta <code>rsconnect::writeManifest(appDir = "apps/02-paises")</code> y se sube el manifiesto con la app.</p>
 <p>En infraestructura propia, el equipo administra el proceso, los paquetes, el acceso y las actualizaciones. Shiny Server permite servir apps R. Posit Connect también publica otros tipos de contenido.</p>
 <p>Para la app del reporte se prueba una descarga completa en el destino. Que cargue la interfaz solo confirma el primer paso.</p>
-<p><a href="https://docs.posit.co/connect-cloud/how-to/r/shiny-r.html" class="referencia" target="_blank">Connect Cloud · App R desde un repositorio</a> · <a href="https://posit.co/products/open-source/shiny-server/" class="referencia" target="_blank">Shiny Server</a></p>
+<div class="referencia">
+<p><a href="https://docs.posit.co/connect-cloud/how-to/r/shiny-r.html" target="_blank" rel="noopener">Connect Cloud · App R desde un repositorio</a> · <a href="https://posit.co/products/open-source/shiny-server/" target="_blank" rel="noopener">Shiny Server</a></p>
+</div>
 </section>
 <section id="shinylive-y-github-pages" class="slide level2">
 <h2>Shinylive y GitHub Pages</h2>
@@ -494,7 +439,9 @@ Diplomado en Data Science, MatPUC
 <span id="cb10-2"><a href="" aria-label="2"></a>httpuv<span class="sc">::</span><span class="fu">runStaticServer</span>(<span class="st">"sitio"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Se exporta la app de histograma y se prueba desde la dirección local que imprime R. Para compartirla se publica el contenido de <code>sitio/</code> en GitHub Pages, conservando sus subcarpetas.</p>
 <p>Los cálculos se ejecutan en el navegador y los archivos distribuidos son accesibles al visitante. El histograma es un buen candidato. La generación del reporte con Quarto CLI y el uso de una clave privada requieren un servidor.</p>
-<p><a href="https://posit-dev.github.io/r-shinylive/" class="referencia" target="_blank">Shinylive · Exportación y publicación</a></p>
+<div class="referencia">
+<p><a href="https://posit-dev.github.io/r-shinylive/" target="_blank" rel="noopener">Shinylive · Exportación y publicación</a></p>
+</div>
 </section>
 <section id="shiny-para-python-la-misma-selección" class="slide level2">
 <h2>Shiny para Python · La misma selección</h2>
@@ -502,7 +449,9 @@ Diplomado en Data Science, MatPUC
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb11-1"><a href="" aria-label="1"></a><span class="ex">python</span> <span class="at">-m</span> pip install <span class="at">-r</span> requirements.txt</span>
 <span id="cb11-2"><a href="" aria-label="2"></a><span class="ex">python</span> <span class="at">-m</span> shiny run <span class="at">--reload</span> app.py</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 <p>El selector parte en Europa. Al pasar a Américas, la tarjeta cambia de 30 a 25 países y Canadá aparece primero en la tabla.</p>
-<p><a href="assets/paises/paises-python.zip" class="referencia" target="_blank">Descargar la app Python (.zip)</a> · <a href="https://shiny.posit.co/py/gallery/" class="referencia" target="_blank">Galería de Shiny para Python</a></p>
+<div class="referencia">
+<p><a href="assets/paises/paises-python.zip" target="_blank" rel="noopener">Descargar la app Python (.zip)</a> · <a href="https://shiny.posit.co/py/gallery/" target="_blank" rel="noopener">Galería de Shiny para Python</a></p>
+</div>
 </section>
 <section id="shiny-para-python-interfaz-y-servidor" class="slide level2">
 <h2>Shiny para Python · Interfaz y servidor</h2>
@@ -532,7 +481,9 @@ Diplomado en Data Science, MatPUC
 <h2>Publicar la versión Python</h2>
 <p>En el flujo de Connect Cloud desde GitHub se suben <code>app.py</code>, <code>requirements.txt</code> y <code>paises.csv</code> juntos. Se elige <strong>Shiny for Python</strong> y se indica el archivo de entrada. En el repositorio del curso está en <code>2026/apps/paises-python/app.py</code>.</p>
 <p>Se abre la URL publicada desde otra sesión, se selecciona Oceanía y se comprueba que aparecen dos países. Si falla el inicio, se revisa primero el registro de instalación de paquetes y la ruta del CSV.</p>
-<p><a href="https://docs.posit.co/connect-cloud/how-to/python/shiny-python.html" class="referencia" target="_blank">Posit · Publicar una app Shiny para Python</a></p>
+<div class="referencia">
+<p><a href="https://docs.posit.co/connect-cloud/how-to/python/shiny-python.html" target="_blank" rel="noopener">Posit · Publicar una app Shiny para Python</a></p>
+</div>
 </section>
 <section id="taller-dos-reportes-una-plantilla" class="slide level2">
 <h2>Taller · Dos reportes, una plantilla</h2>
@@ -577,13 +528,13 @@ Diplomado en Data Science, MatPUC
           display:block!important;
       }</style></aside>
 </section>
-<section id="material-de-consulta" class="slide level2">
+<section id="material-de-consulta" class="slide level2 referencias">
 <h2>Material de consulta</h2>
 <ul>
-<li><a href="https://rstudio.github.io/bslib/articles/brand-yml/" target="_blank">Temas compartidos entre Shiny y Quarto</a></li>
-<li><a href="https://quarto.org/docs/computations/parameters.html" target="_blank">Reportes parametrizados en Quarto</a></li>
-<li><a href="https://mastering-shiny.org/reactivity-objects.html" target="_blank">Reactividad en Mastering Shiny</a></li>
-<li><a href="https://ellmer.tidyverse.org/" target="_blank">Clientes de chat en ellmer</a></li>
+<li><a href="https://rstudio.github.io/bslib/articles/brand-yml/" target="_blank" rel="noopener">Temas compartidos entre Shiny y Quarto</a></li>
+<li><a href="https://quarto.org/docs/computations/parameters.html" target="_blank" rel="noopener">Reportes parametrizados en Quarto</a></li>
+<li><a href="https://mastering-shiny.org/reactivity-objects.html" target="_blank" rel="noopener">Reactividad en Mastering Shiny</a></li>
+<li><a href="https://ellmer.tidyverse.org/" target="_blank" rel="noopener">Clientes de chat en ellmer</a></li>
 </ul>
 
 </section>
@@ -622,7 +573,7 @@ Diplomado en Data Science, MatPUC
 'autoAnimateDuration': 1,
 'autoAnimateUnmatched': true,
 'jumpToSlide': true,
-'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"<i class=\"fas fa-gear\"></i>","content":"<ul class=\"slide-menu-items\">\n<li class=\"slide-tool-item active\" data-item=\"0\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\"><kbd>f</kbd> Fullscreen</a></li>\n<li class=\"slide-tool-item\" data-item=\"1\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\"><kbd>s</kbd> Speaker View</a></li>\n<li class=\"slide-tool-item\" data-item=\"2\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\"><kbd>o</kbd> Slide Overview</a></li>\n<li class=\"slide-tool-item\" data-item=\"3\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\"><kbd>e</kbd> PDF Export Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"4\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\"><kbd>r</kbd> Scroll View Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"5\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\"><kbd>?</kbd> Keyboard Help</a></li>\n</ul>"}],"openButton":true},
+'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"\u003ci class=\"fas fa-gear\">\u003c/i>","content":"\u003cul class=\"slide-menu-items\">\n\u003cli class=\"slide-tool-item active\" data-item=\"0\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\">\u003ckbd>f\u003c/kbd> Fullscreen\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"1\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\">\u003ckbd>s\u003c/kbd> Speaker View\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"2\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\">\u003ckbd>o\u003c/kbd> Slide Overview\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"3\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\">\u003ckbd>e\u003c/kbd> PDF Export Mode\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"4\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\">\u003ckbd>r\u003c/kbd> Scroll View Mode\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"5\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\">\u003ckbd>?\u003c/kbd> Keyboard Help\u003c/a>\u003c/li>\n\u003c/ul>"}],"openButton":true,"openButtonLabel":"Slide menu"},
 'smaller': false,
  
         // Display controls in the bottom right corner
@@ -852,7 +803,7 @@ Diplomado en Data Science, MatPUC
 
     
 
-    <script src="assets/cover.js"></script>
+    <script src="assets/cover.js?v=posicion-comun-4"></script>
 
     <script src="assets/slide-links.js"></script>
 
@@ -1051,7 +1002,8 @@ Diplomado en Data Science, MatPUC
               return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
           }
           // Inspect non-navigation links and adorn them if external
-         var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+          window.quartoDecorateExternalLinks = function (root) {
+         var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
           for (var i=0; i<links.length; i++) {
             const link = links[i];
             if (!isInternal(link.href)) {
@@ -1060,8 +1012,69 @@ Diplomado en Data Science, MatPUC
               if (link.dataset.originalHref !== undefined) {
                 link.href = link.dataset.originalHref;
               }
+              if (!link.classList.contains('no-external-icon')) {
+              }
             }
           }
+          };
+          window.quartoDecorateExternalLinks(window.document);
+        // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+        // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+        const hideOnEscAndFocusOut = {
+          name: 'hideOnEscAndFocusOut',
+          defaultValue: true,
+          fn(instance) {
+            const dismiss = () => {
+              // A show scheduled by the trigger delay would otherwise reopen it
+              instance.clearDelayTimeouts();
+              instance.hide();
+            };
+            const onKeyDown = (event) => {
+              if (event.key !== 'Escape') {
+                return;
+              }
+              // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+              // except an open reveal.js slide menu, which Esc should close too.
+              // The menu handles keys only when its keyboard option is on.
+              const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+                window.Reveal.getConfig().menu?.keyboard !== false;
+              if (!menuHandlesEsc) {
+                event.stopPropagation();
+              }
+              if (instance.popper.contains(window.document.activeElement)) {
+                // Disabled while refocusing so the focus trigger does not reopen it
+                instance.disable();
+                instance.reference.focus();
+                instance.enable();
+              }
+              dismiss();
+            };
+            const onFocusOut = (event) => {
+              const target = event.relatedTarget;
+              if (target && !instance.reference.contains(target) &&
+                  !instance.popper.contains(target)) {
+                dismiss();
+              }
+            };
+            // On the trigger too: a click trigger (code-annotations: select) has no
+            // blur handling. Attached for the instance's lifetime so leaving the
+            // trigger also cancels a show still pending on the trigger delay.
+            instance.reference.addEventListener('focusout', onFocusOut);
+            return {
+              onShow() {
+                window.document.addEventListener('keydown', onKeyDown, true);
+                instance.popper.addEventListener('focusout', onFocusOut);
+              },
+              onHide() {
+                window.document.removeEventListener('keydown', onKeyDown, true);
+                instance.popper.removeEventListener('focusout', onFocusOut);
+              },
+              onDestroy() {
+                instance.reference.removeEventListener('focusout', onFocusOut);
+              },
+            };
+          },
+        };
         function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
           const config = {
             allowHTML: true,
@@ -1075,6 +1088,7 @@ Diplomado en Data Science, MatPUC
             interactiveBorder: 10,
             theme: 'light-border',
             placement: 'bottom-start',
+            plugins: [hideOnEscAndFocusOut],
           };
           if (contentFn) {
             config.content = contentFn;
@@ -1121,44 +1135,54 @@ Diplomado en Data Science, MatPUC
               const lineIds = lines.map((line) => {
                 return targetCell + "-" + line;
               })
-              let top = null;
-              let height = null;
-              let parent = null;
+              // Each band is positioned against its own containing block, which is
+              // not the offsetParent of the lines, so place it from client rects.
+              const placeBand = (band, firstEl, lastEl, codeBlock) => {
+                const container = band.offsetParent;
+                if (container === null) {
+                  return;
+                }
+                const containerRect = container.getBoundingClientRect();
+                // Reveal.js scales slides with a transform, so convert client
+                // pixels back to the CSS pixels of the container.
+                const scale = containerRect.height / container.offsetHeight || 1;
+                const firstRect = firstEl.getBoundingClientRect();
+                const lastRect = lastEl.getBoundingClientRect();
+                const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+                const height = (lastRect.bottom - firstRect.top) / scale;
+                band.style.top = top - 2 + "px";
+                band.style.height = height + 4 + "px";
+                if (codeBlock) {
+                  // Without the copy button wrapper, the containing block is wider
+                  // than the code block, so span the code block explicitly.
+                  const blockRect = codeBlock.getBoundingClientRect();
+                  band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+                  band.style.width = blockRect.width / scale + "px";
+                }
+              };
               if (lineIds.length > 0) {
-                  //compute the position of the single el (top and bottom and make a div)
-                  const el = window.document.getElementById(lineIds[0]);
-                  top = el.offsetTop;
-                  height = el.offsetHeight;
-                  parent = el.parentElement.parentElement;
-                if (lineIds.length > 1) {
-                  const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-                  const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-                  height = bottom - top;
+                const el = window.document.getElementById(lineIds[0]);
+                const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+                const parent = el.parentElement.parentElement;
+                // cook up a div (if necessary) and position it
+                let div = window.document.getElementById("code-annotation-line-highlight");
+                if (div === null) {
+                  div = window.document.createElement("div");
+                  div.setAttribute("id", "code-annotation-line-highlight");
+                  div.style.position = 'absolute';
+                  parent.appendChild(div);
                 }
-                if (top !== null && height !== null && parent !== null) {
-                  // cook up a div (if necessary) and position it 
-                  let div = window.document.getElementById("code-annotation-line-highlight");
-                  if (div === null) {
-                    div = window.document.createElement("div");
-                    div.setAttribute("id", "code-annotation-line-highlight");
-                    div.style.position = 'absolute';
-                    parent.appendChild(div);
-                  }
-                  div.style.top = top - 2 + "px";
-                  div.style.height = height + 4 + "px";
-                  div.style.left = 0;
-                  let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-                  if (gutterDiv === null) {
-                    gutterDiv = window.document.createElement("div");
-                    gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                    gutterDiv.style.position = 'absolute';
-                    const codeCell = window.document.getElementById(targetCell);
-                    const gutter = codeCell.querySelector('.code-annotation-gutter');
-                    gutter.appendChild(gutterDiv);
-                  }
-                  gutterDiv.style.top = top - 2 + "px";
-                  gutterDiv.style.height = height + 4 + "px";
+                placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+                let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+                if (gutterDiv === null) {
+                  gutterDiv = window.document.createElement("div");
+                  gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                  gutterDiv.style.position = 'absolute';
+                  const codeCell = window.document.getElementById(targetCell);
+                  const gutter = codeCell.querySelector('.code-annotation-gutter');
+                  gutter.appendChild(gutterDiv);
                 }
+                placeBand(gutterDiv, el, lastEl);
                 selectedAnnoteEl = annoteEl;
               }
             };
@@ -1236,6 +1260,7 @@ Diplomado en Data Science, MatPUC
                 interactiveBorder: 10,
                 theme: 'light-border',
                 placement: 'right',
+                plugins: [hideOnEscAndFocusOut],
                 positionFixed: true,
                 popperOptions: {
                   modifiers: [

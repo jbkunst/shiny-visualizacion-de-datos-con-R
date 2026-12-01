@@ -60,6 +60,35 @@ Uso interno. ✅ indica contenido de 2025 que se mantiene o se actualizó. Los p
 - **Slide 02.** Usar AirPassengers para practicar sidebar, tarjetas y columnas. Llamar «App de países» a la demo para distinguirla de la App 02 de pasajeros.
 - **Slide 03.** Presentar `brand.yml` junto con las decisiones de diseño.
 
+## Preparación de los ejemplos
+
+La instalación de «Antes de partir» prepara los paquetes del curso: Shiny, layouts, gráficos, HTMLWidgets, datos de los ejercicios y chat. En Python incluye `shiny`, `numpy`, `pandas`, `matplotlib`, `statsmodels`, `shinywidgets[plotly,ipyleaflet]`, `shinychat` y `chatlas[openai]`. `statsmodels` se utiliza en `apps/airpassengers_python.py` para ajustar el modelo ETS. La versión de países en `apps/paises-python/` solo necesita Shiny y pandas.
+
+La siguiente tabla identifica los paquetes usados por tema. `maps`, `countrycode`, `quarto` y `rsconnect` quedan fuera de la instalación inicial y se instalan solo si se ejecutan los ejemplos específicos que los utilizan.
+
+| Ejemplos en R | Paquetes utilizados directamente |
+|---|---|
+| Gráficos de outputs y acordeón | `ggplot2`, `palmerpenguins` |
+| Layouts de pasajeros | `bsicons`, `tibble` |
+| HTMLWidgets y ejercicios con Ames | `ggplot2`, `dplyr`, `modeldata`, `plotly`, `DT`, `leaflet`, `highcharter` |
+| Mapas de países de `apps/02-paises/` y `apps/03-diseno/` | `maps`, `countrycode` |
+| Marca compartida y reportes | `brand.yml`, `quarto` y Quarto CLI |
+| Inspección del grafo reactivo | `reactlog` |
+| Publicación y exportación | `rsconnect`, `shinylive` |
+| Borrador opcional del dashboard de países | `ellmer` |
+| App de chat opcional de `apps/04-chat/` | `ellmer`, `shinychat` |
+
+Los paquetes de CRAN se instalan con `install.packages()`. Para usar la versión de highcharter del curso:
+
+```r
+install.packages("remotes")
+remotes::install_github("jbkunst/highcharter")
+```
+
+`maps` aporta los polígonos de los dos ejemplos indicados y no se necesita para cualquier mapa Leaflet. `janitor` no se utiliza en los ejemplos actuales. Se instalan `dplyr` y `ggplot2` cuando corresponde, sin exigir el conjunto completo `tidyverse`. Las dependencias internas de los paquetes se resuelven durante la instalación.
+
+En Python, `shinywidgets` permite integrar los gráficos de Plotly y los mapas de ipyleaflet; `shinychat` aporta la interfaz de chat y `chatlas` la conexión con el modelo. Parquet y las consultas con DuckDB no se usan en las apps actuales, por lo que `pyarrow` y `duckdb` quedan fuera de la instalación inicial. Positron incluye Quarto CLI y Posit Publisher; las llamadas explícitas a `quarto::quarto_render()` y `rsconnect::deployApp()` siguen requiriendo sus respectivos paquetes de R cuando se utilizan.
+
 ## Notas para preparar las clases
 
 Los ejemplos están en `apps/`. Cada carpeta tiene instrucciones de ejecución. Las demos de navegador reutilizan su código con Shinylive. Reactlog y el chat con ellmer se ejecutan en R local.

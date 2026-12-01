@@ -1,7 +1,7 @@
 ---
 title: "Aplicaciones y visualización de datos"
-subtitle: "Construcción de dashboards y reportes"
-css: [assets/curso.css, assets/teoria-dashboard.css]
+subtitle: 'Construcción de dashboards y reportes<span class="cover-byline">Joshua Kunst · <a href="https://jkunst.com/" target="_blank" rel="noopener">jkunst.com</a></span>'
+css: [assets/curso.css, assets/portada-posicion.css, assets/teoria-dashboard.css]
 params:
   presentacion: 3
 ---
@@ -121,7 +121,9 @@ De los 40 servicios de la ruta B, 12 llegaron tarde. Se consultan sus horarios p
 
 El **mes** filtra toda la página. El selector de **ruta** se ubica junto al detalle: al elegir B, las rutas A y C siguen visibles para comparar.
 
-[Dashboard Design Patterns · Composición e interacción](https://dashboarddesignpatterns.github.io/patterns.html){.referencia target="_blank"}
+::: {.referencia}
+[Dashboard Design Patterns · Composición e interacción](https://dashboarddesignpatterns.github.io/patterns.html){target="_blank" rel="noopener"}
+:::
 
 ## Funciones del color {.teoria03}
 
@@ -151,7 +153,9 @@ Para el reporte de octubre se elige este uso: B lleva el acento y una etiqueta.
 :::
 :::
 
-[Wilke · Funciones del color](https://clauswilke.com/dataviz/color-basics.html){.referencia target="_blank"}
+::: {.referencia}
+[Wilke · Funciones del color](https://clauswilke.com/dataviz/color-basics.html){target="_blank" rel="noopener"}
+:::
 
 ## Títulos y anotaciones {.teoria03}
 
@@ -178,7 +182,9 @@ El mes y la ruta se pueden cambiar. El título identifica la medida que se está
 
 El reporte fija el período y comunica lo que se encontró al explorar el tablero.
 
-[Storytelling with Data · Títulos y anotaciones](https://www.storytellingwithdata.com/blog/2020/7/1/words-are-your-friendbut-only-if-you-choose-them-wisely){.referencia target="_blank"}
+::: {.referencia}
+[Storytelling with Data · Títulos y anotaciones](https://www.storytellingwithdata.com/blog/2020/7/1/words-are-your-friendbut-only-if-you-choose-them-wisely){target="_blank" rel="noopener"}
+:::
 
 ## Un dashboard para comparar países
 
@@ -188,7 +194,9 @@ Se retoma el ejercicio de países de la clase 02. Aplicamos la misma secuencia: 
 - El indicador resume el grupo. El gráfico permite identificar los países que lo componen.
 - La ficha conserva la selección después de cerrar el dashboard.
 
-[Abrir el proyecto de clase (.zip)](assets/paises/dashboard-paises.zip){.referencia target="_blank"}
+::: {.referencia}
+[Abrir el proyecto de clase (.zip)](assets/paises/dashboard-paises.zip){target="_blank" rel="noopener"}
+:::
 
 ::: {.notes}
 Se abre el proyecto en RStudio, se ejecuta app.R y se comparte pantalla. Se empieza en Europa y se vuelve a la app después de cada decisión.
@@ -206,7 +214,9 @@ Una coordinadora prepara una ficha sobre longevidad en Europa. Necesita identifi
 
 Este recorrido adapta el marco de Tamara Munzner. Si la tarea cambia a explorar la relación con el ingreso, vuelve a tener sentido la dispersión.
 
-[Munzner · Visualization Analysis and Design](https://www.cs.ubc.ca/~tmm/vadbook/){.referencia target="_blank"}
+::: {.referencia}
+[Munzner · Visualization Analysis and Design](https://www.cs.ubc.ca/~tmm/vadbook/){target="_blank" rel="noopener"}
+:::
 
 ## Estructura del dashboard {#del-encargo-al-boceto}
 
@@ -219,7 +229,9 @@ Este recorrido adapta el marco de Tamara Munzner. Si la tarea cambia a explorar 
 
 Se dibuja primero esta composición en papel. La tabla se despliega al necesitarla y el filtro que afecta a toda la página conserva una posición estable.
 
-[Bach et al. · Dashboard Design Patterns](https://dashboarddesignpatterns.github.io/){.referencia target="_blank"}
+::: {.referencia}
+[Bach et al. · Dashboard Design Patterns](https://dashboarddesignpatterns.github.io/){target="_blank" rel="noopener"}
+:::
 
 ## La vista inicial
 
@@ -329,7 +341,9 @@ text(orden$esperanza_de_vida, y, formatC(orden$esperanza_de_vida,
 
 Se conservan los cinco valores y la escala desde cero. Al ordenar, retirar colores redundantes y etiquetar los valores, se percibe la cercanía entre Islandia y Suiza.
 
-[Knaflic · Reducir ruido y dirigir la atención](https://www.storytellingwithdata.com/blog/two-tips-for-better-graphs){.referencia target="_blank"}
+::: {.referencia}
+[Knaflic · Reducir ruido y dirigir la atención](https://www.storytellingwithdata.com/blog/two-tips-for-better-graphs){target="_blank" rel="noopener"}
+:::
 
 ## Titular del reporte {#del-título-descriptivo-al-hallazgo}
 
@@ -381,7 +395,9 @@ Al renderizar la ficha HTML, Quarto lee la marca de la carpeta. Se pueden actual
 :::
 ::::
 
-[Marca compartida en bslib](https://rstudio.github.io/bslib/articles/brand-yml/){.referencia target="_blank"}
+::: {.referencia}
+[Marca compartida en bslib](https://rstudio.github.io/bslib/articles/brand-yml/){target="_blank" rel="noopener"}
+:::
 
 ## La marca en los dos productos
 
@@ -406,7 +422,9 @@ Europa · 2007
 
 Se conserva la cifra, el grupo comparado, el año y la fuente. El ranking acompaña el titular para que se pueda contrastar con los países siguientes.
 
-[Descargar la ficha de ejemplo (.zip)](assets/paises/ficha-europa.zip){.referencia target="_blank"}
+::: {.referencia}
+[Descargar la ficha de ejemplo (.zip)](assets/paises/ficha-europa.zip){target="_blank" rel="noopener"}
+:::
 
 ## Taller · Cambio de audiencia
 

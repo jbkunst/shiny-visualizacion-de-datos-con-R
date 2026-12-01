@@ -4,6 +4,8 @@ project:
   lib-dir: libs
 lang: es
 author: "Diplomado en Data Science, MatPUC"
+title-slide-attributes:
+  class: "quarto-title-block portada-posicion"
 include-in-header:
   text: <script src="assets/slide-anchors.js"></script>
 include-after-body: assets/cover.html
@@ -14,7 +16,7 @@ filters: [shinylive]
 format:
   revealjs:
     theme: [default, assets/theme.scss]
-    css: assets/curso.css
+    css: [assets/curso.css, assets/portada-posicion.css]
     width: 1600
     height: 900
     margin: 0

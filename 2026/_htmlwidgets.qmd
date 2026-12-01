@@ -9,19 +9,23 @@ Los HTMLWidgets convierten objetos de R en gráficos, tablas y mapas interactivo
 
 Podemos explorarlos en el navegador e integrarlos en una app Shiny o un documento Quarto.
 
-[Galería de HTMLWidgets](https://gallery.htmlwidgets.org/){.referencia}
+::: {.referencia}
+[Galería de HTMLWidgets](https://gallery.htmlwidgets.org/){target="_blank" rel="noopener"}
+:::
 
 ::::
 :::: {.column width="50%"}
 
 ::: {.fragment}
-- [plotly](https://plotly.com/r/): gráficos interactivos y conversión desde ggplot2.
-- [highcharter](https://jkunst.com/highcharter/): gráficos con Highcharts.
-- [echarts4r](https://echarts4r.john-coene.com/): gráficos con Apache ECharts.
-- [DT](https://rstudio.github.io/DT/): tablas con búsqueda, filtros y ordenamiento.
-- [leaflet](https://rstudio.github.io/leaflet/): mapas interactivos.
+- [plotly](https://plotly.com/r/){target="_blank" rel="noopener"}: gráficos interactivos y conversión desde ggplot2.
+- [highcharter](https://jkunst.com/highcharter/){target="_blank" rel="noopener"}: gráficos con Highcharts.
+- [echarts4r](https://echarts4r.john-coene.com/){target="_blank" rel="noopener"}: gráficos con Apache ECharts.
+- [DT](https://rstudio.github.io/DT/){target="_blank" rel="noopener"}: tablas con búsqueda, filtros y ordenamiento.
+- [leaflet](https://rstudio.github.io/leaflet/){target="_blank" rel="noopener"}: mapas interactivos.
 
-[Script de ejemplos del curso](R/script-htmlwidgets.R){.referencia}
+::: {.referencia}
+[Script de ejemplos del curso](R/script-htmlwidgets.R){target="_blank" rel="noopener"}
+:::
 :::
 
 ::::
@@ -90,7 +94,7 @@ codigo_widget("DT")
 :::::
 
 ::: {.referencia}
-[Ames Housing](https://modeldata.tidymodels.org/reference/ames.html) · Una fila por venta.
+[Ames Housing](https://modeldata.tidymodels.org/reference/ames.html){target="_blank" rel="noopener"} · Una fila por venta.
 :::
 
 ## {leaflet} {.widget-ejemplo}
@@ -113,8 +117,8 @@ codigo_widget("leaflet")
 ::::
 :::::
 
-::: {.referencia}
-Se usan las mismas 1.000 ventas de la tabla. Cada punto representa una venta y su color indica el precio en dólares.
+::: {.widget-descripcion}
+La misma muestra de 1.000 ventas: cada punto es una venta y su color indica el precio en dólares.
 :::
 
 ## HTMLWidgets en Shiny {.widget-funciones}
@@ -201,55 +205,6 @@ repaso_widgets()
 </div>
 
 ## Una app en varios archivos {.estructura-archivos}
-
-```{=html}
-<style>
-.reveal .estructura-archivos .archivos-columnas {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 24px;
-}
-.reveal .estructura-archivos .archivo-columna {
-  min-width: 0;
-}
-.reveal .estructura-archivos .codewindow {
-  height: 590px;
-  box-sizing: border-box;
-  display: grid;
-  grid-template-rows: 34px minmax(0, 1fr);
-  margin: 0;
-  --codewindow-header-height: 34px;
-}
-.reveal .estructura-archivos .codewindow .textarea {
-  height: 100%;
-  min-height: 0;
-  box-sizing: border-box;
-  overflow: visible;
-  padding: 0;
-}
-.reveal .estructura-archivos .codewindow pre {
-  max-height: none;
-  margin: 0;
-  overflow: visible;
-}
-.reveal .estructura-archivos .codewindow pre > code.sourceCode {
-  max-height: none;
-  padding: 12px 16px;
-  font-size: 20px;
-  line-height: 1.2;
-  white-space: pre;
-  overflow-wrap: normal;
-}
-.reveal .estructura-archivos .codewindow pre > code > span {
-  line-height: inherit;
-}
-.reveal .slides section.slide.estructura-archivos:not(.quarto-title-block):not(.section-slide) > p {
-  margin-top: 24px;
-  font-size: 24px;
-  line-height: 1.2;
-}
-</style>
-```
 
 ::::: {.archivos-columnas}
 

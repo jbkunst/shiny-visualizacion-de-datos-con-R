@@ -1,5 +1,5 @@
 ## Referencias visuales de layouts {.course-links .referencias .lista-centrada}
 
-- [Shiny · Grillas y columnas](https://shiny.posit.co/r/layouts/arrange/): ejemplos sin sidebar, anidación y adaptación al ancho de pantalla.
-- [Shiny · Paneles y tarjetas](https://shiny.posit.co/r/layouts/panels-cards/): agrupación visual del contenido.
-- [bslib · Páginas con navegación](https://rstudio.github.io/bslib/reference/page_navbar.html): estructura de la página, paneles y componentes.
+- [Shiny · Grillas y columnas](https://shiny.posit.co/r/layouts/arrange/){target="_blank" rel="noopener"}: ejemplos sin sidebar, anidación y adaptación al ancho de pantalla.
+- [Shiny · Paneles y tarjetas](https://shiny.posit.co/r/layouts/panels-cards/){target="_blank" rel="noopener"}: agrupación visual del contenido.
+- [bslib · Páginas con navegación](https://rstudio.github.io/bslib/reference/page_navbar.html){target="_blank" rel="noopener"}: estructura de la página, paneles y componentes.

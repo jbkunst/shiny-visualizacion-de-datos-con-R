@@ -103,6 +103,7 @@
   </style>
   <link rel="stylesheet" href="libs/revealjs/dist/theme/quarto-3c534713565e5c5aa98c3a30411bc951.css">
   <link rel="stylesheet" href="assets/curso.css">
+  <link rel="stylesheet" href="assets/portada-posicion.css">
   <link rel="stylesheet" href="assets/teoria-dashboard.css">
   <link href="libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
@@ -201,9 +202,9 @@
   <div class="reveal">
     <div class="slides">
 
-<section id="title-slide" class="quarto-title-block">
+<section id="title-slide" class="quarto-title-block portada-posicion">
   <h1 class="title">Aplicaciones y visualización de datos</h1>
-  <p class="subtitle">Construcción de dashboards y reportes</p>
+  <p class="subtitle">Construcción de dashboards y reportes<span class="cover-byline">Joshua Kunst · <a href="https://jkunst.com/" target="_blank" rel="noopener">jkunst.com</a></span></p>
 
 <div class="quarto-title-authors">
 <div class="quarto-title-author">
@@ -216,64 +217,7 @@ Diplomado en Data Science, MatPUC
 </section>
 <section id="programa" class="slide level2">
 <h2>Programa</h2>
-<style>
-  .reveal #programa.present {
-    display: flex !important;
-    flex-direction: column;
-    justify-content: center;
-  }
 
-  .reveal #programa ol {
-    display: grid;
-    gap: 28px;
-    width: min(100%, 1120px);
-    margin: 0 auto;
-    padding: 0;
-  }
-
-  .reveal #programa li {
-    margin: 0;
-    border-bottom: 1px solid var(--rule);
-  }
-
-  .reveal #programa li:last-child {
-    border-bottom: 0;
-  }
-
-  .reveal #programa a {
-    display: grid;
-    grid-template-columns: 68px minmax(0, 1fr);
-    align-items: center;
-    gap: 26px;
-    padding: 22px 26px;
-    text-decoration: none;
-  }
-
-  .reveal #programa a:is(:hover, :focus-visible) .programa-titulo {
-    text-decoration: underline;
-    text-underline-offset: .15em;
-  }
-
-  .reveal #programa .programa-numero {
-    color: var(--blue);
-    font-size: 34px;
-    font-variant-numeric: tabular-nums;
-  }
-
-  .reveal #programa .programa-titulo {
-    display: block;
-    font-size: 32px;
-    line-height: 1.16;
-  }
-
-  .reveal #programa .programa-temas {
-    display: block;
-    margin-top: 6px;
-    color: var(--muted);
-    font-size: 21px;
-    line-height: 1.2;
-  }
-</style>
 <nav class="programa-presentaciones" aria-label="Presentaciones del curso">
   <ol style="list-style: none;">
     <li>
@@ -592,7 +536,9 @@ Detalle · Ruta B
 </div>
 </div>
 <p>El <strong>mes</strong> filtra toda la página. El selector de <strong>ruta</strong> se ubica junto al detalle: al elegir B, las rutas A y C siguen visibles para comparar.</p>
-<p><a href="https://dashboarddesignpatterns.github.io/patterns.html" class="referencia" target="_blank">Dashboard Design Patterns · Composición e interacción</a></p>
+<div class="referencia">
+<p><a href="https://dashboarddesignpatterns.github.io/patterns.html" target="_blank" rel="noopener">Dashboard Design Patterns · Composición e interacción</a></p>
+</div>
 </section>
 <section id="funciones-del-color" class="slide level2 teoria03">
 <h2>Funciones del color</h2>
@@ -620,7 +566,9 @@ Destacar la selección
 <p>Para el reporte de octubre se elige este uso: B lleva el acento y una etiqueta.</p>
 </div>
 </div>
-<p><a href="https://clauswilke.com/dataviz/color-basics.html" class="referencia" target="_blank">Wilke · Funciones del color</a></p>
+<div class="referencia">
+<p><a href="https://clauswilke.com/dataviz/color-basics.html" target="_blank" rel="noopener">Wilke · Funciones del color</a></p>
+</div>
 </section>
 <section id="títulos-y-anotaciones" class="slide level2 teoria03">
 <h2>Títulos y anotaciones</h2>
@@ -651,7 +599,9 @@ Reporte de octubre
 </div>
 </div>
 <p>El reporte fija el período y comunica lo que se encontró al explorar el tablero.</p>
-<p><a href="https://www.storytellingwithdata.com/blog/2020/7/1/words-are-your-friendbut-only-if-you-choose-them-wisely" class="referencia" target="_blank">Storytelling with Data · Títulos y anotaciones</a></p>
+<div class="referencia">
+<p><a href="https://www.storytellingwithdata.com/blog/2020/7/1/words-are-your-friendbut-only-if-you-choose-them-wisely" target="_blank" rel="noopener">Storytelling with Data · Títulos y anotaciones</a></p>
+</div>
 </section>
 <section id="un-dashboard-para-comparar-países" class="slide level2">
 <h2>Un dashboard para comparar países</h2>
@@ -661,7 +611,9 @@ Reporte de octubre
 <li>El indicador resume el grupo. El gráfico permite identificar los países que lo componen.</li>
 <li>La ficha conserva la selección después de cerrar el dashboard.</li>
 </ul>
-<p><a href="assets/paises/dashboard-paises.zip" class="referencia" target="_blank">Abrir el proyecto de clase (.zip)</a></p>
+<div class="referencia">
+<p><a href="assets/paises/dashboard-paises.zip" target="_blank" rel="noopener">Abrir el proyecto de clase (.zip)</a></p>
+</div>
 <aside class="notes">
 <p>Se abre el proyecto en RStudio, se ejecuta app.R y se comparte pantalla. Se empieza en Europa y se vuelve a la app después de cada decisión.</p>
 <style type="text/css">
@@ -706,7 +658,9 @@ Reporte de octubre
 </tbody>
 </table>
 <p>Este recorrido adapta el marco de Tamara Munzner. Si la tarea cambia a explorar la relación con el ingreso, vuelve a tener sentido la dispersión.</p>
-<p><a href="https://www.cs.ubc.ca/~tmm/vadbook/" class="referencia" target="_blank">Munzner · Visualization Analysis and Design</a></p>
+<div class="referencia">
+<p><a href="https://www.cs.ubc.ca/~tmm/vadbook/" target="_blank" rel="noopener">Munzner · Visualization Analysis and Design</a></p>
+</div>
 </section>
 <section id="del-encargo-al-boceto" class="slide level2">
 <h2>Estructura del dashboard</h2>
@@ -747,7 +701,9 @@ Reporte de octubre
 </tbody>
 </table>
 <p>Se dibuja primero esta composición en papel. La tabla se despliega al necesitarla y el filtro que afecta a toda la página conserva una posición estable.</p>
-<p><a href="https://dashboarddesignpatterns.github.io/" class="referencia" target="_blank">Bach et al.&nbsp;· Dashboard Design Patterns</a></p>
+<div class="referencia">
+<p><a href="https://dashboarddesignpatterns.github.io/" target="_blank" rel="noopener">Bach et al.&nbsp;· Dashboard Design Patterns</a></p>
+</div>
 </section>
 <section id="la-vista-inicial" class="slide level2">
 <h2>La vista inicial</h2>
@@ -830,7 +786,9 @@ Reporte de octubre
 </div>
 </div>
 <p>Se conservan los cinco valores y la escala desde cero. Al ordenar, retirar colores redundantes y etiquetar los valores, se percibe la cercanía entre Islandia y Suiza.</p>
-<p><a href="https://www.storytellingwithdata.com/blog/two-tips-for-better-graphs" class="referencia" target="_blank">Knaflic · Reducir ruido y dirigir la atención</a></p>
+<div class="referencia">
+<p><a href="https://www.storytellingwithdata.com/blog/two-tips-for-better-graphs" target="_blank" rel="noopener">Knaflic · Reducir ruido y dirigir la atención</a></p>
+</div>
 </section>
 <section id="del-título-descriptivo-al-hallazgo" class="slide level2">
 <h2>Titular del reporte</h2>
@@ -887,7 +845,9 @@ Reporte de octubre
 <p>En la app se aplica el archivo con <code>bs_theme(brand = "_brand.yml")</code>.</p>
 <p>Al renderizar la ficha HTML, Quarto lee la marca de la carpeta. Se pueden actualizar el color y la tipografía en un solo lugar.</p>
 </div></div>
-<p><a href="https://rstudio.github.io/bslib/articles/brand-yml/" class="referencia" target="_blank">Marca compartida en bslib</a></p>
+<div class="referencia">
+<p><a href="https://rstudio.github.io/bslib/articles/brand-yml/" target="_blank" rel="noopener">Marca compartida en bslib</a></p>
+</div>
 </section>
 <section id="la-marca-en-los-dos-productos" class="slide level2">
 <h2>La marca en los dos productos</h2>
@@ -907,7 +867,9 @@ Reporte de octubre
 <p>Islandia registra la mayor esperanza de vida entre los 30 países europeos incluidos, con 81,8 años.</p>
 </blockquote>
 <p>Se conserva la cifra, el grupo comparado, el año y la fuente. El ranking acompaña el titular para que se pueda contrastar con los países siguientes.</p>
-<p><a href="assets/paises/ficha-europa.zip" class="referencia" target="_blank">Descargar la ficha de ejemplo (.zip)</a></p>
+<div class="referencia">
+<p><a href="assets/paises/ficha-europa.zip" target="_blank" rel="noopener">Descargar la ficha de ejemplo (.zip)</a></p>
+</div>
 </section>
 <section id="taller-cambio-de-audiencia" class="slide level2">
 <h2>Taller · Cambio de audiencia</h2>
@@ -1197,7 +1159,7 @@ Reporte de octubre
 
     
 
-    <script src="assets/cover.js"></script>
+    <script src="assets/cover.js?v=posicion-comun-4"></script>
 
     <script src="assets/slide-links.js"></script>
 

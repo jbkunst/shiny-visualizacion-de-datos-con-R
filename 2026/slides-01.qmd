@@ -53,44 +53,40 @@ codigo_app <- function(patron, siguientes = 0L) {
 
 ## Antes de partir {.preparacion-lenguajes}
 
-::: {.incremental .course-links}
-- [Presentaciones 2026](https://jkunst.com/shiny-visualizacion-de-datos-con-R/2026/) y [código fuente y apps](https://github.com/jbkunst/shiny-visualizacion-de-datos-con-R/tree/main/2026).
-- Asumimos conocimientos básicos de R, paquetes y funciones.
-- Usaremos `dplyr` y `ggplot2` para manipular y visualizar datos.
+::: {.course-links}
+- [Presentaciones 2026](https://jkunst.com/shiny-visualizacion-de-datos-con-R/2026/){target="_blank" rel="noopener"} y [código fuente y apps](https://github.com/jbkunst/shiny-visualizacion-de-datos-con-R/tree/main/2026){target="_blank" rel="noopener"}.
+- El curso parte de nociones básicas de R o Python y del uso de paquetes y funciones.
 :::
 
-:::: {.columns}
-::: {.column width="58%"}
+::: {.instalacion-lenguaje}
 R · Consola de R
 
-```r
+```{.r code-line-numbers="false"}
 install.packages(c(
-  "tidyverse", "shiny", "bslib", "bsicons", "forecast",
-  "DT", "leaflet", "plotly", "janitor", "modeldata",
-  "palmerpenguins", "countrycode", "maps", "brand.yml",
-  "reactlog", "quarto", "rsconnect", "shinylive",
-  "shinychat", "remotes"
+  "shiny", "bslib", "forecast", "dplyr", "ggplot2", "htmlwidgets",
+  "DT", "leaflet", "plotly", "bsicons", "modeldata", "palmerpenguins",
+  "brand.yml", "reactlog", "shinylive", "ellmer", "shinychat", "remotes"
 ))
 remotes::install_github("jbkunst/highcharter")
 ```
 :::
-::: {.column width="42%"}
+
+::: {.instalacion-lenguaje}
 Python · Terminal
 
-```bash
-python -m pip install shiny numpy pandas matplotlib
+```{.bash code-line-numbers="false"}
+python -m pip install shiny numpy pandas matplotlib statsmodels
 python -m pip install "shinywidgets[plotly,ipyleaflet]"
-python -m pip install pyarrow duckdb
+python -m pip install shinychat "chatlas[openai]"
 ```
 :::
-::::
 
-## Ayuda {.course-links}
+## Ayuda {.course-links .referencias}
 
-- [Primeros pasos con Shiny para R](https://shiny.posit.co/r/getstarted/shiny-basics/lesson1/).
-- [Referencia de funciones de Shiny](https://shiny.posit.co/r/reference/shiny/latest/).
-- [Guía y referencia de bslib](https://rstudio.github.io/bslib/).
-- [Mastering Shiny](https://mastering-shiny.org/).
+- [Primeros pasos con Shiny para R](https://shiny.posit.co/r/getstarted/shiny-basics/lesson1/){target="_blank" rel="noopener"}.
+- [Referencia de funciones de Shiny](https://shiny.posit.co/r/reference/shiny/latest/){target="_blank" rel="noopener"}.
+- [Guía y referencia de bslib](https://rstudio.github.io/bslib/){target="_blank" rel="noopener"}.
+- [Mastering Shiny](https://mastering-shiny.org/){target="_blank" rel="noopener"}.
 
 # {Shiny} {.section-slide}
 
@@ -120,21 +116,20 @@ Shiny es un framework de código abierto para crear aplicaciones web interactiva
 ::: {.incremental .motivos-shiny}
 - Puedes reutilizar las funciones y gráficos que ya usas en tus análisis.
 - Defines la interfaz y el servidor en el mismo lenguaje. Shiny se encarga de conectarlos.
-- Cuando cambia un input, Shiny actualiza automáticamente los outputs que dependen de él.
 :::
 
 ## Ejemplos para motivarse {.course-links .motivacion}
 
 ::: {.columns}
 ::: {.column width="48%"}
-### [CensoLab](https://censolab.cl/)
+### [CensoLab](https://censolab.cl/){target="_blank" rel="noopener"}
 
 [![](assets/inspiracion/censolab.png){fig-alt="CensoLab, mapa de escolaridad" height="320px" style="height: 320px; width: auto;"}](https://censolab.cl/)
 
 Explora datos del Censo 2024 por territorio.
 :::
 ::: {.column width="48%"}
-### [AEStudio](https://jbkunst-aestudio.share.connect.posit.cloud/)
+### [AEStudio](https://jbkunst-aestudio.share.connect.posit.cloud/){target="_blank" rel="noopener"}
 
 [![](assets/inspiracion/bcch-studio.png){fig-alt="AEStudio, análisis de una serie del PIB" height="320px" style="height: 320px; width: auto;"}](https://jbkunst-aestudio.share.connect.posit.cloud/)
 
@@ -142,26 +137,26 @@ Explora series del Banco Central de Chile.
 :::
 :::
 
-[Benchmark Bancario](https://01a21d9a-d545-952d-21f6-fc505ded9417.share.connect.posit.cloud/) · Compara indicadores bancarios.
+[Benchmark Bancario](https://01a21d9a-d545-952d-21f6-fc505ded9417.share.connect.posit.cloud/){target="_blank" rel="noopener"} · Compara indicadores bancarios.
 
 ## Visual Data Lab {.course-links .visual-data-lab}
 
-[Visual Data Lab](https://jkunst.com/visual-data-lab/?utm_source=chatgpt.com) reúne aplicaciones Shiny para explorar modelos y algoritmos. Estos tres ejemplos retoman temas del diplomado.
+[Visual Data Lab](https://jkunst.com/visual-data-lab/?utm_source=chatgpt.com){target="_blank" rel="noopener"} reúne aplicaciones Shiny para explorar modelos y algoritmos. Estos tres ejemplos retoman temas del diplomado.
 
-- [Regiones de decisión multiclase](https://jbkunst-multiclass-decision-regions.share.connect.posit.cloud/?utm_source=chatgpt.com) · Compara nueve clasificadores sobre los mismos datos. ¿En qué regiones predicen clases distintas? (Sesiones 34–37).
-- [Reducción de dimensionalidad](https://jbkunst-dimensionality-reduction.share.connect.posit.cloud/) · Compara PCA y t-SNE. ¿Qué puntos siguen siendo vecinos? (Sesión 32).
-- [Explorador SHAP](https://jbkunst-shap-explorer.share.connect.posit.cloud/) · Muestra el aporte de cada variable a la predicción de un cliente. ¿Qué variables elevan o reducen el riesgo estimado respecto del valor base? (Sesión 5).
+- [Regiones de decisión multiclase](https://jbkunst-multiclass-decision-regions.share.connect.posit.cloud/?utm_source=chatgpt.com){target="_blank" rel="noopener"} · Compara nueve clasificadores sobre los mismos datos. ¿En qué regiones predicen clases distintas? (Sesiones 34–37).
+- [Reducción de dimensionalidad](https://jbkunst-dimensionality-reduction.share.connect.posit.cloud/){target="_blank" rel="noopener"} · Compara PCA y t-SNE. ¿Qué puntos siguen siendo vecinos? (Sesión 32).
+- [Explorador SHAP](https://jbkunst-shap-explorer.share.connect.posit.cloud/){target="_blank" rel="noopener"} · Muestra el aporte de cada variable a la predicción de un cliente. ¿Qué variables elevan o reducen el riesgo estimado respecto del valor base? (Sesión 5).
 
 ## Aplicaciones que conectan con el diplomado {.course-links .aplicaciones-diplomado}
 
 | Sesión | Aplicación Shiny | Qué permite explorar |
 |---|---|---|
-| **5 · Herramientas para ciencia de datos** | [Explorador SHAP](https://jbkunst-shap-explorer.share.connect.posit.cloud/) | El aporte de cada variable a una predicción individual. SHAP se mencionó en clase. |
-| **26 · Series de tiempo** | [Simulación ARMA](https://jkunst.com/visual-data-lab/live/standard/arma-process/index.html?utm_source=chatgpt.com) | Cómo cambian la serie y su autocorrelación al variar el coeficiente del AR(1) que vieron en clase. |
-| **32 · Reducción de dimensionalidad** | [Reducción de dimensionalidad](https://jbkunst-dimensionality-reduction.share.connect.posit.cloud/) | Cómo representan PCA y t-SNE las mismas observaciones en dos dimensiones. |
-| **34–37 · Modelos de clasificación** | [Regiones de decisión multiclase](https://jbkunst-multiclass-decision-regions.share.connect.posit.cloud/?utm_source=chatgpt.com) | Dónde coinciden y dónde discrepan las fronteras de distintos clasificadores. |
-| **38 · Evaluación de modelos** | [Subajuste y sobreajuste](https://jkunst.com/visual-data-lab/live/standard/underfitting-overfitting/) | Qué ocurre con los datos de prueba al aumentar la flexibilidad del modelo. |
-| **39 · Clustering** | [K-means en imágenes](https://jbkunst-kmeans-images.share.connect.posit.cloud/) | Cuánto detalle conserva una imagen al reducir su paleta a $k$ colores. |
+| **5 · Herramientas para ciencia de datos** | [Explorador SHAP](https://jbkunst-shap-explorer.share.connect.posit.cloud/){target="_blank" rel="noopener"} | El aporte de cada variable a una predicción individual. SHAP se mencionó en clase. |
+| **26 · Series de tiempo** | [Simulación ARMA](https://jkunst.com/visual-data-lab/live/standard/arma-process/index.html?utm_source=chatgpt.com){target="_blank" rel="noopener"} | Cómo cambian la serie y su autocorrelación al variar el coeficiente del AR(1) que vieron en clase. |
+| **32 · Reducción de dimensionalidad** | [Reducción de dimensionalidad](https://jbkunst-dimensionality-reduction.share.connect.posit.cloud/){target="_blank" rel="noopener"} | Cómo representan PCA y t-SNE las mismas observaciones en dos dimensiones. |
+| **34–37 · Modelos de clasificación** | [Regiones de decisión multiclase](https://jbkunst-multiclass-decision-regions.share.connect.posit.cloud/?utm_source=chatgpt.com){target="_blank" rel="noopener"} | Dónde coinciden y dónde discrepan las fronteras de distintos clasificadores. |
+| **38 · Evaluación de modelos** | [Subajuste y sobreajuste](https://jkunst.com/visual-data-lab/live/standard/underfitting-overfitting/){target="_blank" rel="noopener"} | Qué ocurre con los datos de prueba al aumentar la flexibilidad del modelo. |
+| **39 · Clustering** | [K-means en imágenes](https://jbkunst-kmeans-images.share.connect.posit.cloud/){target="_blank" rel="noopener"} | Cuánto detalle conserva una imagen al reducir su paleta a $k$ colores. |
 
 ## La estructura de una ShinyApp
 
@@ -178,7 +173,7 @@ Cuando la app se guarda en un solo archivo, se usa el nombre `app.R` para que Sh
 code_block("R/anatomia-shiny.R", c(
   "4" = "Interfaz. page_sidebar crea la pantalla con un panel para los controles.",
   "6-7" = "Servidor. Este bloque contiene la respuesta a los inputs.",
-  "9" = "Arranque. shinyApp une la interfaz y el servidor."
+  "9-12" = "Aplicación y arranque. shinyApp reúne ui y server en app; runApp(app) la inicia."
 ))
 ```
 
@@ -259,7 +254,9 @@ codigo_onda("r")
 :::: {.column width="32%"}
 Se elige una de las dos versiones y se copia el código completo.
 
-El archivo se guarda como `app.R`. En RStudio se ejecuta con Run App.
+El código completo se ejecuta en la consola de R. `shinyApp()` crea `app` y `runApp(app)` la inicia.
+
+El archivo se puede guardar como `app.R` y enviar su código a la consola desde RStudio o Positron.
 
 La amplitud cambia la altura de la onda; la frecuencia cambia la cantidad de ciclos. El botón de reproducción recorre las frecuencias.
 ::::
@@ -280,11 +277,13 @@ codigo_onda("python")
 :::
 ::::
 :::: {.column width="32%"}
-El archivo se guarda como `app.py`. Desde su carpeta se ejecuta en la terminal:
+El código se guarda como `app.py`. Desde su carpeta se ejecuta en la terminal:
 
-```bash
-shiny run --launch-browser app.py
+```{.bash code-line-numbers="false"}
+shiny run --reload app.py
 ```
+
+La dirección que imprime se abre en el navegador. Al guardar cambios en el archivo, la app se recarga.
 
 Los controles producen los mismos cambios que en R. La onda se dibuja con NumPy y Matplotlib.
 ::::
@@ -431,36 +430,23 @@ Los nombres describen la dirección de la información respecto del servidor.
 
 :::: {.columns}
 ::: {.column width="50%"}
-`input` · Entradas
-
-Contiene los valores actuales que llegan desde los controles de la interfaz.
+`input` · Entradas. Contiene los valores actuales que llegan desde los controles de la interfaz.
 :::
 ::: {.column width="50%"}
-`output` · Salidas
-
-Registra las salidas que el servidor prepara para mostrar en la interfaz.
+`output` · Salidas. Registra las salidas que el servidor prepara para mostrar en la interfaz.
 :::
 ::::
 
 :::::: {.fragment}
-En la App 01, el servidor recibe los meses seleccionados y prepara el gráfico.
-
-::::: {.correspondencias-servidor}
-:::: {.recorrido-servidor}
-::: {.correspondencia}
-`sliderInput("horizonte", ...)` → `input$horizonte`
+::: {.diagrama-servidor}
+```{r}
+#| echo: false
+#| results: asis
+cat("```{=html}",
+    readLines("assets/entradas-salidas-servidor.svg", encoding = "UTF-8"),
+    "```", sep = "\n")
+```
 :::
-
-El servidor lee los meses seleccionados.
-::::
-:::: {.recorrido-servidor}
-::: {.correspondencia}
-`plotOutput("serie")` ← `output$serie <- renderPlot(...)`
-:::
-
-La interfaz reserva el espacio; el servidor registra el gráfico.
-::::
-:::::
 
 ::::: {.fragment}
 El nombre después de `$` coincide con el ID definido en la `ui`.
@@ -819,7 +805,11 @@ code_block("apps/02-airpassengers/app.R", c(
 <script defer src="assets/componentes.js"></script>
 ```
 
-Podemos combinar distintos controles y salidas según lo que la persona necesita ajustar y lo que la app necesita mostrar. [Galería de Shiny](https://shiny.posit.co/r/components/)
+Se combinan controles (inputs) y salidas (outputs) según lo que la persona necesita ajustar y lo que la app necesita mostrar.
+
+::: {.referencia}
+[Galería de Shiny](https://shiny.posit.co/r/components/){target="_blank" rel="noopener"}
+:::
 
 ## Inputs
 
@@ -1066,7 +1056,7 @@ code_block("apps/03-airpassengers/app.R", c(
 
 Al cambiar solo el color, se redibuja el gráfico. El pronóstico conserva su valor.
 
-::: {.fragment}
+::: {.reactividad-contenido}
 
 ![](assets/airpassengers/calculo-compartido.svg){width="100%" fig-alt="El horizonte y el nivel actualizan un cálculo compartido, pronostico(), que alimenta el gráfico y la tabla. El color solo se conecta al gráfico."}
 

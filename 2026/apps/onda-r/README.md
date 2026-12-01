@@ -8,6 +8,6 @@ En la consola de R se instalan las dependencias:
 install.packages(c("shiny", "bslib"))
 ```
 
-Se abre `app.R` en RStudio y se ejecuta con Run App. Desde la raíz del repositorio también se puede ejecutar `shiny::runApp("2026/apps/onda-r")`.
+El código completo de `app.R` se ejecuta en la consola de R, desde RStudio o Positron. `app <- shinyApp(ui, server)` crea la aplicación y `runApp(app)` la inicia. Este ejercicio incluye el arranque explícito para copiar y ejecutar el mismo código mostrado en la presentación.
 
 La versión Python está en `../onda-python/`. Ambas usan los mismos rangos, pasos y valores iniciales de los controles.

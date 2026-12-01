@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1408" height="270" viewBox="0 0 1408 270" role="img" aria-labelledby="viaje-servidor-titulo viaje-servidor-desc">
+  <title id="viaje-servidor-titulo">Entradas y salidas de la App 01</title>
+  <desc id="viaje-servidor-desc">El deslizador horizonte envía su valor a input$horizonte, de izquierda a derecha. El servidor registra el gráfico en output$serie con renderPlot y Shiny lo muestra en plotOutput, de derecha a izquierda.</desc>
+  <defs>
+    <marker id="viaje-servidor-flecha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9" fill="none" stroke="#174a70" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <g font-family="'IBM Plex Sans', Arial, sans-serif" font-size="29" fill="#5f6d72">
+    <text x="0" y="28">App 01 · Interfaz (<tspan font-family="'IBM Plex Mono', Consolas, monospace">ui</tspan>)</text>
+    <text x="804" y="28">Servidor (<tspan font-family="'IBM Plex Mono', Consolas, monospace">server</tspan>)</text>
+  </g>
+  <g font-family="'IBM Plex Mono', Consolas, monospace" font-size="28" fill="#174a70">
+    <text x="0" y="88">sliderInput("horizonte", ...)</text>
+    <text x="804" y="88">input$horizonte</text>
+    <text x="0" y="208">plotOutput("serie")</text>
+    <text x="804" y="208">output$serie &lt;- renderPlot(...)</text>
+  </g>
+  <g fill="none" stroke="#174a70" stroke-width="2.5" stroke-linecap="round" marker-end="url(#viaje-servidor-flecha)">
+    <path d="M 535 79 H 754"/>
+    <path d="M 754 199 H 535"/>
+  </g>
+  <g font-family="'IBM Plex Sans', Arial, sans-serif" font-size="29" font-weight="300" fill="#5f6d72">
+    <text x="804" y="133">Lee los meses seleccionados.</text>
+    <text x="0" y="253">Reserva el espacio del gráfico.</text>
+    <text x="804" y="253">Registra cómo se dibuja el gráfico.</text>
+  </g>
+</svg>
