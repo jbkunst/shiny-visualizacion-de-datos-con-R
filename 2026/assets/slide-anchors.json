@@ -180,10 +180,19 @@
     "reactividad-en-la-app-05": "app-0405-reactividad"
   },
   "slides-03.html": {
+    "información-que-debe-aportar-un-dashboard": "información-según-el-propósito-del-dashboard",
     "indicadores-y-referencias": "dashboards-en-la-analítica-actual",
     "qué-es-un-dashboard": "dashboards-en-la-analítica-actual",
     "definición-de-dashboard": "dashboards-en-la-analítica-actual",
-    "dashboard": "dashboards-en-la-analítica-actual"
+    "dashboard": "dashboards-en-la-analítica-actual",
+    "app-07": "dashboard-operacional",
+    "app-08": "dashboard-táctico",
+    "app-09": "dashboard-estratégico",
+    "app-10": "dashboard-analítico",
+    "app-dash-operacional": "dashboard-operacional",
+    "app-dash-tactico": "dashboard-táctico",
+    "app-dash-estrategico": "dashboard-estratégico",
+    "app-dash-analitico": "dashboard-analítico"
   },
   "slides-04.html": {}
 }

@@ -7,12 +7,22 @@ apps <- c(
   "04-airpassengers-layouts" = "App 04 · Distribución de resultados",
   "05-airpassengers-layouts" = "App 05 · Navegación entre resultados",
   "06-airpassengers-widgets" = "App 06 · HTMLWidgets",
+  "app-dash-operacional" = "Dashboard operacional con Ames",
+  "app-dash-tactico" = "Dashboard táctico con Ames",
+  "app-dash-estrategico" = "Dashboard estratégico con Ames",
+  "app-dash-analitico" = "Dashboard analítico con Ames",
   "app-inputs-showcase" = "Inputs y valores en R",
   "layout-sidebar" = "page_sidebar()",
   "layout-navbar" = "page_navbar()",
   "layout-navset" = "navset_card_underline()",
   "layout-accordion" = "accordion()"
 )
+
+seleccion <- commandArgs(trailingOnly = TRUE)
+if (length(seleccion)) {
+  stopifnot(all(seleccion %in% names(apps)))
+  apps <- apps[seleccion]
+}
 
 for (app in names(apps)) {
   message("Exportando ", app)

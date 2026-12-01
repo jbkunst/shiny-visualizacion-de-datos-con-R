@@ -45,6 +45,23 @@ Los tipos se distinguen por su uso y pueden combinarse en una misma app.
 Esta lámina adapta la clasificación de cuatro tipos del artículo de Databricks. Los horizontes y las frecuencias son orientativos. Se presenta como un marco de uso, no como una norma internacional ni como categorías excluyentes. La clasificación de Few (2006) distingue estratégico, analítico y operacional; el cuarto tipo de esta tabla no se atribuye a Few.
 :::
 
+## Tipos de dashboard · Esquema {.diagrama-dashboard}
+
+```{r}
+#| label: mapa-tipos-dashboard
+#| echo: false
+#| results: asis
+cat("```{=html}", readLines("assets/dashboards/tipos-dashboard.svg", encoding = "UTF-8"), "```", sep = "\n")
+```
+
+::: {.referencia}
+Adaptación de [DataCamp · Tipos de dashboard](https://campus.datacamp.com/courses/dashboard-design-concepts/types-of-dashboards?ex=11){target="_blank" rel="noopener"} y [Databricks · Clasificación por uso](https://www.databricks.com/blog/what-are-dashboards){target="_blank" rel="noopener"}.
+:::
+
+::: {.notes}
+El plano toma de DataCamp el horizonte temporal y el nivel de agregación. La posición de cada tipo es orientativa. Los recuadros sustituyen los círculos y rombos, y expresan directamente audiencia, interactividad, frecuencia de actualización y cobertura. Las frecuencias se ajustan al marco presentado en la tabla anterior, basado en Databricks. Interactividad y cobertura describen usos habituales y pueden variar según la app. El diseño retoma la tipografía, los trazos y los recuadros de los grafos de reactividad del curso.
+:::
+
 ## Componentes de un dashboard {.tabla-dashboard .componentes-dashboard}
 
 ```{=html}
@@ -82,7 +99,9 @@ Los formatos pueden combinarse según el propósito.
 [Databricks · Diferencias entre formatos](https://www.databricks.com/blog/what-are-dashboards){target="_blank" rel="noopener"}
 :::
 
-## Información que debe aportar un dashboard {.tabla-dashboard .informacion-dashboard}
+## Información según el propósito del dashboard {.tabla-dashboard .informacion-dashboard}
+
+El contenido depende del propósito; no todos los aspectos deben aparecer.
 
 | Aspecto | Contenido |
 |---|---|
@@ -90,12 +109,60 @@ Los formatos pueden combinarse según el propósito.
 | Tiempo | Período y evolución. |
 | Magnitud | Tamaño del resultado y del cambio. |
 | Referencia | Meta, período anterior o grupo comparable. |
-| Explicación | Desglose de factores asociados. |
-| Responsable | Persona o equipo que debe actuar. |
-| Acción | Siguiente paso a evaluar. |
+| Explicación (opcional) | Desgloses para investigar factores asociados. |
+| Responsable (opcional) | Persona o equipo a cargo; puede definirse fuera del dashboard. |
+| Acción (opcional) | Siguiente paso; puede quedar a criterio del usuario. |
 
 ::: {.referencia}
 [Databricks · Información para interpretar y actuar](https://www.databricks.com/blog/what-are-dashboards){target="_blank" rel="noopener"}
+:::
+
+## Dashboard operacional {.demo-ames data-app-url="live/app-dash-operacional/"}
+
+Operacional · Orientada a equipos de operación y supervisión para seguir las ventas diarias.
+
+<iframe class="ames-app" src="live/app-dash-operacional/" title="Dashboard operacional con Ames" loading="lazy" allow="cross-origin-isolated"></iframe>
+
+<p class="rasgos-dashboard">Interactividad: baja–media · Actualización: frecuente · Cobertura: proceso o área</p>
+
+::: {.notes}
+Usuario: equipos de operación y supervisión. El calendario reproduce un corte diario: el gráfico muestra las ventas hasta la fecha elegida y la tabla conserva solo los registros de ese día, con fecha y precio. El calendario usa dateInput(). El contenido se apila en una columna: gráfico arriba y tabla debajo, con tres filas por página. La app tiene dos controles y prescinde de value boxes. Ames solo registra mes y año; se asigna un día reproducible dentro de ese mes, sin cambiar los registros, sus precios ni sus totales mensuales. La meta mensual se define para el ejercicio y la línea discontinua la distribuye uniformemente entre los días del mes. Ambas decisiones se declaran en la app. Son datos históricos, sin una conexión de actualización automática. La fuente es modeldata::ames, documentada en [Datos Ames](https://modeldata.tidymodels.org/reference/ames.html){target="_blank" rel="noopener"}. El calendario usa [dateInput()](https://shiny.posit.co/r/reference/shiny/latest/dateinput.html){target="_blank" rel="noopener"}.
+:::
+
+## Dashboard táctico {.demo-ames data-app-url="live/app-dash-tactico/"}
+
+Táctico · Orientada a jefaturas de área para comparar barrios por trimestre.
+
+<iframe class="ames-app" src="live/app-dash-tactico/" title="Dashboard táctico con Ames" loading="lazy" allow="cross-origin-isolated"></iframe>
+
+<p class="rasgos-dashboard">Interactividad: media–alta · Actualización: diaria–semanal · Cobertura: área o equipo</p>
+
+::: {.notes}
+Usuario: jefaturas de área. La vista trimestral resume la operación por barrio. Un selector identifica el período completo y otro elige la comparación: trimestre anterior o mismo trimestre del año anterior. La segunda opción conserva la estación del año. Los barrios se seleccionan y ordenan por su número de ventas en el período actual; cambiar entre ventas y mediana del precio conserva ese conjunto. Se muestran cuatro controles, frente a los ocho del analítico. No se atribuyen metas, cuotas ni participación de mercado a la base. Los USD son nominales. La fuente es modeldata::ames, documentada en [Datos Ames](https://modeldata.tidymodels.org/reference/ames.html){target="_blank" rel="noopener"}.
+:::
+
+## Dashboard estratégico {.demo-ames data-app-url="live/app-dash-estrategico/"}
+
+Estratégico · Orientada a la dirección para revisar montos y variaciones anuales.
+
+<iframe class="ames-app" src="live/app-dash-estrategico/" title="Dashboard estratégico con Ames" loading="lazy" allow="cross-origin-isolated"></iframe>
+
+<p class="rasgos-dashboard">Interactividad: baja–media · Actualización: semanal–mensual · Cobertura: organización</p>
+
+::: {.notes}
+Usuario: dirección. La app tiene un único input, el año del resumen. Los value boxes muestran el monto transado del año, el del anterior y su variación en millones de USD y porcentaje. Los tres value boxes llenan una fila de 150 px y el gráfico ocupa el espacio restante. Las barras parten de cero y se conservan todos los años como contexto; se destaca el elegido. Se usan 2006–2009 porque 2010 contiene solo enero a julio. El monto transado suma precios de registros de la base y no mide ingresos de una empresa ni rentabilidad. Los USD son nominales. La fuente es modeldata::ames, documentada en [Datos Ames](https://modeldata.tidymodels.org/reference/ames.html){target="_blank" rel="noopener"}.
+:::
+
+## Dashboard analítico {.demo-ames data-app-url="live/app-dash-analitico/"}
+
+Analítico · Orientada a analistas y equipos de datos para explorar relaciones entre variables.
+
+<iframe class="ames-app" src="live/app-dash-analitico/" title="Dashboard analítico con Ames" loading="lazy" allow="cross-origin-isolated"></iframe>
+
+<p class="rasgos-dashboard">Interactividad: alta · Actualización: bajo demanda · Cobertura: varios ámbitos</p>
+
+::: {.notes}
+Usuario: analistas y equipos de datos. Ocho inputs permiten cambiar años, barrio, rango de precio, condición de venta, variable explicativa, correlación, ajuste y número de grupos por cuantiles. Los controles se organizan en un acordeón con un panel abierto a la vez. La cobertura incluye precio, superficie habitable, terreno, garaje y año de construcción. Se muestran Pearson o Spearman, un ajuste lineal o cuadrático y su R² en la muestra, una matriz de correlaciones, una tabla por grupos y el detalle de registros. Los filtros globales recalculan el análisis. El rectángulo agrega un filtro para la correlación, la matriz, el ajuste y las tablas; el gráfico conserva los puntos y ejes globales como contexto. El doble clic restablece la selección. Se conserva el rectángulo durante el recálculo con brushOpts(resetOnNew = FALSE), y se limpia al cambiar los filtros globales o la variable. Los empates pueden reducir el número de grupos. Las asociaciones y el R² en la muestra no prueban causas ni desempeño predictivo en datos nuevos. Las superficies se convierten a m² con el factor 0.09290304. Fuentes: [Datos Ames](https://modeldata.tidymodels.org/reference/ames.html){target="_blank" rel="noopener"}, [cor()](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/cor.html){target="_blank" rel="noopener"}, [lm()](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/lm.html){target="_blank" rel="noopener"} y [brushedPoints()](https://shiny.posit.co/r/reference/shiny/latest/brushedpoints.html){target="_blank" rel="noopener"}.
 :::
 
 ## Jerarquía visual y filtros {.teoria03}

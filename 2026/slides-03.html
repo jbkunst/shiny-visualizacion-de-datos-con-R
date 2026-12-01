@@ -6,7 +6,7 @@
 <script src="libs/quarto-html/tippy.umd.min.js"></script>
 <link href="libs/quarto-html/tippy.css" rel="stylesheet">
 <link href="libs/quarto-html/light-border.css" rel="stylesheet">
-<link href="libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
+<link href="libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
   <meta name="generator" content="quarto-1.11.9">
 
   <meta name="author" content="Diplomado en Data Science, MatPUC">
@@ -101,7 +101,7 @@
     code span.vs { color: #20794d; } /* VerbatimString */
     code span.wa { color: #5e5e5e; font-style: italic; } /* Warning */
   </style>
-  <link rel="stylesheet" href="libs/revealjs/dist/theme/quarto-3c534713565e5c5aa98c3a30411bc951.css">
+  <link rel="stylesheet" href="libs/revealjs/dist/theme/quarto-91cf6306d372ac2623087400bb0ddc7a.css">
   <link rel="stylesheet" href="assets/curso.css">
   <link rel="stylesheet" href="assets/portada-posicion.css">
   <link rel="stylesheet" href="assets/teoria-dashboard.css">
@@ -217,7 +217,6 @@ Diplomado en Data Science, MatPUC
 </section>
 <section id="programa" class="slide level2">
 <h2>Programa</h2>
-
 <nav class="programa-presentaciones" aria-label="Presentaciones del curso">
   <ol style="list-style: none;">
     <li>
@@ -258,7 +257,6 @@ Diplomado en Data Science, MatPUC
     </li>
   </ol>
 </nav>
-
 </section>
 <section>
 <section id="dashboards" class="title-slide slide level1 section-slide">
@@ -333,6 +331,109 @@ Diplomado en Data Science, MatPUC
 </div>
 <aside class="notes">
 <p>Esta lámina adapta la clasificación de cuatro tipos del artículo de Databricks. Los horizontes y las frecuencias son orientativos. Se presenta como un marco de uso, no como una norma internacional ni como categorías excluyentes. La clasificación de Few (2006) distingue estratégico, analítico y operacional; el cuarto tipo de esta tabla no se atribuye a Few.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="tipos-de-dashboard-esquema" class="slide level2 diagrama-dashboard">
+<h2>Tipos de dashboard · Esquema</h2>
+<svg xmlns="http://www.w3.org/2000/svg" class="dashboard-types" viewbox="0 0 1408 600" role="img" aria-labelledby="dashmap-title dashmap-desc">
+  <title id="dashmap-title">Tipos de dashboard según el período de análisis y el nivel de agregación</title>
+  <desc id="dashmap-desc">Esquema orientativo con cuatro rectángulos. El operacional muestra datos detallados a corto plazo; el táctico y el analítico permiten comparar y explorar; el estratégico resume información para horizontes más largos. Cada rectángulo indica audiencia, interactividad, actualización y cobertura.</desc>
+  <defs>
+    <marker id="dashmap-arrow" viewbox="0 0 12 12" refx="10" refy="6" markerwidth="12" markerheight="12" markerunits="userSpaceOnUse" orient="auto">
+      <path d="M1 1l9 5-9 5z" fill="#8d9ca7"></path>
+    </marker>
+    <style>
+      .dashboard-types text { font-family: 'IBM Plex Sans', 'Segoe UI', sans-serif; fill: #173d59; }
+      .dashboard-types .dashmap-axis { fill: none; stroke: #a5afb2; stroke-width: 2; stroke-linecap: round; marker-end: url(#dashmap-arrow); }
+      .dashboard-types .dashmap-axis-title { font-size: 24px; font-weight: 500; fill: #385267; }
+      .dashboard-types .dashmap-endpoint { font-size: 20px; fill: #5f6d72; }
+      .dashboard-types .dashmap-note { font-size: 21px; fill: #5f6d72; }
+      .dashboard-types .dashmap-box { fill: #fff; stroke: #a8bfd3; stroke-width: 1.5; }
+      .dashboard-types .dashmap-rule { stroke: #d9e1e3; stroke-width: 1; }
+      .dashboard-types .dashmap-name { font-size: 29px; font-weight: 550; }
+      .dashboard-types .dashmap-audience { font-size: 20px; fill: #5f6d72; }
+      .dashboard-types .dashmap-label { font-size: 20px; font-weight: 300; fill: #5f6d72; }
+      .dashboard-types .dashmap-value { font-size: 21px; font-weight: 400; }
+    </style>
+  </defs>
+
+  <path class="dashmap-axis" d="M104 554V12"></path>
+  <path class="dashmap-axis" d="M104 554H1370"></path>
+  <text class="dashmap-axis-title" x="26" y="286" text-anchor="middle" transform="rotate(-90 26 286)">Nivel de agregación</text>
+  <text class="dashmap-endpoint" x="90" y="40" text-anchor="end">Agregado</text>
+  <text class="dashmap-endpoint" x="90" y="528" text-anchor="end">Detallado</text>
+  <text class="dashmap-endpoint" x="152" y="591">Corto plazo</text>
+  <text class="dashmap-axis-title" x="735" y="591" text-anchor="middle">Período de análisis</text>
+  <text class="dashmap-endpoint" x="1370" y="591" text-anchor="end">Largo plazo</text>
+  <text class="dashmap-note" x="152" y="36">Posiciones orientativas; los tipos pueden combinarse.</text>
+
+  <g transform="translate(152 374)">
+    <rect class="dashmap-box" width="350" height="166" rx="12"></rect>
+    <text class="dashmap-name" x="20" y="34">Operacional</text>
+    <text class="dashmap-audience" x="20" y="60">Operación y supervisión</text>
+    <path class="dashmap-rule" d="M20 75H330"></path>
+    <text class="dashmap-label" x="20" y="101">Interactividad</text>
+    <text class="dashmap-value" x="165" y="101">Baja–media</text>
+    <text class="dashmap-label" x="20" y="127">Actualización</text>
+    <text class="dashmap-value" x="165" y="127">Frecuente</text>
+    <text class="dashmap-label" x="20" y="153">Cobertura</text>
+    <text class="dashmap-value" x="165" y="153">Proceso o área</text>
+  </g>
+
+  <g transform="translate(452 196)">
+    <rect class="dashmap-box" width="350" height="166" rx="12"></rect>
+    <text class="dashmap-name" x="20" y="34">Táctico</text>
+    <text class="dashmap-audience" x="20" y="60">Jefaturas de área</text>
+    <path class="dashmap-rule" d="M20 75H330"></path>
+    <text class="dashmap-label" x="20" y="101">Interactividad</text>
+    <text class="dashmap-value" x="165" y="101">Media–alta</text>
+    <text class="dashmap-label" x="20" y="127">Actualización</text>
+    <text class="dashmap-value" x="165" y="127">Diaria–semanal</text>
+    <text class="dashmap-label" x="20" y="153">Cobertura</text>
+    <text class="dashmap-value" x="165" y="153">Área o equipo</text>
+  </g>
+
+  <g transform="translate(842 196)">
+    <rect class="dashmap-box" width="350" height="166" rx="12"></rect>
+    <text class="dashmap-name" x="20" y="34">Analítico</text>
+    <text class="dashmap-audience" x="20" y="60">Analistas y equipos de datos</text>
+    <path class="dashmap-rule" d="M20 75H330"></path>
+    <text class="dashmap-label" x="20" y="101">Interactividad</text>
+    <text class="dashmap-value" x="165" y="101">Alta</text>
+    <text class="dashmap-label" x="20" y="127">Actualización</text>
+    <text class="dashmap-value" x="165" y="127">Bajo demanda</text>
+    <text class="dashmap-label" x="20" y="153">Cobertura</text>
+    <text class="dashmap-value" x="165" y="153">Varios ámbitos</text>
+  </g>
+
+  <g transform="translate(990 18)">
+    <rect class="dashmap-box" width="350" height="166" rx="12"></rect>
+    <text class="dashmap-name" x="20" y="34">Estratégico</text>
+    <text class="dashmap-audience" x="20" y="60">Dirección</text>
+    <path class="dashmap-rule" d="M20 75H330"></path>
+    <text class="dashmap-label" x="20" y="101">Interactividad</text>
+    <text class="dashmap-value" x="165" y="101">Baja–media</text>
+    <text class="dashmap-label" x="20" y="127">Actualización</text>
+    <text class="dashmap-value" x="165" y="127">Semanal–mensual</text>
+    <text class="dashmap-label" x="20" y="153">Cobertura</text>
+    <text class="dashmap-value" x="165" y="153">Organización</text>
+  </g>
+</svg>
+<div class="referencia">
+<p>Adaptación de <a href="https://campus.datacamp.com/courses/dashboard-design-concepts/types-of-dashboards?ex=11" target="_blank" rel="noopener">DataCamp · Tipos de dashboard</a> y <a href="https://www.databricks.com/blog/what-are-dashboards" target="_blank" rel="noopener">Databricks · Clasificación por uso</a>.</p>
+</div>
+<aside class="notes">
+<p>El plano toma de DataCamp el horizonte temporal y el nivel de agregación. La posición de cada tipo es orientativa. Los recuadros sustituyen los círculos y rombos, y expresan directamente audiencia, interactividad, frecuencia de actualización y cobertura. Las frecuencias se ajustan al marco presentado en la tabla anterior, basado en Databricks. Interactividad y cobertura describen usos habituales y pueden variar según la app. El diseño retoma la tipografía, los trazos y los recuadros de los grafos de reactividad del curso.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -449,9 +550,14 @@ Diplomado en Data Science, MatPUC
 <p><a href="https://www.databricks.com/blog/what-are-dashboards" target="_blank" rel="noopener">Databricks · Diferencias entre formatos</a></p>
 </div>
 </section>
-<section id="información-que-debe-aportar-un-dashboard" class="slide level2 tabla-dashboard informacion-dashboard">
-<h2>Información que debe aportar un dashboard</h2>
+<section id="información-según-el-propósito-del-dashboard" class="slide level2 tabla-dashboard informacion-dashboard">
+<h2>Información según el propósito del dashboard</h2>
+<p>El contenido depende del propósito; no todos los aspectos deben aparecer.</p>
 <table class="caption-top">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
 <thead>
 <tr class="header">
 <th>Aspecto</th>
@@ -476,22 +582,110 @@ Diplomado en Data Science, MatPUC
 <td>Meta, período anterior o grupo comparable.</td>
 </tr>
 <tr class="odd">
-<td>Explicación</td>
-<td>Desglose de factores asociados.</td>
+<td>Explicación (opcional)</td>
+<td>Desgloses para investigar factores asociados.</td>
 </tr>
 <tr class="even">
-<td>Responsable</td>
-<td>Persona o equipo que debe actuar.</td>
+<td>Responsable (opcional)</td>
+<td>Persona o equipo a cargo; puede definirse fuera del dashboard.</td>
 </tr>
 <tr class="odd">
-<td>Acción</td>
-<td>Siguiente paso a evaluar.</td>
+<td>Acción (opcional)</td>
+<td>Siguiente paso; puede quedar a criterio del usuario.</td>
 </tr>
 </tbody>
 </table>
 <div class="referencia">
 <p><a href="https://www.databricks.com/blog/what-are-dashboards" target="_blank" rel="noopener">Databricks · Información para interpretar y actuar</a></p>
 </div>
+</section>
+<section id="dashboard-operacional" class="slide level2 demo-ames" data-app-url="live/app-dash-operacional/">
+<h2>Dashboard operacional</h2>
+<p>Operacional · Orientada a equipos de operación y supervisión para seguir las ventas diarias.</p>
+<iframe class="ames-app" src="live/app-dash-operacional/" title="Dashboard operacional con Ames" loading="lazy" allow="cross-origin-isolated">
+</iframe>
+<p class="rasgos-dashboard">
+Interactividad: baja–media · Actualización: frecuente · Cobertura: proceso o área
+</p>
+<aside class="notes">
+<p>Usuario: equipos de operación y supervisión. El calendario reproduce un corte diario: el gráfico muestra las ventas hasta la fecha elegida y la tabla conserva solo los registros de ese día, con fecha y precio. El calendario usa dateInput(). El contenido se apila en una columna: gráfico arriba y tabla debajo, con tres filas por página. La app tiene dos controles y prescinde de value boxes. Ames solo registra mes y año; se asigna un día reproducible dentro de ese mes, sin cambiar los registros, sus precios ni sus totales mensuales. La meta mensual se define para el ejercicio y la línea discontinua la distribuye uniformemente entre los días del mes. Ambas decisiones se declaran en la app. Son datos históricos, sin una conexión de actualización automática. La fuente es modeldata::ames, documentada en <a href="https://modeldata.tidymodels.org/reference/ames.html" target="_blank" rel="noopener">Datos Ames</a>. El calendario usa <a href="https://shiny.posit.co/r/reference/shiny/latest/dateinput.html" target="_blank" rel="noopener">dateInput()</a>.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="dashboard-táctico" class="slide level2 demo-ames" data-app-url="live/app-dash-tactico/">
+<h2>Dashboard táctico</h2>
+<p>Táctico · Orientada a jefaturas de área para comparar barrios por trimestre.</p>
+<iframe class="ames-app" src="live/app-dash-tactico/" title="Dashboard táctico con Ames" loading="lazy" allow="cross-origin-isolated">
+</iframe>
+<p class="rasgos-dashboard">
+Interactividad: media–alta · Actualización: diaria–semanal · Cobertura: área o equipo
+</p>
+<aside class="notes">
+<p>Usuario: jefaturas de área. La vista trimestral resume la operación por barrio. Un selector identifica el período completo y otro elige la comparación: trimestre anterior o mismo trimestre del año anterior. La segunda opción conserva la estación del año. Los barrios se seleccionan y ordenan por su número de ventas en el período actual; cambiar entre ventas y mediana del precio conserva ese conjunto. Se muestran cuatro controles, frente a los ocho del analítico. No se atribuyen metas, cuotas ni participación de mercado a la base. Los USD son nominales. La fuente es modeldata::ames, documentada en <a href="https://modeldata.tidymodels.org/reference/ames.html" target="_blank" rel="noopener">Datos Ames</a>.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="dashboard-estratégico" class="slide level2 demo-ames" data-app-url="live/app-dash-estrategico/">
+<h2>Dashboard estratégico</h2>
+<p>Estratégico · Orientada a la dirección para revisar montos y variaciones anuales.</p>
+<iframe class="ames-app" src="live/app-dash-estrategico/" title="Dashboard estratégico con Ames" loading="lazy" allow="cross-origin-isolated">
+</iframe>
+<p class="rasgos-dashboard">
+Interactividad: baja–media · Actualización: semanal–mensual · Cobertura: organización
+</p>
+<aside class="notes">
+<p>Usuario: dirección. La app tiene un único input, el año del resumen. Los value boxes muestran el monto transado del año, el del anterior y su variación en millones de USD y porcentaje. Los tres value boxes llenan una fila de 150 px y el gráfico ocupa el espacio restante. Las barras parten de cero y se conservan todos los años como contexto; se destaca el elegido. Se usan 2006–2009 porque 2010 contiene solo enero a julio. El monto transado suma precios de registros de la base y no mide ingresos de una empresa ni rentabilidad. Los USD son nominales. La fuente es modeldata::ames, documentada en <a href="https://modeldata.tidymodels.org/reference/ames.html" target="_blank" rel="noopener">Datos Ames</a>.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="dashboard-analítico" class="slide level2 demo-ames" data-app-url="live/app-dash-analitico/">
+<h2>Dashboard analítico</h2>
+<p>Analítico · Orientada a analistas y equipos de datos para explorar relaciones entre variables.</p>
+<iframe class="ames-app" src="live/app-dash-analitico/" title="Dashboard analítico con Ames" loading="lazy" allow="cross-origin-isolated">
+</iframe>
+<p class="rasgos-dashboard">
+Interactividad: alta · Actualización: bajo demanda · Cobertura: varios ámbitos
+</p>
+<aside class="notes">
+<p>Usuario: analistas y equipos de datos. Ocho inputs permiten cambiar años, barrio, rango de precio, condición de venta, variable explicativa, correlación, ajuste y número de grupos por cuantiles. Los controles se organizan en un acordeón con un panel abierto a la vez. La cobertura incluye precio, superficie habitable, terreno, garaje y año de construcción. Se muestran Pearson o Spearman, un ajuste lineal o cuadrático y su R² en la muestra, una matriz de correlaciones, una tabla por grupos y el detalle de registros. Los filtros globales recalculan el análisis. El rectángulo agrega un filtro para la correlación, la matriz, el ajuste y las tablas; el gráfico conserva los puntos y ejes globales como contexto. El doble clic restablece la selección. Se conserva el rectángulo durante el recálculo con brushOpts(resetOnNew = FALSE), y se limpia al cambiar los filtros globales o la variable. Los empates pueden reducir el número de grupos. Las asociaciones y el R² en la muestra no prueban causas ni desempeño predictivo en datos nuevos. Las superficies se convierten a m² con el factor 0.09290304. Fuentes: <a href="https://modeldata.tidymodels.org/reference/ames.html" target="_blank" rel="noopener">Datos Ames</a>, <a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/cor.html" target="_blank" rel="noopener">cor()</a>, <a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/lm.html" target="_blank" rel="noopener">lm()</a> y <a href="https://shiny.posit.co/r/reference/shiny/latest/brushedpoints.html" target="_blank" rel="noopener">brushedPoints()</a>.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </section>
 <section id="jerarquía-visual-y-filtros" class="slide level2 teoria03">
 <h2>Jerarquía visual y filtros</h2>
@@ -716,7 +910,7 @@ Reporte de octubre
 <div class="cell-output-display">
 <div>
 <figure>
-<p><img data-src="slides-03_files/figure-revealjs/unnamed-chunk-2-1.png" alt="A la izquierda, ingreso y esperanza de vida en Europa. A la derecha, los cinco países con mayor esperanza de vida." width="1152"></p>
+<p><img data-src="slides-03_files/figure-revealjs/unnamed-chunk-3-1.png" alt="A la izquierda, ingreso y esperanza de vida en Europa. A la derecha, los cinco países con mayor esperanza de vida." width="1152"></p>
 </figure>
 </div>
 </div>
@@ -892,8 +1086,8 @@ Reporte de octubre
           overflow: hidden!important;
           display:block!important;
       }</style></aside>
-</section>
-</section>
+
+</section></section>
     </div>
   <div class="quarto-auto-generated-content" style="display: none;">
 <div class="footer footer-default">
