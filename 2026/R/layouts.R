@@ -118,8 +118,9 @@ layout_pasajeros <- function(paso) {
   pagina <- as.call(c(list(as.name("page_sidebar")), list(sidebar = quote(sidebar(...))), lapply(contenido, resumir_componente)))
   codigo <- formato_layout(pagina)
   codigo[1] <- paste0("ui <- ", codigo[1])
+  inicio_inferior <- tail(which(codigo == "    layout_columns("), 1L) + 1L
   rango <- switch(paso, inicial = "true", indicadores = "4-5", barras = "8",
-                  superior = "4-5,8-9,12", anidado = paste0("4-", length(codigo)))
+                  superior = "4-5,8-9,12", anidado = paste0(inicio_inferior, "-", length(codigo)))
   cat(sprintf('```{.r code-line-numbers="%s"}', rango), "# version simplificada", codigo, "```", sep = "\n")
 }
 

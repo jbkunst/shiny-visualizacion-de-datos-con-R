@@ -180,7 +180,7 @@ esquema_pasajeros("anidado")
 ::::
 :::::
 
-Se conserva el ancho 4/8 arriba y 6/6 abajo. `minmax(0, 1fr)` iguala las alturas de las dos filas.
+Se agrega la grilla inferior con anchos 6/6. Al final de la grilla principal, `col_widths` crea dos filas y `row_heights` iguala sus alturas.
 
 ## App 04 {.demo-layout data-app-url="live/04-airpassengers-layouts/"}
 

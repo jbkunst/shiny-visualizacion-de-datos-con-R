@@ -137,6 +137,8 @@ Explora series del Banco Central de Chile.
 :::
 :::
 
+[Índice de Digitalización Comunal · NUDOS](https://www.nudos.cl/){target="_blank" rel="noopener"} · Explora la digitalización por comuna. [Abrir el índice](https://indice.nudos.cl/){target="_blank" rel="noopener"}.
+
 [Benchmark Bancario](https://01a21d9a-d545-952d-21f6-fc505ded9417.share.connect.posit.cloud/){target="_blank" rel="noopener"} · Compara indicadores bancarios.
 
 ## Visual Data Lab {.course-links .visual-data-lab}
@@ -424,39 +426,6 @@ shiny_demo(
 )
 ```
 
-## Entradas y salidas del servidor {.entradas-salidas}
-
-Los nombres describen la dirección de la información respecto del servidor.
-
-:::: {.columns}
-::: {.column width="50%"}
-`input` · Entradas. Contiene los valores actuales que llegan desde los controles de la interfaz.
-:::
-::: {.column width="50%"}
-`output` · Salidas. Registra las salidas que el servidor prepara para mostrar en la interfaz.
-:::
-::::
-
-:::::: {.fragment}
-::: {.diagrama-servidor}
-```{r}
-#| echo: false
-#| results: asis
-cat("```{=html}",
-    readLines("assets/entradas-salidas-servidor.svg", encoding = "UTF-8"),
-    "```", sep = "\n")
-```
-:::
-
-::::: {.fragment}
-El nombre después de `$` coincide con el ID definido en la `ui`.
-
-::: {.referencia}
-[Entradas y salidas en Shiny](https://shiny.posit.co/r/getstarted/shiny-basics/lesson4/){target="_blank" rel="noopener"}
-:::
-:::::
-::::::
-
 # Elementos de la app {.section-slide}
 
 ## Elementos de la app · [Vista general]{.app-subtitulo} {.captura-app}
@@ -502,7 +471,7 @@ codigo_app("ui <- page_sidebar(")
 ![](assets/airpassengers/sidebar.png){fig-alt="La app de pasajeros con el panel lateral delineado en amarillo"}
 
 ::: {.comentario-elemento}
-Dentro de `sidebar()` se declaran dos inputs: el deslizador de horizonte y el selector de color.
+Los inputs son los controles que la persona puede modificar. En esta app, `sidebar()` reúne el deslizador de horizonte y el selector de color.
 :::
 ::::
 
@@ -592,7 +561,7 @@ codigo_app('card_header("Pasajeros y pronóstico")')
 ![](assets/airpassengers/serie.png){fig-alt="El borde amarillo señala el espacio que plotOutput reserva dentro de la tarjeta"}
 
 ::: {.comentario-elemento .course-links}
-`plotOutput("serie")` reserva un espacio en la tarjeta. [Ver qué hace que el gráfico se actualice](#elementos-de-la-app-cambios-en-el-horizonte).
+Los outputs son las salidas que muestra la app, como gráficos, tablas o texto. `plotOutput("serie")` reserva el espacio para este gráfico.
 :::
 ::::
 
@@ -658,6 +627,39 @@ Se usa el mismo ID en ambos lados. Con `plotOutput("pasajeros")` en la interfaz,
 codigo_app(c('plotOutput("serie")', "output$serie <- renderPlot("))
 ```
 :::::
+
+## Entradas y salidas del servidor {.entradas-salidas}
+
+Los nombres describen la dirección de la información respecto del servidor.
+
+:::: {.columns}
+::: {.column width="50%"}
+`input` contiene los valores actuales de los controles. El servidor los consulta para hacer sus cálculos.
+:::
+::: {.column width="50%"}
+En `output` se registra cómo generar cada salida que se muestra en la interfaz.
+:::
+::::
+
+:::::: {.fragment}
+::: {.diagrama-servidor}
+```{r}
+#| echo: false
+#| results: asis
+cat("```{=html}",
+    readLines("assets/entradas-salidas-servidor.svg", encoding = "UTF-8"),
+    "```", sep = "\n")
+```
+:::
+
+::::: {.fragment}
+El nombre después de `$` coincide con el ID definido en la `ui`.
+
+::: {.referencia}
+[Entradas y salidas en Shiny](https://shiny.posit.co/r/getstarted/shiny-basics/lesson4/){target="_blank" rel="noopener"}
+:::
+:::::
+::::::
 
 ## App 01 · Repaso {.codigo-completo}
 
