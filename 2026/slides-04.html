@@ -593,17 +593,17 @@ Diplomado en Data Science, MatPUC
 <span id="cb5-80"><a href="" aria-label="80"></a>chat<span class="sc">$</span><span class="fu">chat</span>(solicitud)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
-<div class="cb-note" data-first="3" data-last="22">
-Capítulo 1: se conversa con el chat y se consulta el tiempo en Renca, Chile. Sin herramientas, el modelo debe reconocer que no tiene acceso a los datos actuales.
+<div class="cb-note" data-first="17" data-last="19">
+Se pide el pronóstico de mañana para Renca con chat$chat(solicitud) antes de registrar la herramienta meteorológica.
 </div>
-<div class="cb-note" data-first="23" data-last="63">
-Capítulo 2: se define consultar_tiempo(), que consulta Open-Meteo y devuelve los datos y sus unidades.
+<div class="cb-note" data-first="36" data-last="52">
+consultar_tiempo() busca las coordenadas de la ciudad en Chile y las usa para pedir a Open-Meteo las temperaturas y la probabilidad de lluvia.
 </div>
-<div class="cb-note" data-first="64" data-last="68">
-Se ejecuta consultar_tiempo() directamente en R, sin intervención del modelo, y se revisan los datos y sus unidades.
+<div class="cb-note" data-first="65" data-last="67">
+Se ejecuta consultar_tiempo("Renca", fecha) en R y se revisan los valores y sus unidades.
 </div>
-<div class="cb-note" data-first="69" data-last="80">
-Capítulo 3: se registra la herramienta y se repite exactamente la misma consulta en la misma conversación.
+<div class="cb-note" data-first="70" data-last="80">
+chat$register_tool() registra consultar_tiempo() con los argumentos ciudad y fecha. Al repetir chat$chat(solicitud), el modelo puede pedir esos datos.
 </div>
 </div>
 <aside class="notes">
@@ -647,7 +647,7 @@ Capítulo 3: se registra la herramienta y se repite exactamente la misma consult
 <span id="cb6-6" class="hljs-ln-code"><a href="" aria-label="6"></a>  )</span>
 <span id="cb6-7" class="hljs-ln-code"><a href="" aria-label="7"></a>  <span class="co"># Se conservan los indicadores, gráficos y tabla de App 08.</span></span>
 <span id="cb6-8" class="hljs-ln-code"><a href="" aria-label="8"></a>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Se recuperan los controles de App 08. El tema, los cálculos y las salidas se conservan.</p>
+<p>Los dos <code>sliderInput()</code> de la App 08 son los controles que podrá modificar el chat.</p>
 </section>
 <section id="app-09-chat-1" class="slide level2 codigo-animado" data-auto-animate="true" data-auto-animate-id="chat-app09">
 <h2 data-id="quarto-animate-title">App 09 · Chat</h2>
@@ -679,7 +679,7 @@ Capítulo 3: se registra la herramienta y se repite exactamente la misma consult
 <span id="cb8-8" class="hljs-ln-code"><a href="" aria-label="8"></a>  output<span class="sc">$</span>barras <span class="ot">&lt;-</span> <span class="fu">renderHighchart</span>({ ... })</span>
 <span id="cb8-9" class="hljs-ln-code"><a href="" aria-label="9"></a>  output<span class="sc">$</span>pronosticos <span class="ot">&lt;-</span> <span class="fu">renderDT</span>({ ... })</span>
 <span id="cb8-10" class="hljs-ln-code"><a href="" aria-label="10"></a>}</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Se conserva el servidor de App 08 y se agregan las funciones del chat dentro de la sesión.</p>
+<p>En este <code>server</code> ya se calcula <code>resumen()</code>. Una herramienta del chat podrá leer ese pronóstico mensual.</p>
 </section>
 <section id="app-09-server-1" class="slide level2 codigo-animado" data-auto-animate="true" data-auto-animate-id="server-app09">
 <h2 data-id="quarto-animate-title">App 09 · <code>server</code></h2>
@@ -824,7 +824,7 @@ Capítulo 3: se registra la herramienta y se repite exactamente la misma consult
 <span id="cb14-23" class="hljs-ln-code"><a href="" aria-label="23"></a>}</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 <p><code>!!!</code> pasa el mensaje al cliente. <code>stream = "content"</code> permite mostrar también las llamadas y los resultados de las herramientas en el chat.</p>
 <aside class="notes">
-<p>Los puntos suspensivos abrevian los bloques ya presentados; el código ejecutable completo se conserva en el repaso. La app comprueba OPENAI_API_KEY antes de crear el cliente. Sin clave, los controles y las salidas siguen funcionando, y el chat muestra un aviso al recibir un mensaje. El script completo del repaso incluye esta comprobación.</p>
+<p>El script del repaso comprueba <code>OPENAI_API_KEY</code> antes de crear el cliente. Si falta la clave, <code>chat_append()</code> muestra un aviso al recibir el primer mensaje.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -1033,29 +1033,26 @@ Capítulo 3: se registra la herramienta y se repite exactamente la misma consult
 <span id="cb15-178"><a href="" aria-label="178"></a><span class="fu">shinyApp</span>(ui, server)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
-<div class="cb-note" data-first="6" data-last="7">
-Se agregan ellmer y shinychat.
-</div>
-<div class="cb-note" data-first="32" data-last="45">
-Se ajusta el chat para ocupar el alto disponible del sidebar.
+<div class="cb-note" data-first="33" data-last="43">
+En el sidebar se añade flex: 0 0 auto a los controles y flex: 1 1 0 al acordeón para que el chat ocupe el alto disponible.
 </div>
 <div class="cb-note" data-first="52" data-last="64">
-Se agrega el acordeón del chat, cerrado al iniciar, con altura flexible.
+Se inserta chat_ui("chat", ...) dentro de accordion_panel("Chat", ...). Con open = FALSE, el panel empieza cerrado.
 </div>
-<div class="cb-note" data-first="102" data-last="107">
-La primera tool actualiza los sliders de la sesión.
+<div class="cb-note" data-first="103" data-last="107">
+Se define actualizar_controles() con dos llamadas a updateSliderInput() para modificar horizonte y nivel desde el chat.
 </div>
-<div class="cb-note" data-first="109" data-last="112">
-La segunda tool devuelve resumen().
+<div class="cb-note" data-first="110" data-last="112">
+Se define obtener_pronostico(). Con isolate(resumen()), la herramienta devuelve el pronóstico mensual y los límites del intervalo.
 </div>
 <div class="cb-note" data-first="114" data-last="124">
-Se crea el cliente si existe OPENAI_API_KEY; sin clave, los controles y las salidas siguen funcionando.
+Si hay una clave en OPENAI_API_KEY, chat_openai() crea el cliente. El mensaje de sistema indica qué herramienta usar para cada tarea.
 </div>
 <div class="cb-note" data-first="125" data-last="136">
-Se registran las dos funciones como herramientas.
+chat$register_tool() registra actualizar_controles() con dos enteros opcionales y obtener_pronostico() sin argumentos.
 </div>
 <div class="cb-note" data-first="139" data-last="146">
-El observer conecta el mensaje y el stream. stream = “content” muestra las llamadas y los resultados de las tools; sin clave se muestra un aviso.
+observeEvent() envía el mensaje a chat$stream_async(). chat_append() muestra la respuesta a medida que llega.
 </div>
 </div>
 </section>
@@ -1198,7 +1195,7 @@ El observer conecta el mensaje y el stream. stream = “content” muestra las l
 <span id="cb20-19" class="hljs-ln-code"><a href="" aria-label="19"></a>    <span class="co"># Se conservan los dos gráficos.</span></span>
 <span id="cb20-20" class="hljs-ln-code"><a href="" aria-label="20"></a>  )</span>
 <span id="cb20-21" class="hljs-ln-code"><a href="" aria-label="21"></a>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
-<p>El título del mapa ya utiliza textOutput(“seleccion”). El dashboard inicial conserva sus siete controles y las salidas.</p>
+<p>El <code>sidebar()</code> reúne los siete filtros manuales de Ames. Este es el bloque que reemplazará <code>qc$sidebar()</code>.</p>
 </section>
 <section id="integración-con-page_sidebar-1" class="slide level2 codigo-animado" data-auto-animate="true" data-auto-animate-id="querychat-ui">
 <h2 data-id="quarto-animate-title">Integración con <code>page_sidebar()</code></h2>
@@ -1220,7 +1217,7 @@ El observer conecta el mensaje y el stream. stream = “content” muestra las l
 <span id="cb21-16" class="hljs-ln-code"><a href="" aria-label="16"></a>    <span class="co"># Se conservan los dos gráficos.</span></span>
 <span id="cb21-17" class="hljs-ln-code"><a href="" aria-label="17"></a>  )</span>
 <span id="cb21-18" class="hljs-ln-code"><a href="" aria-label="18"></a>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Se reemplazan los controles por el chat y se agrega verbatimTextOutput(“sql”). El título utiliza la salida “seleccion”, conectada a titulo() en server.</p>
+<p><code>qc$sidebar()</code> reemplaza el panel de filtros. En el pie del mapa se añade <code>verbatimTextOutput("sql")</code> para inspeccionar la consulta.</p>
 </section>
 <section id="datos-reactivos-del-chat" class="slide level2 codigo-animado" data-auto-animate="true" data-auto-animate-id="querychat-server">
 <h2 data-id="quarto-animate-title">Datos reactivos del chat</h2>
@@ -1266,7 +1263,7 @@ El observer conecta el mensaje y el stream. stream = “content” muestra las l
 <span id="cb23-15" class="hljs-ln-code"><a href="" aria-label="15"></a>  })</span>
 <span id="cb23-16" class="hljs-ln-code"><a href="" aria-label="16"></a>  <span class="co"># Se conservan el mapa, los gráficos y las otras salidas.</span></span>
 <span id="cb23-17" class="hljs-ln-code"><a href="" aria-label="17"></a>}</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
-<p><code>qc$server()</code> devuelve una lista con valores reactivos: <code>df()</code>, <code>sql()</code> y <code>title()</code>. Se separan en <code>datos()</code>, <code>sql()</code> y <code>titulo()</code> para conservar los renders del dashboard.</p>
+<p><code>consulta$df()</code> reemplaza el bloque <code>filter()</code> en <code>datos()</code>. El título y el SQL de la selección se leen con <code>consulta$title()</code> y <code>consulta$sql()</code>.</p>
 </section>
 <section id="herramientas-de-consulta-y-selección" class="slide level2 ia-lista">
 <h2>Herramientas de consulta y selección</h2>
@@ -1467,23 +1464,23 @@ El observer conecta el mensaje y el stream. stream = “content” muestra las l
 <span id="cb24-154"><a href="" aria-label="154"></a><span class="fu">shinyApp</span>(ui, server)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
-<div class="cb-note" data-first="3" data-last="3">
-Se agrega querychat.
+<div class="cb-note" data-first="28" data-last="31">
+Se crea qc con QueryChat$new(), se entregan las 77 columnas de viviendas y se habilitan las herramientas filter y query.
 </div>
-<div class="cb-note" data-first="28" data-last="53">
-Se entrega el data frame completo de 77 columnas y se describen las unidades y las características disponibles.
+<div class="cb-note" data-first="47" data-last="52">
+En extra_instructions se indica usar update_dashboard para filtrar las vistas y query para responder con un cálculo.
 </div>
 <div class="cb-note" data-first="65" data-last="65">
-El chat reemplaza los siete controles del dashboard inicial.
+qc$sidebar(width = 350) reemplaza el sidebar() que contenía los siete controles de viviendas.
 </div>
 <div class="cb-note" data-first="77" data-last="78">
-Se agrega el detalle con el SQL real de la selección.
+Se añade verbatimTextOutput("sql") al pie del mapa, dentro del desplegable «SQL de la selección».
 </div>
 <div class="cb-note" data-first="94" data-last="97">
-datos() y titulo() toman su contenido del chat; sql() permite mostrar la consulta.
+En datos(), consulta$df() reemplaza los filtros escritos con filter(). consulta$sql() y consulta$title() entregan la consulta y el título.
 </div>
 <div class="cb-note" data-first="109" data-last="111">
-Se agrega la salida del SQL. Los indicadores, el mapa y los gráficos conservan su código.
+Se agrega output$sql con renderText() para mostrar la consulta aplicada. Antes del primer filtro se muestra SELECT * FROM viviendas.
 </div>
 </div>
 </section>

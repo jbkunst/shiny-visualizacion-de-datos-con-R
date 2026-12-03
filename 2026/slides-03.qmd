@@ -231,7 +231,7 @@ ui <- page_sidebar(
 )
 ```
 
-Se recupera la interfaz de la App 06.
+En la App 06, `page_sidebar()` usa el tema predeterminado de bslib.
 
 ## App 07 · Tema {auto-animate="true" auto-animate-id="tema-app07" .codigo-animado}
 
@@ -247,7 +247,7 @@ ui <- page_sidebar(
 )
 ```
 
-Se agrega el tema predefinido; se conserva el resto de la App 06.
+Se añade `theme = bs_theme(bootswatch = "lux")` a `page_sidebar()` para aplicar Lux a la página.
 
 ## App 07 {.demo-tema data-app-url="live/07-airpassengers-bootswatch/"}
 
@@ -256,8 +256,8 @@ Se agrega el tema predefinido; se conserva el resto de la App 06.
 ## App 07 · Repaso {.repaso-codeblock}
 
 ::: {.codeblock file="apps/airpassengers-07-bootswatch/app.R" marker="highlight" code_size="16"}
-- 14 Se agrega el tema predefinido en page_sidebar().
-- 31-36 full_screen = TRUE permite ampliar un gráfico o la tabla para revisar el detalle y volver a la vista del dashboard.
+- 14 En `page_sidebar()` se agrega `theme = bs_theme(bootswatch = "lux")`.
+- 31-36 Se añade `full_screen = TRUE` a las tres llamadas a `card()` para ampliar cada gráfico o la tabla.
 :::
 
 ## Aplicación de temas a gráficos en R {.paquete-intro}
@@ -368,7 +368,7 @@ tema <- bs_theme(
 ::::
 :::::
 
-Se conserva la navbar amarilla y el acento azul; el fondo es gris y las tarjetas son blancas.
+`navbar-bg` pinta la barra de navegación de amarillo y `primary` da el acento azul a los controles.
 
 
 ## Aplicación de estilos {.tema-comparacion}
@@ -453,7 +453,7 @@ ui <- page_sidebar(
 
 :::
 
-Se conserva la UI de la App 07, con su sidebar y la misma distribución de resultados.
+En la App 07, `bs_theme(bootswatch = "lux")` elige el tema que se va a reemplazar.
 
 ## App 08 · Tema {auto-animate="true" auto-animate-id="tema-app08" .codigo-animado}
 
@@ -488,7 +488,7 @@ ui <- page_sidebar(
 
 :::
 
-Se define el tema antes de construir la interfaz.
+`tema_curso` define el verde principal, la tipografía IBM Plex Sans y el fondo blanco de las tarjetas.
 
 ## App 08 · Tema {auto-animate="true" auto-animate-id="tema-app08" .codigo-animado}
 
@@ -523,7 +523,7 @@ ui <- page_sidebar(
 
 :::
 
-Se aplica `tema_curso` en el argumento `theme` de la página.
+En `page_sidebar()` se reemplaza `bs_theme(bootswatch = "lux")` por `tema_curso`.
 
 ## App 08 · Gráficos {.codigo-animado}
 
@@ -546,14 +546,13 @@ Así como thematic adapta los gráficos R, el preset `bslib` permite que highcha
 ## App 08 · Repaso {.repaso-codeblock}
 
 ::: {.codeblock file="apps/airpassengers-08-custom-theme/app.R" marker="highlight" code_size="16"}
-- 11-22 Se define tema_curso con el verde de CensoLab, IBM Plex Sans y tarjetas blancas.
-- 24 hc_set_theme("bslib") aplica el estilo de Bootstrap a highcharter.
-- 29 Se sustituye Lux por tema_curso; se conserva page_sidebar().
-- 39-44 text-primary hace que los dos iconos usen el color principal del tema.
-- 95-99 Las clases compact, stripe y hover y el padding ajustan la presentación de la tabla; se conservan seis filas por página.
+- 11-22 Se define `tema_curso` con `bs_theme()`, el color principal `#0E4F5A`, tarjetas blancas e IBM Plex Sans.
+- 24 Se agrega `hc_set_theme("bslib")` para que los gráficos usen los colores y la tipografía del tema de la app.
+- 29 En `page_sidebar()`, `theme = tema_curso` reemplaza a `theme = bs_theme(bootswatch = "lux")`.
+- 40-44 Cada `bs_icon()` se envuelve en `tags$span(class = "text-primary", ...)` para aplicar el color principal al icono.
+- 96-98 En `datatable()` se añade `class = "compact stripe hover"`. `formatStyle()` ajusta el relleno de las cuatro columnas a `"3px 8px"`.
 :::
 
 ::: {.notes}
-Respecto de App 07, cambian únicamente la definición y aplicación del tema, la activación del preset de highcharter, el color de los iconos y el formato compacto de DT. Se conservan el sidebar, la distribución, los controles, los cálculos, los outputs y full_screen = TRUE de App 07. navbar_options() y nav_panel() no forman parte de App 08.
 La exportación Shinylive utiliza el binario WebAssembly actual de highcharter publicado en el R-universe del autor. La misma API hc_set_theme("bslib") funciona en R y en el navegador, sin helpers de compatibilidad por app.
 :::

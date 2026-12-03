@@ -1299,23 +1299,23 @@ Diplomado en Data Science, MatPUC
 <span id="cb29-86"><a href="" aria-label="86"></a><span class="fu">shinyApp</span>(ui, server)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
-<div class="cb-note" data-last="16" data-first="12">
-El sidebar conserva los controles de horizonte y nivel.
+<div class="cb-note" data-last="26" data-first="22">
+Se agregan dos llamadas a value_box(). Una muestra textOutput("acumulado") y la otra, textOutput("mes_maximo").
 </div>
-<div class="cb-note" data-last="40" data-first="18">
-La grilla exterior iguala las dos filas; dentro se conservan los anchos 4/8 arriba y 6/6 abajo.
+<div class="cb-note" data-last="35" data-first="29">
+La serie ocupa ocho columnas junto a los indicadores. Debajo se agrega plotOutput("barras") a la derecha de la tabla.
 </div>
-<div class="cb-note" data-last="54" data-first="45">
-pronostico() calcula el forecast; resumen() lo transforma en el dataframe mensual.
+<div class="cb-note" data-last="54" data-first="50">
+La conversión as.data.frame(pronostico()) pasa de renderTable() a una nueva expresión reactiva, resumen(). Los nombres de fila pasan a la columna mes.
 </div>
-<div class="cb-note" data-last="66" data-first="57">
-Los value boxes muestran el acumulado y el mes de mayor demanda prevista.
+<div class="cb-note" data-last="60" data-first="57">
+sum(resumen()$pasajeros) calcula el total previsto para el horizonte elegido. renderText() lo muestra en el primer indicador.
 </div>
-<div class="cb-note" data-last="83" data-first="69">
-El gráfico, las barras y la tabla leen las variables reactivas.
+<div class="cb-note" data-last="66" data-first="63">
+which.max(datos$pasajeros) localiza el máximo. Con esa posición se extrae su mes para el segundo indicador.
 </div>
-<div class="cb-note" data-last="86" data-first="86">
-shinyApp() reúne ui y server.
+<div class="cb-note" data-last="78" data-first="74">
+Se agrega output$barras. Dentro de renderPlot(), barplot(datos$pasajeros, ...) dibuja una barra por mes.
 </div>
 </div>
 </section>
@@ -1501,23 +1501,11 @@ shinyApp() reúne ui y server.
 <span id="cb31-80"><a href="" aria-label="80"></a><span class="fu">shinyApp</span>(ui, server)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
-<div class="cb-note" data-last="16" data-first="12">
-El sidebar conserva horizonte y nivel.
+<div class="cb-note" data-last="31" data-first="27">
+Las tres llamadas a card() se reemplazan por un navset_card_pill() con un nav_panel() para cada vista.
 </div>
-<div class="cb-note" data-last="25" data-first="18">
-Los value boxes permanecen visibles junto a las vistas.
-</div>
-<div class="cb-note" data-last="34" data-first="27">
-navset_card_pill agrupa Serie, Por mes y Tabla sin cambiar los outputs.
-</div>
-<div class="cb-note" data-last="49" data-first="40">
-pronostico() y resumen() conservan los cálculos reactivos.
-</div>
-<div class="cb-note" data-last="61" data-first="52">
-Los indicadores leen los pasajeros previstos de resumen().
-</div>
-<div class="cb-note" data-last="78" data-first="64">
-El gráfico, las barras y la tabla se actualizan con la misma selección de horizonte y nivel.
+<div class="cb-note" data-last="32" data-first="32">
+col_widths = c(4, 8) dispone los indicadores y las pestañas en una fila. Los indicadores ocupan cuatro columnas y las pestañas, ocho.
 </div>
 </div>
 </section>
@@ -1788,8 +1776,7 @@ El gráfico, las barras y la tabla se actualizan con la misma selección de hori
 <span id="cb37-21" class="hljs-ln-code"><a href="" aria-label="21"></a>  <span class="fu">barplot</span>(<span class="fu">resumen</span>()<span class="sc">$</span>pasajeros)</span>
 <span id="cb37-22" class="hljs-ln-code"><a href="" aria-label="22"></a>})</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="widget-explicacion">
-<p>Cargamos highcharter y conectamos el gráfico con <code>highchartOutput()</code> y <code>renderHighchart()</code>. El ID <code>serie</code> sigue conectando la tarjeta con <code>output$serie</code>.</p>
-<p>Al pasar la tabla a DT, se conserva el ID <code>pronosticos</code> en la interfaz y en el servidor.</p>
+<p>Agregamos <code>library(highcharter)</code>. Para la serie, cambiamos <code>plotOutput()</code> por <code>highchartOutput()</code> y <code>renderPlot()</code> por <code>renderHighchart()</code>. El pronóstico se dibuja con <code>hchart()</code> en lugar de <code>plot()</code>.</p>
 </div>
 </section>
 <section id="htmlwidgets-en-shiny-3" class="slide level2 widget-cambio" data-auto-animate="true" data-auto-animate-id="widgets-shiny">
@@ -1818,7 +1805,7 @@ El gráfico, las barras y la tabla se actualizan con la misma selección de hori
 <span id="cb38-22" class="hljs-ln-code"><a href="" aria-label="22"></a>  <span class="fu">barplot</span>(<span class="fu">resumen</span>()<span class="sc">$</span>pasajeros)</span>
 <span id="cb38-23" class="hljs-ln-code"><a href="" aria-label="23"></a>})</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="widget-explicacion">
-<p>Cargamos DT. <code>DTOutput("pronosticos")</code> reserva el espacio y <code>output$pronosticos &lt;- renderDT(...)</code> muestra <code>resumen()</code> como tabla interactiva.</p>
+<p>Agregamos <code>library(DT)</code>. Para la tabla de pronósticos, cambiamos <code>tableOutput()</code> por <code>DTOutput()</code> en la UI y <code>renderTable()</code> por <code>renderDT()</code> en el servidor.</p>
 </div>
 </section>
 <section id="htmlwidgets-en-shiny-4" class="slide level2 widget-cambio" data-auto-animate="true" data-auto-animate-id="widgets-shiny">
@@ -1848,7 +1835,7 @@ El gráfico, las barras y la tabla se actualizan con la misma selección de hori
 <span id="cb39-23" class="hljs-ln-code"><a href="" aria-label="23"></a>         <span class="fu">hcaes</span>(<span class="at">x =</span> mes, <span class="at">y =</span> pasajeros))</span>
 <span id="cb39-24" class="hljs-ln-code"><a href="" aria-label="24"></a>})</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="widget-explicacion">
-<p>Columnas: <code>hchart()</code> recibe <code>resumen()</code>, el tipo <code>"column"</code> y el mapeo de mes y pasajeros con <code>hcaes()</code>.</p>
+<p>Para las barras, cambiamos <code>plotOutput()</code> por <code>highchartOutput()</code> y <code>renderPlot()</code> por <code>renderHighchart()</code>. Reemplazamos <code>barplot()</code> por <code>hchart()</code> con columnas de pasajeros por mes.</p>
 </div>
 </section>
 <section id="app-06" class="slide level2 demo-layout" data-app-url="live/06-airpassengers-widgets/">
@@ -2055,20 +2042,20 @@ El gráfico, las barras y la tabla se actualizan con la misma selección de hori
 <span id="cb41-91"><a href="" aria-label="91"></a><span class="fu">shinyApp</span>(ui, server)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
-<div class="cb-note" data-last="5" data-first="4">
-Highcharter y DT aportan las funciones Output de la UI y render del servidor.
+<div class="cb-note" data-last="38" data-first="38">
+Para la serie, highchartOutput("serie", ...) reemplaza a plotOutput("serie", ...).
 </div>
-<div class="cb-note" data-last="45" data-first="28">
-La UI conserva la distribución y conecta las tarjetas con los nuevos outputs.
+<div class="cb-note" data-last="43" data-first="42">
+En la tabla, DTOutput() reemplaza a tableOutput(). En las barras, highchartOutput() reemplaza a plotOutput().
 </div>
-<div class="cb-note" data-last="60" data-first="50">
-pronostico() y resumen() conservan los mismos cálculos reactivos.
+<div class="cb-note" data-last="77" data-first="75">
+En la serie, renderHighchart() reemplaza a renderPlot() y hchart(pronostico()) reemplaza a plot().
 </div>
-<div class="cb-note" data-last="82" data-first="75">
-hchart() recibe el forecast para la serie y el dataframe para las barras.
+<div class="cb-note" data-last="82" data-first="80">
+En las barras, renderHighchart() reemplaza a renderPlot(). En lugar de barplot(), se usa hchart() con tipo "column", mes en x y pasajeros en y.
 </div>
 <div class="cb-note" data-last="88" data-first="85">
-renderDT() devuelve la tabla interactiva de resumen().
+renderDT() reemplaza a renderTable(). datatable() muestra seis meses por página y formatRound() redondea el pronóstico y sus límites a un decimal.
 </div>
 </div>
 </section>

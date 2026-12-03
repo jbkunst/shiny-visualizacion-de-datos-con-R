@@ -610,12 +610,12 @@ shiny_demo("apps/airpassengers-04-columns/app.R", height = 700, viewer_css = est
 ## App 04 · Repaso {.repaso-codeblock}
 
 ::: {.codeblock file="apps/airpassengers-04-columns/app.R" marker="highlight" code_size="16"}
-- 12-16 El sidebar conserva los controles de horizonte y nivel.
-- 18-40 La grilla exterior iguala las dos filas; dentro se conservan los anchos 4/8 arriba y 6/6 abajo.
-- 45-54 pronostico() calcula el forecast; resumen() lo transforma en el dataframe mensual.
-- 57-66 Los value boxes muestran el acumulado y el mes de mayor demanda prevista.
-- 69-83 El gráfico, las barras y la tabla leen las variables reactivas.
-- 86 shinyApp() reúne ui y server.
+- 22-26 Se agregan dos llamadas a `value_box()`. Una muestra `textOutput("acumulado")` y la otra, `textOutput("mes_maximo")`.
+- 29-35 La serie ocupa ocho columnas junto a los indicadores. Debajo se agrega `plotOutput("barras")` a la derecha de la tabla.
+- 50-54 La conversión `as.data.frame(pronostico())` pasa de `renderTable()` a una nueva expresión reactiva, `resumen()`. Los nombres de fila pasan a la columna `mes`.
+- 57-60 `sum(resumen()$pasajeros)` calcula el total previsto para el horizonte elegido. `renderText()` lo muestra en el primer indicador.
+- 63-66 `which.max(datos$pasajeros)` localiza el máximo. Con esa posición se extrae su mes para el segundo indicador.
+- 74-78 Se agrega `output$barras`. Dentro de `renderPlot()`, `barplot(datos$pasajeros, ...)` dibuja una barra por mes.
 :::
 
 ## App 05 {.demo-layout data-app-url="live/05-airpassengers-layouts/"}
@@ -629,12 +629,8 @@ shiny_demo("apps/airpassengers-05-navigation/app.R", height = 700, viewer_css = 
 ## App 05 · Repaso {.repaso-codeblock}
 
 ::: {.codeblock file="apps/airpassengers-05-navigation/app.R" marker="highlight" code_size="16"}
-- 12-16 El sidebar conserva horizonte y nivel.
-- 18-25 Los value boxes permanecen visibles junto a las vistas.
-- 27-34 navset_card_pill agrupa Serie, Por mes y Tabla sin cambiar los outputs.
-- 40-49 pronostico() y resumen() conservan los cálculos reactivos.
-- 52-61 Los indicadores leen los pasajeros previstos de resumen().
-- 64-78 El gráfico, las barras y la tabla se actualizan con la misma selección de horizonte y nivel.
+- 27-31 Las tres llamadas a `card()` se reemplazan por un `navset_card_pill()` con un `nav_panel()` para cada vista.
+- 32 `col_widths = c(4, 8)` dispone los indicadores y las pestañas en una fila. Los indicadores ocupan cuatro columnas y las pestañas, ocho.
 :::
 
 ## App 04/05 · Reactividad
@@ -799,9 +795,7 @@ codigo_widget_shiny("serie")
 ```
 
 ::: {.widget-explicacion}
-Cargamos highcharter y conectamos el gráfico con `highchartOutput()` y `renderHighchart()`. El ID `serie` sigue conectando la tarjeta con `output$serie`.
-
-Al pasar la tabla a DT, se conserva el ID `pronosticos` en la interfaz y en el servidor.
+Agregamos `library(highcharter)`. Para la serie, cambiamos `plotOutput()` por `highchartOutput()` y `renderPlot()` por `renderHighchart()`. El pronóstico se dibuja con `hchart()` en lugar de `plot()`.
 :::
 
 ## HTMLWidgets en Shiny {auto-animate="true" auto-animate-id="widgets-shiny" .widget-cambio}
@@ -813,7 +807,7 @@ codigo_widget_shiny("tabla")
 ```
 
 ::: {.widget-explicacion}
-Cargamos DT. `DTOutput("pronosticos")` reserva el espacio y `output$pronosticos <- renderDT(...)` muestra `resumen()` como tabla interactiva.
+Agregamos `library(DT)`. Para la tabla de pronósticos, cambiamos `tableOutput()` por `DTOutput()` en la UI y `renderTable()` por `renderDT()` en el servidor.
 :::
 
 ## HTMLWidgets en Shiny {auto-animate="true" auto-animate-id="widgets-shiny" .widget-cambio}
@@ -825,7 +819,7 @@ codigo_widget_shiny("barras")
 ```
 
 ::: {.widget-explicacion}
-Columnas: `hchart()` recibe `resumen()`, el tipo `"column"` y el mapeo de mes y pasajeros con `hcaes()`.
+Para las barras, cambiamos `plotOutput()` por `highchartOutput()` y `renderPlot()` por `renderHighchart()`. Reemplazamos `barplot()` por `hchart()` con columnas de pasajeros por mes.
 :::
 
 ## App 06 {.demo-layout data-app-url="live/06-airpassengers-widgets/"}
@@ -840,11 +834,11 @@ shiny_demo("apps/airpassengers-06-htmlwidgets/app.R", height = 700,
 ## App 06 · Repaso {.repaso-codeblock}
 
 ::: {.codeblock file="apps/airpassengers-06-htmlwidgets/app.R" marker="highlight" code_size="16"}
-- 4-5 Highcharter y DT aportan las funciones Output de la UI y render del servidor.
-- 28-45 La UI conserva la distribución y conecta las tarjetas con los nuevos outputs.
-- 50-60 pronostico() y resumen() conservan los mismos cálculos reactivos.
-- 75-82 hchart() recibe el forecast para la serie y el dataframe para las barras.
-- 85-88 renderDT() devuelve la tabla interactiva de resumen().
+- 38 Para la serie, `highchartOutput("serie", ...)` reemplaza a `plotOutput("serie", ...)`.
+- 42-43 En la tabla, `DTOutput()` reemplaza a `tableOutput()`. En las barras, `highchartOutput()` reemplaza a `plotOutput()`.
+- 75-77 En la serie, `renderHighchart()` reemplaza a `renderPlot()` y `hchart(pronostico())` reemplaza a `plot()`.
+- 80-82 En las barras, `renderHighchart()` reemplaza a `renderPlot()`. En lugar de `barplot()`, se usa `hchart()` con tipo `"column"`, `mes` en x y `pasajeros` en y.
+- 85-88 `renderDT()` reemplaza a `renderTable()`. `datatable()` muestra seis meses por página y `formatRound()` redondea el pronóstico y sus límites a un decimal.
 :::
 
 ## Una app en varios archivos {.estructura-archivos}

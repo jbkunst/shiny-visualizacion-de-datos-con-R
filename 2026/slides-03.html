@@ -747,7 +747,7 @@ Interactividad: baja–media · Actualización: semanal–mensual · Cobertura: 
 <span id="cb1-6" class="hljs-ln-code"><a href="" aria-label="6"></a>  ),</span>
 <span id="cb1-7" class="hljs-ln-code"><a href="" aria-label="7"></a>  ...</span>
 <span id="cb1-8" class="hljs-ln-code"><a href="" aria-label="8"></a>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Se recupera la interfaz de la App 06.</p>
+<p>En la App 06, <code>page_sidebar()</code> usa el tema predeterminado de bslib.</p>
 </section>
 <section id="app-07-tema-1" class="slide level2 codigo-animado" data-auto-animate="true" data-auto-animate-id="tema-app07">
 <h2 data-id="quarto-animate-title">App 07 · Tema</h2>
@@ -760,7 +760,7 @@ Interactividad: baja–media · Actualización: semanal–mensual · Cobertura: 
 <span id="cb2-7" class="hljs-ln-code"><a href="" aria-label="7"></a>  ),</span>
 <span id="cb2-8" class="hljs-ln-code"><a href="" aria-label="8"></a>  ...</span>
 <span id="cb2-9" class="hljs-ln-code"><a href="" aria-label="9"></a>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Se agrega el tema predefinido; se conserva el resto de la App 06.</p>
+<p>Se añade <code>theme = bs_theme(bootswatch = "lux")</code> a <code>page_sidebar()</code> para aplicar Lux a la página.</p>
 </section>
 <section id="app-07" class="slide level2 demo-tema" data-app-url="live/07-airpassengers-bootswatch/">
 <h2>App 07</h2>
@@ -864,10 +864,10 @@ Interactividad: baja–media · Actualización: semanal–mensual · Cobertura: 
 </div>
 </div>
 <div class="cb-note" data-first="14" data-last="14">
-Se agrega el tema predefinido en page_sidebar().
+En page_sidebar() se agrega theme = bs_theme(bootswatch = "lux").
 </div>
 <div class="cb-note" data-first="31" data-last="36">
-full_screen = TRUE permite ampliar un gráfico o la tabla para revisar el detalle y volver a la vista del dashboard.
+Se añade full_screen = TRUE a las tres llamadas a card() para ampliar cada gráfico o la tabla.
 </div>
 </div>
 </section>
@@ -960,7 +960,7 @@ full_screen = TRUE permite ampliar un gráfico o la tabla para revisar el detall
 </iframe>
 </div>
 </div>
-<p>Se conserva la navbar amarilla y el acento azul; el fondo es gris y las tarjetas son blancas.</p>
+<p><code>navbar-bg</code> pinta la barra de navegación de amarillo y <code>primary</code> da el acento azul a los controles.</p>
 </section>
 <section id="aplicación-de-estilos-2" class="slide level2 tema-comparacion">
 <h2>Aplicación de estilos</h2>
@@ -1029,7 +1029,7 @@ full_screen = TRUE permite ampliar un gráfico o la tabla para revisar el detall
 <span id="cb10-4" class="hljs-ln-code"><a href="" aria-label="4"></a>  ...</span>
 <span id="cb10-5" class="hljs-ln-code"><a href="" aria-label="5"></a>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>Se conserva la UI de la App 07, con su sidebar y la misma distribución de resultados.</p>
+<p>En la App 07, <code>bs_theme(bootswatch = "lux")</code> elige el tema que se va a reemplazar.</p>
 </section>
 <section id="app-08-tema-1" class="slide level2 codigo-animado" data-auto-animate="true" data-auto-animate-id="tema-app08">
 <h2 data-id="quarto-animate-title">App 08 · Tema</h2>
@@ -1054,7 +1054,7 @@ full_screen = TRUE permite ampliar un gráfico o la tabla para revisar el detall
 <span id="cb12-4"><a href="" aria-label="4"></a>  ...</span>
 <span id="cb12-5"><a href="" aria-label="5"></a>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>Se define el tema antes de construir la interfaz.</p>
+<p><code>tema_curso</code> define el verde principal, la tipografía IBM Plex Sans y el fondo blanco de las tarjetas.</p>
 </section>
 <section id="app-08-tema-2" class="slide level2 codigo-animado" data-auto-animate="true" data-auto-animate-id="tema-app08">
 <h2 data-id="quarto-animate-title">App 08 · Tema</h2>
@@ -1079,7 +1079,7 @@ full_screen = TRUE permite ampliar un gráfico o la tabla para revisar el detall
 <span id="cb14-4"><a href="" aria-label="4"></a>  ...</span>
 <span id="cb14-5"><a href="" aria-label="5"></a>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>Se aplica <code>tema_curso</code> en el argumento <code>theme</code> de la página.</p>
+<p>En <code>page_sidebar()</code> se reemplaza <code>bs_theme(bootswatch = "lux")</code> por <code>tema_curso</code>.</p>
 </section>
 <section id="app-08-gráficos" class="slide level2 codigo-animado">
 <h2>App 08 · Gráficos</h2>
@@ -1211,23 +1211,23 @@ full_screen = TRUE permite ampliar un gráfico o la tabla para revisar el detall
 </div>
 </div>
 <div class="cb-note" data-first="11" data-last="22">
-Se define tema_curso con el verde de CensoLab, IBM Plex Sans y tarjetas blancas.
+Se define tema_curso con bs_theme(), el color principal #0E4F5A, tarjetas blancas e IBM Plex Sans.
 </div>
 <div class="cb-note" data-first="24" data-last="24">
-hc_set_theme(“bslib”) aplica el estilo de Bootstrap a highcharter.
+Se agrega hc_set_theme("bslib") para que los gráficos usen los colores y la tipografía del tema de la app.
 </div>
 <div class="cb-note" data-first="29" data-last="29">
-Se sustituye Lux por tema_curso; se conserva page_sidebar().
+En page_sidebar(), theme = tema_curso reemplaza a theme = bs_theme(bootswatch = "lux").
 </div>
-<div class="cb-note" data-first="39" data-last="44">
-text-primary hace que los dos iconos usen el color principal del tema.
+<div class="cb-note" data-first="40" data-last="44">
+Cada bs_icon() se envuelve en tags$span(class = "text-primary", ...) para aplicar el color principal al icono.
 </div>
-<div class="cb-note" data-first="95" data-last="99">
-Las clases compact, stripe y hover y el padding ajustan la presentación de la tabla; se conservan seis filas por página.
+<div class="cb-note" data-first="96" data-last="98">
+En datatable() se añade class = "compact stripe hover". formatStyle() ajusta el relleno de las cuatro columnas a "3px 8px".
 </div>
 </div>
 <aside class="notes">
-<p>Respecto de App 07, cambian únicamente la definición y aplicación del tema, la activación del preset de highcharter, el color de los iconos y el formato compacto de DT. Se conservan el sidebar, la distribución, los controles, los cálculos, los outputs y full_screen = TRUE de App 07. navbar_options() y nav_panel() no forman parte de App 08. La exportación Shinylive utiliza el binario WebAssembly actual de highcharter publicado en el R-universe del autor. La misma API hc_set_theme(“bslib”) funciona en R y en el navegador, sin helpers de compatibilidad por app.</p>
+<p>La exportación Shinylive utiliza el binario WebAssembly actual de highcharter publicado en el R-universe del autor. La misma API hc_set_theme(“bslib”) funciona en R y en el navegador, sin helpers de compatibilidad por app.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;

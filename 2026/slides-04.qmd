@@ -236,10 +236,10 @@ El modelo solicita la herramienta; R ejecuta la función y devuelve el resultado
 ## Una conversación en R · Herramienta {.repaso-codeblock}
 
 ::: {.codeblock file="R/ellmer-clima.R" marker="highlight" code_size="16"}
-- 3-22 Capítulo 1: se conversa con el chat y se consulta el tiempo en Renca, Chile. Sin herramientas, el modelo debe reconocer que no tiene acceso a los datos actuales.
-- 23-63 Capítulo 2: se define consultar_tiempo(), que consulta Open-Meteo y devuelve los datos y sus unidades.
-- 64-68 Se ejecuta consultar_tiempo() directamente en R, sin intervención del modelo, y se revisan los datos y sus unidades.
-- 69-80 Capítulo 3: se registra la herramienta y se repite exactamente la misma consulta en la misma conversación.
+- 17-19 Se pide el pronóstico de mañana para Renca con `chat$chat(solicitud)` antes de registrar la herramienta meteorológica.
+- 36-52 `consultar_tiempo()` busca las coordenadas de la ciudad en Chile y las usa para pedir a Open-Meteo las temperaturas y la probabilidad de lluvia.
+- 65-67 Se ejecuta `consultar_tiempo("Renca", fecha)` en R y se revisan los valores y sus unidades.
+- 70-80 `chat$register_tool()` registra `consultar_tiempo()` con los argumentos ciudad y fecha. Al repetir `chat$chat(solicitud)`, el modelo puede pedir esos datos.
 :::
 
 ::: {.notes}
@@ -273,7 +273,7 @@ ui <- page_sidebar(
 )
 ```
 
-Se recuperan los controles de App 08. El tema, los cálculos y las salidas se conservan.
+Los dos `sliderInput()` de la App 08 son los controles que podrá modificar el chat.
 
 ## App 09 · Chat {auto-animate="true" auto-animate-id="chat-app09" .codigo-animado}
 
@@ -311,7 +311,7 @@ server <- function(input, output, session) {
 }
 ```
 
-Se conserva el servidor de App 08 y se agregan las funciones del chat dentro de la sesión.
+En este `server` ya se calcula `resumen()`. Una herramienta del chat podrá leer ese pronóstico mensual.
 
 ## App 09 · `server` {auto-animate="true" auto-animate-id="server-app09" .codigo-animado}
 
@@ -475,7 +475,7 @@ server <- function(input, output, session) {
 `!!!` pasa el mensaje al cliente. `stream = "content"` permite mostrar también las llamadas y los resultados de las herramientas en el chat.
 
 ::: {.notes}
-Los puntos suspensivos abrevian los bloques ya presentados; el código ejecutable completo se conserva en el repaso. La app comprueba OPENAI_API_KEY antes de crear el cliente. Sin clave, los controles y las salidas siguen funcionando, y el chat muestra un aviso al recibir un mensaje. El script completo del repaso incluye esta comprobación.
+El script del repaso comprueba `OPENAI_API_KEY` antes de crear el cliente. Si falta la clave, `chat_append()` muestra un aviso al recibir el primer mensaje.
 :::
 
 ## App 09 {.demo-servidor data-app-url="http://127.0.0.1:8789/"}
@@ -487,14 +487,13 @@ Los puntos suspensivos abrevian los bloques ya presentados; el código ejecutabl
 ## App 09 · Repaso {.repaso-codeblock}
 
 ::: {.codeblock file="apps/airpassengers-09-chat/app.R" marker="highlight" code_size="16"}
-- 6-7 Se agregan ellmer y shinychat.
-- 32-45 Se ajusta el chat para ocupar el alto disponible del sidebar.
-- 52-64 Se agrega el acordeón del chat, cerrado al iniciar, con altura flexible.
-- 102-107 La primera tool actualiza los sliders de la sesión.
-- 109-112 La segunda tool devuelve resumen().
-- 114-124 Se crea el cliente si existe OPENAI_API_KEY; sin clave, los controles y las salidas siguen funcionando.
-- 125-136 Se registran las dos funciones como herramientas.
-- 139-146 El observer conecta el mensaje y el stream. stream = "content" muestra las llamadas y los resultados de las tools; sin clave se muestra un aviso.
+- 33-43 En el sidebar se añade `flex: 0 0 auto` a los controles y `flex: 1 1 0` al acordeón para que el chat ocupe el alto disponible.
+- 52-64 Se inserta `chat_ui("chat", ...)` dentro de `accordion_panel("Chat", ...)`. Con `open = FALSE`, el panel empieza cerrado.
+- 103-107 Se define `actualizar_controles()` con dos llamadas a `updateSliderInput()` para modificar horizonte y nivel desde el chat.
+- 110-112 Se define `obtener_pronostico()`. Con `isolate(resumen())`, la herramienta devuelve el pronóstico mensual y los límites del intervalo.
+- 114-124 Si hay una clave en `OPENAI_API_KEY`, `chat_openai()` crea el cliente. El mensaje de sistema indica qué herramienta usar para cada tarea.
+- 125-136 `chat$register_tool()` registra `actualizar_controles()` con dos enteros opcionales y `obtener_pronostico()` sin argumentos.
+- 139-146 `observeEvent()` envía el mensaje a `chat$stream_async()`. `chat_append()` muestra la respuesta a medida que llega.
 :::
 
 ## App 09 · Ejecución {.codigo-animado}
@@ -640,7 +639,7 @@ ui <- page_sidebar(
 )
 ```
 
-El título del mapa ya utiliza textOutput("seleccion"). El dashboard inicial conserva sus siete controles y las salidas.
+El `sidebar()` reúne los siete filtros manuales de Ames. Este es el bloque que reemplazará `qc$sidebar()`.
 
 ## Integración con `page_sidebar()` {auto-animate="true" auto-animate-id="querychat-ui" .codigo-animado}
 
@@ -665,7 +664,7 @@ ui <- page_sidebar(
 )
 ```
 
-Se reemplazan los controles por el chat y se agrega verbatimTextOutput("sql"). El título utiliza la salida "seleccion", conectada a titulo() en server.
+`qc$sidebar()` reemplaza el panel de filtros. En el pie del mapa se añade `verbatimTextOutput("sql")` para inspeccionar la consulta.
 
 ## Datos reactivos del chat {auto-animate="true" auto-animate-id="querychat-server" .codigo-animado}
 
@@ -717,7 +716,7 @@ server <- function(input, output, session) {
 }
 ```
 
-`qc$server()` devuelve una lista con valores reactivos: `df()`, `sql()` y `title()`. Se separan en `datos()`, `sql()` y `titulo()` para conservar los renders del dashboard.
+`consulta$df()` reemplaza el bloque `filter()` en `datos()`. El título y el SQL de la selección se leen con `consulta$title()` y `consulta$sql()`.
 
 ## Herramientas de consulta y selección {.ia-lista}
 
@@ -743,12 +742,12 @@ La base original se conserva. Una actualización del dashboard cambia la selecci
 ## Dashboard de viviendas · Repaso {.repaso-codeblock}
 
 ::: {.codeblock file="apps/ames-querychat/app.R"}
-- 3 Se agrega querychat.
-- 28-53 Se entrega el data frame completo de 77 columnas y se describen las unidades y las características disponibles.
-- 65 El chat reemplaza los siete controles del dashboard inicial.
-- 77-78 Se agrega el detalle con el SQL real de la selección.
-- 94-97 datos() y titulo() toman su contenido del chat; sql() permite mostrar la consulta.
-- 109-111 Se agrega la salida del SQL. Los indicadores, el mapa y los gráficos conservan su código.
+- 28-31 Se crea `qc` con `QueryChat$new()`, se entregan las 77 columnas de `viviendas` y se habilitan las herramientas `filter` y `query`.
+- 47-52 En `extra_instructions` se indica usar `update_dashboard` para filtrar las vistas y `query` para responder con un cálculo.
+- 65 `qc$sidebar(width = 350)` reemplaza el `sidebar()` que contenía los siete controles de viviendas.
+- 77-78 Se añade `verbatimTextOutput("sql")` al pie del mapa, dentro del desplegable «SQL de la selección».
+- 94-97 En `datos()`, `consulta$df()` reemplaza los filtros escritos con `filter()`. `consulta$sql()` y `consulta$title()` entregan la consulta y el título.
+- 109-111 Se agrega `output$sql` con `renderText()` para mostrar la consulta aplicada. Antes del primer filtro se muestra `SELECT * FROM viviendas`.
 :::
 
 ## Integración de consultas y vistas {.ia-lista}

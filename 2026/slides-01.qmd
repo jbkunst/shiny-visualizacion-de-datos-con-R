@@ -168,9 +168,9 @@ Cuando la app se guarda en un solo archivo, se usa el nombre `app.R` para que Sh
 - `server` lee los valores de los controles y calcula las salidas.
 
 ::: {.codeblock file="R/anatomia-shiny.R" marker="highlight" code_size="18"}
-- 4 Interfaz. page_sidebar crea la pantalla con un panel para los controles.
-- 6-7 Servidor. Este bloque contiene la respuesta a los inputs.
-- 9-12 Aplicación y arranque. shinyApp reúne ui y server en app; runApp(app) la inicia.
+- 4 `page_sidebar()` crea la página. Los controles se colocan dentro de `sidebar()`.
+- 6-7 Shiny llama a `server()` al abrir una sesión. Los controles se leen en `input` y sus resultados se registran en `output`.
+- 9-12 `shinyApp(ui, server)` crea el objeto `app`. `runApp(app)` lo inicia.
 :::
 
 ## La estructura de una ShinyApp · R vs Python {.onda-comparacion}
@@ -361,7 +361,7 @@ cat(sprintf('```{.r code-line-numbers="3,%d-%d,%d-%d"}',
     codigo_fijo, '```', sep = "\n")
 ```
 
-Se incorpora la carga de datos del análisis y se agrega `renderPlot()` al servidor, con horizonte y color fijos. La `ui` se conserva mínima.
+Se carga la serie de pasajeros y se registra el gráfico en `output$serie` con `renderPlot()`. El pronóstico usa `h = 12` y la línea se dibuja con `fcol = "steelblue"`.
 
 ## Construcción de una app Shiny {auto-animate="true" auto-animate-id="construccion-app" .codigo-animado}
 
@@ -656,14 +656,14 @@ El nombre después de `$` coincide con el ID definido en la `ui`.
 ## App 01 · Repaso {.repaso-codeblock}
 
 ::: {.codeblock file="apps/airpassengers-01-start/app.R" marker="highlight" code_size="18"}
-- 8-10 page_sidebar define la zona de controles y la zona principal.
-- 11-12 sliderInput tiene el ID interno horizonte y la etiqueta visible Meses de pronóstico. min y max fijan el rango, value el valor inicial y step el paso.
-- 13-14 selectInput tiene el ID interno color y la etiqueta visible Color. Las opciones vinculan el nombre visible con su valor interno. Coral entrega coral3.
-- 16-19 La tarjeta agrupa el encabezado y plotOutput("serie"), que reserva espacio para la salida con ID serie.
-- 22-24 Dentro de server, renderPlot registra el gráfico en output$serie. El ID serie coincide con el de plotOutput en la interfaz. Las demás salidas se declaran en este mismo nivel.
-- 26 forecast usa input$horizonte como h. Este valor numérico viene del sliderInput con ID horizonte.
-- 28-29 plot usa input$color como fcol. Este valor viene del selectInput con ID color y define el color de la línea del pronóstico.
-- 34 shinyApp combina ui y server para ejecutar la app.
+- 8-10 Se agrega un panel lateral para que el horizonte y el color se elijan en la app.
+- 11-12 El deslizador `horizonte` comienza en 12 meses y permite elegir entre 6 y 48, de seis en seis.
+- 13-14 `selectInput()` asocia cada etiqueta con un color de R. Al elegir «Coral», `input$color` entrega `"coral3"`.
+- 16-18 Se agrega `plotOutput("serie")` a la tarjeta «Pasajeros y pronóstico». El ID `serie` enlaza ese espacio con el gráfico del servidor.
+- 24 `output$serie <- renderPlot({...})` registra el código que vuelve a dibujar el gráfico al cambiar el horizonte o el color.
+- 26 En `forecast()` se reemplaza `h = horizonte` por `h = input$horizonte`.
+- 28 En `plot()` se reemplaza el color fijo `fcol = "gold3"` por `fcol = input$color`.
+- 34 `shinyApp(ui, server)` queda al final de `app.R`. Al ejecutar `runApp()` sobre la carpeta, Shiny carga esa aplicación.
 :::
 
 # Inputs y outputs {.section-slide}
@@ -936,10 +936,10 @@ shiny_demo("apps/airpassengers-02-components/app.R", height = 700, viewer_css = 
 ## App 02 · Repaso {.repaso-codeblock}
 
 ::: {.codeblock file="apps/airpassengers-02-components/app.R" marker="highlight" code_size="16"}
-- 13-14 El deslizador nivel permite elegir 80 %, 85 %, 90 %, 95 % y 99 %. Shiny entrega el valor como número.
-- 18-25 El gráfico y la tabla ocupan tarjetas separadas. tableOutput reserva el espacio de pronosticos.
-- 29-34 El gráfico lee horizonte, nivel y color. forecast recibe input$nivel directamente.
-- 36-40 renderTable usa horizonte y nivel para calcular ajuste. La última expresión, as.data.frame(ajuste), entrega la tabla.
+- 13-14 Se agrega `sliderInput("nivel", ...)` para elegir el nivel del intervalo. `post = "%"` añade el símbolo y `input$nivel` entrega el número.
+- 22-25 Se agrega una segunda tarjeta con `tableOutput("pronosticos")` para mostrar el pronóstico por mes.
+- 30-31 En el gráfico se agrega `level = input$nivel` a `forecast()` para calcular el intervalo elegido.
+- 36-40 Se agrega `output$pronosticos <- renderTable({...})`. La tabla vuelve a ejecutar `forecast()` y muestra una fila por mes con `as.data.frame(ajuste)`.
 :::
 
 # Reactividad {.section-slide}
@@ -1017,9 +1017,9 @@ shiny_demo("apps/airpassengers-03-reactive/app.R", height = 700, viewer_css = es
 ## App 03 · Repaso {.repaso-codeblock}
 
 ::: {.codeblock file="apps/airpassengers-03-reactive/app.R" marker="highlight" code_size="16"}
-- 30-32 pronostico depende del horizonte y del nivel. Shiny reutiliza su resultado mientras ambos inputs sigan iguales.
-- 34-37 El gráfico lee pronostico() y el color. Si cambia el color, se redibuja con el pronóstico que ya está calculado.
-- 39-41 La tabla lee pronostico() y convierte el resultado a un data frame.
+- 30-32 Las dos llamadas a `forecast()` de la App 02 se reúnen en `pronostico <- reactive({...})`. El cálculo depende solo del horizonte y del nivel.
+- 35 En el gráfico se reemplaza `plot(ajuste, ...)` por `plot(pronostico(), ...)`. Cambiar el color redibuja el gráfico sin recalcular el pronóstico.
+- 40 En la tabla se reemplaza `as.data.frame(ajuste)` por `as.data.frame(pronostico())`. Los intervalos se obtienen del mismo cálculo que usa el gráfico.
 :::
 
 ## App 03 · Reactividad

@@ -47,6 +47,7 @@ En el material de 2026, usa las funciones actuales de bslib para layouts. Omite 
 
 ## Código y referencias
 
+- En los repasos, compara el código con la versión anterior de la app. La anotación indica qué llamada o argumento se agrega, se reemplaza o se retira y resalta las líneas donde ocurre ese cambio.
 - En la secuencia de grillas, comienza con las tres filas de `page_fillable()` y continúa con `layout_columns()`. En ambas, usa una lámina por distribución con vista grande a la izquierda, código numerado a la derecha y una frase debajo. Centra verticalmente la composición y conserva la posición del título al pasar de filas a columnas. La vista de tarjetas sustituye al visor Shinylive vacío. Anima las tarjetas entre pasos, resalta el argumento que explica el cambio y atenúa las demás líneas.
 - En los demás ejemplos de layouts, usa dos láminas consecutivas: primero imagen y código lado a lado, con la imagen a la izquierda y el código a la derecha; después una demo Shinylive en vivo, con un servidor sencillo cuando haya salidas. No sustituyas la imagen por la demo en la primera lámina. Las demos pequeñas pueden definirse directamente en bloques `{shinylive-r}` del QMD.
 - En la lámina de demo, explica el comportamiento del layout (colapsar un sidebar, alternar paneles, plegar secciones o distribuir el espacio). Evita describir lo obvio del ejemplo, como que un deslizador cambia un histograma. Mantén la apariencia de la demo coherente con su imagen de referencia.

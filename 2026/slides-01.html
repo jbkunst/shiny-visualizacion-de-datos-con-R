@@ -426,13 +426,13 @@ Diplomado en Data Science, MatPUC
 </div>
 </div>
 <div class="cb-note" data-last="4" data-first="4">
-Interfaz. page_sidebar crea la pantalla con un panel para los controles.
+page_sidebar() crea la página. Los controles se colocan dentro de sidebar().
 </div>
 <div class="cb-note" data-last="7" data-first="6">
-Servidor. Este bloque contiene la respuesta a los inputs.
+Shiny llama a server() al abrir una sesión. Los controles se leen en input y sus resultados se registran en output.
 </div>
 <div class="cb-note" data-last="12" data-first="9">
-Aplicación y arranque. shinyApp reúne ui y server en app; runApp(app) la inicia.
+shinyApp(ui, server) crea el objeto app. runApp(app) lo inicia.
 </div>
 </div>
 </section>
@@ -809,7 +809,7 @@ Aplicación y arranque. shinyApp reúne ui y server en app; runApp(app) la inici
 <span id="cb24-20" class="hljs-ln-code"><a href="" aria-label="20"></a>}</span>
 <span id="cb24-21" class="hljs-ln-code"><a href="" aria-label="21"></a></span>
 <span id="cb24-22" class="hljs-ln-code"><a href="" aria-label="22"></a><span class="fu">shinyApp</span>(ui, server)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Se incorpora la carga de datos del análisis y se agrega <code>renderPlot()</code> al servidor, con horizonte y color fijos. La <code>ui</code> se conserva mínima.</p>
+<p>Se carga la serie de pasajeros y se registra el gráfico en <code>output$serie</code> con <code>renderPlot()</code>. El pronóstico usa <code>h = 12</code> y la línea se dibuja con <code>fcol = "steelblue"</code>.</p>
 </section>
 <section id="construcción-de-una-app-shiny-2" class="slide level2 codigo-animado" data-auto-animate="true" data-auto-animate-id="construccion-app">
 <h2 data-id="quarto-animate-title">Construcción de una app Shiny</h2>
@@ -1531,28 +1531,28 @@ Aplicación y arranque. shinyApp reúne ui y server en app; runApp(app) la inici
 </div>
 </div>
 <div class="cb-note" data-last="10" data-first="8">
-page_sidebar define la zona de controles y la zona principal.
+Se agrega un panel lateral para que el horizonte y el color se elijan en la app.
 </div>
 <div class="cb-note" data-last="12" data-first="11">
-sliderInput tiene el ID interno horizonte y la etiqueta visible Meses de pronóstico. min y max fijan el rango, value el valor inicial y step el paso.
+El deslizador horizonte comienza en 12 meses y permite elegir entre 6 y 48, de seis en seis.
 </div>
 <div class="cb-note" data-last="14" data-first="13">
-selectInput tiene el ID interno color y la etiqueta visible Color. Las opciones vinculan el nombre visible con su valor interno. Coral entrega coral3.
+selectInput() asocia cada etiqueta con un color de R. Al elegir «Coral», input$color entrega "coral3".
 </div>
-<div class="cb-note" data-last="19" data-first="16">
-La tarjeta agrupa el encabezado y plotOutput(“serie”), que reserva espacio para la salida con ID serie.
+<div class="cb-note" data-last="18" data-first="16">
+Se agrega plotOutput("serie") a la tarjeta «Pasajeros y pronóstico». El ID serie enlaza ese espacio con el gráfico del servidor.
 </div>
-<div class="cb-note" data-last="24" data-first="22">
-Dentro de server, renderPlot registra el gráfico en output$serie. El ID serie coincide con el de plotOutput en la interfaz. Las demás salidas se declaran en este mismo nivel.
+<div class="cb-note" data-last="24" data-first="24">
+output$serie &lt;- renderPlot({...}) registra el código que vuelve a dibujar el gráfico al cambiar el horizonte o el color.
 </div>
 <div class="cb-note" data-last="26" data-first="26">
-forecast usa input$horizonte como h. Este valor numérico viene del sliderInput con ID horizonte.
+En forecast() se reemplaza h = horizonte por h = input$horizonte.
 </div>
-<div class="cb-note" data-last="29" data-first="28">
-plot usa input$color como fcol. Este valor viene del selectInput con ID color y define el color de la línea del pronóstico.
+<div class="cb-note" data-last="28" data-first="28">
+En plot() se reemplaza el color fijo fcol = "gold3" por fcol = input$color.
 </div>
 <div class="cb-note" data-last="34" data-first="34">
-shinyApp combina ui y server para ejecutar la app.
+shinyApp(ui, server) queda al final de app.R. Al ejecutar runApp() sobre la carpeta, Shiny carga esa aplicación.
 </div>
 </div>
 </section></section>
@@ -2100,16 +2100,16 @@ Indicador
 </div>
 </div>
 <div class="cb-note" data-last="14" data-first="13">
-El deslizador nivel permite elegir 80 %, 85 %, 90 %, 95 % y 99 %. Shiny entrega el valor como número.
+Se agrega sliderInput("nivel", ...) para elegir el nivel del intervalo. post = "%" añade el símbolo y input$nivel entrega el número.
 </div>
-<div class="cb-note" data-last="25" data-first="18">
-El gráfico y la tabla ocupan tarjetas separadas. tableOutput reserva el espacio de pronosticos.
+<div class="cb-note" data-last="25" data-first="22">
+Se agrega una segunda tarjeta con tableOutput("pronosticos") para mostrar el pronóstico por mes.
 </div>
-<div class="cb-note" data-last="34" data-first="29">
-El gráfico lee horizonte, nivel y color. forecast recibe input$nivel directamente.
+<div class="cb-note" data-last="31" data-first="30">
+En el gráfico se agrega level = input$nivel a forecast() para calcular el intervalo elegido.
 </div>
 <div class="cb-note" data-last="40" data-first="36">
-renderTable usa horizonte y nivel para calcular ajuste. La última expresión, as.data.frame(ajuste), entrega la tabla.
+Se agrega output$pronosticos &lt;- renderTable({...}). La tabla vuelve a ejecutar forecast() y muestra una fila por mes con as.data.frame(ajuste).
 </div>
 </div>
 </section></section>
@@ -2319,13 +2319,13 @@ renderTable usa horizonte y nivel para calcular ajuste. La última expresión, a
 </div>
 </div>
 <div class="cb-note" data-last="32" data-first="30">
-pronostico depende del horizonte y del nivel. Shiny reutiliza su resultado mientras ambos inputs sigan iguales.
+Las dos llamadas a forecast() de la App 02 se reúnen en pronostico &lt;- reactive({...}). El cálculo depende solo del horizonte y del nivel.
 </div>
-<div class="cb-note" data-last="37" data-first="34">
-El gráfico lee pronostico() y el color. Si cambia el color, se redibuja con el pronóstico que ya está calculado.
+<div class="cb-note" data-last="35" data-first="35">
+En el gráfico se reemplaza plot(ajuste, ...) por plot(pronostico(), ...). Cambiar el color redibuja el gráfico sin recalcular el pronóstico.
 </div>
-<div class="cb-note" data-last="41" data-first="39">
-La tabla lee pronostico() y convierte el resultado a un data frame.
+<div class="cb-note" data-last="40" data-first="40">
+En la tabla se reemplaza as.data.frame(ajuste) por as.data.frame(pronostico()). Los intervalos se obtienen del mismo cálculo que usa el gráfico.
 </div>
 </div>
 </section>
