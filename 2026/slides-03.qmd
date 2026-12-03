@@ -44,25 +44,6 @@ Las cuatro demos usan las ventas de viviendas en Ames. En cada una cambian el us
 Esta lámina adapta la clasificación de cuatro tipos del artículo de Databricks. Los horizontes y las frecuencias son orientativos. Se presenta como un marco de uso, no como una norma internacional ni como categorías excluyentes. La clasificación de Few (2006) distingue estratégico, analítico y operacional; el cuarto tipo de esta tabla no se atribuye a Few.
 :::
 
-## Tipos de dashboard · Esquema {.diagrama-dashboard}
-
-```{r}
-#| label: mapa-tipos-dashboard
-#| echo: false
-#| results: asis
-cat("```{=html}", readLines("assets/dashboards/tipos-dashboard.svg", encoding = "UTF-8"), "```", sep = "\n")
-```
-
-::: {.referencia}
-Adaptación de [DataCamp · Tipos de dashboard](https://campus.datacamp.com/courses/dashboard-design-concepts/types-of-dashboards?ex=11){target="_blank" rel="noopener"} y [Databricks · Clasificación por uso](https://www.databricks.com/blog/what-are-dashboards){target="_blank" rel="noopener"}.
-:::
-
-::: {.notes}
-Acá los tipos se ordenan según el detalle de los datos y el período que abarcan. Un dashboard operacional muestra información más puntual y reciente; uno estratégico resume una mirada de más largo plazo. Al construir una Shiny app, esa diferencia orienta el contenido que mostramos, los filtros disponibles y la frecuencia de actualización.
-
-El plano toma de DataCamp el horizonte temporal y el nivel de agregación. La posición de cada tipo es orientativa. Los recuadros sustituyen los círculos y rombos, y expresan directamente audiencia, interactividad, frecuencia de actualización y cobertura. Las frecuencias se ajustan al marco presentado en la tabla anterior, basado en Databricks. Interactividad y cobertura describen usos habituales y pueden variar según la app. El diseño retoma la tipografía, los trazos y los recuadros de los grafos de reactividad del curso.
-:::
-
 ## Dashboard operacional {.demo-ames data-app-url="live/app-dash-operacional/"}
 
 El calendario define el corte diario; la tabla conserva el detalle de las ventas de ese día.
@@ -109,6 +90,25 @@ La selección de un año muestra indicadores resumidos y conserva la serie compl
 
 ::: {.notes}
 Usuario: dirección. La app tiene un único input, el año del resumen. Los value boxes muestran el monto transado del año, el del anterior y su variación en millones de USD y porcentaje. Los tres value boxes se apilan en una columna a la izquierda y el gráfico ocupa los tres cuartos restantes del ancho, con toda la altura disponible. Las barras parten de cero y se conservan todos los años como contexto; se destaca el elegido. Se usan 2006–2009 porque 2010 contiene solo enero a julio. El monto transado suma precios de registros de la base y no mide ingresos de una empresa ni rentabilidad. Los USD son nominales. La fuente es modeldata::ames, documentada en [Datos Ames](https://modeldata.tidymodels.org/reference/ames.html){target="_blank" rel="noopener"}.
+:::
+
+## Tipos de dashboard · Esquema {.diagrama-dashboard}
+
+```{r}
+#| label: mapa-tipos-dashboard
+#| echo: false
+#| results: asis
+cat("```{=html}", readLines("assets/dashboards/tipos-dashboard.svg", encoding = "UTF-8"), "```", sep = "\n")
+```
+
+::: {.referencia}
+Adaptación de [DataCamp · Tipos de dashboard](https://campus.datacamp.com/courses/dashboard-design-concepts/types-of-dashboards?ex=11){target="_blank" rel="noopener"} y [Databricks · Clasificación por uso](https://www.databricks.com/blog/what-are-dashboards){target="_blank" rel="noopener"}.
+:::
+
+::: {.notes}
+Acá los tipos se ordenan según el detalle de los datos y el período que abarcan. Un dashboard operacional muestra información más puntual y reciente; uno estratégico resume una mirada de más largo plazo. Al construir una Shiny app, esa diferencia orienta el contenido que mostramos, los filtros disponibles y la frecuencia de actualización.
+
+El plano toma de DataCamp el horizonte temporal y el nivel de agregación. La posición de cada tipo es orientativa. Los recuadros sustituyen los círculos y rombos, y expresan directamente audiencia, interactividad, frecuencia de actualización y cobertura. Las frecuencias se ajustan al marco presentado en la tabla inicial, basado en Databricks. Interactividad y cobertura describen usos habituales y pueden variar según la app. El diseño retoma la tipografía, los trazos y los recuadros de los grafos de reactividad del curso.
 :::
 
 ## Componentes de un dashboard {.tabla-dashboard .componentes-dashboard}

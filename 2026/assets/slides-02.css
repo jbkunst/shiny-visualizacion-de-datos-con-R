@@ -210,16 +210,7 @@
 .reveal .slides section.slide.introduccion-pasajeros:not(.section-slide) {
   padding-top: 190px;
 }
-.reveal .slides section.slide.introduccion-pasajeros:not(.quarto-title-block):not(.section-slide) > ul {
-  display: grid;
-  gap: 56px;
-  width: 100%;
-  max-width: 1250px;
-  margin-top: 64px;
-}
-.reveal .slides section.slide.introduccion-pasajeros:not(.quarto-title-block):not(.section-slide) > ul > li {
-  margin: 0;
-}
+.reveal .introduccion-pasajeros > .columns { align-items: center; }
 
 .reveal .slides section.slide.servidor-progresivo:not(.section-slide) { padding-top: 140px; }
 .reveal .servidor-progresivo div.sourceCode { overflow: visible; }

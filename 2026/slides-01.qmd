@@ -666,113 +666,6 @@ El nombre después de `$` coincide con el ID definido en la `ui`.
 - 34 shinyApp combina ui y server para ejecutar la app.
 :::
 
-## App 02 · Nuevos inputs y outputs {.contenido-centrado}
-
-::: {.incremental .motivos-shiny}
-- Podemos agregar inputs para ajustar más parámetros. Ya elegimos el horizonte y el color. Ahora vamos a poder elegir también el nivel del intervalo de predicción.
-- Podemos agregar outputs para mostrar más información. Junto al gráfico, una tabla mostrará el pronóstico y los límites del intervalo para cada mes.
-- Podemos reorganizar la interfaz. Por ejemplo, dejar los controles en el sidebar y distribuir el gráfico y la tabla en tarjetas separadas.
-:::
-
-## App 02 · `server` {auto-animate="true" auto-animate-id="ampliacion-servidor" .codigo-animado}
-
-```{r}
-#| echo: false
-#| results: asis
-servidor <- readLines("apps/airpassengers-02-components/app.R", encoding = "UTF-8")[28:41]
-calculo_nivel <- paste(trimws(servidor[3], which = "right"), trimws(servidor[4]))
-calculo_base <- sub(", level = input$nivel", "", calculo_nivel, fixed = TRUE)
-grafico <- c(servidor[2], "", calculo_base, "", servidor[5:7])
-tabla <- c(servidor[9], "", calculo_base, servidor[12:13])
-cat('```r',
-    servidor[1], "", grafico, "", servidor[14], '```', sep = "\n")
-```
-
-Partimos con `output$serie`. `forecast()` usa el horizonte y `plot()` aplica el color elegido.
-
-## App 02 · `server` {auto-animate="true" auto-animate-id="ampliacion-servidor" .codigo-animado}
-
-```{r}
-#| echo: false
-#| results: asis
-cat('```{.r code-line-numbers="11-15"}',
-    servidor[1], "", grafico, "", tabla, "", servidor[14], '```', sep = "\n")
-```
-
-Dentro de `renderTable()`, `ajuste` guarda el cálculo intermedio. La última expresión, `as.data.frame(ajuste)`, entrega los datos que verá el usuario.
-
-## App 02 · `server` {auto-animate="true" auto-animate-id="ampliacion-servidor" .codigo-animado}
-
-```{r}
-#| echo: false
-#| results: asis
-grafico[3] <- calculo_nivel
-tabla[3] <- calculo_nivel
-cat('```{.r code-line-numbers="5,13"}',
-    servidor[1], "", grafico, "", tabla, "", servidor[14], '```', sep = "\n")
-```
-
-Pasamos `input$nivel` a las dos llamadas a `forecast()` para que el gráfico y la tabla usen el mismo nivel para los intervalos.
-
-## App 02 · `ui` {auto-animate="true" auto-animate-id="ampliacion-interfaz" .codigo-animado}
-
-```{r}
-#| echo: false
-#| results: asis
-interfaz_base <- readLines("apps/airpassengers-01-start/app.R", encoding = "UTF-8")[8:20]
-interfaz <- readLines("apps/airpassengers-02-components/app.R", encoding = "UTF-8")[8:26]
-cat('```r',
-    interfaz_base, '```', sep = "\n")
-```
-
-El panel lateral controla el horizonte y el color del gráfico.
-
-## App 02 · `ui` {auto-animate="true" auto-animate-id="ampliacion-interfaz" .codigo-animado}
-
-```{r}
-#| echo: false
-#| results: asis
-cat('```{.r code-line-numbers="6-7"}',
-    interfaz[1:13], sub(",$", "", interfaz[14]), interfaz[19], '```', sep = "\n")
-```
-
-El nuevo deslizador envía el nivel de predicción al servidor mediante `input$nivel`.
-
-## App 02 · `ui` {auto-animate="true" auto-animate-id="ampliacion-interfaz" .codigo-animado}
-
-```{r}
-#| echo: false
-#| results: asis
-cat('```{.r code-line-numbers="14-18"}',
-    interfaz, '```', sep = "\n")
-```
-
-Cada salida tiene un ID único. `plotOutput("serie")` muestra `output$serie` y `tableOutput("pronosticos")` muestra `output$pronosticos`.
-
-## App 02 {.demo-airpassengers data-app-url="live/02-airpassengers/"}
-
-```{r}
-#| echo: false
-#| results: asis
-estilo_demo_pronostico <- paste(
-  "html, body, .bslib-sidebar-layout .main { overflow: hidden !important; }",
-  ".bslib-sidebar-layout .main { padding-block: 12px; }",
-  ".bslib-page-main .card { min-height: 0; }",
-  ".bslib-page-main .card:first-child { flex: 0 0 auto; }",
-  "#serie { height: 245px !important; min-height: 0 !important; }"
-)
-shiny_demo("apps/airpassengers-02-components/app.R", height = 700, viewer_css = estilo_demo_pronostico)
-```
-
-## App 02 · Repaso {.repaso-codeblock}
-
-::: {.codeblock file="apps/airpassengers-02-components/app.R" marker="highlight" code_size="16"}
-- 13-14 El deslizador nivel permite elegir 80 %, 85 %, 90 %, 95 % y 99 %. Shiny entrega el valor como número.
-- 18-25 El gráfico y la tabla ocupan tarjetas separadas. tableOutput reserva el espacio de pronosticos.
-- 29-34 El gráfico lee horizonte, nivel y color. forecast recibe input$nivel directamente.
-- 36-40 renderTable usa horizonte y nivel para calcular ajuste. La última expresión, as.data.frame(ajuste), entrega la tabla.
-:::
-
 # Inputs y outputs {.section-slide}
 
 ## Componentes de Shiny {.intro-componentes}
@@ -941,6 +834,113 @@ output$donacion <- renderText("$20B")
 ```
 :::
 ::::
+
+## App 02 · Nuevos inputs y outputs {.contenido-centrado}
+
+::: {.incremental .motivos-shiny}
+- Podemos agregar inputs para ajustar más parámetros. Ya elegimos el horizonte y el color. Ahora vamos a poder elegir también el nivel del intervalo de predicción.
+- Podemos agregar outputs para mostrar más información. Junto al gráfico, una tabla mostrará el pronóstico y los límites del intervalo para cada mes.
+- Podemos reorganizar la interfaz. Por ejemplo, dejar los controles en el sidebar y distribuir el gráfico y la tabla en tarjetas separadas.
+:::
+
+## App 02 · `server` {auto-animate="true" auto-animate-id="ampliacion-servidor" .codigo-animado}
+
+```{r}
+#| echo: false
+#| results: asis
+servidor <- readLines("apps/airpassengers-02-components/app.R", encoding = "UTF-8")[28:41]
+calculo_nivel <- paste(trimws(servidor[3], which = "right"), trimws(servidor[4]))
+calculo_base <- sub(", level = input$nivel", "", calculo_nivel, fixed = TRUE)
+grafico <- c(servidor[2], "", calculo_base, "", servidor[5:7])
+tabla <- c(servidor[9], "", calculo_base, servidor[12:13])
+cat('```r',
+    servidor[1], "", grafico, "", servidor[14], '```', sep = "\n")
+```
+
+Partimos con `output$serie`. `forecast()` usa el horizonte y `plot()` aplica el color elegido.
+
+## App 02 · `server` {auto-animate="true" auto-animate-id="ampliacion-servidor" .codigo-animado}
+
+```{r}
+#| echo: false
+#| results: asis
+cat('```{.r code-line-numbers="11-15"}',
+    servidor[1], "", grafico, "", tabla, "", servidor[14], '```', sep = "\n")
+```
+
+Dentro de `renderTable()`, `ajuste` guarda el cálculo intermedio. La última expresión, `as.data.frame(ajuste)`, entrega los datos que verá el usuario.
+
+## App 02 · `server` {auto-animate="true" auto-animate-id="ampliacion-servidor" .codigo-animado}
+
+```{r}
+#| echo: false
+#| results: asis
+grafico[3] <- calculo_nivel
+tabla[3] <- calculo_nivel
+cat('```{.r code-line-numbers="5,13"}',
+    servidor[1], "", grafico, "", tabla, "", servidor[14], '```', sep = "\n")
+```
+
+Pasamos `input$nivel` a las dos llamadas a `forecast()` para que el gráfico y la tabla usen el mismo nivel para los intervalos.
+
+## App 02 · `ui` {auto-animate="true" auto-animate-id="ampliacion-interfaz" .codigo-animado}
+
+```{r}
+#| echo: false
+#| results: asis
+interfaz_base <- readLines("apps/airpassengers-01-start/app.R", encoding = "UTF-8")[8:20]
+interfaz <- readLines("apps/airpassengers-02-components/app.R", encoding = "UTF-8")[8:26]
+cat('```r',
+    interfaz_base, '```', sep = "\n")
+```
+
+El panel lateral controla el horizonte y el color del gráfico.
+
+## App 02 · `ui` {auto-animate="true" auto-animate-id="ampliacion-interfaz" .codigo-animado}
+
+```{r}
+#| echo: false
+#| results: asis
+cat('```{.r code-line-numbers="6-7"}',
+    interfaz[1:13], sub(",$", "", interfaz[14]), interfaz[19], '```', sep = "\n")
+```
+
+El nuevo deslizador envía el nivel de predicción al servidor mediante `input$nivel`.
+
+## App 02 · `ui` {auto-animate="true" auto-animate-id="ampliacion-interfaz" .codigo-animado}
+
+```{r}
+#| echo: false
+#| results: asis
+cat('```{.r code-line-numbers="14-18"}',
+    interfaz, '```', sep = "\n")
+```
+
+Cada salida tiene un ID único. `plotOutput("serie")` muestra `output$serie` y `tableOutput("pronosticos")` muestra `output$pronosticos`.
+
+## App 02 {.demo-airpassengers data-app-url="live/02-airpassengers/"}
+
+```{r}
+#| echo: false
+#| results: asis
+estilo_demo_pronostico <- paste(
+  "html, body, .bslib-sidebar-layout .main { overflow: hidden !important; }",
+  ".bslib-sidebar-layout .main { padding-block: 12px; }",
+  ".bslib-page-main .card { min-height: 0; }",
+  ".bslib-page-main .card:first-child { flex: 0 0 auto; }",
+  "#serie { height: 245px !important; min-height: 0 !important; }"
+)
+shiny_demo("apps/airpassengers-02-components/app.R", height = 700, viewer_css = estilo_demo_pronostico)
+```
+
+## App 02 · Repaso {.repaso-codeblock}
+
+::: {.codeblock file="apps/airpassengers-02-components/app.R" marker="highlight" code_size="16"}
+- 13-14 El deslizador nivel permite elegir 80 %, 85 %, 90 %, 95 % y 99 %. Shiny entrega el valor como número.
+- 18-25 El gráfico y la tabla ocupan tarjetas separadas. tableOutput reserva el espacio de pronosticos.
+- 29-34 El gráfico lee horizonte, nivel y color. forecast recibe input$nivel directamente.
+- 36-40 renderTable usa horizonte y nivel para calcular ajuste. La última expresión, as.data.frame(ajuste), entrega la tabla.
+:::
 
 # Reactividad {.section-slide}
 

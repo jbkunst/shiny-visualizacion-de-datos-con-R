@@ -525,6 +525,18 @@ Para mostrar la demo, inicia una sesión de R desde la raíz del repositorio y e
 El dashboard inicial ofrece siete controles: precio, barrios, dormitorios, superficie, años de construcción, garaje y chimenea; conserva los tres indicadores, el mapa y los dos gráficos. Todas las salidas utilizan datos(). Se reemplazará el origen de esta variable reactiva para integrar querychat, conservando las salidas.
 :::
 
+## Ames · Consultas con `querychat` {#dashboard-de-viviendas-demo .demo-servidor data-app-url="http://127.0.0.1:8784/"}
+
+<div class="app-servidor" data-native-app="8784" data-app-title="Dashboard de viviendas con querychat">
+<img src="assets/publicacion/ames-querychat.png" alt="Dashboard de viviendas de Ames con tres indicadores, mapa y dos gráficos.">
+</div>
+
+::: {.notes}
+Para mostrar la demo, inicia una sesión de R desde la raíz del repositorio y ejecuta `shiny::runApp("2026/apps/ames-querychat", port = 8784)`. Mantén esa sesión abierta mientras presentas.
+
+En el chat se solicita «Muestra viviendas con dos baños completos y aire acondicionado». Los indicadores, el mapa y los gráficos muestran la selección. En «SQL de la selección» se pueden revisar las dos condiciones.
+:::
+
 ## `querychat` {.ia-lista .paquete-intro}
 
 <img class="paquete-hex" src="assets/paquetes/querychat.png" alt="Hexsticker de querychat">
@@ -710,7 +722,7 @@ server <- function(input, output, session) {
 ## Herramientas de consulta y selección {.ia-lista}
 
 - `query` ejecuta un cálculo y devuelve sus resultados al chat: «Calcula el precio mediano por barrio».
-- `update_dashboard` cambia las vistas: «Muestra viviendas con tres dormitorios, dos baños completos, aire acondicionado central y construidas después de 2000».
+- `update_dashboard` cambia las vistas: «Muestra viviendas con dos baños completos y aire acondicionado».
 - `reset_dashboard` recupera la selección completa: «Restablece todas las viviendas».
 
 ::: {.referencia}
@@ -726,16 +738,6 @@ server <- function(input, output, session) {
 
 ::: {.notes}
 La base original se conserva. Una actualización del dashboard cambia la selección; no modifica precios ni elimina registros. Una selección sin filas muestra indicadores vacíos, gráficos con un mensaje y un mapa sin marcas.
-:::
-
-## Ames · Consultas con `querychat` {#dashboard-de-viviendas-demo .demo-servidor data-app-url="http://127.0.0.1:8784/"}
-
-<div class="app-servidor" data-native-app="8784" data-app-title="Dashboard de viviendas con querychat">
-<img src="assets/publicacion/ames-querychat.png" alt="Dashboard de viviendas de Ames con tres indicadores, mapa y dos gráficos.">
-</div>
-
-::: {.notes}
-Para mostrar la demo, inicia una sesión de R desde la raíz del repositorio y ejecuta `shiny::runApp("2026/apps/ames-querychat", port = 8784)`. Mantén esa sesión abierta mientras presentas.
 :::
 
 ## Dashboard de viviendas · Repaso {.repaso-codeblock}

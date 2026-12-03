@@ -1555,254 +1555,6 @@ plot usa input$color como fcol. Este valor viene del selectInput con ID color y 
 shinyApp combina ui y server para ejecutar la app.
 </div>
 </div>
-</section>
-<section id="app-02-nuevos-inputs-y-outputs" class="slide level2 contenido-centrado">
-<h2>App 02 · Nuevos inputs y outputs</h2>
-<div class="motivos-shiny">
-<ul>
-<li class="fragment">Podemos agregar inputs para ajustar más parámetros. Ya elegimos el horizonte y el color. Ahora vamos a poder elegir también el nivel del intervalo de predicción.</li>
-<li class="fragment">Podemos agregar outputs para mostrar más información. Junto al gráfico, una tabla mostrará el pronóstico y los límites del intervalo para cada mes.</li>
-<li class="fragment">Podemos reorganizar la interfaz. Por ejemplo, dejar los controles en el sidebar y distribuir el gráfico y la tabla en tarjetas separadas.</li>
-</ul>
-</div>
-</section>
-<section id="app-02-server" class="slide level2 codigo-animado" data-auto-animate="true" data-auto-animate-id="ampliacion-servidor">
-<h2 data-id="quarto-animate-title">App 02 · <code>server</code></h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb40"><pre class="sourceCode numberSource r number-lines code-with-copy" data-id="quarto-animate-code"><code class="sourceCode r hljs"><span id="cb40-1" class="hljs-ln-code"><a href="" aria-label="1"></a>server <span class="ot">&lt;-</span> <span class="cf">function</span>(input, output, session) {</span>
-<span id="cb40-2" class="hljs-ln-code"><a href="" aria-label="2"></a></span>
-<span id="cb40-3" class="hljs-ln-code"><a href="" aria-label="3"></a>  output<span class="sc">$</span>serie <span class="ot">&lt;-</span> <span class="fu">renderPlot</span>({</span>
-<span id="cb40-4" class="hljs-ln-code"><a href="" aria-label="4"></a></span>
-<span id="cb40-5" class="hljs-ln-code"><a href="" aria-label="5"></a>    ajuste <span class="ot">&lt;-</span> <span class="fu">forecast</span>(serie, <span class="at">h =</span> input<span class="sc">$</span>horizonte)</span>
-<span id="cb40-6" class="hljs-ln-code"><a href="" aria-label="6"></a></span>
-<span id="cb40-7" class="hljs-ln-code"><a href="" aria-label="7"></a>    <span class="fu">plot</span>(ajuste, <span class="at">fcol =</span> input<span class="sc">$</span>color, <span class="at">flwd =</span> <span class="dv">4</span>, <span class="at">shadecols =</span> <span class="st">"grey90"</span>,</span>
-<span id="cb40-8" class="hljs-ln-code"><a href="" aria-label="8"></a>         <span class="at">xlab =</span> <span class="st">"Año"</span>, <span class="at">ylab =</span> <span class="st">"Pasajeros"</span>)</span>
-<span id="cb40-9" class="hljs-ln-code"><a href="" aria-label="9"></a>  })</span>
-<span id="cb40-10" class="hljs-ln-code"><a href="" aria-label="10"></a></span>
-<span id="cb40-11" class="hljs-ln-code"><a href="" aria-label="11"></a>}</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Partimos con <code>output$serie</code>. <code>forecast()</code> usa el horizonte y <code>plot()</code> aplica el color elegido.</p>
-</section>
-<section id="app-02-server-1" class="slide level2 codigo-animado" data-auto-animate="true" data-auto-animate-id="ampliacion-servidor">
-<h2 data-id="quarto-animate-title">App 02 · <code>server</code></h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb41" data-code-line-numbers="11-15"><pre class="sourceCode numberSource r number-lines code-with-copy" data-id="quarto-animate-code"><code class="sourceCode r hljs"><span id="cb41-1" class="hljs-ln-code"><a href="" aria-label="1"></a>server <span class="ot">&lt;-</span> <span class="cf">function</span>(input, output, session) {</span>
-<span id="cb41-2" class="hljs-ln-code"><a href="" aria-label="2"></a></span>
-<span id="cb41-3" class="hljs-ln-code"><a href="" aria-label="3"></a>  output<span class="sc">$</span>serie <span class="ot">&lt;-</span> <span class="fu">renderPlot</span>({</span>
-<span id="cb41-4" class="hljs-ln-code"><a href="" aria-label="4"></a></span>
-<span id="cb41-5" class="hljs-ln-code"><a href="" aria-label="5"></a>    ajuste <span class="ot">&lt;-</span> <span class="fu">forecast</span>(serie, <span class="at">h =</span> input<span class="sc">$</span>horizonte)</span>
-<span id="cb41-6" class="hljs-ln-code"><a href="" aria-label="6"></a></span>
-<span id="cb41-7" class="hljs-ln-code"><a href="" aria-label="7"></a>    <span class="fu">plot</span>(ajuste, <span class="at">fcol =</span> input<span class="sc">$</span>color, <span class="at">flwd =</span> <span class="dv">4</span>, <span class="at">shadecols =</span> <span class="st">"grey90"</span>,</span>
-<span id="cb41-8" class="hljs-ln-code"><a href="" aria-label="8"></a>         <span class="at">xlab =</span> <span class="st">"Año"</span>, <span class="at">ylab =</span> <span class="st">"Pasajeros"</span>)</span>
-<span id="cb41-9" class="hljs-ln-code"><a href="" aria-label="9"></a>  })</span>
-<span id="cb41-10" class="hljs-ln-code"><a href="" aria-label="10"></a></span>
-<span id="cb41-11" class="hljs-ln-code"><a href="" aria-label="11"></a>  output<span class="sc">$</span>pronosticos <span class="ot">&lt;-</span> <span class="fu">renderTable</span>({</span>
-<span id="cb41-12" class="hljs-ln-code"><a href="" aria-label="12"></a></span>
-<span id="cb41-13" class="hljs-ln-code"><a href="" aria-label="13"></a>    ajuste <span class="ot">&lt;-</span> <span class="fu">forecast</span>(serie, <span class="at">h =</span> input<span class="sc">$</span>horizonte)</span>
-<span id="cb41-14" class="hljs-ln-code"><a href="" aria-label="14"></a>    <span class="fu">as.data.frame</span>(ajuste)</span>
-<span id="cb41-15" class="hljs-ln-code"><a href="" aria-label="15"></a>  })</span>
-<span id="cb41-16" class="hljs-ln-code"><a href="" aria-label="16"></a></span>
-<span id="cb41-17" class="hljs-ln-code"><a href="" aria-label="17"></a>}</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Dentro de <code>renderTable()</code>, <code>ajuste</code> guarda el cálculo intermedio. La última expresión, <code>as.data.frame(ajuste)</code>, entrega los datos que verá el usuario.</p>
-</section>
-<section id="app-02-server-2" class="slide level2 codigo-animado" data-auto-animate="true" data-auto-animate-id="ampliacion-servidor">
-<h2 data-id="quarto-animate-title">App 02 · <code>server</code></h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb42" data-code-line-numbers="5,13"><pre class="sourceCode numberSource r number-lines code-with-copy" data-id="quarto-animate-code"><code class="sourceCode r hljs"><span id="cb42-1" class="hljs-ln-code"><a href="" aria-label="1"></a>server <span class="ot">&lt;-</span> <span class="cf">function</span>(input, output, session) {</span>
-<span id="cb42-2" class="hljs-ln-code"><a href="" aria-label="2"></a></span>
-<span id="cb42-3" class="hljs-ln-code"><a href="" aria-label="3"></a>  output<span class="sc">$</span>serie <span class="ot">&lt;-</span> <span class="fu">renderPlot</span>({</span>
-<span id="cb42-4" class="hljs-ln-code"><a href="" aria-label="4"></a></span>
-<span id="cb42-5" class="hljs-ln-code"><a href="" aria-label="5"></a>    ajuste <span class="ot">&lt;-</span> <span class="fu">forecast</span>(serie, <span class="at">h =</span> input<span class="sc">$</span>horizonte, <span class="at">level =</span> input<span class="sc">$</span>nivel)</span>
-<span id="cb42-6" class="hljs-ln-code"><a href="" aria-label="6"></a></span>
-<span id="cb42-7" class="hljs-ln-code"><a href="" aria-label="7"></a>    <span class="fu">plot</span>(ajuste, <span class="at">fcol =</span> input<span class="sc">$</span>color, <span class="at">flwd =</span> <span class="dv">4</span>, <span class="at">shadecols =</span> <span class="st">"grey90"</span>,</span>
-<span id="cb42-8" class="hljs-ln-code"><a href="" aria-label="8"></a>         <span class="at">xlab =</span> <span class="st">"Año"</span>, <span class="at">ylab =</span> <span class="st">"Pasajeros"</span>)</span>
-<span id="cb42-9" class="hljs-ln-code"><a href="" aria-label="9"></a>  })</span>
-<span id="cb42-10" class="hljs-ln-code"><a href="" aria-label="10"></a></span>
-<span id="cb42-11" class="hljs-ln-code"><a href="" aria-label="11"></a>  output<span class="sc">$</span>pronosticos <span class="ot">&lt;-</span> <span class="fu">renderTable</span>({</span>
-<span id="cb42-12" class="hljs-ln-code"><a href="" aria-label="12"></a></span>
-<span id="cb42-13" class="hljs-ln-code"><a href="" aria-label="13"></a>    ajuste <span class="ot">&lt;-</span> <span class="fu">forecast</span>(serie, <span class="at">h =</span> input<span class="sc">$</span>horizonte, <span class="at">level =</span> input<span class="sc">$</span>nivel)</span>
-<span id="cb42-14" class="hljs-ln-code"><a href="" aria-label="14"></a>    <span class="fu">as.data.frame</span>(ajuste)</span>
-<span id="cb42-15" class="hljs-ln-code"><a href="" aria-label="15"></a>  })</span>
-<span id="cb42-16" class="hljs-ln-code"><a href="" aria-label="16"></a></span>
-<span id="cb42-17" class="hljs-ln-code"><a href="" aria-label="17"></a>}</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Pasamos <code>input$nivel</code> a las dos llamadas a <code>forecast()</code> para que el gráfico y la tabla usen el mismo nivel para los intervalos.</p>
-</section>
-<section id="app-02-ui" class="slide level2 codigo-animado" data-auto-animate="true" data-auto-animate-id="ampliacion-interfaz">
-<h2 data-id="quarto-animate-title">App 02 · <code>ui</code></h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb43"><pre class="sourceCode numberSource r number-lines code-with-copy" data-id="quarto-animate-code"><code class="sourceCode r hljs"><span id="cb43-1" class="hljs-ln-code"><a href="" aria-label="1"></a>ui <span class="ot">&lt;-</span> <span class="fu">page_sidebar</span>(</span>
-<span id="cb43-2" class="hljs-ln-code"><a href="" aria-label="2"></a>  <span class="at">title =</span> <span class="st">"Pasajeros aéreos"</span>,</span>
-<span id="cb43-3" class="hljs-ln-code"><a href="" aria-label="3"></a>  <span class="at">sidebar =</span> <span class="fu">sidebar</span>(</span>
-<span id="cb43-4" class="hljs-ln-code"><a href="" aria-label="4"></a>    <span class="fu">sliderInput</span>(<span class="st">"horizonte"</span>, <span class="st">"Meses de pronóstico"</span>,</span>
-<span id="cb43-5" class="hljs-ln-code"><a href="" aria-label="5"></a>                <span class="at">min =</span> <span class="dv">6</span>, <span class="at">max =</span> <span class="dv">48</span>, <span class="at">value =</span> <span class="dv">12</span>, <span class="at">step =</span> <span class="dv">6</span>, <span class="at">ticks =</span> <span class="cn">TRUE</span>),</span>
-<span id="cb43-6" class="hljs-ln-code"><a href="" aria-label="6"></a>    <span class="fu">selectInput</span>(<span class="st">"color"</span>, <span class="st">"Color"</span>,</span>
-<span id="cb43-7" class="hljs-ln-code"><a href="" aria-label="7"></a>                <span class="fu">c</span>(<span class="st">"Azul"</span> <span class="ot">=</span> <span class="st">"steelblue"</span>, <span class="st">"Coral"</span> <span class="ot">=</span> <span class="st">"coral3"</span>, <span class="st">"Verde"</span> <span class="ot">=</span> <span class="st">"seagreen"</span>))</span>
-<span id="cb43-8" class="hljs-ln-code"><a href="" aria-label="8"></a>  ),</span>
-<span id="cb43-9" class="hljs-ln-code"><a href="" aria-label="9"></a>  <span class="fu">card</span>(</span>
-<span id="cb43-10" class="hljs-ln-code"><a href="" aria-label="10"></a>    <span class="fu">card_header</span>(<span class="st">"Pasajeros y pronóstico"</span>),</span>
-<span id="cb43-11" class="hljs-ln-code"><a href="" aria-label="11"></a>    <span class="fu">plotOutput</span>(<span class="st">"serie"</span>)</span>
-<span id="cb43-12" class="hljs-ln-code"><a href="" aria-label="12"></a>  )</span>
-<span id="cb43-13" class="hljs-ln-code"><a href="" aria-label="13"></a>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
-<p>El panel lateral controla el horizonte y el color del gráfico.</p>
-</section>
-<section id="app-02-ui-1" class="slide level2 codigo-animado" data-auto-animate="true" data-auto-animate-id="ampliacion-interfaz">
-<h2 data-id="quarto-animate-title">App 02 · <code>ui</code></h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb44" data-code-line-numbers="6-7"><pre class="sourceCode numberSource r number-lines code-with-copy" data-id="quarto-animate-code"><code class="sourceCode r hljs"><span id="cb44-1" class="hljs-ln-code"><a href="" aria-label="1"></a>ui <span class="ot">&lt;-</span> <span class="fu">page_sidebar</span>(</span>
-<span id="cb44-2" class="hljs-ln-code"><a href="" aria-label="2"></a>  <span class="at">title =</span> <span class="st">"Pasajeros aéreos"</span>,</span>
-<span id="cb44-3" class="hljs-ln-code"><a href="" aria-label="3"></a>  <span class="at">sidebar =</span> <span class="fu">sidebar</span>(</span>
-<span id="cb44-4" class="hljs-ln-code"><a href="" aria-label="4"></a>    <span class="fu">sliderInput</span>(<span class="st">"horizonte"</span>, <span class="st">"Meses de pronóstico"</span>,</span>
-<span id="cb44-5" class="hljs-ln-code"><a href="" aria-label="5"></a>                <span class="at">min =</span> <span class="dv">6</span>, <span class="at">max =</span> <span class="dv">48</span>, <span class="at">value =</span> <span class="dv">12</span>, <span class="at">step =</span> <span class="dv">6</span>, <span class="at">ticks =</span> <span class="cn">TRUE</span>),</span>
-<span id="cb44-6" class="hljs-ln-code"><a href="" aria-label="6"></a>    <span class="fu">sliderInput</span>(<span class="st">"nivel"</span>, <span class="st">"Nivel del intervalo de predicción"</span>,</span>
-<span id="cb44-7" class="hljs-ln-code"><a href="" aria-label="7"></a>                <span class="at">min =</span> <span class="dv">80</span>, <span class="at">max =</span> <span class="dv">99</span>, <span class="at">value =</span> <span class="dv">95</span>, <span class="at">step =</span> <span class="dv">5</span>, <span class="at">post =</span> <span class="st">"%"</span>),</span>
-<span id="cb44-8" class="hljs-ln-code"><a href="" aria-label="8"></a>    <span class="fu">selectInput</span>(<span class="st">"color"</span>, <span class="st">"Color"</span>,</span>
-<span id="cb44-9" class="hljs-ln-code"><a href="" aria-label="9"></a>                <span class="fu">c</span>(<span class="st">"Azul"</span> <span class="ot">=</span> <span class="st">"steelblue"</span>, <span class="st">"Coral"</span> <span class="ot">=</span> <span class="st">"coral3"</span>, <span class="st">"Verde"</span> <span class="ot">=</span> <span class="st">"seagreen"</span>))</span>
-<span id="cb44-10" class="hljs-ln-code"><a href="" aria-label="10"></a>  ),</span>
-<span id="cb44-11" class="hljs-ln-code"><a href="" aria-label="11"></a>  <span class="fu">card</span>(</span>
-<span id="cb44-12" class="hljs-ln-code"><a href="" aria-label="12"></a>    <span class="fu">card_header</span>(<span class="st">"Pasajeros y pronóstico"</span>),</span>
-<span id="cb44-13" class="hljs-ln-code"><a href="" aria-label="13"></a>    <span class="fu">plotOutput</span>(<span class="st">"serie"</span>)</span>
-<span id="cb44-14" class="hljs-ln-code"><a href="" aria-label="14"></a>  )</span>
-<span id="cb44-15" class="hljs-ln-code"><a href="" aria-label="15"></a>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
-<p>El nuevo deslizador envía el nivel de predicción al servidor mediante <code>input$nivel</code>.</p>
-</section>
-<section id="app-02-ui-2" class="slide level2 codigo-animado" data-auto-animate="true" data-auto-animate-id="ampliacion-interfaz">
-<h2 data-id="quarto-animate-title">App 02 · <code>ui</code></h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb45" data-code-line-numbers="14-18"><pre class="sourceCode numberSource r number-lines code-with-copy" data-id="quarto-animate-code"><code class="sourceCode r hljs"><span id="cb45-1" class="hljs-ln-code"><a href="" aria-label="1"></a>ui <span class="ot">&lt;-</span> <span class="fu">page_sidebar</span>(</span>
-<span id="cb45-2" class="hljs-ln-code"><a href="" aria-label="2"></a>  <span class="at">title =</span> <span class="st">"Pasajeros aéreos"</span>,</span>
-<span id="cb45-3" class="hljs-ln-code"><a href="" aria-label="3"></a>  <span class="at">sidebar =</span> <span class="fu">sidebar</span>(</span>
-<span id="cb45-4" class="hljs-ln-code"><a href="" aria-label="4"></a>    <span class="fu">sliderInput</span>(<span class="st">"horizonte"</span>, <span class="st">"Meses de pronóstico"</span>,</span>
-<span id="cb45-5" class="hljs-ln-code"><a href="" aria-label="5"></a>                <span class="at">min =</span> <span class="dv">6</span>, <span class="at">max =</span> <span class="dv">48</span>, <span class="at">value =</span> <span class="dv">12</span>, <span class="at">step =</span> <span class="dv">6</span>, <span class="at">ticks =</span> <span class="cn">TRUE</span>),</span>
-<span id="cb45-6" class="hljs-ln-code"><a href="" aria-label="6"></a>    <span class="fu">sliderInput</span>(<span class="st">"nivel"</span>, <span class="st">"Nivel del intervalo de predicción"</span>,</span>
-<span id="cb45-7" class="hljs-ln-code"><a href="" aria-label="7"></a>                <span class="at">min =</span> <span class="dv">80</span>, <span class="at">max =</span> <span class="dv">99</span>, <span class="at">value =</span> <span class="dv">95</span>, <span class="at">step =</span> <span class="dv">5</span>, <span class="at">post =</span> <span class="st">"%"</span>),</span>
-<span id="cb45-8" class="hljs-ln-code"><a href="" aria-label="8"></a>    <span class="fu">selectInput</span>(<span class="st">"color"</span>, <span class="st">"Color"</span>,</span>
-<span id="cb45-9" class="hljs-ln-code"><a href="" aria-label="9"></a>                <span class="fu">c</span>(<span class="st">"Azul"</span> <span class="ot">=</span> <span class="st">"steelblue"</span>, <span class="st">"Coral"</span> <span class="ot">=</span> <span class="st">"coral3"</span>, <span class="st">"Verde"</span> <span class="ot">=</span> <span class="st">"seagreen"</span>))</span>
-<span id="cb45-10" class="hljs-ln-code"><a href="" aria-label="10"></a>  ),</span>
-<span id="cb45-11" class="hljs-ln-code"><a href="" aria-label="11"></a>  <span class="fu">card</span>(</span>
-<span id="cb45-12" class="hljs-ln-code"><a href="" aria-label="12"></a>    <span class="fu">card_header</span>(<span class="st">"Pasajeros y pronóstico"</span>),</span>
-<span id="cb45-13" class="hljs-ln-code"><a href="" aria-label="13"></a>    <span class="fu">plotOutput</span>(<span class="st">"serie"</span>)</span>
-<span id="cb45-14" class="hljs-ln-code"><a href="" aria-label="14"></a>  ),</span>
-<span id="cb45-15" class="hljs-ln-code"><a href="" aria-label="15"></a>  <span class="fu">card</span>(</span>
-<span id="cb45-16" class="hljs-ln-code"><a href="" aria-label="16"></a>    <span class="fu">card_header</span>(<span class="st">"Pronóstico por mes"</span>),</span>
-<span id="cb45-17" class="hljs-ln-code"><a href="" aria-label="17"></a>    <span class="fu">tableOutput</span>(<span class="st">"pronosticos"</span>)</span>
-<span id="cb45-18" class="hljs-ln-code"><a href="" aria-label="18"></a>  )</span>
-<span id="cb45-19" class="hljs-ln-code"><a href="" aria-label="19"></a>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Cada salida tiene un ID único. <code>plotOutput("serie")</code> muestra <code>output$serie</code> y <code>tableOutput("pronosticos")</code> muestra <code>output$pronosticos</code>.</p>
-</section>
-<section id="app-02" class="slide level2 demo-airpassengers" data-app-url="live/02-airpassengers/">
-<h2>App 02</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb46" data-engine="r"><pre class="sourceCode numberSource shinylive-r number-lines code-with-copy"><code class="sourceCode"><span id="cb46-1"><a href="" aria-label="1"></a>#| '!! shinylive warning !!': |</span>
-<span id="cb46-2"><a href="" aria-label="2"></a>#|   shinylive does not work in self-contained HTML documents.</span>
-<span id="cb46-3"><a href="" aria-label="3"></a>#|   Please set `embed-resources: false` in your metadata.</span>
-<span id="cb46-4"><a href="" aria-label="4"></a>#| standalone: true</span>
-<span id="cb46-5"><a href="" aria-label="5"></a>#| components: [viewer]</span>
-<span id="cb46-6"><a href="" aria-label="6"></a>#| viewerHeight: 700</span>
-<span id="cb46-7"><a href="" aria-label="7"></a>library(shiny)</span>
-<span id="cb46-8"><a href="" aria-label="8"></a>library(bslib)</span>
-<span id="cb46-9"><a href="" aria-label="9"></a>library(forecast)</span>
-<span id="cb46-10"><a href="" aria-label="10"></a></span>
-<span id="cb46-11"><a href="" aria-label="11"></a>pasajeros &lt;- read.csv("https://jkunst.com/shiny-visualizacion-de-datos-con-R/2026/datos/passengers.csv")</span>
-<span id="cb46-12"><a href="" aria-label="12"></a>serie &lt;- ts(pasajeros$internacional, start = c(2010, 1), frequency = 12)</span>
-<span id="cb46-13"><a href="" aria-label="13"></a></span>
-<span id="cb46-14"><a href="" aria-label="14"></a>ui &lt;- page_sidebar(</span>
-<span id="cb46-15"><a href="" aria-label="15"></a>  title = "Pasajeros aéreos",</span>
-<span id="cb46-16"><a href="" aria-label="16"></a>  sidebar = sidebar(</span>
-<span id="cb46-17"><a href="" aria-label="17"></a>    sliderInput("horizonte", "Meses de pronóstico",</span>
-<span id="cb46-18"><a href="" aria-label="18"></a>                min = 6, max = 48, value = 12, step = 6, ticks = TRUE),</span>
-<span id="cb46-19"><a href="" aria-label="19"></a>    sliderInput("nivel", "Nivel del intervalo de predicción",</span>
-<span id="cb46-20"><a href="" aria-label="20"></a>                min = 80, max = 99, value = 95, step = 5, post = "%"),</span>
-<span id="cb46-21"><a href="" aria-label="21"></a>    selectInput("color", "Color",</span>
-<span id="cb46-22"><a href="" aria-label="22"></a>                c("Azul" = "steelblue", "Coral" = "coral3", "Verde" = "seagreen"))</span>
-<span id="cb46-23"><a href="" aria-label="23"></a>  ),</span>
-<span id="cb46-24"><a href="" aria-label="24"></a>  card(</span>
-<span id="cb46-25"><a href="" aria-label="25"></a>    card_header("Pasajeros y pronóstico"),</span>
-<span id="cb46-26"><a href="" aria-label="26"></a>    plotOutput("serie")</span>
-<span id="cb46-27"><a href="" aria-label="27"></a>  ),</span>
-<span id="cb46-28"><a href="" aria-label="28"></a>  card(</span>
-<span id="cb46-29"><a href="" aria-label="29"></a>    card_header("Pronóstico por mes"),</span>
-<span id="cb46-30"><a href="" aria-label="30"></a>    tableOutput("pronosticos")</span>
-<span id="cb46-31"><a href="" aria-label="31"></a>  )</span>
-<span id="cb46-32"><a href="" aria-label="32"></a>)</span>
-<span id="cb46-33"><a href="" aria-label="33"></a></span>
-<span id="cb46-34"><a href="" aria-label="34"></a>server &lt;- function(input, output, session) {</span>
-<span id="cb46-35"><a href="" aria-label="35"></a>  output$serie &lt;- renderPlot({</span>
-<span id="cb46-36"><a href="" aria-label="36"></a>    ajuste &lt;- forecast(serie, h = input$horizonte,</span>
-<span id="cb46-37"><a href="" aria-label="37"></a>                       level = input$nivel)</span>
-<span id="cb46-38"><a href="" aria-label="38"></a>    plot(ajuste, fcol = input$color, flwd = 4, shadecols = "grey90",</span>
-<span id="cb46-39"><a href="" aria-label="39"></a>         xlab = "Año", ylab = "Pasajeros")</span>
-<span id="cb46-40"><a href="" aria-label="40"></a>  })</span>
-<span id="cb46-41"><a href="" aria-label="41"></a></span>
-<span id="cb46-42"><a href="" aria-label="42"></a>  output$pronosticos &lt;- renderTable({</span>
-<span id="cb46-43"><a href="" aria-label="43"></a>    ajuste &lt;- forecast(serie, h = input$horizonte,</span>
-<span id="cb46-44"><a href="" aria-label="44"></a>                       level = input$nivel)</span>
-<span id="cb46-45"><a href="" aria-label="45"></a>    as.data.frame(ajuste)</span>
-<span id="cb46-46"><a href="" aria-label="46"></a>  })</span>
-<span id="cb46-47"><a href="" aria-label="47"></a>}</span>
-<span id="cb46-48"><a href="" aria-label="48"></a></span>
-<span id="cb46-49"><a href="" aria-label="49"></a>ui &lt;- htmltools::tagList(htmltools::tags$style("html, body, .bslib-sidebar-layout .main { overflow: hidden !important; } .bslib-sidebar-layout .main { padding-block: 12px; } .bslib-page-main .card { min-height: 0; } .bslib-page-main .card:first-child { flex: 0 0 auto; } #serie { height: 245px !important; min-height: 0 !important; }"), ui)</span>
-<span id="cb46-50"><a href="" aria-label="50"></a>shinyApp(ui, server)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
-</section>
-<section id="app-02-repaso" class="slide level2 repaso-codeblock">
-<h2>App 02 · Repaso</h2>
-<div class="cb-viewer" data-annotation="tooltip" data-coverage="block" data-marker="highlight" data-muted="true" data-animation="true" style="--cb-code-size:16px">
-<div class="cb-window">
-<div class="header">
-<div class="file">
-<svg viewbox="0 0 724 561" style="height: 1em;"><path d="M361.453,485.937 C162.329,485.937 0.906,377.828 0.906,244.469 C0.906,111.109 162.329,3.000 361.453,3.000 C560.578,3.000 722.000,111.109 722.000,244.469 C722.000,377.828 560.578,485.937 361.453,485.937 ZM416.641,97.406 C265.289,97.406 142.594,171.314 142.594,262.484 C142.594,353.654 265.289,427.562 416.641,427.562 C567.992,427.562 679.687,377.033 679.687,262.484 C679.687,147.971 567.992,97.406 416.641,97.406 Z" fill="#a9a8ad" fill-rule="evenodd"></path><path d="M550.000,377.000 C550.000,377.000 571.822,383.585 584.500,390.000 C588.899,392.226 596.510,396.668 602.000,402.500 C607.378,408.212 610.000,414.000 610.000,414.000 L696.000,559.000 L557.000,559.062 L492.000,437.000 C492.000,437.000 478.690,414.131 470.500,407.500 C463.668,401.969 460.755,400.000 454.000,400.000 C449.298,400.000 420.974,400.000 420.974,400.000 L421.000,558.974 L298.000,559.026 L298.000,152.938 L545.000,152.938 C545.000,152.938 657.500,154.967 657.500,262.000 C657.500,369.033 550.000,377.000 550.000,377.000 ZM496.500,241.024 L422.037,240.976 L422.000,310.026 L496.500,310.002 C496.500,310.002 531.000,309.895 531.000,274.877 C531.000,239.155 496.500,241.024 496.500,241.024 Z" fill="rgb(39,109,195)" fill-rule="evenodd"></path></svg>app.R
-</div>
-</div>
-<div class="textarea">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb47" data-code-copy="false"><pre class="sourceCode numberSource r numberLines number-lines code-with-copy"><code class="sourceCode r"><span id="cb47-1"><a href="" aria-label="1"></a><span class="fu">library</span>(shiny)</span>
-<span id="cb47-2"><a href="" aria-label="2"></a><span class="fu">library</span>(bslib)</span>
-<span id="cb47-3"><a href="" aria-label="3"></a><span class="fu">library</span>(forecast)</span>
-<span id="cb47-4"><a href="" aria-label="4"></a></span>
-<span id="cb47-5"><a href="" aria-label="5"></a>pasajeros <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"https://jkunst.com/shiny-visualizacion-de-datos-con-R/2026/datos/passengers.csv"</span>)</span>
-<span id="cb47-6"><a href="" aria-label="6"></a>serie <span class="ot">&lt;-</span> <span class="fu">ts</span>(pasajeros<span class="sc">$</span>internacional, <span class="at">start =</span> <span class="fu">c</span>(<span class="dv">2010</span>, <span class="dv">1</span>), <span class="at">frequency =</span> <span class="dv">12</span>)</span>
-<span id="cb47-7"><a href="" aria-label="7"></a></span>
-<span id="cb47-8"><a href="" aria-label="8"></a>ui <span class="ot">&lt;-</span> <span class="fu">page_sidebar</span>(</span>
-<span id="cb47-9"><a href="" aria-label="9"></a>  <span class="at">title =</span> <span class="st">"Pasajeros aéreos"</span>,</span>
-<span id="cb47-10"><a href="" aria-label="10"></a>  <span class="at">sidebar =</span> <span class="fu">sidebar</span>(</span>
-<span id="cb47-11"><a href="" aria-label="11"></a>    <span class="fu">sliderInput</span>(<span class="st">"horizonte"</span>, <span class="st">"Meses de pronóstico"</span>,</span>
-<span id="cb47-12"><a href="" aria-label="12"></a>                <span class="at">min =</span> <span class="dv">6</span>, <span class="at">max =</span> <span class="dv">48</span>, <span class="at">value =</span> <span class="dv">12</span>, <span class="at">step =</span> <span class="dv">6</span>, <span class="at">ticks =</span> <span class="cn">TRUE</span>),</span>
-<span id="cb47-13"><a href="" aria-label="13"></a>    <span class="fu">sliderInput</span>(<span class="st">"nivel"</span>, <span class="st">"Nivel del intervalo de predicción"</span>,</span>
-<span id="cb47-14"><a href="" aria-label="14"></a>                <span class="at">min =</span> <span class="dv">80</span>, <span class="at">max =</span> <span class="dv">99</span>, <span class="at">value =</span> <span class="dv">95</span>, <span class="at">step =</span> <span class="dv">5</span>, <span class="at">post =</span> <span class="st">"%"</span>),</span>
-<span id="cb47-15"><a href="" aria-label="15"></a>    <span class="fu">selectInput</span>(<span class="st">"color"</span>, <span class="st">"Color"</span>,</span>
-<span id="cb47-16"><a href="" aria-label="16"></a>                <span class="fu">c</span>(<span class="st">"Azul"</span> <span class="ot">=</span> <span class="st">"steelblue"</span>, <span class="st">"Coral"</span> <span class="ot">=</span> <span class="st">"coral3"</span>, <span class="st">"Verde"</span> <span class="ot">=</span> <span class="st">"seagreen"</span>))</span>
-<span id="cb47-17"><a href="" aria-label="17"></a>  ),</span>
-<span id="cb47-18"><a href="" aria-label="18"></a>  <span class="fu">card</span>(</span>
-<span id="cb47-19"><a href="" aria-label="19"></a>    <span class="fu">card_header</span>(<span class="st">"Pasajeros y pronóstico"</span>),</span>
-<span id="cb47-20"><a href="" aria-label="20"></a>    <span class="fu">plotOutput</span>(<span class="st">"serie"</span>)</span>
-<span id="cb47-21"><a href="" aria-label="21"></a>  ),</span>
-<span id="cb47-22"><a href="" aria-label="22"></a>  <span class="fu">card</span>(</span>
-<span id="cb47-23"><a href="" aria-label="23"></a>    <span class="fu">card_header</span>(<span class="st">"Pronóstico por mes"</span>),</span>
-<span id="cb47-24"><a href="" aria-label="24"></a>    <span class="fu">tableOutput</span>(<span class="st">"pronosticos"</span>)</span>
-<span id="cb47-25"><a href="" aria-label="25"></a>  )</span>
-<span id="cb47-26"><a href="" aria-label="26"></a>)</span>
-<span id="cb47-27"><a href="" aria-label="27"></a></span>
-<span id="cb47-28"><a href="" aria-label="28"></a>server <span class="ot">&lt;-</span> <span class="cf">function</span>(input, output, session) {</span>
-<span id="cb47-29"><a href="" aria-label="29"></a>  output<span class="sc">$</span>serie <span class="ot">&lt;-</span> <span class="fu">renderPlot</span>({</span>
-<span id="cb47-30"><a href="" aria-label="30"></a>    ajuste <span class="ot">&lt;-</span> <span class="fu">forecast</span>(serie, <span class="at">h =</span> input<span class="sc">$</span>horizonte,</span>
-<span id="cb47-31"><a href="" aria-label="31"></a>                       <span class="at">level =</span> input<span class="sc">$</span>nivel)</span>
-<span id="cb47-32"><a href="" aria-label="32"></a>    <span class="fu">plot</span>(ajuste, <span class="at">fcol =</span> input<span class="sc">$</span>color, <span class="at">flwd =</span> <span class="dv">4</span>, <span class="at">shadecols =</span> <span class="st">"grey90"</span>,</span>
-<span id="cb47-33"><a href="" aria-label="33"></a>         <span class="at">xlab =</span> <span class="st">"Año"</span>, <span class="at">ylab =</span> <span class="st">"Pasajeros"</span>)</span>
-<span id="cb47-34"><a href="" aria-label="34"></a>  })</span>
-<span id="cb47-35"><a href="" aria-label="35"></a></span>
-<span id="cb47-36"><a href="" aria-label="36"></a>  output<span class="sc">$</span>pronosticos <span class="ot">&lt;-</span> <span class="fu">renderTable</span>({</span>
-<span id="cb47-37"><a href="" aria-label="37"></a>    ajuste <span class="ot">&lt;-</span> <span class="fu">forecast</span>(serie, <span class="at">h =</span> input<span class="sc">$</span>horizonte,</span>
-<span id="cb47-38"><a href="" aria-label="38"></a>                       <span class="at">level =</span> input<span class="sc">$</span>nivel)</span>
-<span id="cb47-39"><a href="" aria-label="39"></a>    <span class="fu">as.data.frame</span>(ajuste)</span>
-<span id="cb47-40"><a href="" aria-label="40"></a>  })</span>
-<span id="cb47-41"><a href="" aria-label="41"></a>}</span>
-<span id="cb47-42"><a href="" aria-label="42"></a></span>
-<span id="cb47-43"><a href="" aria-label="43"></a><span class="fu">shinyApp</span>(ui, server)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-</div>
-<div class="cb-note" data-last="14" data-first="13">
-El deslizador nivel permite elegir 80 %, 85 %, 90 %, 95 % y 99 %. Shiny entrega el valor como número.
-</div>
-<div class="cb-note" data-last="25" data-first="18">
-El gráfico y la tabla ocupan tarjetas separadas. tableOutput reserva el espacio de pronosticos.
-</div>
-<div class="cb-note" data-last="34" data-first="29">
-El gráfico lee horizonte, nivel y color. forecast recibe input$nivel directamente.
-</div>
-<div class="cb-note" data-last="40" data-first="36">
-renderTable usa horizonte y nivel para calcular ajuste. La última expresión, as.data.frame(ajuste), entrega la tabla.
-</div>
-</div>
 </section></section>
 <section>
 <section id="inputs-y-outputs" class="title-slide slide level1 section-slide">
@@ -1857,182 +1609,182 @@ renderTable usa horizonte y nivel para calcular ajuste. La última expresión, a
 Deslizador
 </p>
 <p><img data-src="assets/componentes/inputs/slider.png" data-animacion="assets/componentes/inputs/slider.gif" alt="Deslizador de 0 a 20 con valor inicial 10"></p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb48" data-code-copy="false"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb48-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="fu">sliderInput</span>(</span>
-<span id="cb48-2"><a href="" aria-hidden="true" tabindex="-1"></a>  <span class="st">"meses"</span>, <span class="cn">NULL</span>,</span>
-<span id="cb48-3"><a href="" aria-hidden="true" tabindex="-1"></a>  <span class="at">min =</span> <span class="dv">0</span>, <span class="at">max =</span> <span class="dv">20</span>, <span class="at">value =</span> <span class="dv">10</span></span>
-<span id="cb48-4"><a href="" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb40" data-code-copy="false"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb40-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="fu">sliderInput</span>(</span>
+<span id="cb40-2"><a href="" aria-hidden="true" tabindex="-1"></a>  <span class="st">"meses"</span>, <span class="cn">NULL</span>,</span>
+<span id="cb40-3"><a href="" aria-hidden="true" tabindex="-1"></a>  <span class="at">min =</span> <span class="dv">0</span>, <span class="at">max =</span> <span class="dv">20</span>, <span class="at">value =</span> <span class="dv">10</span></span>
+<span id="cb40-4"><a href="" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="ejemplo-componente" tabindex="0">
 <p class="ejemplo-titulo">
 Selector
 </p>
 <p><img data-src="assets/componentes/inputs/select-single.png" data-animacion="assets/componentes/inputs/select-single.gif" alt="Selector con dos grupos de opciones y Choice 1A como selección inicial"></p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb49" data-code-copy="false"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb49-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="fu">selectInput</span>(</span>
-<span id="cb49-2"><a href="" aria-hidden="true" tabindex="-1"></a>  <span class="st">"opcion"</span>, <span class="cn">NULL</span>,</span>
-<span id="cb49-3"><a href="" aria-hidden="true" tabindex="-1"></a>  <span class="at">choices =</span> <span class="fu">list</span>(</span>
-<span id="cb49-4"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Group 1"</span> <span class="ot">=</span> <span class="fu">c</span>(<span class="st">"Choice 1A"</span> <span class="ot">=</span> <span class="st">"1A"</span>, <span class="st">"Choice 1B"</span> <span class="ot">=</span> <span class="st">"1B"</span>,</span>
-<span id="cb49-5"><a href="" aria-hidden="true" tabindex="-1"></a>                  <span class="st">"Choice 1C"</span> <span class="ot">=</span> <span class="st">"1C"</span>),</span>
-<span id="cb49-6"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Group 2"</span> <span class="ot">=</span> <span class="fu">c</span>(<span class="st">"Choice 2A"</span> <span class="ot">=</span> <span class="st">"2A"</span>, <span class="st">"Choice 2B"</span> <span class="ot">=</span> <span class="st">"2B"</span>,</span>
-<span id="cb49-7"><a href="" aria-hidden="true" tabindex="-1"></a>                  <span class="st">"Choice 2C"</span> <span class="ot">=</span> <span class="st">"2C"</span>)</span>
-<span id="cb49-8"><a href="" aria-hidden="true" tabindex="-1"></a>  )</span>
-<span id="cb49-9"><a href="" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb41" data-code-copy="false"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb41-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="fu">selectInput</span>(</span>
+<span id="cb41-2"><a href="" aria-hidden="true" tabindex="-1"></a>  <span class="st">"opcion"</span>, <span class="cn">NULL</span>,</span>
+<span id="cb41-3"><a href="" aria-hidden="true" tabindex="-1"></a>  <span class="at">choices =</span> <span class="fu">list</span>(</span>
+<span id="cb41-4"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Group 1"</span> <span class="ot">=</span> <span class="fu">c</span>(<span class="st">"Choice 1A"</span> <span class="ot">=</span> <span class="st">"1A"</span>, <span class="st">"Choice 1B"</span> <span class="ot">=</span> <span class="st">"1B"</span>,</span>
+<span id="cb41-5"><a href="" aria-hidden="true" tabindex="-1"></a>                  <span class="st">"Choice 1C"</span> <span class="ot">=</span> <span class="st">"1C"</span>),</span>
+<span id="cb41-6"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Group 2"</span> <span class="ot">=</span> <span class="fu">c</span>(<span class="st">"Choice 2A"</span> <span class="ot">=</span> <span class="st">"2A"</span>, <span class="st">"Choice 2B"</span> <span class="ot">=</span> <span class="st">"2B"</span>,</span>
+<span id="cb41-7"><a href="" aria-hidden="true" tabindex="-1"></a>                  <span class="st">"Choice 2C"</span> <span class="ot">=</span> <span class="st">"2C"</span>)</span>
+<span id="cb41-8"><a href="" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb41-9"><a href="" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="ejemplo-componente" tabindex="0">
 <p class="ejemplo-titulo">
 Casilla
 </p>
 <p><img data-src="assets/componentes/inputs/checkbox.png" data-animacion="assets/componentes/inputs/checkbox.gif" alt="Casilla marcada"></p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb50" data-code-copy="false"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb50-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="fu">checkboxInput</span>(<span class="st">"casilla"</span>, <span class="st">"Checkbox"</span>, <span class="at">value =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb42" data-code-copy="false"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb42-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="fu">checkboxInput</span>(<span class="st">"casilla"</span>, <span class="st">"Checkbox"</span>, <span class="at">value =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="ejemplo-componente" tabindex="0">
 <p class="ejemplo-titulo">
 Botón de acción
 </p>
 <p><img data-src="assets/componentes/inputs/action-button.png" data-animacion="assets/componentes/inputs/action-button.gif" alt="Botón que se puede pulsar"></p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb51" data-code-copy="false"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb51-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="fu">actionButton</span>(<span class="st">"accion"</span>, <span class="st">"Action Button"</span>,</span>
-<span id="cb51-2"><a href="" aria-hidden="true" tabindex="-1"></a>             <span class="at">class =</span> <span class="st">"btn-outline-dark"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb43" data-code-copy="false"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb43-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="fu">actionButton</span>(<span class="st">"accion"</span>, <span class="st">"Action Button"</span>,</span>
+<span id="cb43-2"><a href="" aria-hidden="true" tabindex="-1"></a>             <span class="at">class =</span> <span class="st">"btn-outline-dark"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 </section>
 <section id="cada-input-entrega-un-valor" class="slide level2 demo-inputs-showcase" data-app-url="live/app-inputs-showcase/">
 <h2>Cada input entrega un valor</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb52" data-engine="r"><pre class="sourceCode numberSource shinylive-r number-lines code-with-copy"><code class="sourceCode"><span id="cb52-1"><a href="" aria-label="1"></a>#| '!! shinylive warning !!': |</span>
-<span id="cb52-2"><a href="" aria-label="2"></a>#|   shinylive does not work in self-contained HTML documents.</span>
-<span id="cb52-3"><a href="" aria-label="3"></a>#|   Please set `embed-resources: false` in your metadata.</span>
-<span id="cb52-4"><a href="" aria-label="4"></a>#| standalone: true</span>
-<span id="cb52-5"><a href="" aria-label="5"></a>#| components: [viewer]</span>
-<span id="cb52-6"><a href="" aria-label="6"></a>#| viewerHeight: 700</span>
-<span id="cb52-7"><a href="" aria-label="7"></a>library(shiny)</span>
-<span id="cb52-8"><a href="" aria-label="8"></a>library(bslib)</span>
-<span id="cb52-9"><a href="" aria-label="9"></a></span>
-<span id="cb52-10"><a href="" aria-label="10"></a>if (.Platform$OS.type == "windows") Sys.setlocale("LC_CTYPE", ".UTF-8")</span>
-<span id="cb52-11"><a href="" aria-label="11"></a></span>
-<span id="cb52-12"><a href="" aria-label="12"></a># El codigo mostrado se obtiene de la misma llamada que crea el control.</span>
-<span id="cb52-13"><a href="" aria-label="13"></a>fila_input &lt;- function(titulo, control) {</span>
-<span id="cb52-14"><a href="" aria-label="14"></a>  llamada &lt;- substitute(control)</span>
-<span id="cb52-15"><a href="" aria-label="15"></a>  id &lt;- as.character(llamada[[2]])</span>
-<span id="cb52-16"><a href="" aria-label="16"></a>  argumentos &lt;- as.list(llamada)[-1L]</span>
-<span id="cb52-17"><a href="" aria-label="17"></a>  nombres &lt;- names(argumentos)</span>
-<span id="cb52-18"><a href="" aria-label="18"></a>  lineas &lt;- lapply(seq_along(argumentos), function(i) {</span>
-<span id="cb52-19"><a href="" aria-label="19"></a>    texto &lt;- deparse(argumentos[[i]], width.cutoff = 28L)</span>
-<span id="cb52-20"><a href="" aria-label="20"></a>    if (!is.null(nombres) &amp;&amp; nzchar(nombres[i])) {</span>
-<span id="cb52-21"><a href="" aria-label="21"></a>      texto[1] &lt;- paste0(nombres[i], " = ", texto[1])</span>
-<span id="cb52-22"><a href="" aria-label="22"></a>    }</span>
-<span id="cb52-23"><a href="" aria-label="23"></a>    if (i &lt; length(argumentos)) texto[length(texto)] &lt;- paste0(tail(texto, 1L), ",")</span>
-<span id="cb52-24"><a href="" aria-label="24"></a>    paste0("  ", texto)</span>
-<span id="cb52-25"><a href="" aria-label="25"></a>  })</span>
-<span id="cb52-26"><a href="" aria-label="26"></a>  codigo &lt;- paste(c(paste0(llamada[[1]], "("), unlist(lineas), ")"), collapse = "\n")</span>
-<span id="cb52-27"><a href="" aria-label="27"></a></span>
-<span id="cb52-28"><a href="" aria-label="28"></a>  tags$section(</span>
-<span id="cb52-29"><a href="" aria-label="29"></a>    class = "input-row",</span>
-<span id="cb52-30"><a href="" aria-label="30"></a>    `aria-label` = titulo,</span>
-<span id="cb52-31"><a href="" aria-label="31"></a>    tags$div(</span>
-<span id="cb52-32"><a href="" aria-label="32"></a>      class = "input-code",</span>
-<span id="cb52-33"><a href="" aria-label="33"></a>      tags$h2(titulo),</span>
-<span id="cb52-34"><a href="" aria-label="34"></a>      tags$pre(HTML(paste0("&lt;code&gt;", htmltools::htmlEscape(codigo), "&lt;/code&gt;")))</span>
-<span id="cb52-35"><a href="" aria-label="35"></a>    ),</span>
-<span id="cb52-36"><a href="" aria-label="36"></a>    tags$div(class = "input-control", control),</span>
-<span id="cb52-37"><a href="" aria-label="37"></a>    tags$div(</span>
-<span id="cb52-38"><a href="" aria-label="38"></a>      class = "input-value",</span>
-<span id="cb52-39"><a href="" aria-label="39"></a>      tags$code(class = "server-expression", paste0("str(input$", id, ")")),</span>
-<span id="cb52-40"><a href="" aria-label="40"></a>      verbatimTextOutput(paste0("valor_", id))</span>
-<span id="cb52-41"><a href="" aria-label="41"></a>    )</span>
-<span id="cb52-42"><a href="" aria-label="42"></a>  )</span>
-<span id="cb52-43"><a href="" aria-label="43"></a>}</span>
-<span id="cb52-44"><a href="" aria-label="44"></a></span>
-<span id="cb52-45"><a href="" aria-label="45"></a>ui &lt;- page_fluid(</span>
-<span id="cb52-46"><a href="" aria-label="46"></a>  title = "Inputs y valores en R",</span>
-<span id="cb52-47"><a href="" aria-label="47"></a>  lang = "es",</span>
-<span id="cb52-48"><a href="" aria-label="48"></a>  theme = bs_theme(version = 5, primary = "#245574"),</span>
-<span id="cb52-49"><a href="" aria-label="49"></a>  tags$head(tags$style(HTML("</span>
-<span id="cb52-50"><a href="" aria-label="50"></a>    body { background: #f5f7fa; color: #243746; }</span>
-<span id="cb52-51"><a href="" aria-label="51"></a>    .showcase { max-width: 1440px; margin: auto; padding: 32px 24px 64px; }</span>
-<span id="cb52-52"><a href="" aria-label="52"></a>    .showcase h1 { font-size: 34px; font-weight: 500; margin: 0 0 12px; }</span>
-<span id="cb52-53"><a href="" aria-label="53"></a>    .showcase-intro { font-size: 18px; color: #586b79; margin-bottom: 28px; }</span>
-<span id="cb52-54"><a href="" aria-label="54"></a>    .column-headings, .input-row {</span>
-<span id="cb52-55"><a href="" aria-label="55"></a>      display: grid;</span>
-<span id="cb52-56"><a href="" aria-label="56"></a>      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) minmax(0, 1fr);</span>
-<span id="cb52-57"><a href="" aria-label="57"></a>      gap: 32px;</span>
-<span id="cb52-58"><a href="" aria-label="58"></a>    }</span>
-<span id="cb52-59"><a href="" aria-label="59"></a>    .column-headings {</span>
-<span id="cb52-60"><a href="" aria-label="60"></a>      position: sticky; top: 0; z-index: 10;</span>
-<span id="cb52-61"><a href="" aria-label="61"></a>      padding: 16px 0; background: #f5f7fa;</span>
-<span id="cb52-62"><a href="" aria-label="62"></a>      border-block: 1px solid #cbd5df;</span>
-<span id="cb52-63"><a href="" aria-label="63"></a>      color: #245574; font-size: 16px; font-weight: 500;</span>
-<span id="cb52-64"><a href="" aria-label="64"></a>    }</span>
-<span id="cb52-65"><a href="" aria-label="65"></a>    .input-row { padding: 28px 0; border-bottom: 1px solid #dce3e9; }</span>
-<span id="cb52-66"><a href="" aria-label="66"></a>    .input-row &gt; div { min-width: 0; }</span>
-<span id="cb52-67"><a href="" aria-label="67"></a>    .input-row h2 { font-size: 19px; font-weight: 500; margin: 0 0 14px; }</span>
-<span id="cb52-68"><a href="" aria-label="68"></a>    .input-code pre {</span>
-<span id="cb52-69"><a href="" aria-label="69"></a>      margin: 0; padding: 0; background: transparent; border: 0;</span>
-<span id="cb52-70"><a href="" aria-label="70"></a>      font-size: 15px; line-height: 1.5; white-space: pre;</span>
-<span id="cb52-71"><a href="" aria-label="71"></a>    }</span>
-<span id="cb52-72"><a href="" aria-label="72"></a>    .input-control { padding-top: 36px; }</span>
-<span id="cb52-73"><a href="" aria-label="73"></a>    .input-control .form-group { width: 100%; margin-bottom: 0; }</span>
-<span id="cb52-74"><a href="" aria-label="74"></a>    .input-control .shiny-input-radiogroup,</span>
-<span id="cb52-75"><a href="" aria-label="75"></a>    .input-control .shiny-input-checkboxgroup { margin-top: 0; }</span>
-<span id="cb52-76"><a href="" aria-label="76"></a>    .server-expression {</span>
-<span id="cb52-77"><a href="" aria-label="77"></a>      display: block; margin: 0 0 12px; font-size: 15px; color: #245574;</span>
-<span id="cb52-78"><a href="" aria-label="78"></a>    }</span>
-<span id="cb52-79"><a href="" aria-label="79"></a>    .input-value pre {</span>
-<span id="cb52-80"><a href="" aria-label="80"></a>      margin: 0; padding: 16px; background: #fff; color: #243746;</span>
-<span id="cb52-81"><a href="" aria-label="81"></a>      border: 1px solid #dce3e9; border-radius: 6px;</span>
-<span id="cb52-82"><a href="" aria-label="82"></a>      font-size: 15px; line-height: 1.5; white-space: pre-wrap;</span>
-<span id="cb52-83"><a href="" aria-label="83"></a>      overflow-wrap: anywhere;</span>
-<span id="cb52-84"><a href="" aria-label="84"></a>    }</span>
-<span id="cb52-85"><a href="" aria-label="85"></a>    @media (max-width: 900px) {</span>
-<span id="cb52-86"><a href="" aria-label="86"></a>      .showcase { padding: 24px 16px 48px; }</span>
-<span id="cb52-87"><a href="" aria-label="87"></a>      .column-headings { display: none; }</span>
-<span id="cb52-88"><a href="" aria-label="88"></a>      .input-row { grid-template-columns: minmax(0, 1fr); gap: 20px; }</span>
-<span id="cb52-89"><a href="" aria-label="89"></a>      .input-control { padding-top: 0; }</span>
-<span id="cb52-90"><a href="" aria-label="90"></a>      .input-code pre { white-space: pre-wrap; overflow-wrap: anywhere; }</span>
-<span id="cb52-91"><a href="" aria-label="91"></a>    }</span>
-<span id="cb52-92"><a href="" aria-label="92"></a>  "))),</span>
-<span id="cb52-93"><a href="" aria-label="93"></a>  tags$main(</span>
-<span id="cb52-94"><a href="" aria-label="94"></a>    class = "showcase",</span>
-<span id="cb52-95"><a href="" aria-label="95"></a>    tags$h1("Inputs y valores en R"),</span>
-<span id="cb52-96"><a href="" aria-label="96"></a>    tags$p(</span>
-<span id="cb52-97"><a href="" aria-label="97"></a>      class = "showcase-intro",</span>
-<span id="cb52-98"><a href="" aria-label="98"></a>      "Cada control entrega un valor a ", tags$code("input$id"), ". ",</span>
-<span id="cb52-99"><a href="" aria-label="99"></a>      tags$code("str()"), " muestra su tipo, su longitud y su contenido."</span>
-<span id="cb52-100"><a href="" aria-label="100"></a>    ),</span>
-<span id="cb52-101"><a href="" aria-label="101"></a>    tags$div(</span>
-<span id="cb52-102"><a href="" aria-label="102"></a>      class = "column-headings", `aria-hidden` = "true",</span>
-<span id="cb52-103"><a href="" aria-label="103"></a>      tags$span("C\u00f3digo de UI"), tags$span("Control interactivo"),</span>
-<span id="cb52-104"><a href="" aria-label="104"></a>      tags$span("Valor en el servidor")</span>
-<span id="cb52-105"><a href="" aria-label="105"></a>    ),</span>
-<span id="cb52-106"><a href="" aria-label="106"></a>    fila_input("Casilla", checkboxInput("casilla", "Activo", value = TRUE)),</span>
-<span id="cb52-107"><a href="" aria-label="107"></a>    fila_input("Interruptor", input_switch("interruptor", "Activo", value = FALSE)),</span>
-<span id="cb52-108"><a href="" aria-label="108"></a>    fila_input("N\u00famero", numericInput("numero", "Cantidad", value = 10, min = 0, max = 100)),</span>
-<span id="cb52-109"><a href="" aria-label="109"></a>    fila_input("Deslizador", sliderInput("deslizador", "Cantidad", min = 0, max = 100, value = 25)),</span>
-<span id="cb52-110"><a href="" aria-label="110"></a>    fila_input("Rango num\u00e9rico", sliderInput("rango", "Intervalo", min = 0, max = 100, value = c(20, 80))),</span>
-<span id="cb52-111"><a href="" aria-label="111"></a>    fila_input("Texto", textInput("texto", "Nombre", value = "Shiny")),</span>
-<span id="cb52-112"><a href="" aria-label="112"></a>    fila_input("\u00c1rea de texto", textAreaInput("area", "Comentario", value = "Texto de prueba", rows = 3)),</span>
-<span id="cb52-113"><a href="" aria-label="113"></a>    fila_input("Selector", selectInput("selector", "Color", choices = c("Azul", "Verde"))),</span>
-<span id="cb52-114"><a href="" aria-label="114"></a>    fila_input("Botones de opci\u00f3n", radioButtons("opcion", "Nivel", choices = c(80, 95, 99), selected = 95)),</span>
-<span id="cb52-115"><a href="" aria-label="115"></a>    fila_input("Selector m\u00faltiple", selectInput("multiple", "Variables", choices = c("Ventas", "Costos", "Margen"), selected = c("Ventas", "Margen"), multiple = TRUE)),</span>
-<span id="cb52-116"><a href="" aria-label="116"></a>    fila_input("Grupo de casillas", checkboxGroupInput("grupo", "Variables", choices = c("Ventas", "Costos", "Margen"), selected = c("Ventas", "Costos"))),</span>
-<span id="cb52-117"><a href="" aria-label="117"></a>    fila_input("Bot\u00f3n de acci\u00f3n", actionButton("boton", "Actualizar")),</span>
-<span id="cb52-118"><a href="" aria-label="118"></a>    fila_input("Enlace de acci\u00f3n", actionLink("enlace", "Actualizar")),</span>
-<span id="cb52-119"><a href="" aria-label="119"></a>    fila_input("Fecha", dateInput("fecha", "Fecha", value = "2026-01-01", language = "es")),</span>
-<span id="cb52-120"><a href="" aria-label="120"></a>    fila_input("Rango de fechas", dateRangeInput("fechas", "Fechas", start = "2026-01-01", end = "2026-01-31", language = "es", separator = " a "))</span>
-<span id="cb52-121"><a href="" aria-label="121"></a>  )</span>
-<span id="cb52-122"><a href="" aria-label="122"></a>)</span>
-<span id="cb52-123"><a href="" aria-label="123"></a></span>
-<span id="cb52-124"><a href="" aria-label="124"></a>server &lt;- function(input, output, session) {</span>
-<span id="cb52-125"><a href="" aria-label="125"></a>  ids &lt;- c(</span>
-<span id="cb52-126"><a href="" aria-label="126"></a>    "casilla", "interruptor", "numero", "deslizador", "rango", "texto", "area",</span>
-<span id="cb52-127"><a href="" aria-label="127"></a>    "selector", "opcion", "multiple", "grupo", "boton", "enlace", "fecha", "fechas"</span>
-<span id="cb52-128"><a href="" aria-label="128"></a>  )</span>
-<span id="cb52-129"><a href="" aria-label="129"></a></span>
-<span id="cb52-130"><a href="" aria-label="130"></a>  lapply(ids, function(id) {</span>
-<span id="cb52-131"><a href="" aria-label="131"></a>    output[[paste0("valor_", id)]] &lt;- renderPrint({</span>
-<span id="cb52-132"><a href="" aria-label="132"></a>      str(input[[id]])</span>
-<span id="cb52-133"><a href="" aria-label="133"></a>    })</span>
-<span id="cb52-134"><a href="" aria-label="134"></a>  })</span>
-<span id="cb52-135"><a href="" aria-label="135"></a>}</span>
-<span id="cb52-136"><a href="" aria-label="136"></a></span>
-<span id="cb52-137"><a href="" aria-label="137"></a>shinyApp(ui, server)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb44" data-engine="r"><pre class="sourceCode numberSource shinylive-r number-lines code-with-copy"><code class="sourceCode"><span id="cb44-1"><a href="" aria-label="1"></a>#| '!! shinylive warning !!': |</span>
+<span id="cb44-2"><a href="" aria-label="2"></a>#|   shinylive does not work in self-contained HTML documents.</span>
+<span id="cb44-3"><a href="" aria-label="3"></a>#|   Please set `embed-resources: false` in your metadata.</span>
+<span id="cb44-4"><a href="" aria-label="4"></a>#| standalone: true</span>
+<span id="cb44-5"><a href="" aria-label="5"></a>#| components: [viewer]</span>
+<span id="cb44-6"><a href="" aria-label="6"></a>#| viewerHeight: 700</span>
+<span id="cb44-7"><a href="" aria-label="7"></a>library(shiny)</span>
+<span id="cb44-8"><a href="" aria-label="8"></a>library(bslib)</span>
+<span id="cb44-9"><a href="" aria-label="9"></a></span>
+<span id="cb44-10"><a href="" aria-label="10"></a>if (.Platform$OS.type == "windows") Sys.setlocale("LC_CTYPE", ".UTF-8")</span>
+<span id="cb44-11"><a href="" aria-label="11"></a></span>
+<span id="cb44-12"><a href="" aria-label="12"></a># El codigo mostrado se obtiene de la misma llamada que crea el control.</span>
+<span id="cb44-13"><a href="" aria-label="13"></a>fila_input &lt;- function(titulo, control) {</span>
+<span id="cb44-14"><a href="" aria-label="14"></a>  llamada &lt;- substitute(control)</span>
+<span id="cb44-15"><a href="" aria-label="15"></a>  id &lt;- as.character(llamada[[2]])</span>
+<span id="cb44-16"><a href="" aria-label="16"></a>  argumentos &lt;- as.list(llamada)[-1L]</span>
+<span id="cb44-17"><a href="" aria-label="17"></a>  nombres &lt;- names(argumentos)</span>
+<span id="cb44-18"><a href="" aria-label="18"></a>  lineas &lt;- lapply(seq_along(argumentos), function(i) {</span>
+<span id="cb44-19"><a href="" aria-label="19"></a>    texto &lt;- deparse(argumentos[[i]], width.cutoff = 28L)</span>
+<span id="cb44-20"><a href="" aria-label="20"></a>    if (!is.null(nombres) &amp;&amp; nzchar(nombres[i])) {</span>
+<span id="cb44-21"><a href="" aria-label="21"></a>      texto[1] &lt;- paste0(nombres[i], " = ", texto[1])</span>
+<span id="cb44-22"><a href="" aria-label="22"></a>    }</span>
+<span id="cb44-23"><a href="" aria-label="23"></a>    if (i &lt; length(argumentos)) texto[length(texto)] &lt;- paste0(tail(texto, 1L), ",")</span>
+<span id="cb44-24"><a href="" aria-label="24"></a>    paste0("  ", texto)</span>
+<span id="cb44-25"><a href="" aria-label="25"></a>  })</span>
+<span id="cb44-26"><a href="" aria-label="26"></a>  codigo &lt;- paste(c(paste0(llamada[[1]], "("), unlist(lineas), ")"), collapse = "\n")</span>
+<span id="cb44-27"><a href="" aria-label="27"></a></span>
+<span id="cb44-28"><a href="" aria-label="28"></a>  tags$section(</span>
+<span id="cb44-29"><a href="" aria-label="29"></a>    class = "input-row",</span>
+<span id="cb44-30"><a href="" aria-label="30"></a>    `aria-label` = titulo,</span>
+<span id="cb44-31"><a href="" aria-label="31"></a>    tags$div(</span>
+<span id="cb44-32"><a href="" aria-label="32"></a>      class = "input-code",</span>
+<span id="cb44-33"><a href="" aria-label="33"></a>      tags$h2(titulo),</span>
+<span id="cb44-34"><a href="" aria-label="34"></a>      tags$pre(HTML(paste0("&lt;code&gt;", htmltools::htmlEscape(codigo), "&lt;/code&gt;")))</span>
+<span id="cb44-35"><a href="" aria-label="35"></a>    ),</span>
+<span id="cb44-36"><a href="" aria-label="36"></a>    tags$div(class = "input-control", control),</span>
+<span id="cb44-37"><a href="" aria-label="37"></a>    tags$div(</span>
+<span id="cb44-38"><a href="" aria-label="38"></a>      class = "input-value",</span>
+<span id="cb44-39"><a href="" aria-label="39"></a>      tags$code(class = "server-expression", paste0("str(input$", id, ")")),</span>
+<span id="cb44-40"><a href="" aria-label="40"></a>      verbatimTextOutput(paste0("valor_", id))</span>
+<span id="cb44-41"><a href="" aria-label="41"></a>    )</span>
+<span id="cb44-42"><a href="" aria-label="42"></a>  )</span>
+<span id="cb44-43"><a href="" aria-label="43"></a>}</span>
+<span id="cb44-44"><a href="" aria-label="44"></a></span>
+<span id="cb44-45"><a href="" aria-label="45"></a>ui &lt;- page_fluid(</span>
+<span id="cb44-46"><a href="" aria-label="46"></a>  title = "Inputs y valores en R",</span>
+<span id="cb44-47"><a href="" aria-label="47"></a>  lang = "es",</span>
+<span id="cb44-48"><a href="" aria-label="48"></a>  theme = bs_theme(version = 5, primary = "#245574"),</span>
+<span id="cb44-49"><a href="" aria-label="49"></a>  tags$head(tags$style(HTML("</span>
+<span id="cb44-50"><a href="" aria-label="50"></a>    body { background: #f5f7fa; color: #243746; }</span>
+<span id="cb44-51"><a href="" aria-label="51"></a>    .showcase { max-width: 1440px; margin: auto; padding: 32px 24px 64px; }</span>
+<span id="cb44-52"><a href="" aria-label="52"></a>    .showcase h1 { font-size: 34px; font-weight: 500; margin: 0 0 12px; }</span>
+<span id="cb44-53"><a href="" aria-label="53"></a>    .showcase-intro { font-size: 18px; color: #586b79; margin-bottom: 28px; }</span>
+<span id="cb44-54"><a href="" aria-label="54"></a>    .column-headings, .input-row {</span>
+<span id="cb44-55"><a href="" aria-label="55"></a>      display: grid;</span>
+<span id="cb44-56"><a href="" aria-label="56"></a>      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) minmax(0, 1fr);</span>
+<span id="cb44-57"><a href="" aria-label="57"></a>      gap: 32px;</span>
+<span id="cb44-58"><a href="" aria-label="58"></a>    }</span>
+<span id="cb44-59"><a href="" aria-label="59"></a>    .column-headings {</span>
+<span id="cb44-60"><a href="" aria-label="60"></a>      position: sticky; top: 0; z-index: 10;</span>
+<span id="cb44-61"><a href="" aria-label="61"></a>      padding: 16px 0; background: #f5f7fa;</span>
+<span id="cb44-62"><a href="" aria-label="62"></a>      border-block: 1px solid #cbd5df;</span>
+<span id="cb44-63"><a href="" aria-label="63"></a>      color: #245574; font-size: 16px; font-weight: 500;</span>
+<span id="cb44-64"><a href="" aria-label="64"></a>    }</span>
+<span id="cb44-65"><a href="" aria-label="65"></a>    .input-row { padding: 28px 0; border-bottom: 1px solid #dce3e9; }</span>
+<span id="cb44-66"><a href="" aria-label="66"></a>    .input-row &gt; div { min-width: 0; }</span>
+<span id="cb44-67"><a href="" aria-label="67"></a>    .input-row h2 { font-size: 19px; font-weight: 500; margin: 0 0 14px; }</span>
+<span id="cb44-68"><a href="" aria-label="68"></a>    .input-code pre {</span>
+<span id="cb44-69"><a href="" aria-label="69"></a>      margin: 0; padding: 0; background: transparent; border: 0;</span>
+<span id="cb44-70"><a href="" aria-label="70"></a>      font-size: 15px; line-height: 1.5; white-space: pre;</span>
+<span id="cb44-71"><a href="" aria-label="71"></a>    }</span>
+<span id="cb44-72"><a href="" aria-label="72"></a>    .input-control { padding-top: 36px; }</span>
+<span id="cb44-73"><a href="" aria-label="73"></a>    .input-control .form-group { width: 100%; margin-bottom: 0; }</span>
+<span id="cb44-74"><a href="" aria-label="74"></a>    .input-control .shiny-input-radiogroup,</span>
+<span id="cb44-75"><a href="" aria-label="75"></a>    .input-control .shiny-input-checkboxgroup { margin-top: 0; }</span>
+<span id="cb44-76"><a href="" aria-label="76"></a>    .server-expression {</span>
+<span id="cb44-77"><a href="" aria-label="77"></a>      display: block; margin: 0 0 12px; font-size: 15px; color: #245574;</span>
+<span id="cb44-78"><a href="" aria-label="78"></a>    }</span>
+<span id="cb44-79"><a href="" aria-label="79"></a>    .input-value pre {</span>
+<span id="cb44-80"><a href="" aria-label="80"></a>      margin: 0; padding: 16px; background: #fff; color: #243746;</span>
+<span id="cb44-81"><a href="" aria-label="81"></a>      border: 1px solid #dce3e9; border-radius: 6px;</span>
+<span id="cb44-82"><a href="" aria-label="82"></a>      font-size: 15px; line-height: 1.5; white-space: pre-wrap;</span>
+<span id="cb44-83"><a href="" aria-label="83"></a>      overflow-wrap: anywhere;</span>
+<span id="cb44-84"><a href="" aria-label="84"></a>    }</span>
+<span id="cb44-85"><a href="" aria-label="85"></a>    @media (max-width: 900px) {</span>
+<span id="cb44-86"><a href="" aria-label="86"></a>      .showcase { padding: 24px 16px 48px; }</span>
+<span id="cb44-87"><a href="" aria-label="87"></a>      .column-headings { display: none; }</span>
+<span id="cb44-88"><a href="" aria-label="88"></a>      .input-row { grid-template-columns: minmax(0, 1fr); gap: 20px; }</span>
+<span id="cb44-89"><a href="" aria-label="89"></a>      .input-control { padding-top: 0; }</span>
+<span id="cb44-90"><a href="" aria-label="90"></a>      .input-code pre { white-space: pre-wrap; overflow-wrap: anywhere; }</span>
+<span id="cb44-91"><a href="" aria-label="91"></a>    }</span>
+<span id="cb44-92"><a href="" aria-label="92"></a>  "))),</span>
+<span id="cb44-93"><a href="" aria-label="93"></a>  tags$main(</span>
+<span id="cb44-94"><a href="" aria-label="94"></a>    class = "showcase",</span>
+<span id="cb44-95"><a href="" aria-label="95"></a>    tags$h1("Inputs y valores en R"),</span>
+<span id="cb44-96"><a href="" aria-label="96"></a>    tags$p(</span>
+<span id="cb44-97"><a href="" aria-label="97"></a>      class = "showcase-intro",</span>
+<span id="cb44-98"><a href="" aria-label="98"></a>      "Cada control entrega un valor a ", tags$code("input$id"), ". ",</span>
+<span id="cb44-99"><a href="" aria-label="99"></a>      tags$code("str()"), " muestra su tipo, su longitud y su contenido."</span>
+<span id="cb44-100"><a href="" aria-label="100"></a>    ),</span>
+<span id="cb44-101"><a href="" aria-label="101"></a>    tags$div(</span>
+<span id="cb44-102"><a href="" aria-label="102"></a>      class = "column-headings", `aria-hidden` = "true",</span>
+<span id="cb44-103"><a href="" aria-label="103"></a>      tags$span("C\u00f3digo de UI"), tags$span("Control interactivo"),</span>
+<span id="cb44-104"><a href="" aria-label="104"></a>      tags$span("Valor en el servidor")</span>
+<span id="cb44-105"><a href="" aria-label="105"></a>    ),</span>
+<span id="cb44-106"><a href="" aria-label="106"></a>    fila_input("Casilla", checkboxInput("casilla", "Activo", value = TRUE)),</span>
+<span id="cb44-107"><a href="" aria-label="107"></a>    fila_input("Interruptor", input_switch("interruptor", "Activo", value = FALSE)),</span>
+<span id="cb44-108"><a href="" aria-label="108"></a>    fila_input("N\u00famero", numericInput("numero", "Cantidad", value = 10, min = 0, max = 100)),</span>
+<span id="cb44-109"><a href="" aria-label="109"></a>    fila_input("Deslizador", sliderInput("deslizador", "Cantidad", min = 0, max = 100, value = 25)),</span>
+<span id="cb44-110"><a href="" aria-label="110"></a>    fila_input("Rango num\u00e9rico", sliderInput("rango", "Intervalo", min = 0, max = 100, value = c(20, 80))),</span>
+<span id="cb44-111"><a href="" aria-label="111"></a>    fila_input("Texto", textInput("texto", "Nombre", value = "Shiny")),</span>
+<span id="cb44-112"><a href="" aria-label="112"></a>    fila_input("\u00c1rea de texto", textAreaInput("area", "Comentario", value = "Texto de prueba", rows = 3)),</span>
+<span id="cb44-113"><a href="" aria-label="113"></a>    fila_input("Selector", selectInput("selector", "Color", choices = c("Azul", "Verde"))),</span>
+<span id="cb44-114"><a href="" aria-label="114"></a>    fila_input("Botones de opci\u00f3n", radioButtons("opcion", "Nivel", choices = c(80, 95, 99), selected = 95)),</span>
+<span id="cb44-115"><a href="" aria-label="115"></a>    fila_input("Selector m\u00faltiple", selectInput("multiple", "Variables", choices = c("Ventas", "Costos", "Margen"), selected = c("Ventas", "Margen"), multiple = TRUE)),</span>
+<span id="cb44-116"><a href="" aria-label="116"></a>    fila_input("Grupo de casillas", checkboxGroupInput("grupo", "Variables", choices = c("Ventas", "Costos", "Margen"), selected = c("Ventas", "Costos"))),</span>
+<span id="cb44-117"><a href="" aria-label="117"></a>    fila_input("Bot\u00f3n de acci\u00f3n", actionButton("boton", "Actualizar")),</span>
+<span id="cb44-118"><a href="" aria-label="118"></a>    fila_input("Enlace de acci\u00f3n", actionLink("enlace", "Actualizar")),</span>
+<span id="cb44-119"><a href="" aria-label="119"></a>    fila_input("Fecha", dateInput("fecha", "Fecha", value = "2026-01-01", language = "es")),</span>
+<span id="cb44-120"><a href="" aria-label="120"></a>    fila_input("Rango de fechas", dateRangeInput("fechas", "Fechas", start = "2026-01-01", end = "2026-01-31", language = "es", separator = " a "))</span>
+<span id="cb44-121"><a href="" aria-label="121"></a>  )</span>
+<span id="cb44-122"><a href="" aria-label="122"></a>)</span>
+<span id="cb44-123"><a href="" aria-label="123"></a></span>
+<span id="cb44-124"><a href="" aria-label="124"></a>server &lt;- function(input, output, session) {</span>
+<span id="cb44-125"><a href="" aria-label="125"></a>  ids &lt;- c(</span>
+<span id="cb44-126"><a href="" aria-label="126"></a>    "casilla", "interruptor", "numero", "deslizador", "rango", "texto", "area",</span>
+<span id="cb44-127"><a href="" aria-label="127"></a>    "selector", "opcion", "multiple", "grupo", "boton", "enlace", "fecha", "fechas"</span>
+<span id="cb44-128"><a href="" aria-label="128"></a>  )</span>
+<span id="cb44-129"><a href="" aria-label="129"></a></span>
+<span id="cb44-130"><a href="" aria-label="130"></a>  lapply(ids, function(id) {</span>
+<span id="cb44-131"><a href="" aria-label="131"></a>    output[[paste0("valor_", id)]] &lt;- renderPrint({</span>
+<span id="cb44-132"><a href="" aria-label="132"></a>      str(input[[id]])</span>
+<span id="cb44-133"><a href="" aria-label="133"></a>    })</span>
+<span id="cb44-134"><a href="" aria-label="134"></a>  })</span>
+<span id="cb44-135"><a href="" aria-label="135"></a>}</span>
+<span id="cb44-136"><a href="" aria-label="136"></a></span>
+<span id="cb44-137"><a href="" aria-label="137"></a>shinyApp(ui, server)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="outputs" class="slide level2">
 <h2>Outputs</h2>
@@ -2061,13 +1813,13 @@ Gráfico con ggplot2
 <div class="salida-recortada salida-histograma">
 <p><img data-src="assets/componentes/outputs/plot-ggplot2.png" alt="Histograma de masa corporal de pingüinos con 20 intervalos"></p>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb53" data-code-copy="false"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb53-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="co"># UI</span></span>
-<span id="cb53-2"><a href="" aria-hidden="true" tabindex="-1"></a><span class="fu">plotOutput</span>(<span class="st">"histograma"</span>)</span>
-<span id="cb53-3"><a href="" aria-hidden="true" tabindex="-1"></a><span class="co"># Servidor</span></span>
-<span id="cb53-4"><a href="" aria-hidden="true" tabindex="-1"></a>output<span class="sc">$</span>histograma <span class="ot">&lt;-</span> <span class="fu">renderPlot</span>({</span>
-<span id="cb53-5"><a href="" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(palmerpenguins<span class="sc">::</span>penguins, <span class="fu">aes</span>(body_mass_g)) <span class="sc">+</span></span>
-<span id="cb53-6"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_histogram</span>(<span class="at">bins =</span> <span class="dv">20</span>) <span class="sc">+</span> <span class="fu">theme_minimal</span>()</span>
-<span id="cb53-7"><a href="" aria-hidden="true" tabindex="-1"></a>})</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb45" data-code-copy="false"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb45-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="co"># UI</span></span>
+<span id="cb45-2"><a href="" aria-hidden="true" tabindex="-1"></a><span class="fu">plotOutput</span>(<span class="st">"histograma"</span>)</span>
+<span id="cb45-3"><a href="" aria-hidden="true" tabindex="-1"></a><span class="co"># Servidor</span></span>
+<span id="cb45-4"><a href="" aria-hidden="true" tabindex="-1"></a>output<span class="sc">$</span>histograma <span class="ot">&lt;-</span> <span class="fu">renderPlot</span>({</span>
+<span id="cb45-5"><a href="" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(palmerpenguins<span class="sc">::</span>penguins, <span class="fu">aes</span>(body_mass_g)) <span class="sc">+</span></span>
+<span id="cb45-6"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_histogram</span>(<span class="at">bins =</span> <span class="dv">20</span>) <span class="sc">+</span> <span class="fu">theme_minimal</span>()</span>
+<span id="cb45-7"><a href="" aria-hidden="true" tabindex="-1"></a>})</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="ejemplo-componente">
 <p class="ejemplo-titulo">
@@ -2076,26 +1828,26 @@ Tabla
 <div class="salida-recortada salida-tabla">
 <p><img data-src="assets/componentes/outputs/table.png" alt="Tabla de dos autos con columnas mpg, cyl y hp"></p>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb54" data-code-copy="false"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb54-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="co"># UI</span></span>
-<span id="cb54-2"><a href="" aria-hidden="true" tabindex="-1"></a><span class="fu">tableOutput</span>(<span class="st">"autos"</span>)</span>
-<span id="cb54-3"><a href="" aria-hidden="true" tabindex="-1"></a><span class="co"># Servidor</span></span>
-<span id="cb54-4"><a href="" aria-hidden="true" tabindex="-1"></a>output<span class="sc">$</span>autos <span class="ot">&lt;-</span> <span class="fu">renderTable</span>({</span>
-<span id="cb54-5"><a href="" aria-hidden="true" tabindex="-1"></a>  <span class="fu">head</span>(mtcars[<span class="fu">c</span>(<span class="st">"mpg"</span>, <span class="st">"cyl"</span>, <span class="st">"hp"</span>)], <span class="dv">2</span>)</span>
-<span id="cb54-6"><a href="" aria-hidden="true" tabindex="-1"></a>}, <span class="at">striped =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb46" data-code-copy="false"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb46-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="co"># UI</span></span>
+<span id="cb46-2"><a href="" aria-hidden="true" tabindex="-1"></a><span class="fu">tableOutput</span>(<span class="st">"autos"</span>)</span>
+<span id="cb46-3"><a href="" aria-hidden="true" tabindex="-1"></a><span class="co"># Servidor</span></span>
+<span id="cb46-4"><a href="" aria-hidden="true" tabindex="-1"></a>output<span class="sc">$</span>autos <span class="ot">&lt;-</span> <span class="fu">renderTable</span>({</span>
+<span id="cb46-5"><a href="" aria-hidden="true" tabindex="-1"></a>  <span class="fu">head</span>(mtcars[<span class="fu">c</span>(<span class="st">"mpg"</span>, <span class="st">"cyl"</span>, <span class="st">"hp"</span>)], <span class="dv">2</span>)</span>
+<span id="cb46-6"><a href="" aria-hidden="true" tabindex="-1"></a>}, <span class="at">striped =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="ejemplo-componente">
 <p class="ejemplo-titulo">
 Mapa con Leaflet
 </p>
 <p><img data-src="assets/componentes/outputs/map-leaflet.png" alt="Mapa interactivo con controles de zoom"></p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb55" data-code-copy="false"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb55-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="co"># UI</span></span>
-<span id="cb55-2"><a href="" aria-hidden="true" tabindex="-1"></a><span class="fu">leafletOutput</span>(<span class="st">"mapa"</span>)</span>
-<span id="cb55-3"><a href="" aria-hidden="true" tabindex="-1"></a><span class="co"># Servidor</span></span>
-<span id="cb55-4"><a href="" aria-hidden="true" tabindex="-1"></a>output<span class="sc">$</span>mapa <span class="ot">&lt;-</span> <span class="fu">renderLeaflet</span>({</span>
-<span id="cb55-5"><a href="" aria-hidden="true" tabindex="-1"></a>  <span class="fu">leaflet</span>() <span class="sc">|&gt;</span></span>
-<span id="cb55-6"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="fu">addTiles</span>() <span class="sc">|&gt;</span></span>
-<span id="cb55-7"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="fu">setView</span>(<span class="at">lng =</span> <span class="dv">5</span>, <span class="at">lat =</span> <span class="dv">50</span>, <span class="at">zoom =</span> <span class="dv">5</span>)</span>
-<span id="cb55-8"><a href="" aria-hidden="true" tabindex="-1"></a>})</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb47" data-code-copy="false"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb47-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="co"># UI</span></span>
+<span id="cb47-2"><a href="" aria-hidden="true" tabindex="-1"></a><span class="fu">leafletOutput</span>(<span class="st">"mapa"</span>)</span>
+<span id="cb47-3"><a href="" aria-hidden="true" tabindex="-1"></a><span class="co"># Servidor</span></span>
+<span id="cb47-4"><a href="" aria-hidden="true" tabindex="-1"></a>output<span class="sc">$</span>mapa <span class="ot">&lt;-</span> <span class="fu">renderLeaflet</span>({</span>
+<span id="cb47-5"><a href="" aria-hidden="true" tabindex="-1"></a>  <span class="fu">leaflet</span>() <span class="sc">|&gt;</span></span>
+<span id="cb47-6"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="fu">addTiles</span>() <span class="sc">|&gt;</span></span>
+<span id="cb47-7"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="fu">setView</span>(<span class="at">lng =</span> <span class="dv">5</span>, <span class="at">lat =</span> <span class="dv">50</span>, <span class="at">zoom =</span> <span class="dv">5</span>)</span>
+<span id="cb47-8"><a href="" aria-hidden="true" tabindex="-1"></a>})</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="ejemplo-componente">
 <p class="ejemplo-titulo">
@@ -2104,12 +1856,260 @@ Indicador
 <div class="salida-recortada salida-indicador">
 <p><img data-src="assets/componentes/outputs/value-box.png" alt="Indicador Donate con un valor de 20 mil millones de dólares"></p>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb56" data-code-copy="false"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb56-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="co"># UI</span></span>
-<span id="cb56-2"><a href="" aria-hidden="true" tabindex="-1"></a><span class="fu">value_box</span>(<span class="st">"Donate"</span>, <span class="fu">textOutput</span>(<span class="st">"donacion"</span>),</span>
-<span id="cb56-3"><a href="" aria-hidden="true" tabindex="-1"></a>          <span class="at">showcase =</span> <span class="fu">icon</span>(<span class="st">"hand-holding-dollar"</span>),</span>
-<span id="cb56-4"><a href="" aria-hidden="true" tabindex="-1"></a>          <span class="at">theme =</span> <span class="st">"bg-gradient-blue-purple"</span>)</span>
-<span id="cb56-5"><a href="" aria-hidden="true" tabindex="-1"></a><span class="co"># Servidor</span></span>
-<span id="cb56-6"><a href="" aria-hidden="true" tabindex="-1"></a>output<span class="sc">$</span>donacion <span class="ot">&lt;-</span> <span class="fu">renderText</span>(<span class="st">"$20B"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb48" data-code-copy="false"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb48-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="co"># UI</span></span>
+<span id="cb48-2"><a href="" aria-hidden="true" tabindex="-1"></a><span class="fu">value_box</span>(<span class="st">"Donate"</span>, <span class="fu">textOutput</span>(<span class="st">"donacion"</span>),</span>
+<span id="cb48-3"><a href="" aria-hidden="true" tabindex="-1"></a>          <span class="at">showcase =</span> <span class="fu">icon</span>(<span class="st">"hand-holding-dollar"</span>),</span>
+<span id="cb48-4"><a href="" aria-hidden="true" tabindex="-1"></a>          <span class="at">theme =</span> <span class="st">"bg-gradient-blue-purple"</span>)</span>
+<span id="cb48-5"><a href="" aria-hidden="true" tabindex="-1"></a><span class="co"># Servidor</span></span>
+<span id="cb48-6"><a href="" aria-hidden="true" tabindex="-1"></a>output<span class="sc">$</span>donacion <span class="ot">&lt;-</span> <span class="fu">renderText</span>(<span class="st">"$20B"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</section>
+<section id="app-02-nuevos-inputs-y-outputs" class="slide level2 contenido-centrado">
+<h2>App 02 · Nuevos inputs y outputs</h2>
+<div class="motivos-shiny">
+<ul>
+<li class="fragment">Podemos agregar inputs para ajustar más parámetros. Ya elegimos el horizonte y el color. Ahora vamos a poder elegir también el nivel del intervalo de predicción.</li>
+<li class="fragment">Podemos agregar outputs para mostrar más información. Junto al gráfico, una tabla mostrará el pronóstico y los límites del intervalo para cada mes.</li>
+<li class="fragment">Podemos reorganizar la interfaz. Por ejemplo, dejar los controles en el sidebar y distribuir el gráfico y la tabla en tarjetas separadas.</li>
+</ul>
+</div>
+</section>
+<section id="app-02-server" class="slide level2 codigo-animado" data-auto-animate="true" data-auto-animate-id="ampliacion-servidor">
+<h2 data-id="quarto-animate-title">App 02 · <code>server</code></h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb49"><pre class="sourceCode numberSource r number-lines code-with-copy" data-id="quarto-animate-code"><code class="sourceCode r hljs"><span id="cb49-1" class="hljs-ln-code"><a href="" aria-label="1"></a>server <span class="ot">&lt;-</span> <span class="cf">function</span>(input, output, session) {</span>
+<span id="cb49-2" class="hljs-ln-code"><a href="" aria-label="2"></a></span>
+<span id="cb49-3" class="hljs-ln-code"><a href="" aria-label="3"></a>  output<span class="sc">$</span>serie <span class="ot">&lt;-</span> <span class="fu">renderPlot</span>({</span>
+<span id="cb49-4" class="hljs-ln-code"><a href="" aria-label="4"></a></span>
+<span id="cb49-5" class="hljs-ln-code"><a href="" aria-label="5"></a>    ajuste <span class="ot">&lt;-</span> <span class="fu">forecast</span>(serie, <span class="at">h =</span> input<span class="sc">$</span>horizonte)</span>
+<span id="cb49-6" class="hljs-ln-code"><a href="" aria-label="6"></a></span>
+<span id="cb49-7" class="hljs-ln-code"><a href="" aria-label="7"></a>    <span class="fu">plot</span>(ajuste, <span class="at">fcol =</span> input<span class="sc">$</span>color, <span class="at">flwd =</span> <span class="dv">4</span>, <span class="at">shadecols =</span> <span class="st">"grey90"</span>,</span>
+<span id="cb49-8" class="hljs-ln-code"><a href="" aria-label="8"></a>         <span class="at">xlab =</span> <span class="st">"Año"</span>, <span class="at">ylab =</span> <span class="st">"Pasajeros"</span>)</span>
+<span id="cb49-9" class="hljs-ln-code"><a href="" aria-label="9"></a>  })</span>
+<span id="cb49-10" class="hljs-ln-code"><a href="" aria-label="10"></a></span>
+<span id="cb49-11" class="hljs-ln-code"><a href="" aria-label="11"></a>}</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Partimos con <code>output$serie</code>. <code>forecast()</code> usa el horizonte y <code>plot()</code> aplica el color elegido.</p>
+</section>
+<section id="app-02-server-1" class="slide level2 codigo-animado" data-auto-animate="true" data-auto-animate-id="ampliacion-servidor">
+<h2 data-id="quarto-animate-title">App 02 · <code>server</code></h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb50" data-code-line-numbers="11-15"><pre class="sourceCode numberSource r number-lines code-with-copy" data-id="quarto-animate-code"><code class="sourceCode r hljs"><span id="cb50-1" class="hljs-ln-code"><a href="" aria-label="1"></a>server <span class="ot">&lt;-</span> <span class="cf">function</span>(input, output, session) {</span>
+<span id="cb50-2" class="hljs-ln-code"><a href="" aria-label="2"></a></span>
+<span id="cb50-3" class="hljs-ln-code"><a href="" aria-label="3"></a>  output<span class="sc">$</span>serie <span class="ot">&lt;-</span> <span class="fu">renderPlot</span>({</span>
+<span id="cb50-4" class="hljs-ln-code"><a href="" aria-label="4"></a></span>
+<span id="cb50-5" class="hljs-ln-code"><a href="" aria-label="5"></a>    ajuste <span class="ot">&lt;-</span> <span class="fu">forecast</span>(serie, <span class="at">h =</span> input<span class="sc">$</span>horizonte)</span>
+<span id="cb50-6" class="hljs-ln-code"><a href="" aria-label="6"></a></span>
+<span id="cb50-7" class="hljs-ln-code"><a href="" aria-label="7"></a>    <span class="fu">plot</span>(ajuste, <span class="at">fcol =</span> input<span class="sc">$</span>color, <span class="at">flwd =</span> <span class="dv">4</span>, <span class="at">shadecols =</span> <span class="st">"grey90"</span>,</span>
+<span id="cb50-8" class="hljs-ln-code"><a href="" aria-label="8"></a>         <span class="at">xlab =</span> <span class="st">"Año"</span>, <span class="at">ylab =</span> <span class="st">"Pasajeros"</span>)</span>
+<span id="cb50-9" class="hljs-ln-code"><a href="" aria-label="9"></a>  })</span>
+<span id="cb50-10" class="hljs-ln-code"><a href="" aria-label="10"></a></span>
+<span id="cb50-11" class="hljs-ln-code"><a href="" aria-label="11"></a>  output<span class="sc">$</span>pronosticos <span class="ot">&lt;-</span> <span class="fu">renderTable</span>({</span>
+<span id="cb50-12" class="hljs-ln-code"><a href="" aria-label="12"></a></span>
+<span id="cb50-13" class="hljs-ln-code"><a href="" aria-label="13"></a>    ajuste <span class="ot">&lt;-</span> <span class="fu">forecast</span>(serie, <span class="at">h =</span> input<span class="sc">$</span>horizonte)</span>
+<span id="cb50-14" class="hljs-ln-code"><a href="" aria-label="14"></a>    <span class="fu">as.data.frame</span>(ajuste)</span>
+<span id="cb50-15" class="hljs-ln-code"><a href="" aria-label="15"></a>  })</span>
+<span id="cb50-16" class="hljs-ln-code"><a href="" aria-label="16"></a></span>
+<span id="cb50-17" class="hljs-ln-code"><a href="" aria-label="17"></a>}</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Dentro de <code>renderTable()</code>, <code>ajuste</code> guarda el cálculo intermedio. La última expresión, <code>as.data.frame(ajuste)</code>, entrega los datos que verá el usuario.</p>
+</section>
+<section id="app-02-server-2" class="slide level2 codigo-animado" data-auto-animate="true" data-auto-animate-id="ampliacion-servidor">
+<h2 data-id="quarto-animate-title">App 02 · <code>server</code></h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb51" data-code-line-numbers="5,13"><pre class="sourceCode numberSource r number-lines code-with-copy" data-id="quarto-animate-code"><code class="sourceCode r hljs"><span id="cb51-1" class="hljs-ln-code"><a href="" aria-label="1"></a>server <span class="ot">&lt;-</span> <span class="cf">function</span>(input, output, session) {</span>
+<span id="cb51-2" class="hljs-ln-code"><a href="" aria-label="2"></a></span>
+<span id="cb51-3" class="hljs-ln-code"><a href="" aria-label="3"></a>  output<span class="sc">$</span>serie <span class="ot">&lt;-</span> <span class="fu">renderPlot</span>({</span>
+<span id="cb51-4" class="hljs-ln-code"><a href="" aria-label="4"></a></span>
+<span id="cb51-5" class="hljs-ln-code"><a href="" aria-label="5"></a>    ajuste <span class="ot">&lt;-</span> <span class="fu">forecast</span>(serie, <span class="at">h =</span> input<span class="sc">$</span>horizonte, <span class="at">level =</span> input<span class="sc">$</span>nivel)</span>
+<span id="cb51-6" class="hljs-ln-code"><a href="" aria-label="6"></a></span>
+<span id="cb51-7" class="hljs-ln-code"><a href="" aria-label="7"></a>    <span class="fu">plot</span>(ajuste, <span class="at">fcol =</span> input<span class="sc">$</span>color, <span class="at">flwd =</span> <span class="dv">4</span>, <span class="at">shadecols =</span> <span class="st">"grey90"</span>,</span>
+<span id="cb51-8" class="hljs-ln-code"><a href="" aria-label="8"></a>         <span class="at">xlab =</span> <span class="st">"Año"</span>, <span class="at">ylab =</span> <span class="st">"Pasajeros"</span>)</span>
+<span id="cb51-9" class="hljs-ln-code"><a href="" aria-label="9"></a>  })</span>
+<span id="cb51-10" class="hljs-ln-code"><a href="" aria-label="10"></a></span>
+<span id="cb51-11" class="hljs-ln-code"><a href="" aria-label="11"></a>  output<span class="sc">$</span>pronosticos <span class="ot">&lt;-</span> <span class="fu">renderTable</span>({</span>
+<span id="cb51-12" class="hljs-ln-code"><a href="" aria-label="12"></a></span>
+<span id="cb51-13" class="hljs-ln-code"><a href="" aria-label="13"></a>    ajuste <span class="ot">&lt;-</span> <span class="fu">forecast</span>(serie, <span class="at">h =</span> input<span class="sc">$</span>horizonte, <span class="at">level =</span> input<span class="sc">$</span>nivel)</span>
+<span id="cb51-14" class="hljs-ln-code"><a href="" aria-label="14"></a>    <span class="fu">as.data.frame</span>(ajuste)</span>
+<span id="cb51-15" class="hljs-ln-code"><a href="" aria-label="15"></a>  })</span>
+<span id="cb51-16" class="hljs-ln-code"><a href="" aria-label="16"></a></span>
+<span id="cb51-17" class="hljs-ln-code"><a href="" aria-label="17"></a>}</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Pasamos <code>input$nivel</code> a las dos llamadas a <code>forecast()</code> para que el gráfico y la tabla usen el mismo nivel para los intervalos.</p>
+</section>
+<section id="app-02-ui" class="slide level2 codigo-animado" data-auto-animate="true" data-auto-animate-id="ampliacion-interfaz">
+<h2 data-id="quarto-animate-title">App 02 · <code>ui</code></h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb52"><pre class="sourceCode numberSource r number-lines code-with-copy" data-id="quarto-animate-code"><code class="sourceCode r hljs"><span id="cb52-1" class="hljs-ln-code"><a href="" aria-label="1"></a>ui <span class="ot">&lt;-</span> <span class="fu">page_sidebar</span>(</span>
+<span id="cb52-2" class="hljs-ln-code"><a href="" aria-label="2"></a>  <span class="at">title =</span> <span class="st">"Pasajeros aéreos"</span>,</span>
+<span id="cb52-3" class="hljs-ln-code"><a href="" aria-label="3"></a>  <span class="at">sidebar =</span> <span class="fu">sidebar</span>(</span>
+<span id="cb52-4" class="hljs-ln-code"><a href="" aria-label="4"></a>    <span class="fu">sliderInput</span>(<span class="st">"horizonte"</span>, <span class="st">"Meses de pronóstico"</span>,</span>
+<span id="cb52-5" class="hljs-ln-code"><a href="" aria-label="5"></a>                <span class="at">min =</span> <span class="dv">6</span>, <span class="at">max =</span> <span class="dv">48</span>, <span class="at">value =</span> <span class="dv">12</span>, <span class="at">step =</span> <span class="dv">6</span>, <span class="at">ticks =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb52-6" class="hljs-ln-code"><a href="" aria-label="6"></a>    <span class="fu">selectInput</span>(<span class="st">"color"</span>, <span class="st">"Color"</span>,</span>
+<span id="cb52-7" class="hljs-ln-code"><a href="" aria-label="7"></a>                <span class="fu">c</span>(<span class="st">"Azul"</span> <span class="ot">=</span> <span class="st">"steelblue"</span>, <span class="st">"Coral"</span> <span class="ot">=</span> <span class="st">"coral3"</span>, <span class="st">"Verde"</span> <span class="ot">=</span> <span class="st">"seagreen"</span>))</span>
+<span id="cb52-8" class="hljs-ln-code"><a href="" aria-label="8"></a>  ),</span>
+<span id="cb52-9" class="hljs-ln-code"><a href="" aria-label="9"></a>  <span class="fu">card</span>(</span>
+<span id="cb52-10" class="hljs-ln-code"><a href="" aria-label="10"></a>    <span class="fu">card_header</span>(<span class="st">"Pasajeros y pronóstico"</span>),</span>
+<span id="cb52-11" class="hljs-ln-code"><a href="" aria-label="11"></a>    <span class="fu">plotOutput</span>(<span class="st">"serie"</span>)</span>
+<span id="cb52-12" class="hljs-ln-code"><a href="" aria-label="12"></a>  )</span>
+<span id="cb52-13" class="hljs-ln-code"><a href="" aria-label="13"></a>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<p>El panel lateral controla el horizonte y el color del gráfico.</p>
+</section>
+<section id="app-02-ui-1" class="slide level2 codigo-animado" data-auto-animate="true" data-auto-animate-id="ampliacion-interfaz">
+<h2 data-id="quarto-animate-title">App 02 · <code>ui</code></h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb53" data-code-line-numbers="6-7"><pre class="sourceCode numberSource r number-lines code-with-copy" data-id="quarto-animate-code"><code class="sourceCode r hljs"><span id="cb53-1" class="hljs-ln-code"><a href="" aria-label="1"></a>ui <span class="ot">&lt;-</span> <span class="fu">page_sidebar</span>(</span>
+<span id="cb53-2" class="hljs-ln-code"><a href="" aria-label="2"></a>  <span class="at">title =</span> <span class="st">"Pasajeros aéreos"</span>,</span>
+<span id="cb53-3" class="hljs-ln-code"><a href="" aria-label="3"></a>  <span class="at">sidebar =</span> <span class="fu">sidebar</span>(</span>
+<span id="cb53-4" class="hljs-ln-code"><a href="" aria-label="4"></a>    <span class="fu">sliderInput</span>(<span class="st">"horizonte"</span>, <span class="st">"Meses de pronóstico"</span>,</span>
+<span id="cb53-5" class="hljs-ln-code"><a href="" aria-label="5"></a>                <span class="at">min =</span> <span class="dv">6</span>, <span class="at">max =</span> <span class="dv">48</span>, <span class="at">value =</span> <span class="dv">12</span>, <span class="at">step =</span> <span class="dv">6</span>, <span class="at">ticks =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb53-6" class="hljs-ln-code"><a href="" aria-label="6"></a>    <span class="fu">sliderInput</span>(<span class="st">"nivel"</span>, <span class="st">"Nivel del intervalo de predicción"</span>,</span>
+<span id="cb53-7" class="hljs-ln-code"><a href="" aria-label="7"></a>                <span class="at">min =</span> <span class="dv">80</span>, <span class="at">max =</span> <span class="dv">99</span>, <span class="at">value =</span> <span class="dv">95</span>, <span class="at">step =</span> <span class="dv">5</span>, <span class="at">post =</span> <span class="st">"%"</span>),</span>
+<span id="cb53-8" class="hljs-ln-code"><a href="" aria-label="8"></a>    <span class="fu">selectInput</span>(<span class="st">"color"</span>, <span class="st">"Color"</span>,</span>
+<span id="cb53-9" class="hljs-ln-code"><a href="" aria-label="9"></a>                <span class="fu">c</span>(<span class="st">"Azul"</span> <span class="ot">=</span> <span class="st">"steelblue"</span>, <span class="st">"Coral"</span> <span class="ot">=</span> <span class="st">"coral3"</span>, <span class="st">"Verde"</span> <span class="ot">=</span> <span class="st">"seagreen"</span>))</span>
+<span id="cb53-10" class="hljs-ln-code"><a href="" aria-label="10"></a>  ),</span>
+<span id="cb53-11" class="hljs-ln-code"><a href="" aria-label="11"></a>  <span class="fu">card</span>(</span>
+<span id="cb53-12" class="hljs-ln-code"><a href="" aria-label="12"></a>    <span class="fu">card_header</span>(<span class="st">"Pasajeros y pronóstico"</span>),</span>
+<span id="cb53-13" class="hljs-ln-code"><a href="" aria-label="13"></a>    <span class="fu">plotOutput</span>(<span class="st">"serie"</span>)</span>
+<span id="cb53-14" class="hljs-ln-code"><a href="" aria-label="14"></a>  )</span>
+<span id="cb53-15" class="hljs-ln-code"><a href="" aria-label="15"></a>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<p>El nuevo deslizador envía el nivel de predicción al servidor mediante <code>input$nivel</code>.</p>
+</section>
+<section id="app-02-ui-2" class="slide level2 codigo-animado" data-auto-animate="true" data-auto-animate-id="ampliacion-interfaz">
+<h2 data-id="quarto-animate-title">App 02 · <code>ui</code></h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb54" data-code-line-numbers="14-18"><pre class="sourceCode numberSource r number-lines code-with-copy" data-id="quarto-animate-code"><code class="sourceCode r hljs"><span id="cb54-1" class="hljs-ln-code"><a href="" aria-label="1"></a>ui <span class="ot">&lt;-</span> <span class="fu">page_sidebar</span>(</span>
+<span id="cb54-2" class="hljs-ln-code"><a href="" aria-label="2"></a>  <span class="at">title =</span> <span class="st">"Pasajeros aéreos"</span>,</span>
+<span id="cb54-3" class="hljs-ln-code"><a href="" aria-label="3"></a>  <span class="at">sidebar =</span> <span class="fu">sidebar</span>(</span>
+<span id="cb54-4" class="hljs-ln-code"><a href="" aria-label="4"></a>    <span class="fu">sliderInput</span>(<span class="st">"horizonte"</span>, <span class="st">"Meses de pronóstico"</span>,</span>
+<span id="cb54-5" class="hljs-ln-code"><a href="" aria-label="5"></a>                <span class="at">min =</span> <span class="dv">6</span>, <span class="at">max =</span> <span class="dv">48</span>, <span class="at">value =</span> <span class="dv">12</span>, <span class="at">step =</span> <span class="dv">6</span>, <span class="at">ticks =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb54-6" class="hljs-ln-code"><a href="" aria-label="6"></a>    <span class="fu">sliderInput</span>(<span class="st">"nivel"</span>, <span class="st">"Nivel del intervalo de predicción"</span>,</span>
+<span id="cb54-7" class="hljs-ln-code"><a href="" aria-label="7"></a>                <span class="at">min =</span> <span class="dv">80</span>, <span class="at">max =</span> <span class="dv">99</span>, <span class="at">value =</span> <span class="dv">95</span>, <span class="at">step =</span> <span class="dv">5</span>, <span class="at">post =</span> <span class="st">"%"</span>),</span>
+<span id="cb54-8" class="hljs-ln-code"><a href="" aria-label="8"></a>    <span class="fu">selectInput</span>(<span class="st">"color"</span>, <span class="st">"Color"</span>,</span>
+<span id="cb54-9" class="hljs-ln-code"><a href="" aria-label="9"></a>                <span class="fu">c</span>(<span class="st">"Azul"</span> <span class="ot">=</span> <span class="st">"steelblue"</span>, <span class="st">"Coral"</span> <span class="ot">=</span> <span class="st">"coral3"</span>, <span class="st">"Verde"</span> <span class="ot">=</span> <span class="st">"seagreen"</span>))</span>
+<span id="cb54-10" class="hljs-ln-code"><a href="" aria-label="10"></a>  ),</span>
+<span id="cb54-11" class="hljs-ln-code"><a href="" aria-label="11"></a>  <span class="fu">card</span>(</span>
+<span id="cb54-12" class="hljs-ln-code"><a href="" aria-label="12"></a>    <span class="fu">card_header</span>(<span class="st">"Pasajeros y pronóstico"</span>),</span>
+<span id="cb54-13" class="hljs-ln-code"><a href="" aria-label="13"></a>    <span class="fu">plotOutput</span>(<span class="st">"serie"</span>)</span>
+<span id="cb54-14" class="hljs-ln-code"><a href="" aria-label="14"></a>  ),</span>
+<span id="cb54-15" class="hljs-ln-code"><a href="" aria-label="15"></a>  <span class="fu">card</span>(</span>
+<span id="cb54-16" class="hljs-ln-code"><a href="" aria-label="16"></a>    <span class="fu">card_header</span>(<span class="st">"Pronóstico por mes"</span>),</span>
+<span id="cb54-17" class="hljs-ln-code"><a href="" aria-label="17"></a>    <span class="fu">tableOutput</span>(<span class="st">"pronosticos"</span>)</span>
+<span id="cb54-18" class="hljs-ln-code"><a href="" aria-label="18"></a>  )</span>
+<span id="cb54-19" class="hljs-ln-code"><a href="" aria-label="19"></a>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Cada salida tiene un ID único. <code>plotOutput("serie")</code> muestra <code>output$serie</code> y <code>tableOutput("pronosticos")</code> muestra <code>output$pronosticos</code>.</p>
+</section>
+<section id="app-02" class="slide level2 demo-airpassengers" data-app-url="live/02-airpassengers/">
+<h2>App 02</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb55" data-engine="r"><pre class="sourceCode numberSource shinylive-r number-lines code-with-copy"><code class="sourceCode"><span id="cb55-1"><a href="" aria-label="1"></a>#| '!! shinylive warning !!': |</span>
+<span id="cb55-2"><a href="" aria-label="2"></a>#|   shinylive does not work in self-contained HTML documents.</span>
+<span id="cb55-3"><a href="" aria-label="3"></a>#|   Please set `embed-resources: false` in your metadata.</span>
+<span id="cb55-4"><a href="" aria-label="4"></a>#| standalone: true</span>
+<span id="cb55-5"><a href="" aria-label="5"></a>#| components: [viewer]</span>
+<span id="cb55-6"><a href="" aria-label="6"></a>#| viewerHeight: 700</span>
+<span id="cb55-7"><a href="" aria-label="7"></a>library(shiny)</span>
+<span id="cb55-8"><a href="" aria-label="8"></a>library(bslib)</span>
+<span id="cb55-9"><a href="" aria-label="9"></a>library(forecast)</span>
+<span id="cb55-10"><a href="" aria-label="10"></a></span>
+<span id="cb55-11"><a href="" aria-label="11"></a>pasajeros &lt;- read.csv("https://jkunst.com/shiny-visualizacion-de-datos-con-R/2026/datos/passengers.csv")</span>
+<span id="cb55-12"><a href="" aria-label="12"></a>serie &lt;- ts(pasajeros$internacional, start = c(2010, 1), frequency = 12)</span>
+<span id="cb55-13"><a href="" aria-label="13"></a></span>
+<span id="cb55-14"><a href="" aria-label="14"></a>ui &lt;- page_sidebar(</span>
+<span id="cb55-15"><a href="" aria-label="15"></a>  title = "Pasajeros aéreos",</span>
+<span id="cb55-16"><a href="" aria-label="16"></a>  sidebar = sidebar(</span>
+<span id="cb55-17"><a href="" aria-label="17"></a>    sliderInput("horizonte", "Meses de pronóstico",</span>
+<span id="cb55-18"><a href="" aria-label="18"></a>                min = 6, max = 48, value = 12, step = 6, ticks = TRUE),</span>
+<span id="cb55-19"><a href="" aria-label="19"></a>    sliderInput("nivel", "Nivel del intervalo de predicción",</span>
+<span id="cb55-20"><a href="" aria-label="20"></a>                min = 80, max = 99, value = 95, step = 5, post = "%"),</span>
+<span id="cb55-21"><a href="" aria-label="21"></a>    selectInput("color", "Color",</span>
+<span id="cb55-22"><a href="" aria-label="22"></a>                c("Azul" = "steelblue", "Coral" = "coral3", "Verde" = "seagreen"))</span>
+<span id="cb55-23"><a href="" aria-label="23"></a>  ),</span>
+<span id="cb55-24"><a href="" aria-label="24"></a>  card(</span>
+<span id="cb55-25"><a href="" aria-label="25"></a>    card_header("Pasajeros y pronóstico"),</span>
+<span id="cb55-26"><a href="" aria-label="26"></a>    plotOutput("serie")</span>
+<span id="cb55-27"><a href="" aria-label="27"></a>  ),</span>
+<span id="cb55-28"><a href="" aria-label="28"></a>  card(</span>
+<span id="cb55-29"><a href="" aria-label="29"></a>    card_header("Pronóstico por mes"),</span>
+<span id="cb55-30"><a href="" aria-label="30"></a>    tableOutput("pronosticos")</span>
+<span id="cb55-31"><a href="" aria-label="31"></a>  )</span>
+<span id="cb55-32"><a href="" aria-label="32"></a>)</span>
+<span id="cb55-33"><a href="" aria-label="33"></a></span>
+<span id="cb55-34"><a href="" aria-label="34"></a>server &lt;- function(input, output, session) {</span>
+<span id="cb55-35"><a href="" aria-label="35"></a>  output$serie &lt;- renderPlot({</span>
+<span id="cb55-36"><a href="" aria-label="36"></a>    ajuste &lt;- forecast(serie, h = input$horizonte,</span>
+<span id="cb55-37"><a href="" aria-label="37"></a>                       level = input$nivel)</span>
+<span id="cb55-38"><a href="" aria-label="38"></a>    plot(ajuste, fcol = input$color, flwd = 4, shadecols = "grey90",</span>
+<span id="cb55-39"><a href="" aria-label="39"></a>         xlab = "Año", ylab = "Pasajeros")</span>
+<span id="cb55-40"><a href="" aria-label="40"></a>  })</span>
+<span id="cb55-41"><a href="" aria-label="41"></a></span>
+<span id="cb55-42"><a href="" aria-label="42"></a>  output$pronosticos &lt;- renderTable({</span>
+<span id="cb55-43"><a href="" aria-label="43"></a>    ajuste &lt;- forecast(serie, h = input$horizonte,</span>
+<span id="cb55-44"><a href="" aria-label="44"></a>                       level = input$nivel)</span>
+<span id="cb55-45"><a href="" aria-label="45"></a>    as.data.frame(ajuste)</span>
+<span id="cb55-46"><a href="" aria-label="46"></a>  })</span>
+<span id="cb55-47"><a href="" aria-label="47"></a>}</span>
+<span id="cb55-48"><a href="" aria-label="48"></a></span>
+<span id="cb55-49"><a href="" aria-label="49"></a>ui &lt;- htmltools::tagList(htmltools::tags$style("html, body, .bslib-sidebar-layout .main { overflow: hidden !important; } .bslib-sidebar-layout .main { padding-block: 12px; } .bslib-page-main .card { min-height: 0; } .bslib-page-main .card:first-child { flex: 0 0 auto; } #serie { height: 245px !important; min-height: 0 !important; }"), ui)</span>
+<span id="cb55-50"><a href="" aria-label="50"></a>shinyApp(ui, server)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="app-02-repaso" class="slide level2 repaso-codeblock">
+<h2>App 02 · Repaso</h2>
+<div class="cb-viewer" data-annotation="tooltip" data-coverage="block" data-marker="highlight" data-muted="true" data-animation="true" style="--cb-code-size:16px">
+<div class="cb-window">
+<div class="header">
+<div class="file">
+<svg viewbox="0 0 724 561" style="height: 1em;"><path d="M361.453,485.937 C162.329,485.937 0.906,377.828 0.906,244.469 C0.906,111.109 162.329,3.000 361.453,3.000 C560.578,3.000 722.000,111.109 722.000,244.469 C722.000,377.828 560.578,485.937 361.453,485.937 ZM416.641,97.406 C265.289,97.406 142.594,171.314 142.594,262.484 C142.594,353.654 265.289,427.562 416.641,427.562 C567.992,427.562 679.687,377.033 679.687,262.484 C679.687,147.971 567.992,97.406 416.641,97.406 Z" fill="#a9a8ad" fill-rule="evenodd"></path><path d="M550.000,377.000 C550.000,377.000 571.822,383.585 584.500,390.000 C588.899,392.226 596.510,396.668 602.000,402.500 C607.378,408.212 610.000,414.000 610.000,414.000 L696.000,559.000 L557.000,559.062 L492.000,437.000 C492.000,437.000 478.690,414.131 470.500,407.500 C463.668,401.969 460.755,400.000 454.000,400.000 C449.298,400.000 420.974,400.000 420.974,400.000 L421.000,558.974 L298.000,559.026 L298.000,152.938 L545.000,152.938 C545.000,152.938 657.500,154.967 657.500,262.000 C657.500,369.033 550.000,377.000 550.000,377.000 ZM496.500,241.024 L422.037,240.976 L422.000,310.026 L496.500,310.002 C496.500,310.002 531.000,309.895 531.000,274.877 C531.000,239.155 496.500,241.024 496.500,241.024 Z" fill="rgb(39,109,195)" fill-rule="evenodd"></path></svg>app.R
+</div>
+</div>
+<div class="textarea">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb56" data-code-copy="false"><pre class="sourceCode numberSource r numberLines number-lines code-with-copy"><code class="sourceCode r"><span id="cb56-1"><a href="" aria-label="1"></a><span class="fu">library</span>(shiny)</span>
+<span id="cb56-2"><a href="" aria-label="2"></a><span class="fu">library</span>(bslib)</span>
+<span id="cb56-3"><a href="" aria-label="3"></a><span class="fu">library</span>(forecast)</span>
+<span id="cb56-4"><a href="" aria-label="4"></a></span>
+<span id="cb56-5"><a href="" aria-label="5"></a>pasajeros <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"https://jkunst.com/shiny-visualizacion-de-datos-con-R/2026/datos/passengers.csv"</span>)</span>
+<span id="cb56-6"><a href="" aria-label="6"></a>serie <span class="ot">&lt;-</span> <span class="fu">ts</span>(pasajeros<span class="sc">$</span>internacional, <span class="at">start =</span> <span class="fu">c</span>(<span class="dv">2010</span>, <span class="dv">1</span>), <span class="at">frequency =</span> <span class="dv">12</span>)</span>
+<span id="cb56-7"><a href="" aria-label="7"></a></span>
+<span id="cb56-8"><a href="" aria-label="8"></a>ui <span class="ot">&lt;-</span> <span class="fu">page_sidebar</span>(</span>
+<span id="cb56-9"><a href="" aria-label="9"></a>  <span class="at">title =</span> <span class="st">"Pasajeros aéreos"</span>,</span>
+<span id="cb56-10"><a href="" aria-label="10"></a>  <span class="at">sidebar =</span> <span class="fu">sidebar</span>(</span>
+<span id="cb56-11"><a href="" aria-label="11"></a>    <span class="fu">sliderInput</span>(<span class="st">"horizonte"</span>, <span class="st">"Meses de pronóstico"</span>,</span>
+<span id="cb56-12"><a href="" aria-label="12"></a>                <span class="at">min =</span> <span class="dv">6</span>, <span class="at">max =</span> <span class="dv">48</span>, <span class="at">value =</span> <span class="dv">12</span>, <span class="at">step =</span> <span class="dv">6</span>, <span class="at">ticks =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb56-13"><a href="" aria-label="13"></a>    <span class="fu">sliderInput</span>(<span class="st">"nivel"</span>, <span class="st">"Nivel del intervalo de predicción"</span>,</span>
+<span id="cb56-14"><a href="" aria-label="14"></a>                <span class="at">min =</span> <span class="dv">80</span>, <span class="at">max =</span> <span class="dv">99</span>, <span class="at">value =</span> <span class="dv">95</span>, <span class="at">step =</span> <span class="dv">5</span>, <span class="at">post =</span> <span class="st">"%"</span>),</span>
+<span id="cb56-15"><a href="" aria-label="15"></a>    <span class="fu">selectInput</span>(<span class="st">"color"</span>, <span class="st">"Color"</span>,</span>
+<span id="cb56-16"><a href="" aria-label="16"></a>                <span class="fu">c</span>(<span class="st">"Azul"</span> <span class="ot">=</span> <span class="st">"steelblue"</span>, <span class="st">"Coral"</span> <span class="ot">=</span> <span class="st">"coral3"</span>, <span class="st">"Verde"</span> <span class="ot">=</span> <span class="st">"seagreen"</span>))</span>
+<span id="cb56-17"><a href="" aria-label="17"></a>  ),</span>
+<span id="cb56-18"><a href="" aria-label="18"></a>  <span class="fu">card</span>(</span>
+<span id="cb56-19"><a href="" aria-label="19"></a>    <span class="fu">card_header</span>(<span class="st">"Pasajeros y pronóstico"</span>),</span>
+<span id="cb56-20"><a href="" aria-label="20"></a>    <span class="fu">plotOutput</span>(<span class="st">"serie"</span>)</span>
+<span id="cb56-21"><a href="" aria-label="21"></a>  ),</span>
+<span id="cb56-22"><a href="" aria-label="22"></a>  <span class="fu">card</span>(</span>
+<span id="cb56-23"><a href="" aria-label="23"></a>    <span class="fu">card_header</span>(<span class="st">"Pronóstico por mes"</span>),</span>
+<span id="cb56-24"><a href="" aria-label="24"></a>    <span class="fu">tableOutput</span>(<span class="st">"pronosticos"</span>)</span>
+<span id="cb56-25"><a href="" aria-label="25"></a>  )</span>
+<span id="cb56-26"><a href="" aria-label="26"></a>)</span>
+<span id="cb56-27"><a href="" aria-label="27"></a></span>
+<span id="cb56-28"><a href="" aria-label="28"></a>server <span class="ot">&lt;-</span> <span class="cf">function</span>(input, output, session) {</span>
+<span id="cb56-29"><a href="" aria-label="29"></a>  output<span class="sc">$</span>serie <span class="ot">&lt;-</span> <span class="fu">renderPlot</span>({</span>
+<span id="cb56-30"><a href="" aria-label="30"></a>    ajuste <span class="ot">&lt;-</span> <span class="fu">forecast</span>(serie, <span class="at">h =</span> input<span class="sc">$</span>horizonte,</span>
+<span id="cb56-31"><a href="" aria-label="31"></a>                       <span class="at">level =</span> input<span class="sc">$</span>nivel)</span>
+<span id="cb56-32"><a href="" aria-label="32"></a>    <span class="fu">plot</span>(ajuste, <span class="at">fcol =</span> input<span class="sc">$</span>color, <span class="at">flwd =</span> <span class="dv">4</span>, <span class="at">shadecols =</span> <span class="st">"grey90"</span>,</span>
+<span id="cb56-33"><a href="" aria-label="33"></a>         <span class="at">xlab =</span> <span class="st">"Año"</span>, <span class="at">ylab =</span> <span class="st">"Pasajeros"</span>)</span>
+<span id="cb56-34"><a href="" aria-label="34"></a>  })</span>
+<span id="cb56-35"><a href="" aria-label="35"></a></span>
+<span id="cb56-36"><a href="" aria-label="36"></a>  output<span class="sc">$</span>pronosticos <span class="ot">&lt;-</span> <span class="fu">renderTable</span>({</span>
+<span id="cb56-37"><a href="" aria-label="37"></a>    ajuste <span class="ot">&lt;-</span> <span class="fu">forecast</span>(serie, <span class="at">h =</span> input<span class="sc">$</span>horizonte,</span>
+<span id="cb56-38"><a href="" aria-label="38"></a>                       <span class="at">level =</span> input<span class="sc">$</span>nivel)</span>
+<span id="cb56-39"><a href="" aria-label="39"></a>    <span class="fu">as.data.frame</span>(ajuste)</span>
+<span id="cb56-40"><a href="" aria-label="40"></a>  })</span>
+<span id="cb56-41"><a href="" aria-label="41"></a>}</span>
+<span id="cb56-42"><a href="" aria-label="42"></a></span>
+<span id="cb56-43"><a href="" aria-label="43"></a><span class="fu">shinyApp</span>(ui, server)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+<div class="cb-note" data-last="14" data-first="13">
+El deslizador nivel permite elegir 80 %, 85 %, 90 %, 95 % y 99 %. Shiny entrega el valor como número.
+</div>
+<div class="cb-note" data-last="25" data-first="18">
+El gráfico y la tabla ocupan tarjetas separadas. tableOutput reserva el espacio de pronosticos.
+</div>
+<div class="cb-note" data-last="34" data-first="29">
+El gráfico lee horizonte, nivel y color. forecast recibe input$nivel directamente.
+</div>
+<div class="cb-note" data-last="40" data-first="36">
+renderTable usa horizonte y nivel para calcular ajuste. La última expresión, as.data.frame(ajuste), entrega la tabla.
 </div>
 </div>
 </section></section>

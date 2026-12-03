@@ -345,6 +345,94 @@ Diplomado en Data Science, MatPUC
           display:block!important;
       }</style></aside>
 </section>
+<section id="dashboard-operacional" class="slide level2 demo-ames" data-app-url="live/app-dash-operacional/">
+<h2>Dashboard operacional</h2>
+<p>El calendario define el corte diario; la tabla conserva el detalle de las ventas de ese día.</p>
+<iframe class="ames-app" src="live/app-dash-operacional/" title="Dashboard operacional con Ames" loading="lazy" allow="cross-origin-isolated">
+</iframe>
+<p class="rasgos-dashboard">
+Interactividad: baja–media · Actualización: frecuente · Cobertura: proceso o área
+</p>
+<aside class="notes">
+<p>Usuario: equipos de operación y supervisión. El calendario reproduce un corte diario: el gráfico muestra las ventas hasta la fecha elegida y la tabla conserva solo los registros de ese día, con fecha y precio. El calendario usa dateInput(). El contenido se apila en una columna: gráfico arriba y tabla debajo, con tres filas por página. La app tiene dos controles y prescinde de value boxes. Ames solo registra mes y año; se asigna un día reproducible dentro de ese mes, sin cambiar los registros, sus precios ni sus totales mensuales. La meta mensual se define para el ejercicio y la línea discontinua la distribuye uniformemente entre los días del mes. Ambas decisiones se declaran en la app. Son datos históricos, sin una conexión de actualización automática. La fuente es modeldata::ames, documentada en <a href="https://modeldata.tidymodels.org/reference/ames.html" target="_blank" rel="noopener">Datos Ames</a>. El calendario usa <a href="https://shiny.posit.co/r/reference/shiny/latest/dateinput.html" target="_blank" rel="noopener">dateInput()</a>.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="dashboard-táctico" class="slide level2 demo-ames" data-app-url="live/app-dash-tactico/">
+<h2>Dashboard táctico</h2>
+<p>El trimestre resume las ventas por barrio y permite compararlas con un período de referencia.</p>
+<iframe class="ames-app" src="live/app-dash-tactico/" title="Dashboard táctico con Ames" loading="lazy" allow="cross-origin-isolated">
+</iframe>
+<p class="rasgos-dashboard">
+Interactividad: media–alta · Actualización: diaria–semanal · Cobertura: área o equipo
+</p>
+<aside class="notes">
+<p>Usuario: jefaturas de área. La vista trimestral resume la operación por barrio. Un selector identifica el período completo y otro elige la comparación: trimestre anterior o mismo trimestre del año anterior. La segunda opción conserva la estación del año. Los barrios se seleccionan y ordenan por su número de ventas en el período actual; cambiar entre ventas y mediana del precio conserva ese conjunto. Se muestran cuatro controles, frente a los ocho del analítico. No se atribuyen metas, cuotas ni participación de mercado a la base. Los USD son nominales. La fuente es modeldata::ames, documentada en <a href="https://modeldata.tidymodels.org/reference/ames.html" target="_blank" rel="noopener">Datos Ames</a>.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="dashboard-analítico" class="slide level2 demo-ames" data-app-url="live/app-dash-analitico/">
+<h2>Dashboard analítico</h2>
+<p>Los filtros delimitan la muestra; el gráfico permite seleccionar puntos y explorar sus relaciones.</p>
+<iframe class="ames-app" src="live/app-dash-analitico/" title="Dashboard analítico con Ames" loading="lazy" allow="cross-origin-isolated">
+</iframe>
+<p class="rasgos-dashboard">
+Interactividad: alta · Actualización: bajo demanda · Cobertura: varios ámbitos
+</p>
+<aside class="notes">
+<p>Usuario: analistas y equipos de datos. Ocho inputs permiten cambiar años, barrio, rango de precio, condición de venta, variable explicativa, correlación, ajuste y número de grupos por cuantiles. Seis controles generales se organizan en un acordeón con un panel abierto a la vez; al entrar se muestra la selección de ventas. El ajuste se ubica junto al gráfico y la cantidad de grupos en la pestaña Grupos, según la vista que modifican. La cobertura incluye precio, superficie habitable, terreno, garaje y año de construcción. Se muestran Pearson o Spearman, un ajuste lineal o cuadrático y su R² en la muestra, una matriz de correlaciones, una tabla por grupos y el detalle de registros. Los filtros globales recalculan el análisis. El rectángulo agrega un filtro para la correlación, la matriz, el ajuste y las tablas; el gráfico conserva los puntos y ejes globales como contexto. El doble clic restablece la selección. Se conserva el rectángulo durante el recálculo con brushOpts(resetOnNew = FALSE), y se limpia al cambiar los filtros globales o la variable. Los empates pueden reducir el número de grupos. Las asociaciones y el R² en la muestra no prueban causas ni desempeño predictivo en datos nuevos. Las superficies se convierten a m² con el factor 0.09290304. Fuentes: <a href="https://modeldata.tidymodels.org/reference/ames.html" target="_blank" rel="noopener">Datos Ames</a>, <a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/cor.html" target="_blank" rel="noopener">cor()</a>, <a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/lm.html" target="_blank" rel="noopener">lm()</a> y <a href="https://shiny.posit.co/r/reference/shiny/latest/brushedpoints.html" target="_blank" rel="noopener">brushedPoints()</a>.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="dashboard-estratégico" class="slide level2 demo-ames" data-app-url="live/app-dash-estrategico/">
+<h2>Dashboard estratégico</h2>
+<p>La selección de un año muestra indicadores resumidos y conserva la serie completa como contexto.</p>
+<iframe class="ames-app" src="live/app-dash-estrategico/" title="Dashboard estratégico con Ames" loading="lazy" allow="cross-origin-isolated">
+</iframe>
+<p class="rasgos-dashboard">
+Interactividad: baja–media · Actualización: semanal–mensual · Cobertura: organización
+</p>
+<aside class="notes">
+<p>Usuario: dirección. La app tiene un único input, el año del resumen. Los value boxes muestran el monto transado del año, el del anterior y su variación en millones de USD y porcentaje. Los tres value boxes se apilan en una columna a la izquierda y el gráfico ocupa los tres cuartos restantes del ancho, con toda la altura disponible. Las barras parten de cero y se conservan todos los años como contexto; se destaca el elegido. Se usan 2006–2009 porque 2010 contiene solo enero a julio. El monto transado suma precios de registros de la base y no mide ingresos de una empresa ni rentabilidad. Los USD son nominales. La fuente es modeldata::ames, documentada en <a href="https://modeldata.tidymodels.org/reference/ames.html" target="_blank" rel="noopener">Datos Ames</a>.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
 <section id="tipos-de-dashboard-esquema" class="slide level2 diagrama-dashboard">
 <h2>Tipos de dashboard · Esquema</h2>
 <svg xmlns="http://www.w3.org/2000/svg" class="dashboard-types" viewbox="0 0 1408 600" role="img" aria-labelledby="dashmap-title dashmap-desc">
@@ -436,95 +524,7 @@ Diplomado en Data Science, MatPUC
 </div>
 <aside class="notes">
 <p>Acá los tipos se ordenan según el detalle de los datos y el período que abarcan. Un dashboard operacional muestra información más puntual y reciente; uno estratégico resume una mirada de más largo plazo. Al construir una Shiny app, esa diferencia orienta el contenido que mostramos, los filtros disponibles y la frecuencia de actualización.</p>
-<p>El plano toma de DataCamp el horizonte temporal y el nivel de agregación. La posición de cada tipo es orientativa. Los recuadros sustituyen los círculos y rombos, y expresan directamente audiencia, interactividad, frecuencia de actualización y cobertura. Las frecuencias se ajustan al marco presentado en la tabla anterior, basado en Databricks. Interactividad y cobertura describen usos habituales y pueden variar según la app. El diseño retoma la tipografía, los trazos y los recuadros de los grafos de reactividad del curso.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
-</section>
-<section id="dashboard-operacional" class="slide level2 demo-ames" data-app-url="live/app-dash-operacional/">
-<h2>Dashboard operacional</h2>
-<p>El calendario define el corte diario; la tabla conserva el detalle de las ventas de ese día.</p>
-<iframe class="ames-app" src="live/app-dash-operacional/" title="Dashboard operacional con Ames" loading="lazy" allow="cross-origin-isolated">
-</iframe>
-<p class="rasgos-dashboard">
-Interactividad: baja–media · Actualización: frecuente · Cobertura: proceso o área
-</p>
-<aside class="notes">
-<p>Usuario: equipos de operación y supervisión. El calendario reproduce un corte diario: el gráfico muestra las ventas hasta la fecha elegida y la tabla conserva solo los registros de ese día, con fecha y precio. El calendario usa dateInput(). El contenido se apila en una columna: gráfico arriba y tabla debajo, con tres filas por página. La app tiene dos controles y prescinde de value boxes. Ames solo registra mes y año; se asigna un día reproducible dentro de ese mes, sin cambiar los registros, sus precios ni sus totales mensuales. La meta mensual se define para el ejercicio y la línea discontinua la distribuye uniformemente entre los días del mes. Ambas decisiones se declaran en la app. Son datos históricos, sin una conexión de actualización automática. La fuente es modeldata::ames, documentada en <a href="https://modeldata.tidymodels.org/reference/ames.html" target="_blank" rel="noopener">Datos Ames</a>. El calendario usa <a href="https://shiny.posit.co/r/reference/shiny/latest/dateinput.html" target="_blank" rel="noopener">dateInput()</a>.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
-</section>
-<section id="dashboard-táctico" class="slide level2 demo-ames" data-app-url="live/app-dash-tactico/">
-<h2>Dashboard táctico</h2>
-<p>El trimestre resume las ventas por barrio y permite compararlas con un período de referencia.</p>
-<iframe class="ames-app" src="live/app-dash-tactico/" title="Dashboard táctico con Ames" loading="lazy" allow="cross-origin-isolated">
-</iframe>
-<p class="rasgos-dashboard">
-Interactividad: media–alta · Actualización: diaria–semanal · Cobertura: área o equipo
-</p>
-<aside class="notes">
-<p>Usuario: jefaturas de área. La vista trimestral resume la operación por barrio. Un selector identifica el período completo y otro elige la comparación: trimestre anterior o mismo trimestre del año anterior. La segunda opción conserva la estación del año. Los barrios se seleccionan y ordenan por su número de ventas en el período actual; cambiar entre ventas y mediana del precio conserva ese conjunto. Se muestran cuatro controles, frente a los ocho del analítico. No se atribuyen metas, cuotas ni participación de mercado a la base. Los USD son nominales. La fuente es modeldata::ames, documentada en <a href="https://modeldata.tidymodels.org/reference/ames.html" target="_blank" rel="noopener">Datos Ames</a>.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
-</section>
-<section id="dashboard-analítico" class="slide level2 demo-ames" data-app-url="live/app-dash-analitico/">
-<h2>Dashboard analítico</h2>
-<p>Los filtros delimitan la muestra; el gráfico permite seleccionar puntos y explorar sus relaciones.</p>
-<iframe class="ames-app" src="live/app-dash-analitico/" title="Dashboard analítico con Ames" loading="lazy" allow="cross-origin-isolated">
-</iframe>
-<p class="rasgos-dashboard">
-Interactividad: alta · Actualización: bajo demanda · Cobertura: varios ámbitos
-</p>
-<aside class="notes">
-<p>Usuario: analistas y equipos de datos. Ocho inputs permiten cambiar años, barrio, rango de precio, condición de venta, variable explicativa, correlación, ajuste y número de grupos por cuantiles. Seis controles generales se organizan en un acordeón con un panel abierto a la vez; al entrar se muestra la selección de ventas. El ajuste se ubica junto al gráfico y la cantidad de grupos en la pestaña Grupos, según la vista que modifican. La cobertura incluye precio, superficie habitable, terreno, garaje y año de construcción. Se muestran Pearson o Spearman, un ajuste lineal o cuadrático y su R² en la muestra, una matriz de correlaciones, una tabla por grupos y el detalle de registros. Los filtros globales recalculan el análisis. El rectángulo agrega un filtro para la correlación, la matriz, el ajuste y las tablas; el gráfico conserva los puntos y ejes globales como contexto. El doble clic restablece la selección. Se conserva el rectángulo durante el recálculo con brushOpts(resetOnNew = FALSE), y se limpia al cambiar los filtros globales o la variable. Los empates pueden reducir el número de grupos. Las asociaciones y el R² en la muestra no prueban causas ni desempeño predictivo en datos nuevos. Las superficies se convierten a m² con el factor 0.09290304. Fuentes: <a href="https://modeldata.tidymodels.org/reference/ames.html" target="_blank" rel="noopener">Datos Ames</a>, <a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/cor.html" target="_blank" rel="noopener">cor()</a>, <a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/lm.html" target="_blank" rel="noopener">lm()</a> y <a href="https://shiny.posit.co/r/reference/shiny/latest/brushedpoints.html" target="_blank" rel="noopener">brushedPoints()</a>.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
-</section>
-<section id="dashboard-estratégico" class="slide level2 demo-ames" data-app-url="live/app-dash-estrategico/">
-<h2>Dashboard estratégico</h2>
-<p>La selección de un año muestra indicadores resumidos y conserva la serie completa como contexto.</p>
-<iframe class="ames-app" src="live/app-dash-estrategico/" title="Dashboard estratégico con Ames" loading="lazy" allow="cross-origin-isolated">
-</iframe>
-<p class="rasgos-dashboard">
-Interactividad: baja–media · Actualización: semanal–mensual · Cobertura: organización
-</p>
-<aside class="notes">
-<p>Usuario: dirección. La app tiene un único input, el año del resumen. Los value boxes muestran el monto transado del año, el del anterior y su variación en millones de USD y porcentaje. Los tres value boxes se apilan en una columna a la izquierda y el gráfico ocupa los tres cuartos restantes del ancho, con toda la altura disponible. Las barras parten de cero y se conservan todos los años como contexto; se destaca el elegido. Se usan 2006–2009 porque 2010 contiene solo enero a julio. El monto transado suma precios de registros de la base y no mide ingresos de una empresa ni rentabilidad. Los USD son nominales. La fuente es modeldata::ames, documentada en <a href="https://modeldata.tidymodels.org/reference/ames.html" target="_blank" rel="noopener">Datos Ames</a>.</p>
+<p>El plano toma de DataCamp el horizonte temporal y el nivel de agregación. La posición de cada tipo es orientativa. Los recuadros sustituyen los círculos y rombos, y expresan directamente audiencia, interactividad, frecuencia de actualización y cobertura. Las frecuencias se ajustan al marco presentado en la tabla inicial, basado en Databricks. Interactividad y cobertura describen usos habituales y pueden variar según la app. El diseño retoma la tipografía, los trazos y los recuadros de los grafos de reactividad del curso.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;

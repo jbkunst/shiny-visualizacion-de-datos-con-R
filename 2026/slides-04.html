@@ -1093,6 +1093,26 @@ El observer conecta el mensaje y el stream. stream = “content” muestra las l
           display:block!important;
       }</style></aside>
 </section>
+<section id="dashboard-de-viviendas-demo" class="slide level2 demo-servidor" data-app-url="http://127.0.0.1:8784/">
+<h2>Ames · Consultas con <code>querychat</code></h2>
+<div class="app-servidor" data-native-app="8784" data-app-title="Dashboard de viviendas con querychat">
+<p><img src="assets/publicacion/ames-querychat.png" alt="Dashboard de viviendas de Ames con tres indicadores, mapa y dos gráficos."></p>
+</div>
+<aside class="notes">
+<p>Para mostrar la demo, inicia una sesión de R desde la raíz del repositorio y ejecuta <code>shiny::runApp("2026/apps/ames-querychat", port = 8784)</code>. Mantén esa sesión abierta mientras presentas.</p>
+<p>En el chat se solicita «Muestra viviendas con dos baños completos y aire acondicionado». Los indicadores, el mapa y los gráficos muestran la selección. En «SQL de la selección» se pueden revisar las dos condiciones.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
 <section id="querychat" class="slide level2 ia-lista paquete-intro">
 <h2><code>querychat</code></h2>
 <p><img class="paquete-hex" src="assets/paquetes/querychat.png" alt="Hexsticker de querychat"></p>
@@ -1252,7 +1272,7 @@ El observer conecta el mensaje y el stream. stream = “content” muestra las l
 <h2>Herramientas de consulta y selección</h2>
 <ul>
 <li><code>query</code> ejecuta un cálculo y devuelve sus resultados al chat: «Calcula el precio mediano por barrio».</li>
-<li><code>update_dashboard</code> cambia las vistas: «Muestra viviendas con tres dormitorios, dos baños completos, aire acondicionado central y construidas después de 2000».</li>
+<li><code>update_dashboard</code> cambia las vistas: «Muestra viviendas con dos baños completos y aire acondicionado».</li>
 <li><code>reset_dashboard</code> recupera la selección completa: «Restablece todas las viviendas».</li>
 </ul>
 <div class="referencia">
@@ -1269,25 +1289,6 @@ El observer conecta el mensaje y el stream. stream = “content” muestra las l
 </ol>
 <aside class="notes">
 <p>La base original se conserva. Una actualización del dashboard cambia la selección; no modifica precios ni elimina registros. Una selección sin filas muestra indicadores vacíos, gráficos con un mensaje y un mapa sin marcas.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
-</section>
-<section id="dashboard-de-viviendas-demo" class="slide level2 demo-servidor" data-app-url="http://127.0.0.1:8784/">
-<h2>Ames · Consultas con <code>querychat</code></h2>
-<div class="app-servidor" data-native-app="8784" data-app-title="Dashboard de viviendas con querychat">
-<p><img src="assets/publicacion/ames-querychat.png" alt="Dashboard de viviendas de Ames con tres indicadores, mapa y dos gráficos."></p>
-</div>
-<aside class="notes">
-<p>Para mostrar la demo, inicia una sesión de R desde la raíz del repositorio y ejecuta <code>shiny::runApp("2026/apps/ames-querychat", port = 8784)</code>. Mantén esa sesión abierta mientras presentas.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;

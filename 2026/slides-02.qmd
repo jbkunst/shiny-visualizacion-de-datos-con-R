@@ -403,12 +403,26 @@ Las tarjetas 2 y 3 ocupan cada una las 12 columnas de la grilla interior. Por es
 
 ## App 04 · Nuevos outputs {.introduccion-pasajeros}
 
+::::: {.columns}
+:::: {.column width="55%"}
+
+```{r}
+#| echo: false
+#| results: asis
+esquema_pasajeros("anidado")
+```
+
+::::
+:::: {.column width="45%"}
+
 Agregamos tres outputs:
 
 - Pasajeros previstos acumulados: un value box con icono de personas.
 - Mes de mayor demanda prevista: un value box con icono de calendario.
 - Pasajeros previstos por mes: un gráfico de barras.
 
+::::
+:::::
 
 ## App 04 · `server` {auto-animate="true" auto-animate-id="layout-servidor" .codigo-animado .servidor-progresivo}
 
