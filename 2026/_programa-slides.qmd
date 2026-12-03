@@ -17,6 +17,10 @@ local({
     "Reactlog, descarga con Quarto y borrador con ellmer"
   )
   actual <- params$presentacion
+  if (actual == 5L) {
+    titulos <- c(titulos, "Reportes con Quarto")
+    temas <- c(temas, "Material complementario · Documentos, dashboards y parámetros")
+  }
   tags <- htmltools::tags
   programa <- tags$nav(
     class = "programa-presentaciones", `aria-label` = "Presentaciones del curso",

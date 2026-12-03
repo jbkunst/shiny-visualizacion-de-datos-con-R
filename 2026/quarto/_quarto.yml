@@ -1,0 +1,7 @@
+project:
+  type: default
+  render: [resumen.qmd, dashboard.qmd, ficha.qmd]
+
+lang: es
+embed-resources: true
+format-links: false

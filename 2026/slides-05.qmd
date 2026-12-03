@@ -1,0 +1,334 @@
+---
+title: "Aplicaciones y visualización de datos"
+subtitle: 'Reportes con Quarto<span class="cover-byline">Joshua Kunst · <a href="https://jkunst.com/" target="_blank" rel="noopener">jkunst.com</a></span>'
+params:
+  presentacion: 5
+revealjs-plugins: [codewindow]
+format:
+  revealjs:
+    css: [assets/curso.css, assets/portada-posicion.css, assets/slides-05.css]
+---
+
+```{r}
+#| include: false
+ventana_qmd <- function(nombre, lineas, pasos = "true") {
+  cat('::: {.codewindow .qmd chrome="none"}', nombre, "",
+      sprintf('````{.markdown code-line-numbers="%s"}', pasos),
+      lineas, "````", "", ":::", sep = "\n")
+}
+
+resumen <- readLines("quarto/resumen.qmd", encoding = "UTF-8")
+dashboard <- readLines("quarto/dashboard.qmd", encoding = "UTF-8")
+ficha <- readLines("quarto/ficha.qmd", encoding = "UTF-8")
+precios <- with(modeldata::ames, split(Sale_Price, Neighborhood))
+
+texto <- c("### Precio de venta", "",
+           "El precio se expresa en **dólares**.", "",
+           "- Ventas registradas", "- Precio mediano", "",
+           "[Informe de Ames](quarto/ficha.html)")
+```
+
+{{< include _programa-slides.qmd >}}
+
+## Anatomía de un documento Quarto {.bloque-quarto}
+
+Un archivo `.qmd` reúne la configuración en YAML, el texto en Markdown y los bloques de código. Al pulsar *Render* en RStudio se ejecuta el cálculo y se genera el documento.
+
+::::: {.columns}
+:::: {.column width="53%"}
+
+```{r}
+#| echo: false
+#| results: asis
+ventana_qmd("resumen.qmd", resumen, "|1-4|6-8|10-12")
+```
+
+::::
+:::: {.column width="47%"}
+
+[![](assets/quarto/resumen.webp){.captura-quarto fig-alt="HTML generado. Bajo el título Viviendas en Ames se ven el párrafo, el código de R y su resultado, 160000."}](quarto/resumen.html)
+
+::::
+:::::
+
+::: {.referencia}
+[Anatomía de un documento · Andrew Bray y Mine Çetinkaya-Rundel](https://andrew.quarto.pub/nic-asa/2-documents/2-documents.html#/components) · [Abrir el HTML](quarto/resumen.html) · [Archivo .qmd](https://github.com/jbkunst/shiny-visualizacion-de-datos-con-R/blob/main/2026/quarto/resumen.qmd)
+:::
+
+::: {.notes}
+En el primer avance se ilumina el encabezado delimitado por tres guiones. En el segundo, los signos de Markdown que producen el subtítulo y la palabra en negrita. En el tercero, el bloque que calcula la mediana. En clase se puede abrir el archivo y cambiar el título antes de pulsar Render.
+:::
+
+## Formatos de salida {.bloque-quarto}
+
+::::: {.columns}
+:::: {.column width="54%"}
+
+![](assets/quarto/formatos.png){fig-alt="Ilustración de Allison Horst. R, Python, Observable y Julia entran en Quarto. A la derecha aparecen HTML, PDF y Word."}
+
+::::
+:::: {.column width="46%"}
+
+La opción `format` del YAML indica qué se genera.
+
+| Producto | Valores de `format` |
+|---|---|
+| Documento | `html`, `docx`, `typst` (PDF), `gfm` (Markdown) |
+| Presentación | `revealjs`, `pptx` |
+| Dashboard HTML estático | `dashboard` |
+
+::::
+:::::
+
+::: {.referencia}
+Ilustración de Allison Horst para *Hello, Quarto!* · [Guía visual de Posit](https://rstudio.github.io/cheatsheets/html/quarto.html#overview) · [Formatos de Quarto](https://quarto.org/docs/output-formats/all-formats.html)
+:::
+
+::: {.notes}
+Esta presentación usa RevealJS. Un mismo informe se puede entregar en varios formatos. Para un dashboard se organiza el contenido en filas y tarjetas.
+:::
+
+## Sintaxis de Markdown {.bloque-quarto}
+
+Markdown es un lenguaje de marcado ligero. Los signos indican qué texto funciona como encabezado, énfasis, lista o enlace.
+
+::::: {.columns}
+:::: {.column width="50%"}
+
+```{r}
+#| echo: false
+#| results: asis
+ventana_qmd("Contenido Markdown", texto)
+```
+
+::::
+:::: {.column width="50%"}
+
+::: {.muestra-markdown}
+```{r}
+#| echo: false
+#| results: asis
+html <- system2(rmarkdown::pandoc_exec(), c("--from=markdown", "--to=html"),
+                input = texto, stdout = TRUE)
+cat("```{=html}", html, "```", sep = "\n")
+```
+:::
+
+::::
+:::::
+
+::: {.referencia}
+[Guía de Markdown de Quarto](https://quarto.org/docs/authoring/markdown-basics.html)
+:::
+
+## Bloques de R y Python {.bloque-quarto}
+
+Las llaves identifican un bloque ejecutable. Cada archivo calcula la mediana de los mismos tres precios, expresados en miles de dólares.
+
+::::: {.columns}
+:::: {.column width="50%"}
+
+```{r}
+#| echo: false
+#| results: asis
+ventana_qmd("precios-r.qmd", c("```{r}", "precios <- c(125, 150, 235)",
+                               "median(precios)", "```"))
+```
+
+::::
+:::: {.column width="50%"}
+
+```{r}
+#| echo: false
+#| results: asis
+ventana_qmd("precios-python.qmd", c("```{python}", "from statistics import median", "",
+                                    "precios = [125, 150, 235]", "print(median(precios))", "```"))
+```
+
+::::
+:::::
+
+El resultado es `150` en ambos documentos. R usa knitr y el documento de Python puede ejecutarse con Jupyter.
+
+::: {.referencia}
+[Código R en Quarto](https://quarto.org/docs/computations/r.html) · [Código Python en Quarto](https://quarto.org/docs/computations/python.html)
+:::
+
+## Opciones de un bloque {.bloque-quarto}
+
+En un documento HTML con R, las líneas `#|` configuran el bloque. Un comentario empieza con `#`.
+
+::::: {.columns}
+:::: {.column width="47%"}
+
+```{r}
+#| echo: false
+#| results: asis
+ventana_qmd("precios-r.qmd", c("```{r}", "#| echo: false",
+                               "# Precios en miles de dólares",
+                               "median(c(125, 150, 235))", "```"))
+```
+
+En el informe se ve solo el resultado, `150`.
+
+::::
+:::: {.column width="53%"}
+
+| Opción | Ejecuta | Código visible | Salida visible |
+|:--|:--:|:--:|:--:|
+| Sin opciones | Sí | Sí | Sí |
+| `echo: false` | Sí | No | Sí |
+| `eval: false` | No | Sí | No |
+| `include: false` | Sí | No | No |
+
+::::
+:::::
+
+::: {.referencia}
+[Opciones de ejecución en Quarto](https://quarto.org/docs/computations/execution-options.html)
+:::
+
+## Dashboard de viviendas {.bloque-quarto data-app-url="quarto/dashboard.html"}
+
+::::: {.columns}
+:::: {.column width="56%"}
+
+[![](assets/quarto/dashboard.webp){.captura-quarto fig-alt="Dashboard de Ames con el número de ventas, el precio mediano y la distribución de los precios."}](quarto/dashboard.html)
+
+::::
+:::: {.column width="44%"}
+
+Con `format: dashboard`, cada `## Row` abre una fila. El bloque `content: valuebox` muestra un indicador.
+
+```{r}
+#| echo: false
+#| results: asis
+fila <- grep("^## Row", dashboard)[1]
+cierre <- which(dashboard == "```" & seq_along(dashboard) > fila)[1]
+ventana_qmd("dashboard.qmd", dashboard[fila:cierre])
+```
+
+::::
+:::::
+
+El navegador abre el HTML con las cifras ya calculadas. La segunda fila contiene el histograma de las `r format(nrow(modeldata::ames), big.mark = ".", decimal.mark = ",")` ventas.
+
+::: {.referencia}
+[Abrir el dashboard](quarto/dashboard.html) · [Archivo .qmd](https://github.com/jbkunst/shiny-visualizacion-de-datos-con-R/blob/main/2026/quarto/dashboard.qmd) · [Filas y columnas en Quarto](https://quarto.org/docs/dashboards/layout.html)
+:::
+
+## Ficha de un barrio {.bloque-quarto data-app-url="quarto/ficha.html"}
+
+::::: {.columns}
+:::: {.column width="56%"}
+
+[![](assets/quarto/ficha.webp){.captura-quarto fig-alt="Informe de North Ames con el total de ventas, la mediana, el histograma y la fuente de los datos."}](quarto/ficha.html)
+
+::::
+:::: {.column width="44%"}
+
+El YAML define tres salidas. El código en línea inserta las cifras en la frase del reporte.
+
+```{r}
+#| echo: false
+#| results: asis
+formatos <- match("format:", ficha)
+ventana_qmd("ficha.qmd · YAML", ficha[formatos:(formatos + 3L)])
+```
+
+```{r}
+#| echo: false
+#| results: asis
+parrafo <- grep("^Entre 2006", ficha)
+ventana_qmd("ficha.qmd · Markdown", ficha[parrafo:(parrafo + 3L)])
+```
+
+::::
+:::::
+
+::: {.referencia}
+Ficha de North Ames · [HTML](quarto/ficha.html) · [Word](quarto/ficha.docx) · [PDF con Typst](quarto/ficha.pdf) · [Archivo .qmd](https://github.com/jbkunst/shiny-visualizacion-de-datos-con-R/blob/main/2026/quarto/ficha.qmd)
+:::
+
+## Reportes parametrizados {.bloque-quarto}
+
+El YAML fija el barrio inicial. R lee `params$barrio` para filtrar las ventas. En la terminal, `-P` permite generar la ficha de otro barrio.
+
+::::: {.columns}
+:::: {.column width="35%"}
+
+```{.yaml code-line-numbers="false"}
+params:
+  barrio: North_Ames
+```
+
+::::
+:::: {.column width="65%"}
+
+```{.r code-line-numbers="false"}
+ventas <- subset(modeldata::ames, Neighborhood == params$barrio)
+```
+
+::::
+:::::
+
+:::: {.codewindow .terminal chrome="none"}
+Terminal · carpeta quarto
+
+```{.bash code-line-numbers="false"}
+quarto render ficha.qmd --to html
+quarto render ficha.qmd --to html -P barrio:Old_Town -o old-town.html
+```
+
+::::
+
+| Barrio | Ventas | Precio mediano (USD) | Informe generado |
+|:--|--:|--:|:--|
+| North Ames | `r length(precios$North_Ames)` | `r format(median(precios$North_Ames), big.mark = ".", decimal.mark = ",")` | [ficha.html](quarto/ficha.html) |
+| Old Town | `r length(precios$Old_Town)` | `r format(median(precios$Old_Town), big.mark = ".", decimal.mark = ",")` | [old-town.html](quarto/old-town.html) |
+
+::: {.referencia}
+[Parámetros en Quarto](https://quarto.org/docs/computations/parameters.html) · [Datos de Ames y diccionario de variables](https://modeldata.tidymodels.org/reference/ames.html)
+:::
+
+## Galería de Quarto {.bloque-quarto .galeria-quarto}
+
+::::: {.columns}
+:::: {.column width="33%"}
+
+<h3>Documento HTML</h3>
+
+[![](assets/quarto/html-basics.webp){fig-alt="Artículo HTML con índice y gráfico de series temporales."}](https://quarto-dev.github.io/quarto-gallery/articles/html/html.html)
+
+[*Quarto HTML Basics*](https://quarto-dev.github.io/quarto-gallery/articles/html/html.html) reúne un gráfico interactivo, una tabla y el código que los genera.
+
+[Archivo .qmd](https://github.com/quarto-dev/quarto-gallery/blob/main/articles/html/html.qmd)
+
+::::
+:::: {.column width="34%"}
+
+<h3>Dashboard</h3>
+
+[![](assets/quarto/housing-market.webp){fig-alt="Dashboard del mercado hipotecario con tasas, mapa y evolución temporal."}](https://ivelasq.github.io/mortgage-dashboard/)
+
+[*Housing Market at a Glance*](https://ivelasq.github.io/mortgage-dashboard/) combina tasas hipotecarias, precios y un mapa en Python.
+
+[Archivo .qmd](https://github.com/ivelasq/mortgage-dashboard/blob/main/index.qmd)
+
+::::
+:::: {.column width="33%"}
+
+<h3>Presentación</h3>
+
+[![](assets/quarto/palmerpenguins.webp){fig-alt="Portada de la charla sobre los pingüinos de Palmer en la Antártida."}](https://apreshill.github.io/palmerpenguins-useR-2022/)
+
+[*The untold story of palmerpenguins*](https://apreshill.github.io/palmerpenguins-useR-2022/) presenta el origen de los datos con fotografías y gráficos en RevealJS.
+
+[Archivo .qmd](https://github.com/apreshill/palmerpenguins-useR-2022/blob/main/index.qmd)
+
+::::
+:::::
+
+::: {.referencia}
+[Galería oficial de Quarto y miniaturas originales](https://quarto.org/docs/gallery/)
+:::

@@ -1,0 +1,43 @@
+---
+title: "Viviendas en Ames"
+format: dashboard
+---
+
+```{r}
+#| include: false
+library(ggplot2)
+ventas <- modeldata::ames
+```
+
+## Row {height="165px"}
+
+```{r}
+#| content: valuebox
+#| title: "Ventas registradas"
+#| icon: houses
+#| color: light
+list(value = nrow(ventas))
+```
+
+```{r}
+#| content: valuebox
+#| title: "Precio mediano (USD)"
+#| icon: tag
+#| color: light
+list(value = format(median(ventas$Sale_Price), big.mark = ".", decimal.mark = ","))
+```
+
+## Row
+
+```{r}
+#| title: "Distribución de los precios de venta"
+#| fig-width: 10
+#| fig-height: 3
+#| fig-alt: "Histograma de precios de venta en miles de dólares. Una línea vertical discontinua marca la mediana."
+ggplot(ventas, aes(x = Sale_Price / 1000)) +
+  geom_histogram(binwidth = 25, boundary = 0, fill = "#46738d", color = "white") +
+  geom_vline(xintercept = median(ventas$Sale_Price) / 1000, linetype = "dashed") +
+  labs(x = "Precio de venta (miles de USD)", y = "Ventas",
+       caption = "Línea discontinua: mediana. Fuente: Ames Housing, 2006–2010.") +
+  theme_minimal(base_size = 16)
+```

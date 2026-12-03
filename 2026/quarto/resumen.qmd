@@ -1,0 +1,12 @@
+---
+title: "Viviendas en Ames"
+format: html
+---
+
+## Precio de venta
+
+La **mediana** se expresa en dólares.
+
+```{r}
+median(modeldata::ames$Sale_Price)
+```

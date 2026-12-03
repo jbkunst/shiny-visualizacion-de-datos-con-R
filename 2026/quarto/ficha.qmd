@@ -1,0 +1,40 @@
+---
+title: "Ventas de viviendas en Ames"
+params:
+  barrio: North_Ames
+format:
+  html: default
+  docx: default
+  typst: default
+execute:
+  echo: false
+---
+
+```{r}
+library(ggplot2)
+ventas <- subset(modeldata::ames, Neighborhood == params$barrio)
+stopifnot(nrow(ventas) > 0)
+mediana <- format(median(ventas$Sale_Price), big.mark = ".", decimal.mark = ",")
+```
+
+## `r gsub("_", " ", params$barrio)`
+
+Entre 2006 y 2010 se registraron
+**`r nrow(ventas)` ventas**.
+El precio mediano fue de
+**`r mediana` USD**.
+
+```{r}
+#| fig-width: 7
+#| fig-height: 3
+#| fig-alt: "Distribución del precio de venta en el barrio seleccionado, con la mediana marcada por una línea vertical."
+ggplot(ventas, aes(x = Sale_Price / 1000)) +
+  geom_histogram(binwidth = 25, boundary = 0, fill = "#46738d", color = "white") +
+  geom_vline(xintercept = median(ventas$Sale_Price) / 1000, linetype = "dashed") +
+  labs(x = "Precio de venta (miles de USD)", y = "Ventas") +
+  theme_minimal(base_size = 13)
+```
+
+Cada barra agrupa ventas en tramos de 25 mil USD. La línea discontinua indica la mediana.
+
+Fuente: [Dean De Cock (2011), *Ames Housing*](https://modeldata.tidymodels.org/reference/ames.html).
