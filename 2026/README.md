@@ -27,18 +27,12 @@ Uso interno. ✅ indica contenido de 2025 que se mantiene o se actualizó. Los p
 - Los ejemplos de sidebar, navbar, pestañas y acordeón muestran el código y la imagen, seguidos de una demo Shinylive. La secuencia de grillas usa tarjetas para ilustrar filas, columnas, anchos, alturas y anidación.
 - ✅ Distribución de outputs: App 04 y App 05 de pasajeros, con acumulado y mes del máximo en value boxes. `resumen()` es el dataframe del forecast. Secuencia con auto-animate, anidaci?n con proporciones y navegaci?n por pills, demos Shinylive y repaso de la reactividad.
 - ✅ HTMLWidgets (ggplot2, Plotly y Highcharts, con AirPassengers como enlace con la primera clase).
-- ✅ Tema claro y oscuro con `bs_theme()` (el tema de la Slide 03 de 2025 se adelanta para comparar el gráfico base con Highcharts).
-- ✅ App de países (los sismos de 2025 dan paso a `paises.csv`, un gráfico de PIB per cápita y esperanza de vida, filtro por continente, tabla y mapa).
-- ✅ DT, Leaflet y ejercicios de integración de HTMLWidgets.
+- ✅ DT y Leaflet con datos de viviendas de Ames. El ejercicio final usa filtros de precio, garaje y chimenea para actualizar la tabla y el mapa.
 
-### [Slide 03 · Diseño visual y reportes](slides-03.qmd)
+### [Slide 03 · Dashboards y temas visuales](slides-03.qmd)
 
-- ✅ Repaso y ejercicio de inputs, layouts y HTMLWidgets.
-- ✅ Temas con Bootswatch, `bs_theme()` y thematic.
-- Dos composiciones para la app de países (jerarquía visual, indicadores, color y elección entre gráfico, mapa y tabla).
-- Reporte de una página junto al dashboard (pregunta, titular, gráfico, hallazgo, período y fuente).
-- ✅ Publicación por IP local, shinyapps.io y Shinylive.
-- ✅ Shiny para Python (comparación con R e histograma reactivo).
+- Cuatro dashboards de Ames muestran cómo cambian los indicadores y el detalle de las ventas según el uso operacional, táctico, analítico o estratégico.
+- ✅ Temas con Bootswatch, `bs_theme()` y thematic. Las apps de pasajeros 07 y 08 aplican un tema de Bootswatch y un tema personalizado.
 
 ### [Slide 04 · Publicación de apps e integración de IA](slides-04.qmd)
 
@@ -51,13 +45,13 @@ Uso interno. ✅ indica contenido de 2025 que se mantiene o se actualizó. Los p
 ### Material de 2025 que salió o cambió de lugar
 
 - El repaso y la primera app con simulación de normales se reemplazaron por el pronóstico de pasajeros. Se retiraron el ejercicio independiente de la primera app y la lámina «Si quieres más ejemplos».
-- El catálogo de sismos se reemplazó por los datos de países.
+- Los ejemplos de tabla y mapa usan ventas de viviendas de Ames.
 - La introducción a `reactive()` pasó de la Slide 04 a la Slide 01. La Slide 04 mantiene la reactividad como tema y la comprueba con reactlog.
 
 ### Propuestas para la revisión
 
 - **Slide 01.** En clase, recorrer sidebar, selector y salida. Dejar las demás láminas de elementos y las galerías como referencia.
-- **Slide 02.** Usar AirPassengers para practicar sidebar, tarjetas y columnas. Llamar «App de países» a la demo para distinguirla de la App 02 de pasajeros.
+- **Slide 02.** Usar AirPassengers para practicar sidebar, tarjetas y columnas.
 - **Slide 03.** Presentar `brand.yml` junto con las decisiones de diseño.
 
 ## Preparación de los ejemplos
@@ -74,21 +68,20 @@ Los repasos usan únicamente Codeblock. Se retiraron Codefrag, el helper `code_b
 
 Con las presentaciones servidas localmente, `Rscript R/verificar-codeblock.R` comprueba los siete visores en Chromium a 1600 × 900 y 1280 × 720. Usa Page Down y Page Up para recorrer cada anotación, comprueba su aparición gradual y los rangos resaltados, y verifica el modo de movimiento reducido. Requiere `chromote` y `jsonlite`; guarda el registro en `.interno/`.
 
-La instalación de «Antes de partir» prepara los paquetes del curso: Shiny, layouts, gráficos, HTMLWidgets, datos de los ejercicios y chat. En Python incluye `shiny`, `numpy`, `pandas`, `matplotlib`, `statsmodels`, `shinywidgets[plotly,ipyleaflet]`, `shinychat` y `chatlas[openai]`. `statsmodels` se utiliza en `apps/airpassengers_python.py` para ajustar el modelo ETS. La versión de países en `apps/paises-python/` solo necesita Shiny y pandas.
+La instalación de «Antes de partir» prepara los paquetes del curso: Shiny, layouts, gráficos, HTMLWidgets, datos de los ejercicios y chat. En Python incluye `shiny`, `numpy`, `pandas`, `matplotlib`, `statsmodels`, `shinywidgets[plotly,ipyleaflet]`, `shinychat` y `chatlas[openai]`. `statsmodels` se utiliza en `apps/airpassengers_python.py` para ajustar el modelo ETS.
 
-La siguiente tabla identifica los paquetes usados por tema. `maps`, `countrycode`, `quarto` y `rsconnect` quedan fuera de la instalación inicial y se instalan solo si se ejecutan los ejemplos específicos que los utilizan.
+La siguiente tabla identifica los paquetes usados por tema.
 
 | Ejemplos en R | Paquetes utilizados directamente |
 |---|---|
 | Gráficos de outputs y acordeón | `ggplot2`, `palmerpenguins` |
 | Layouts de pasajeros | `bsicons`, `tibble` |
 | HTMLWidgets y ejercicios con Ames | `ggplot2`, `dplyr`, `modeldata`, `plotly`, `DT`, `leaflet`, `highcharter` |
-| Mapas de países de `apps/02-paises/` y `apps/03-diseno/` | `maps`, `countrycode` |
-| Marca compartida y reportes | `brand.yml`, `quarto` y Quarto CLI |
+| Temas visuales en Shiny | `bslib`, `thematic` |
 | Inspección del grafo reactivo | `reactlog` |
 | Publicación y exportación | `rsconnect`, `shinylive` |
-| Borrador opcional del dashboard de países | `ellmer` |
-| App de chat opcional de `apps/04-chat/` | `ellmer`, `shinychat` |
+| Chat del pronóstico de pasajeros | `ellmer`, `shinychat` |
+| Consultas sobre viviendas de Ames | `querychat` |
 
 Los paquetes de CRAN se instalan con `install.packages()`. Para usar la versión de highcharter del curso:
 
@@ -97,7 +90,7 @@ install.packages("remotes")
 remotes::install_github("jbkunst/highcharter")
 ```
 
-`maps` aporta los polígonos de los dos ejemplos indicados y no se necesita para cualquier mapa Leaflet. `janitor` no se utiliza en los ejemplos actuales. Se instalan `dplyr` y `ggplot2` cuando corresponde, sin exigir el conjunto completo `tidyverse`. Las dependencias internas de los paquetes se resuelven durante la instalación.
+`janitor` no se utiliza en los ejemplos actuales. Se instalan `dplyr` y `ggplot2` cuando corresponde, sin exigir el conjunto completo `tidyverse`. Las dependencias internas de los paquetes se resuelven durante la instalación.
 
 En Python, `shinywidgets` permite integrar los gráficos de Plotly y los mapas de ipyleaflet; `shinychat` aporta la interfaz de chat y `chatlas` la conexión con el modelo. Parquet y las consultas con DuckDB no se usan en las apps actuales, por lo que `pyarrow` y `duckdb` quedan fuera de la instalación inicial. Positron incluye Quarto CLI y Posit Publisher; las llamadas explícitas a `quarto::quarto_render()` y `rsconnect::deployApp()` siguen requiriendo sus respectivos paquetes de R cuando se utilizan.
 

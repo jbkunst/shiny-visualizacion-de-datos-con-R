@@ -1,9 +1,0 @@
-color:
-  palette:
-    petroleo: "#176B68"
-    tinta: "#21343B"
-  primary: petroleo
-  foreground: tinta
-typography:
-  base: Arial
-  headings: Arial
