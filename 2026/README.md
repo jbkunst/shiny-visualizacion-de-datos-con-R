@@ -40,13 +40,13 @@ Uso interno. ✅ indica contenido de 2025 que se mantiene o se actualizó. Los p
 - ✅ Publicación por IP local, shinyapps.io y Shinylive.
 - ✅ Shiny para Python (comparación con R e histograma reactivo).
 
-### [Slide 04 · Reactividad y chat](slides-04.qmd)
+### [Slide 04 · Publicación de apps e integración de IA](slides-04.qmd)
 
-- ✅ Dos recorridos reactivos en la app de países (el continente actualiza la selección y sus vistas, la escala actualiza el gráfico).
-- Diagnóstico con reactlog en R local y ejercicio del contador de países.
-- ✅ Orden de ejecución (una vez al iniciar la app, una vez por sesión y en cada actualización pertinente).
-- ✅ Extensiones de Shiny (se suma un chat con shinychat y ellmer para preguntar por los países visibles).
-- ✅ Temas para seguir explorando (`bindCache()`, bookmarking y proxies de HTMLWidgets).
+- Publicación con Connect Cloud mediante Posit Publisher o GitHub, Shinylive, red local y servidor de organización.
+- ellmer, proveedores y configuración de la credencial del proveedor elegido en `.Renviron`.
+- Una conversación y una herramienta meteorológica con Open-Meteo, adaptadas de shiny-chat-patterns.
+- App 09 de pasajeros: shinychat en un acordeón cerrado, una tool modifica controles y otra devuelve el data frame del pronóstico.
+- Dashboard de Ames: primero filtros convencionales; luego querychat, conservando los tres indicadores, el mapa y los dos gráficos. `datos()`, `sql()` y `titulo()` cambian de origen para conectar la selección del chat sin reescribir las salidas.
 
 ### Material de 2025 que salió o cambió de lugar
 
@@ -61,6 +61,18 @@ Uso interno. ✅ indica contenido de 2025 que se mantiene o se actualizó. Los p
 - **Slide 03.** Presentar `brand.yml` junto con las decisiones de diseño.
 
 ## Preparación de los ejemplos
+
+Los repasos de las App 01 a 06 y «La estructura de una ShinyApp» usan la extensión pública [quarto-codeblock](https://jkunst.com/quarto-codeblock/), incluida en `_extensions/codeblock/`. Se actualizó desde el commit `3bf8f4cea72bfc960a93eeb46576d4730b9b4d0a` (versión declarada `0.1.0`), con sus fuentes y licencias. El filtro se configura en `_quarto.yml` para las cuatro presentaciones. Las presentaciones 03 y 04 no contienen usos del visor actualmente.
+
+Cada visor declara `.codeblock`, `file` y una lista de rangos con sus notas. Se usan los valores predeterminados de la extensión: Codewindow, numeración visible, desplazamiento suave al rango activo y tooltip blanco con texto oscuro y aparición gradual. Las animaciones respetan la preferencia de movimiento reducido. Se puede avanzar y retroceder con las flechas o pulsar los marcadores numerados. Los QMD solo añaden `marker="highlight"` y el tamaño de código del curso. La composición compartida en `assets/curso.css` mantiene el amarillo `#FFF2B8` para todo el rango, incluidas sus líneas vacías, y el gris `#A5AFB2` para los números. La copia de la extensión se conserva sin parches locales.
+
+El filtro `assets/codeblock-resources.lua` copia las dos fuentes de la extensión y sus licencias a la dependencia HTML para que carguen desde el servidor local.
+
+El script `R/sincronizar-codeblock.R`, configurado como `post-render`, sincroniza JavaScript, CSS y fuentes en `libs/quarto-contrib/codeblock/`. Las URLs de los recursos del visor y los estilos compartidos incluyen una huella de su contenido para invalidar la caché al cambiarlos. Evita que Quarto o el navegador conserven una copia antigua al actualizar la extensión.
+
+Los repasos usan únicamente Codeblock. Se retiraron Codefrag, el helper `code_block()`, sus controladores de resaltado y tooltips y los estilos anteriores. `R/shiny-demo.R` conserva el helper de las demos embebidas. `assets/app-code.js` mantiene las marcas estáticas y la correspondencia de IDs en las láminas de anatomía de la app, sin controlar las anotaciones de Codeblock.
+
+Con las presentaciones servidas localmente, `Rscript R/verificar-codeblock.R` comprueba los siete visores en Chromium a 1600 × 900 y 1280 × 720. Usa Page Down y Page Up para recorrer cada anotación, comprueba su aparición gradual y los rangos resaltados, y verifica el modo de movimiento reducido. Requiere `chromote` y `jsonlite`; guarda el registro en `.interno/`.
 
 La instalación de «Antes de partir» prepara los paquetes del curso: Shiny, layouts, gráficos, HTMLWidgets, datos de los ejercicios y chat. En Python incluye `shiny`, `numpy`, `pandas`, `matplotlib`, `statsmodels`, `shinywidgets[plotly,ipyleaflet]`, `shinychat` y `chatlas[openai]`. `statsmodels` se utiliza en `apps/airpassengers_python.py` para ajustar el modelo ETS. La versión de países en `apps/paises-python/` solo necesita Shiny y pandas.
 
@@ -93,7 +105,9 @@ En Python, `shinywidgets` permite integrar los gráficos de Plotly y los mapas d
 
 Los ejemplos están en `apps/`. Cada carpeta tiene instrucciones de ejecución. Las demos de navegador reutilizan su código con Shinylive. Reactlog y el chat con ellmer se ejecutan en R local.
 
-Las quince demos Shinylive embebidas tienen un enlace junto al título para abrirlas en otra pestaña. Sus versiones independientes se generan desde `2026/` con `Rscript R/exportar-apps.R`: cada app queda en `live/<carpeta>/` y todas comparten el runtime y los paquetes en `live/shinylive/`. El script usa los fuentes de `apps/` y conserva los manifiestos de dependencias. El atributo `data-app-url` del encabezado de la demo define el destino del icono. Se debe volver a exportar al cambiar el código de una app. [Exportación de varias apps con recursos compartidos](https://posit-dev.github.io/r-shinylive/#multiple-applications).
+Las demos Shinylive embebidas tienen un enlace junto al título para abrirlas en otra pestaña. Sus versiones independientes se generan desde `2026/` con `Rscript R/exportar-apps.R`: cada app queda en `live/<carpeta>/` y todas comparten el runtime y los paquetes en `live/shinylive/`. El script usa los fuentes de `apps/`. El atributo `data-app-url` del encabezado de la demo define el destino del icono. Se debe volver a exportar al cambiar el código de una app. [Exportación de varias apps con recursos compartidos](https://posit-dev.github.io/r-shinylive/#multiple-applications).
+
+Las apps 06–08 utilizan highcharter instalado desde `https://jbkunst.r-universe.dev`. Esa fuente conserva los metadatos de procedencia para Posit Publisher y ofrece el binario WebAssembly de la misma versión para Shinylive. Ya no se necesitan los manifiestos de dependencias antiguos ni `R/compat-highcharter.R`. Las instrucciones de instalación y publicación están en `apps/08-airpassengers-tema/README.md`. Las ocho carpetas de pasajeros contienen solo `app.R` y `README.md`, sin helpers, lockfiles ni configuraciones previas de Publisher.
 
 Las apps `app-dash-*` usan Ames para contrastar un dashboard operacional, uno táctico, uno estratégico y uno analítico. La numeración queda reservada para el recorrido de pasajeros. El operacional tiene dos inputs, calendario de corte, barras y tabla fechada en una columna con dos filas. El táctico tiene cuatro controles y compara períodos trimestrales. El estratégico tiene un único selector anual y value boxes de igual altura en una fila de 150 px; el gráfico ocupa el espacio restante. El analítico tiene ocho controles, matriz de correlaciones, ajuste lineal o cuadrático y grupos por cuantiles. La selección rectangular filtra todo el análisis y un doble clic la restablece, conservando el contexto global del gráfico. Se usan ventas históricas de 2006–2009; Ames solo registra mes y año, por lo que los días del operacional y su meta mensual se declaran como parte del ejercicio. Cada carpeta documenta los filtros y las referencias. Para exportar solo estas demos desde `2026/`, se ejecuta `Rscript R/exportar-apps.R app-dash-operacional app-dash-tactico app-dash-estrategico app-dash-analitico`. Sin argumentos se exportan todas las apps.
 

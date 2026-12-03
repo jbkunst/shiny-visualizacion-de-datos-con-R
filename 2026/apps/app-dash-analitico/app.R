@@ -26,10 +26,10 @@ correlacion <- function(x, y, metodo) {
 ui <- page_sidebar(
   title = "Ames · Variables asociadas al precio",
   theme = bs_theme(version = 5, primary = "#174a70", base_font = "system-ui"),
-  tags$style("body { font-size: 14px; } .accordion-button { padding: .6rem .75rem; font-size: 14px; } .accordion-body { padding: .5rem .75rem; } .accordion-body .shiny-input-container { margin-bottom: .5rem; } .sidebar p { margin: 0; }"),
+  tags$link(rel = "stylesheet", href = "analitico.css"),
   sidebar = sidebar(
-    width = 260, resizable = FALSE, gap = "10px", padding = 12,
-    accordion(
+    width = 300, gap = "16px", padding = 16,
+    tags$div(accordion(
       accordion_panel("Selección de ventas",
         sliderInput("anios", "Años registrados", 2006, 2009,
           value = c(2006, 2009), step = 1, sep = ""),
@@ -42,39 +42,49 @@ ui <- page_sidebar(
       accordion_panel("Análisis",
         selectInput("variable", "Variable explicativa", variables),
         selectInput("metodo", "Correlación", c("Pearson" = "pearson", "Spearman" = "spearman")),
-        selectInput("modelo", "Ajuste al precio",
-          c("Lineal" = "lineal", "Cuadrático" = "cuadratico", "Sin ajuste" = "ninguno")),
-        sliderInput("grupos", "Grupos por cuantiles", 2, 5, value = 3, step = 1),
         value = "analisis"
       ),
-      open = "analisis", multiple = FALSE
-    ),
+      open = "ventas", multiple = FALSE
+    ), class = "analitico-controles"),
     textOutput("alcance"),
-    p("El rectángulo filtra el análisis. Un doble clic restablece la selección. R² en la muestra; asociación sin causalidad."),
     a("Datos: modeldata::ames", href = "https://modeldata.tidymodels.org/reference/ames.html",
       target = "_blank", rel = "noopener")
   ),
   layout_columns(
     card(
-      card_header(textOutput("titulo_relacion"),
-        tags$div(textOutput("estadisticas"), class = "text-muted")),
+      card_header(
+        layout_columns(
+          tags$div(textOutput("titulo_relacion"),
+            tags$div(textOutput("estadisticas"), class = "text-muted")),
+          selectInput("modelo", "Ajuste al precio",
+            c("Lineal" = "lineal", "Cuadrático" = "cuadratico", "Sin ajuste" = "ninguno"),
+            width = "100%"),
+          col_widths = c(7, 5), fill = FALSE, fillable = FALSE,
+          class = "analitico-encabezado"
+        )
+      ),
       plotOutput("relacion", height = "100%",
         brush = brushOpts("seleccion", resetOnNew = FALSE),
         dblclick = "restablecer"),
-      card_footer(textOutput("interpretacion"))
+      card_footer(textOutput("interpretacion"),
+        tags$div("Selección rectangular · doble clic para restablecer. Asociación sin causalidad.",
+          class = "text-muted")),
+      min_height = 0
     ),
     navset_card_underline(
       nav_panel("Matriz",
         plotOutput("matriz", height = "100%"),
         card_footer(textOutput("alcance_matriz"))),
       nav_panel("Grupos",
+        sliderInput("grupos", "Grupos por cuantiles", 2, 5, value = 3, step = 1,
+          width = "100%"),
         textOutput("titulo_grupos"), tableOutput("grupos"),
         p("Cortes por cuantiles de la variable elegida. Los empates pueden reducir el número de grupos.",
           class = "text-muted")),
       nav_panel("Detalle",
         textOutput("titulo_detalle"), DTOutput("detalle"))
     ),
-    col_widths = c(7, 5)
+    col_widths = c(7, 5), row_heights = "minmax(0, 1fr)"
   )
 )
 
@@ -219,7 +229,7 @@ server <- function(input, output, session) {
       select(Registro = registro, Barrio = barrio,
         `Variable elegida` = explicativa, `Precio (USD)` = precio) |>
       datatable(rownames = FALSE, selection = "none", options = list(
-        pageLength = 5, lengthChange = FALSE, searching = FALSE, dom = "tip",
+        pageLength = 4, lengthChange = FALSE, searching = FALSE, dom = "tip",
         language = list(emptyTable = "Sin ventas seleccionadas", info = "_START_ a _END_ de _TOTAL_",
           infoEmpty = "Sin ventas", paginate = list(previous = "Anterior", `next` = "Siguiente"))
       )) |>

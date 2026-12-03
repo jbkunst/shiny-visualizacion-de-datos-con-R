@@ -18,7 +18,7 @@ ui <- page_sidebar(
   theme = bs_theme(version = 5, primary = "#174a70", base_font = "system-ui"),
   tags$style("body { font-size: 14px; } .sidebar .shiny-input-container { margin-bottom: 0; } .sidebar p { margin: 0; }"),
   sidebar = sidebar(
-    width = 240, resizable = FALSE, gap = "12px", padding = 12,
+    width = 240, gap = "12px", padding = 12,
     selectInput("periodo", "Período del resumen",
       setNames(periodos$indice, periodos$etiqueta), selected = 2009 * 4 + 1),
     selectInput("referencia", "Período de comparación",

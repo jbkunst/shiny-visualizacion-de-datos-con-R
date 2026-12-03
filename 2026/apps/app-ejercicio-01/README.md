@@ -1,7 +1,9 @@
-# Ejercicio 01 · Ventas de viviendas en Ames
+# Ejercicio 01 · Portal inmobiliario con Ames
 
-Se abre `app.R` en RStudio con **Run App**. La app inicial muestra el conteo y la tabla de las 2.930 ventas de `modeldata::ames`.
+Se construye un buscador de viviendas con `modeldata::ames`, inspirado en las funciones de Portal Inmobiliario. Las ventas históricas simulan el catálogo de propiedades disponibles. La app inicial se ejecuta desde `2026/` con `shiny::runApp("apps/app-ejercicio-01")`.
 
-El ejercicio consiste en conectar los dos controles dentro de `seleccion()`. El precio máximo incluye las viviendas que cuestan exactamente ese importe. Al marcar la casilla se conservan las que tienen al menos una plaza de garaje.
+La búsqueda filtra por rango de precios y por presencia o ausencia de garaje y chimenea. «Todos» omite el filtro correspondiente; el rango incluye ambos extremos. El barrio se conserva como información de cada vivienda.
 
-En `pistas.R` se pueden probar ambos filtros con valores fijos antes de usar `input$precio` e `input$garaje`.
+Una tabla presenta las viviendas filtradas y un mapa Leaflet ubica esos mismos resultados. Ambos leen `seleccion()` y se actualizan juntos al cambiar los filtros. Cada marcador muestra precio, barrio y características.
+
+La app inicial reserva espacio para ambas vistas. Los filtros y el mapa quedan por completar. Las cuatro ayudas muestran selección y renombrado de campos, rango de precios, condiciones de garaje y chimenea, y ubicación en el mapa.

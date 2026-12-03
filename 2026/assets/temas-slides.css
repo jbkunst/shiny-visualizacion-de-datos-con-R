@@ -1,0 +1,79 @@
+.reveal .slides section.slide.tema-comparacion:not(.section-slide) {
+  display: flex !important;
+  flex-direction: column;
+  justify-content: center;
+  padding: 140px 96px 72px;
+}
+.reveal .tema-comparacion .tema-columnas {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 7fr);
+  align-items: center;
+  gap: 24px;
+  width: 100%;
+}
+.reveal .tema-comparacion .tema-codigo pre code {
+  font-size: 20px;
+  line-height: 1.2;
+  max-height: none;
+  white-space: pre;
+  overflow-wrap: normal;
+  padding: 16px 0;
+}
+.reveal .tema-comparacion .tema-codigo pre.sourceCode { overflow: visible; }
+.reveal .tema-comparacion .tema-codigo { min-width: 0; }
+.reveal .tema-comparacion iframe {
+  display: block;
+  width: 100%;
+  height: 560px;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+}
+.reveal .slides section.slide.tema-comparacion > p {
+  margin-top: 24px;
+  font-size: 24px;
+  line-height: 1.3;
+}
+.reveal .tema-comparacion > .referencia { margin-top: 20px; }
+.reveal .slides section.slide.demo-tema:not(.section-slide) { padding: 128px 96px 36px; }
+.reveal .demo-tema .tema-app {
+  display: block;
+  width: 100%;
+  height: 700px;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+}
+.reveal .slides section.slide.tema-introduccion:not(.section-slide) { padding: 140px 96px 72px; }
+.reveal .tema-introduccion .tema-vista {
+  width: 100%;
+  height: 600px;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+}
+.reveal .temas-catalogo ul { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+
+.reveal .slides section.slide.temas-referencia-2025:not(.section-slide) {
+  padding: 140px 96px 60px;
+  --content-gap: 24px;
+}
+.reveal .temas-referencia-2025 > .referencia { margin: 20px 0; }
+.reveal .temas-referencia-2025 .temas-imagen-2025 {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 460px;
+  margin-top: 24px;
+}
+.reveal .temas-referencia-2025 .temas-imagen-2025 img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  margin: 0;
+}
+.reveal .thematic-explicacion .thematic-hex {
+  position: absolute;
+  bottom: 48px;
+  right: 96px;
+  width: 130px;
+  margin: 0;
+}
+.reveal .thematic-explicacion > .referencia { max-width: calc(100% - 180px); }

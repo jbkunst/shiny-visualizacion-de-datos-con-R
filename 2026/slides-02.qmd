@@ -3,7 +3,7 @@ title: "Aplicaciones y visualización de datos"
 subtitle: 'Layouts, gráficos y mapas<span class="cover-byline">Joshua Kunst · <a href="https://jkunst.com/" target="_blank" rel="noopener">jkunst.com</a></span>'
 params:
   presentacion: 2
-revealjs-plugins: [codefrag, codewindow]
+revealjs-plugins: [codewindow]
 format:
   revealjs:
     css: [assets/curso.css, assets/portada-posicion.css, assets/slides-02.css]
@@ -12,7 +12,7 @@ format:
 ```{r}
 #| include: false
 if (.Platform$OS.type == "windows") Sys.setlocale("LC_CTYPE", ".UTF-8")
-source("R/code-block.R", encoding = "UTF-8")
+source("R/shiny-demo.R", encoding = "UTF-8")
 source("R/layouts.R", encoding = "UTF-8")
 source("R/htmlwidgets.R", encoding = "UTF-8")
 library(ggplot2)
@@ -298,50 +298,81 @@ Las tarjetas 2 y 3 ocupan cada una las 12 columnas de la grilla interior. Por es
 
 {{< include _htmlwidgets.qmd >}}
 
-## Ejercicio 01 · Ventas de viviendas en Ames
+## Ejercicio 01 · Portal inmobiliario con Ames
 
-La app inicial muestra las 2.930 ventas, un contador y una tabla con el barrio, el precio y las plazas de garaje.
+Se construye un buscador de viviendas con `modeldata::ames`, inspirado en las funciones de Portal Inmobiliario. Las ventas históricas simulan el catálogo de propiedades disponibles.
 
-- Se usa el precio máximo para seleccionar las viviendas que entran en el presupuesto.
-- Al marcar «Solo viviendas con garaje», se conservan las que tienen al menos una plaza.
-- El contador y la tabla usan la misma selección. Al cambiar un control, ambos se actualizan.
+- La búsqueda filtra por rango de precios y por presencia o ausencia de garaje y chimenea.
+- Una tabla presenta las viviendas que cumplen las condiciones.
+- Un mapa ubica esas mismas viviendas y muestra su precio y características.
 
-Se completan los filtros en `seleccion()`.
+La tabla y el mapa se actualizan juntos al cambiar los filtros: ambos leen la misma selección reactiva.
 
 ::: {.referencia}
-[Abrir app.R](https://raw.githubusercontent.com/jbkunst/shiny-visualizacion-de-datos-con-R/main/2026/apps/app-ejercicio-01/app.R){target="_blank" rel="noopener"}
+[Abrir app.R inicial](https://raw.githubusercontent.com/jbkunst/shiny-visualizacion-de-datos-con-R/main/2026/apps/app-ejercicio-01/app.R){target="_blank" rel="noopener"} · [Datos Ames](https://modeldata.tidymodels.org/reference/ames.html){target="_blank" rel="noopener"}
 :::
 
-## Ejercicio 01 · Pistas {.pistas-ames}
+## Ejercicio 01 · Ayudas {.pistas-ames}
 
-Se prueban los filtros con valores fijos y luego se usan los valores de los controles dentro de `reactive()`.
+::::: {.ayudas-ames-grid}
+:::: {.ayuda-ames}
 
-::::: {.columns}
-:::: {.column width="49%"}
-
-Precio máximo
+1. Selección y renombrado de campos
 
 ```r
-precio_maximo <- 200000
+casas <- modeldata::ames |>
+  select(precio = Sale_Price,
+         barrio = Neighborhood,
+         plazas_garaje = Garage_Cars,
+         chimeneas = Fireplaces,
+         lat = Latitude,
+         lon = Longitude)
+```
+
+::::
+:::: {.ayuda-ames}
+
+2. Rango de precios
+
+```r
+rango <- c(100000, 200000)
 datos <- filter(casas,
-  precio <= precio_maximo
+  precio >= rango[1],
+  precio <= rango[2]
 )
 ```
 
-El deslizador entrega el límite en `input$precio`.
-::::
-:::: {.column width="49%"}
+El control entrega el rango en `input$precio`.
 
-Viviendas con garaje
+::::
+:::: {.ayuda-ames}
+
+3. Garaje y chimenea
 
 ```r
-solo_garaje <- TRUE
-if (solo_garaje) {
-  datos <- filter(datos, plazas_garaje > 0)
-}
-datos
+datos <- filter(datos,
+  plazas_garaje > 0,
+  chimeneas == 0
+)
 ```
 
-La casilla entrega `TRUE` o `FALSE` en `input$garaje`.
+Se seleccionan viviendas con garaje y sin chimenea.
+
+::::
+:::: {.ayuda-ames}
+
+4. Ubicación de los resultados
+
+```r
+leaflet(datos) |>
+  addProviderTiles("Esri.WorldGrayCanvas") |>
+  addCircleMarkers(
+    lng = ~lon, lat = ~lat,
+    label = ~paste(barrio, precio)
+  )
+```
+
+En `renderLeaflet()`, se usa `seleccion()`.
+
 ::::
 :::::

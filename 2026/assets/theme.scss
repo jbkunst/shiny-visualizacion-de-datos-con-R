@@ -892,17 +892,6 @@ body:has(.slides > .package-slide.present, .slides > .stack.present > .package-s
   overflow-wrap: anywhere;
 }
 
-/* Full scripts use a slightly smaller font; all code shares the same height limit. */
-.reveal pre.workshop-code > code.sourceCode {
-  font-size: 19px;
-}
-
-/* El resaltado propio no necesita la segunda capa de bordes que crea Quarto al hacer clic. */
-.reveal div.sourceCode[data-workshop-highlights] #code-annotation-line-highlight,
-.reveal div.sourceCode[data-workshop-highlights] #code-annotation-line-highlight-gutter {
-  display: none;
-}
-
 .code-diff {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -969,40 +958,6 @@ body:has(.slides > .package-slide.present, .slides > .stack.present > .package-s
 .demo-slot code {
   color: var(--muted) !important;
   font-size: 19px;
-}
-
-.reveal [data-tippy-root] {
-  max-width: min(480px, calc(100% - 96px)) !important;
-}
-
-.reveal .tippy-content,
-.reveal .code-annotation-tip-content {
-  white-space: normal;
-  overflow-wrap: anywhere;
-}
-
-.reveal .tippy-arrow,
-.reveal [data-popper-arrow] {
-  display: none !important;
-}
-
-/* code-tooltips.js monta el tooltip en la slide; aquí se define su capa y apariencia. */
-.reveal .slides section.slide:has(.code-annotation-code) > [data-tippy-root] {
-  z-index: 100 !important;
-}
-
-.reveal .slides section.slide:has(.code-annotation-code) > [data-tippy-root] .tippy-box {
-  border: 1px solid var(--rule);
-  border-radius: 10px;
-  background: var(--paper-raised);
-  box-shadow: 0 8px 24px rgb(7 20 38 / 16%);
-  color: var(--text);
-  font-size: 26px;
-  line-height: 1.3;
-}
-
-.reveal .slides section.slide:has(.code-annotation-code) > [data-tippy-root] .tippy-content {
-  padding: 12px 16px;
 }
 
 @media (prefers-reduced-motion: reduce) {

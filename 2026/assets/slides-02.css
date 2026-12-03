@@ -240,11 +240,6 @@
 
 .reveal .servidor-progresivo pre > code > span { line-height: inherit; }
 
-/* Full-file review: the shared highlight controller brings each step into view. */
-.reveal .slides section.slide#app-04-repaso pre.workshop-code > code {
-  max-height: 650px;
-}
-
 .reveal .slides section.slide:is(.widget-ejemplo, .widget-cambio):not(.section-slide) {
   padding: 140px 96px 70px;
 }
@@ -286,7 +281,6 @@
   line-height: 1.3;
 }
 .reveal .widget-cambio .column > p { margin-bottom: 24px; }
-.reveal .slides section.slide#app-06-repaso pre.workshop-code > code { max-height: 650px; }
 
 .reveal :is(.intro-htmlwidgets, .layout-paso, .widget-ejemplo) { align-content: center; }
 .reveal :is(.intro-htmlwidgets, .layout-paso) > .columns { align-items: center; }
@@ -426,4 +420,51 @@
   margin-top: 24px;
   font-size: 24px;
   line-height: 1.2;
+}
+
+/* Las cuatro ayudas del ejercicio comparten una lámina en dos filas. */
+.reveal .slides section.slide.pistas-ames.present {
+  display: flex !important;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.reveal .ayudas-ames-grid {
+  display: grid;
+  width: 100%;
+  flex: none;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px 40px;
+  margin-top: 0;
+}
+
+.reveal .ayuda-ames {
+  min-width: 0;
+  font-size: 24px;
+  line-height: 1.2;
+}
+
+.reveal .slides section.slide.pistas-ames:not(.section-slide) .ayuda-ames > ol {
+  width: auto;
+  margin: 0 0 24px;
+}
+
+.reveal .slides section.slide.pistas-ames:not(.section-slide) .ayuda-ames li {
+  margin: 0;
+}
+
+.reveal .slides section.slide.pistas-ames:not(.section-slide) .ayuda-ames .code-copy-outer-scaffold,
+.reveal .slides section.slide.pistas-ames:not(.section-slide) .ayuda-ames pre {
+  margin: 0;
+}
+
+.reveal .slides section.slide.pistas-ames:not(.section-slide) .ayuda-ames pre > code.sourceCode {
+  padding: 16px 20px;
+}
+
+.reveal .slides section.slide.pistas-ames:not(.section-slide) .ayuda-ames > p {
+  margin: 24px 0 0;
+  font-size: 24px;
+  line-height: 1.3;
 }

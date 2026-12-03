@@ -28,7 +28,7 @@
   <text class="dashmap-endpoint" x="152" y="591">Corto plazo</text>
   <text class="dashmap-axis-title" x="735" y="591" text-anchor="middle">Período de análisis</text>
   <text class="dashmap-endpoint" x="1370" y="591" text-anchor="end">Largo plazo</text>
-  <text class="dashmap-note" x="152" y="36">Posiciones orientativas; los tipos pueden combinarse.</text>
+  <text class="dashmap-note" x="152" y="36">Posiciones orientativas según el uso.</text>
 
   <g transform="translate(152 374)">
     <rect class="dashmap-box" width="350" height="166" rx="12"/>

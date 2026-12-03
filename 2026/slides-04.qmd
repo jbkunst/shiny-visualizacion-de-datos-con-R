@@ -1,269 +1,764 @@
 ---
 title: "Aplicaciones y visualización de datos"
-subtitle: 'Reportes parametrizados y publicación de apps<span class="cover-byline">Joshua Kunst · <a href="https://jkunst.com/" target="_blank" rel="noopener">jkunst.com</a></span>'
+subtitle: 'Publicación de apps e integración de IA<span class="cover-byline">Joshua Kunst · <a href="https://jkunst.com/" target="_blank" rel="noopener">jkunst.com</a></span>'
+css: [assets/curso.css, assets/portada-posicion.css, assets/publicacion-ia.css]
+revealjs-plugins: [codewindow]
+include-after-body: [assets/cover.html, assets/apps-servidor.html]
 params:
   presentacion: 4
 ---
 
 {{< include _programa-slides.qmd >}}
 
-## Un reporte que conserva la selección
+# Publicación de apps {.section-slide}
 
-Se abre el dashboard de países, se selecciona Américas y se descarga la ficha. Al abrir el HTML en otra pestaña, siguen visibles el continente, el año, el número de países y la fuente.
+## Compartir una aplicación {.ia-lista .publicacion-indice}
 
-::: {.referencia}
-[Proyecto del taller (.zip)](assets/paises/dashboard-paises.zip){target="_blank" rel="noopener"} · [Ficha de Europa (.zip)](assets/paises/ficha-europa.zip){target="_blank" rel="noopener"}
-:::
+Compartir la aplicación es el paso final: permite que otras personas la usen para explorar los datos y realizar la tarea para la que fue creada.
 
-## La ficha que recibe el lector
-
-![](assets/paises/ficha.png){height="510" fig-alt="Informe descargado de Europa con el año, el hallazgo y el gráfico."}
-
-Se puede leer el hallazgo y comprobarlo en el ranking sin abrir la aplicación.
-
-## Un único filtro alimenta tres vistas
-
-```r
-seleccionar <- function(continente) {
-  paises[paises$continente == continente, ]
-}
-
-seleccion <- reactive(seleccionar(input$continente))
-```
-
-Los indicadores, el ranking y la tabla leen `seleccion()`. La ficha usa la misma función con el continente que recibe como parámetro.
-
-## Reactividad · Del cambio al resultado
-
-1. Al pasar de Europa a Américas cambia `input$continente`.
-2. Shiny invalida `seleccion()` y los outputs que dependen de ella.
-3. Cuando una salida visible solicita los datos, la selección se vuelve a calcular. Las demás salidas pueden reutilizar ese resultado.
-
-Al plegar la tabla, el ranking y los indicadores siguen disponibles.
-
-## Reactlog · Seguir una interacción
-
-```r
-reactlog::reactlog_enable()
-shiny::runApp("apps/07-dashboard-paises")
-```
-
-Desde la carpeta de 2026 se inicia la app, se cambia el continente una vez y se abre el visor con Ctrl + F3 (Cmd + F3 en macOS). Se sigue la conexión entre el input, la selección y el gráfico.
+1. Posit Connect Cloud: el servicio ejecuta la app y entrega una dirección pública.
+   - 1.1. Posit Publisher desde Positron o VS Code.
+   - 1.2. GitHub desde la interfaz de Connect Cloud.
+2. Shinylive: la app se ejecuta en el navegador desde un sitio estático.
+3. Red local: otros equipos acceden a la app mientras R sigue activo en el computador.
+4. Servidor de una organización: un equipo de TI administra la infraestructura y los accesos.
 
 ::: {.referencia}
-[Visor de reactlog](https://rstudio.github.io/reactlog/){target="_blank" rel="noopener"}
+[Posit · Publicación de aplicaciones Shiny](https://shiny.posit.co/r/deploy.html){target="_blank" rel="noopener"}
 :::
 
-::: {.notes}
-Se muestra el grafo de una sesión local breve. Se detiene la app y se desactiva el registro con reactlog::reactlog_disable() al concluir la demo.
+## Compartir una aplicación · 1. Posit Connect Cloud {.publicacion-imagen}
+
+Connect Cloud ejecuta la app y entrega una dirección para compartirla. Se publica desde el IDE con Posit Publisher o desde un repositorio de GitHub.
+
+![](assets/publicacion/connect-cloud.png){fig-alt="Página pública de Posit Connect Cloud."}
+
+::: {.referencia}
+[Posit Connect Cloud · Publicar una app Shiny para R](https://docs.posit.co/connect-cloud/how-to/r/shiny-r.html){target="_blank" rel="noopener"}
 :::
 
-## Calcular el hallazgo en R
+## Compartir una aplicación · 1.1. Posit Publisher {.publicacion-dos-columnas}
 
-```r
-datos <- seleccionar("Américas")
-lider <- ranking(datos)[1, ]
+:::: {.columns}
+::: {.column width="47%"}
+Se abre la carpeta de la App 08 en Positron o VS Code.
 
-nrow(datos)
-lider[, c("pais", "esperanza_de_vida")]
-```
+1. Se conecta la cuenta de Connect Cloud.
+2. Se selecciona `app.R` como archivo de entrada.
+3. Se revisan los archivos y las dependencias.
+4. Se publica con `Deploy Your Project`.
+:::
+::: {.column width="53%"}
+![](assets/publicacion/publisher-deploy.png){fig-alt="Panel oficial de Posit Publisher con el botón Deploy Your Project."}
+:::
+::::
 
-El resultado contiene 25 países. Canadá encabeza el grupo con 80,653 años, que se muestran como 80,7. La función `hechos()` conserva el continente, el año y el tamaño del grupo al redactar la frase.
+::: {.referencia}
+[Connect Cloud · Publicación desde el IDE](https://docs.posit.co/connect-cloud/user/publish/ide.html){target="_blank" rel="noopener"}
+:::
 
-## La ficha recibe un parámetro
+## Compartir una aplicación · 1.1. Archivos y actualizaciones {.publicacion-dos-columnas}
 
-```yaml
-params:
-  continente: Europa
-format:
-  html:
-    embed-resources: true
-```
+:::: {.columns}
+::: {.column width="55%"}
+- Se incluyen el código, los datos y los recursos que usa la app.
+- Publisher detecta las dependencias; también puede leer `renv.lock`.
+- Al modificar la app se selecciona el despliegue existente y se vuelve a publicar.
+:::
+::: {.column width="45%"}
+![](assets/publicacion/publisher-files.png){fig-alt="Selección de archivos del proyecto en Posit Publisher."}
+:::
+::::
 
-```r
-source("datos.R")
-datos <- seleccionar(params$continente)
-dibujar_ranking(datos)
-```
+::: {.referencia}
+[Posit Publisher · Archivos y paquetes de R](https://posit-dev.github.io/publisher/vscode.html){target="_blank" rel="noopener"}
+:::
 
-El parámetro tiene un valor inicial para probar la plantilla por separado. Desde la carpeta del ejercicio se puede ejecutar `quarto render ficha.qmd -P continente:Asia`.
+## Compartir una aplicación · 1.2. GitHub {.ia-lista}
 
-## Descargar desde Shiny
+La publicación se configura en la interfaz de Connect Cloud, que obtiene el código desde GitHub.
 
-```r
-downloadButton("reporte", "Descargar reporte HTML")
+1. En Connect Cloud se pulsa `Publish` y se selecciona Shiny.
+2. Se eligen el repositorio y la rama.
+3. En `Primary file` se indica `2026/apps/08-airpassengers-tema/app.R`.
+4. Se configura la republicación automática al enviar cambios y se publica.
 
-output$reporte <- downloadHandler(
-  filename = function() paste0("reporte-", input$continente, "-2007.html"),
-  content = function(file) {
-    # Se prepara la plantilla en una carpeta temporal de esta descarga.
-    quarto::quarto_render(plantilla,
-      execute_params = list(continente = input$continente))
-    file.copy(html_generado, file, overwrite = TRUE)
-  }
+El repositorio incluye `manifest.json` o `renv.lock` con las dependencias de R junto a la app.
+
+::: {.referencia}
+[Connect Cloud · Publicación desde GitHub](https://docs.posit.co/connect-cloud/user/publish/github.html){target="_blank" rel="noopener"}
+:::
+
+## Compartir una aplicación · 2. Shinylive {.codigo-animado}
+
+Shinylive exporta la app para ejecutarla en el navegador. Desde la raíz del repositorio se generan los archivos del sitio:
+
+```{.r code-line-numbers="true"}
+shinylive::export(
+  appdir = "2026/apps/08-airpassengers-tema",
+  destdir = "2026/sitio"
 )
 ```
 
-El ID `reporte` coincide en la interfaz y el servidor. En el proyecto descargable se incluyen la preparación de la carpeta, los datos, la marca y la limpieza al terminar.
+Los archivos de `2026/sitio` se publican en un sitio estático, como GitHub Pages. La app utiliza los paquetes compatibles con webR.
 
-## Un borrador con ellmer
+Las apps de chat de esta sesión se ejecutan en un servidor de R, donde se configura la credencial del proveedor.
 
-```r
-observeEvent(input$redactar, {
-  chat <- ellmer::chat_openai(
-    system_prompt = "Redacta una frase. Conserva país, año, cifra y unidad."
-  )
-  borrador(chat$chat(hechos(seleccion())))
-})
-```
+::: {.referencia}
+[Shinylive para R · Exportación de aplicaciones](https://posit-dev.github.io/r-shinylive/){target="_blank" rel="noopener"}
+:::
 
-El botón inicia la solicitud. Al cambiar el continente se limpia el borrador anterior. Con un proveedor configurado se comparte únicamente el resumen calculado. La app también funciona con la frase producida en R.
+## Compartir una aplicación · 3. Red local {.codigo-animado}
 
-## Elegir dónde se ejecuta la app
+La app se ejecuta en el computador y se comparte con otros equipos conectados a la misma red.
 
-| Destino | Dónde se calcula | Ejemplo del curso |
-|---|---|---|
-| Red local | En el equipo del docente | Una prueba entre equipos conectados a la misma red. |
-| shinyapps.io o Connect Cloud | En un proceso del servicio | Una URL que sigue disponible al cerrar RStudio. |
-| Servidor de la organización | En infraestructura propia | Una app interna con acceso y dependencias administrados por el equipo. |
-| Shinylive en GitHub Pages | En el navegador de cada participante | Una demo breve con paquetes compatibles. |
-| HTML descargado | La selección ya se calculó | Una ficha que el lector abre y conserva. |
+```{.r code-line-numbers="true"}
+# install.packages("getip")
 
-La app que genera la ficha necesita Quarto CLI durante la descarga. La versión con ellmer también necesita un entorno que pueda guardar la credencial del proveedor.
+ip <- getip::getip("local")
+paste0("http://", ip, ":3838")
 
-## Compartir en la red local
-
-Desde la carpeta `2026/` se inicia el dashboard en la dirección de red del equipo. Se reemplaza la dirección del ejemplo por la IPv4 que aparece en la configuración de red.
-
-```r
 shiny::runApp(
-  "apps/07-dashboard-paises",
-  host = "192.168.1.46",
+  "2026/apps/08-airpassengers-tema",
+  host = ip,
   port = 3838
 )
 ```
 
-Desde otro equipo de la misma red se abre `http://192.168.1.46:3838`. El proceso de R debe seguir activo y la red debe permitir la conexión. En una clase por Zoom, una URL alojada en un servicio permite el acceso desde distintas redes.
-
-## Publicar en shinyapps.io
-
-1. Se crea la cuenta y se conecta desde el panel de publicación de RStudio con las instrucciones de shinyapps.io.
-2. Desde `2026/` se revisa el paquete de publicación de la app de países. Debe contener `app.R` y `paises.csv`.
-3. Se despliega la carpeta y se prueba el filtro desde la URL que devuelve el servicio.
-
-```r
-rsconnect::listDeploymentFiles("apps/02-paises")
-rsconnect::deployApp(appDir = "apps/02-paises", appName = "paises-2007")
-```
-
-Al actualizar la app se vuelve a publicar desde la misma carpeta y cuenta. Los registros del despliegue ayudan a identificar una dependencia ausente.
+`getip()` obtiene la IP local y se usa en `host`. Shiny anuncia esa misma dirección al iniciar. El enlace impreso se comparte y el proceso de R permanece activo.
 
 ::: {.referencia}
-[Posit · Publicación con rsconnect](https://rstudio.github.io/rsconnect/reference/deployApp.html){target="_blank" rel="noopener"}
+[getip · Obtención de la dirección IP local](https://cran.r-project.org/web/packages/getip/refman/getip.html){target="_blank" rel="noopener"}
 :::
-
-## Connect Cloud y un servidor propio
-
-En Connect Cloud se puede publicar desde GitHub. Se seleccionan el repositorio, la rama, el tipo de contenido y el archivo de entrada. Para el flujo desde GitHub, se ejecuta `rsconnect::writeManifest(appDir = "apps/02-paises")` y se sube el manifiesto con la app.
-
-En infraestructura propia, el equipo administra el proceso, los paquetes, el acceso y las actualizaciones. Shiny Server permite servir apps R. Posit Connect también publica otros tipos de contenido.
-
-Para la app del reporte se prueba una descarga completa en el destino. Que cargue la interfaz solo confirma el primer paso.
-
-::: {.referencia}
-[Connect Cloud · App R desde un repositorio](https://docs.posit.co/connect-cloud/how-to/r/shiny-r.html){target="_blank" rel="noopener"} · [Shiny Server](https://posit.co/products/open-source/shiny-server/){target="_blank" rel="noopener"}
-:::
-
-## Shinylive y GitHub Pages
-
-```r
-shinylive::export("apps/layout-sidebar", "sitio")
-httpuv::runStaticServer("sitio")
-```
-
-Se exporta la app de histograma y se prueba desde la dirección local que imprime R. Para compartirla se publica el contenido de `sitio/` en GitHub Pages, conservando sus subcarpetas.
-
-Los cálculos se ejecutan en el navegador y los archivos distribuidos son accesibles al visitante. El histograma es un buen candidato. La generación del reporte con Quarto CLI y el uso de una clave privada requieren un servidor.
-
-::: {.referencia}
-[Shinylive · Exportación y publicación](https://posit-dev.github.io/r-shinylive/){target="_blank" rel="noopener"}
-:::
-
-## Shiny para Python · La misma selección
-
-Se abre el proyecto de países en Python. Contiene `app.py`, el CSV utilizado en R y un `requirements.txt` con Shiny y pandas. En la carpeta descomprimida se ejecuta:
-
-```bash
-python -m pip install -r requirements.txt
-python -m shiny run --reload app.py
-```
-
-El selector parte en Europa. Al pasar a Américas, la tarjeta cambia de 30 a 25 países y Canadá aparece primero en la tabla.
-
-::: {.referencia}
-[Descargar la app Python (.zip)](assets/paises/paises-python.zip){target="_blank" rel="noopener"} · [Galería de Shiny para Python](https://shiny.posit.co/py/gallery/){target="_blank" rel="noopener"}
-:::
-
-## Shiny para Python · Interfaz y servidor
-
-:::: {.columns}
-::: {.column width="48%"}
-Interfaz · `app.py`
-
-```python
-ui.input_select(
-    "continente", "Continente",
-    continentes, selected="Europa"
-)
-ui.output_text("cantidad")
-```
-:::
-::: {.column width="52%"}
-Servidor · `app.py`
-
-```python
-@reactive.calc
-def seleccion():
-    return paises.loc[
-        paises["continente"] == input.continente()
-    ]
-
-@render.text
-def cantidad():
-    return str(len(seleccion()))
-```
-:::
-::::
-
-En Shiny Core, el nombre de la función `cantidad` coincide con el ID de la salida. `App(app_ui, server)` reúne las dos partes. La tabla reutiliza `seleccion()` con `@render.data_frame`.
-
-## Publicar la versión Python
-
-En el flujo de Connect Cloud desde GitHub se suben `app.py`, `requirements.txt` y `paises.csv` juntos. Se elige **Shiny for Python** y se indica el archivo de entrada. En el repositorio del curso está en `2026/apps/paises-python/app.py`.
-
-Se abre la URL publicada desde otra sesión, se selecciona Oceanía y se comprueba que aparecen dos países. Si falla el inicio, se revisa primero el registro de instalación de paquetes y la ruta del CSV.
-
-::: {.referencia}
-[Posit · Publicar una app Shiny para Python](https://docs.posit.co/connect-cloud/how-to/python/shiny-python.html){target="_blank" rel="noopener"}
-:::
-
-## Taller · Dos reportes, una plantilla
-
-| Selección | Países incluidos | Primera fila del ranking |
-|---|---:|---|
-| Europa | 30 | Islandia · 81,8 años |
-| Américas | 25 | Canadá · 80,7 años |
-| Oceanía | 2 | Australia · 81,2 años |
-
-Se generan dos fichas y se intercambian por chat. Cada grupo comprueba el título, la cifra, la unidad y la fuente contra la tabla del dashboard. En Oceanía, el ranking contiene solo dos barras.
 
 ::: {.notes}
-Se destinan 20 minutos al taller. Para cerrar se muestra cómo regenerar la misma ficha desde la terminal con otro continente y cómo contrastar el borrador opcional contra los hechos.
+El código se ejecuta desde la raíz del repositorio. getip::getip("local") obtiene la IPv4 local sin ejecutar comandos del sistema. host recibe esa dirección concreta, que coincide con el enlace impreso y con el mensaje Listening on de Shiny. La red debe permitir la conexión entre equipos.
+:::
+
+## Compartir una aplicación · 4. Servidor de organización {.ia-lista}
+
+- La app se aloja en infraestructura administrada por la organización, con Shiny Server o Posit Connect.
+- El equipo de TI gestiona el servidor, las dependencias y el acceso de los usuarios.
+- Es una alternativa para apps internas; su puesta en marcha requiere coordinación con ese equipo.
+
+::: {.referencia}
+[Posit · Alojamiento en servidores propios](https://shiny.posit.co/r/deploy.html#deploy-on-premises-or-in-your-vpc){target="_blank" rel="noopener"}
+:::
+
+# Modelos de lenguaje con R {.section-slide}
+
+## `ellmer` {.ia-lista .paquete-intro}
+
+<img class="paquete-hex" src="assets/paquetes/ellmer.png" alt="Hexsticker de ellmer">
+
+- Conecta R con proveedores como OpenAI, Anthropic, Google Gemini y Ollama.
+- Conserva el contexto de una conversación y permite definir un mensaje de sistema.
+- Registra funciones de R como herramientas que el modelo puede solicitar.
+
+::: {.referencia}
+[ellmer · Conversaciones y herramientas desde R](https://ellmer.tidyverse.org/){target="_blank" rel="noopener"}
+:::
+
+## Clave de la API en `.Renviron` {.credencial-api}
+
+En este ejemplo se utiliza OpenAI, uno de los proveedores disponibles en `ellmer`. Su clave se configura como `OPENAI_API_KEY` en `.Renviron`, en la raíz del repositorio.
+
+::: {.codewindow chrome="none"}
+.Renviron
+
+```{.bash code-line-numbers="false"}
+OPENAI_API_KEY="sk-proj-CLAVE_DE_EJEMPLO"
+```
+:::
+
+Se reemplaza el valor ficticio por la clave personal, se guarda el archivo y se reinicia la sesión de R. `ellmer` lee la variable automáticamente al crear el cliente.
+
+La carga se comprueba con `nzchar(Sys.getenv("OPENAI_API_KEY"))`, que devuelve `TRUE` cuando la variable tiene un valor.
+
+::: {.referencia}
+[ellmer · Configuración de la credencial de OpenAI](https://ellmer.tidyverse.org/reference/chat_openai.html){target="_blank" rel="noopener"}
+:::
+
+::: {.notes}
+La composición retoma el ejemplo de configuración de shiny-chat-patterns. Se usa exclusivamente una clave ficticia en la lámina. .Renviron queda excluido de Git; la clave no se incorpora a app.R ni se distribuye con la app. El archivo se lee al iniciar R desde la raíz del repositorio. La prueba con nzchar confirma la presencia de la variable, no la validez de la credencial ni el acceso al proveedor. En Connect Cloud se configura la misma variable en Secrets del despliegue.
+:::
+
+## Una conversación en R {.codigo-animado}
+
+Se crea un cliente de OpenAI para conversar en español. En este paso todavía no tiene acceso a datos meteorológicos actuales.
+
+```{.r code-line-numbers="true"}
+library(ellmer)
+
+chat <- chat_openai(
+  model = "gpt-5.6-luna",
+  system_prompt = "Responde en español e indica si faltan datos actuales."
+)
+
+chat$chat("Hola, conversemos brevemente.")
+chat$chat("Consulta las temperaturas y la probabilidad de lluvia en Renca, Chile, mañana.")
+```
+
+La conversación conserva los mensajes. Una herramienta permitirá consultar el tiempo con una función de R.
+
+::: {.referencia}
+[ellmer · Cliente de OpenAI](https://ellmer.tidyverse.org/reference/chat_openai.html){target="_blank" rel="noopener"}
+:::
+
+## Contexto y herramientas {.ia-lista}
+
+- El mensaje de sistema describe la tarea y la forma de responder.
+- Una conversación no obtiene automáticamente los datos de la sesión de R ni de una API meteorológica.
+- Una herramienta conecta una función de R con el modelo y devuelve resultados calculados o consultados.
+
+## Llamadas a herramientas · Modelo incorrecto {.diagrama-tools}
+
+![](assets/paquetes/ellmer-tools-incorrecto.svg){fig-alt="Diagrama oficial de ellmer con la interpretación incorrecta: el asistente ejecuta directamente la herramienta."}
+
+::: {.referencia}
+[ellmer · Interpretación de las llamadas a herramientas](https://ellmer.tidyverse.org/articles/tool-calling.html){target="_blank" rel="noopener"}
+:::
+
+::: {.notes}
+Esta interpretación atribuye al modelo la ejecución de la función. En ellmer, la ejecución corresponde al proceso de R. La lámina siguiente muestra ese intercambio.
+:::
+
+## Llamadas a herramientas · Flujo real {.diagrama-tools}
+
+![](assets/paquetes/ellmer-tools-real.svg){fig-alt="Diagrama oficial de ellmer: la aplicación envía la consulta, el modelo solicita una herramienta, la aplicación la ejecuta y devuelve el resultado al modelo."}
+
+::: {.referencia}
+[ellmer · Flujo real de las llamadas a herramientas](https://ellmer.tidyverse.org/articles/tool-calling.html){target="_blank" rel="noopener"}
+:::
+
+::: {.notes}
+El modelo solicita la herramienta; R ejecuta la función y devuelve el resultado a la conversación. En una app Shiny, ellmer coordina este intercambio desde el servidor de R. La figura denomina User al proceso que realiza la solicitud y ejecuta la herramienta.
+:::
+
+## Una conversación en R · Herramienta {.repaso-codeblock}
+
+::: {.codeblock file="R/ellmer-clima.R" marker="highlight" code_size="16"}
+- 3-22 Capítulo 1: se conversa con el chat y se consulta el tiempo en Renca, Chile. Sin herramientas, el modelo debe reconocer que no tiene acceso a los datos actuales.
+- 23-63 Capítulo 2: se define consultar_tiempo(), que consulta Open-Meteo y devuelve los datos y sus unidades.
+- 64-68 Se ejecuta consultar_tiempo() directamente en R, sin intervención del modelo, y se revisan los datos y sus unidades.
+- 69-80 Capítulo 3: se registra la herramienta y se repite exactamente la misma consulta en la misma conversación.
+:::
+
+::: {.notes}
+Adaptación de R/02_ellmer_tool.R de shiny-chat-patterns, con las validaciones de ciudad, fecha y tiempo de espera del ejemplo de dos herramientas. El buscador se restringe a Chile y se devuelven ciudad, región y país. Se conserva la primera coincidencia dentro de ese país. El script está en 2026/R/ellmer-clima.R. La consulta directa a Open-Meteo no necesita la clave del modelo. La conversación sí necesita el proveedor configurado. Referencias: [Open-Meteo · Pronósticos](https://open-meteo.com/en/docs){target="_blank" rel="noopener"} y [Open-Meteo · Geocodificación](https://open-meteo.com/en/docs/geocoding-api){target="_blank" rel="noopener"}.
+:::
+
+# Conversaciones en Shiny {.section-slide}
+
+## `shinychat` {.ia-lista .paquete-intro}
+
+<img class="paquete-hex" src="assets/paquetes/shinychat.svg" alt="Hexsticker de shinychat">
+
+- Agrega la interfaz de conversación a una app Shiny.
+- Recibe los mensajes del usuario y muestra las respuestas a medida que llegan.
+- Puede conectarse al cliente de `ellmer` que ya tiene las herramientas registradas.
+
+::: {.referencia}
+[shinychat · Componentes de conversación para Shiny](https://posit-dev.github.io/shinychat/r/){target="_blank" rel="noopener"}
+:::
+
+## App 09 · Chat {auto-animate="true" auto-animate-id="chat-app09" .codigo-animado}
+
+```{.r code-line-numbers="true"}
+ui <- page_sidebar(
+  theme = tema_curso,
+  sidebar = sidebar(
+    sliderInput("horizonte", "Meses de pronóstico", 6, 48, 12, step = 6),
+    sliderInput("nivel", "Nivel del intervalo", 80, 95, 95, step = 5, post = "%")
+  )
+  # Se conservan los indicadores, gráficos y tabla de App 08.
+)
+```
+
+Se recuperan los controles de App 08. El tema, los cálculos y las salidas se conservan.
+
+## App 09 · Chat {auto-animate="true" auto-animate-id="chat-app09" .codigo-animado}
+
+```{.r code-line-numbers="6-11"}
+ui <- page_sidebar(
+  theme = tema_curso,
+  sidebar = sidebar(
+    sliderInput("horizonte", "Meses de pronóstico", 6, 48, 12, step = 6),
+    sliderInput("nivel", "Nivel del intervalo", 80, 95, 95, step = 5, post = "%"),
+    accordion(
+      accordion_panel("Chat",
+        chat_ui("chat", height = "100%", width = "100%", fill = TRUE)
+      ),
+      open = FALSE
+    )
+  )
+  # Se conservan los indicadores, gráficos y tabla de App 08.
+)
+```
+
+Se agrega un acordeón dedicado al chat. `open = FALSE` lo mantiene cerrado al iniciar.
+
+## App 09 · `server` {auto-animate="true" auto-animate-id="server-app09" .codigo-animado}
+
+```{.r code-line-numbers="true"}
+server <- function(input, output, session) {
+  pronostico <- reactive({ ... })
+  resumen <- reactive({ ... })
+
+  output$acumulado <- renderText({ ... })
+  output$mes_maximo <- renderText({ ... })
+  output$serie <- renderHighchart({ ... })
+  output$barras <- renderHighchart({ ... })
+  output$pronosticos <- renderDT({ ... })
+}
+```
+
+Se conserva el servidor de App 08 y se agregan las funciones del chat dentro de la sesión.
+
+## App 09 · `server` {auto-animate="true" auto-animate-id="server-app09" .codigo-animado}
+
+```{.r code-line-numbers="4-9"}
+server <- function(input, output, session) {
+  pronostico <- reactive({ ... })
+  resumen <- reactive({ ... })
+
+  actualizar_controles <- function(horizonte = NULL, nivel = NULL) {
+    updateSliderInput(session, "horizonte", value = horizonte)
+    updateSliderInput(session, "nivel", value = nivel)
+    "Actualización enviada. Las cifras se consultan en el siguiente mensaje."
+  }
+
+  output$acumulado <- renderText({ ... })
+  output$mes_maximo <- renderText({ ... })
+  output$serie <- renderHighchart({ ... })
+  output$barras <- renderHighchart({ ... })
+  output$pronosticos <- renderDT({ ... })
+}
+```
+
+La primera función usa `session` para actualizar los sliders. Los argumentos omitidos conservan su valor.
+
+## App 09 · `server` {auto-animate="true" auto-animate-id="server-app09" .codigo-animado}
+
+```{.r code-line-numbers="6-9"}
+server <- function(input, output, session) {
+  pronostico <- reactive({ ... })
+  resumen <- reactive({ ... })
+
+  actualizar_controles <- function(...) { ... }
+
+  obtener_pronostico <- function() {
+    isolate(resumen())
+  }
+
+  output$acumulado <- renderText({ ... })
+  output$mes_maximo <- renderText({ ... })
+  output$serie <- renderHighchart({ ... })
+  output$barras <- renderHighchart({ ... })
+  output$pronosticos <- renderDT({ ... })
+}
+```
+
+La segunda función devuelve `resumen()`, que ya contiene el pronóstico de la tabla y los gráficos.
+
+## App 09 · `server` {auto-animate="true" auto-animate-id="server-app09" .codigo-animado}
+
+```{.r code-line-numbers="7-11"}
+server <- function(input, output, session) {
+  pronostico <- reactive({ ... })
+  resumen <- reactive({ ... })
+
+  actualizar_controles <- function(...) { ... }
+  obtener_pronostico <- function() { ... }
+
+  chat <- chat_openai(
+    model = "gpt-5.6-luna",
+    system_prompt = "Responde en español y usa las herramientas de la app."
+  )
+
+  output$acumulado <- renderText({ ... })
+  output$mes_maximo <- renderText({ ... })
+  output$serie <- renderHighchart({ ... })
+  output$barras <- renderHighchart({ ... })
+  output$pronosticos <- renderDT({ ... })
+}
+```
+
+Se crea el cliente de `ellmer` antes de registrar las herramientas. Cada sesión mantiene su conversación.
+
+## App 09 · `server` {auto-animate="true" auto-animate-id="server-app09" .codigo-animado}
+
+```{.r code-line-numbers="9-17"}
+server <- function(input, output, session) {
+  pronostico <- reactive({ ... })
+  resumen <- reactive({ ... })
+
+  actualizar_controles <- function(...) { ... }
+  obtener_pronostico <- function() { ... }
+
+  chat <- chat_openai(...)
+
+  chat$register_tool(tool(
+    actualizar_controles,
+    description = "Modifica horizonte y nivel; conserva los argumentos omitidos.",
+    arguments = list(
+      horizonte = type_integer("Meses: 6 a 48, en pasos de 6.", required = FALSE),
+      nivel = type_integer("Nivel: 80, 85, 90 o 95.", required = FALSE)
+    )
+  ))
+
+  output$acumulado <- renderText({ ... })
+  output$mes_maximo <- renderText({ ... })
+  output$serie <- renderHighchart({ ... })
+  output$barras <- renderHighchart({ ... })
+  output$pronosticos <- renderDT({ ... })
+}
+```
+
+Se registra la función que modifica los controles y se describen sus argumentos permitidos.
+
+## App 09 · `server` {auto-animate="true" auto-animate-id="server-app09" .codigo-animado}
+
+```{.r code-line-numbers="11-15"}
+server <- function(input, output, session) {
+  pronostico <- reactive({ ... })
+  resumen <- reactive({ ... })
+
+  actualizar_controles <- function(...) { ... }
+  obtener_pronostico <- function() { ... }
+
+  chat <- chat_openai(...)
+
+  chat$register_tool(tool(actualizar_controles, ...))
+
+  chat$register_tool(tool(
+    obtener_pronostico,
+    description = "Devuelve el pronóstico actual: mes, pasajeros, inferior y superior."
+  ))
+
+  output$acumulado <- renderText({ ... })
+  output$mes_maximo <- renderText({ ... })
+  output$serie <- renderHighchart({ ... })
+  output$barras <- renderHighchart({ ... })
+  output$pronosticos <- renderDT({ ... })
+}
+```
+
+Se registra una segunda herramienta para consultar las cifras actuales. Después de cambiar los sliders, las cifras se consultan en el siguiente mensaje.
+
+## App 09 · `server` {auto-animate="true" auto-animate-id="server-app09" .codigo-animado}
+
+```{.r code-line-numbers="12-16"}
+server <- function(input, output, session) {
+  pronostico <- reactive({ ... })
+  resumen <- reactive({ ... })
+
+  actualizar_controles <- function(...) { ... }
+  obtener_pronostico <- function() { ... }
+
+  chat <- chat_openai(...)
+
+  chat$register_tool(tool(actualizar_controles, ...))
+  chat$register_tool(tool(obtener_pronostico, ...))
+
+  observeEvent(input$chat_user_input, {
+    stream <- chat$stream_async(!!!input$chat_user_input, stream = "content")
+    chat_append("chat", stream)
+  })
+
+  output$acumulado <- renderText({ ... })
+  output$mes_maximo <- renderText({ ... })
+  output$serie <- renderHighchart({ ... })
+  output$barras <- renderHighchart({ ... })
+  output$pronosticos <- renderDT({ ... })
+}
+```
+
+`!!!` pasa el mensaje al cliente. `stream = "content"` permite mostrar también las llamadas y los resultados de las herramientas en el chat.
+
+::: {.notes}
+Los puntos suspensivos abrevian los bloques ya presentados; el código ejecutable completo se conserva en el repaso. La app comprueba OPENAI_API_KEY antes de crear el cliente. Sin clave, los controles y las salidas siguen funcionando, y el chat muestra un aviso al recibir un mensaje. El script completo del repaso incluye esta comprobación.
+:::
+
+## App 09 {.demo-servidor data-app-url="http://127.0.0.1:8789/"}
+
+<div class="app-servidor" data-native-app="8789" data-app-title="App 09 · Pronóstico con chat">
+<img src="assets/publicacion/app09-chat.png" alt="App 09 conserva el dashboard de pasajeros y agrega un acordeón de chat en el sidebar.">
+</div>
+
+## App 09 · Repaso {.repaso-codeblock}
+
+::: {.codeblock file="apps/09-airpassengers-chat/app.R" marker="highlight" code_size="16"}
+- 6-7 Se agregan ellmer y shinychat.
+- 32-45 Se ajusta el chat para ocupar el alto disponible del sidebar.
+- 52-64 Se agrega el acordeón del chat, cerrado al iniciar, con altura flexible.
+- 102-107 La primera tool actualiza los sliders de la sesión.
+- 109-112 La segunda tool devuelve resumen().
+- 114-124 Se crea el cliente si existe OPENAI_API_KEY; sin clave, los controles y las salidas siguen funcionando.
+- 125-136 Se registran las dos funciones como herramientas.
+- 139-146 El observer conecta el mensaje y el stream. stream = "content" muestra las llamadas y los resultados de las tools; sin clave se muestra un aviso.
+:::
+
+## App 09 · Ejecución {.codigo-animado}
+
+Desde la raíz del repositorio se inicia la app. Sin API key se pueden explorar los controles y las salidas; la clave activa el chat al reiniciar R.
+
+```{.r code-line-numbers="true"}
+shiny::runApp("2026/apps/09-airpassengers-chat")
+```
+
+Se abre el chat, se solicita «Usa 24 meses y un nivel de 90 por ciento» y luego se consulta el pronóstico mensual.
+
+::: {.referencia}
+[Apps y scripts de la sesión](assets/publicacion/apps-sesion-04.zip){target="_blank" rel="noopener"}
+:::
+
+# Consulta de datos con `querychat` {.section-slide}
+
+## Dashboard de viviendas {.demo-servidor data-app-url="http://127.0.0.1:8793/"}
+
+<div class="app-servidor" data-native-app="8793" data-app-title="Dashboard de viviendas sin chat">
+<img src="assets/publicacion/ames-dashboard.png" alt="Dashboard de viviendas con filtros de precio, garaje y chimenea, tres indicadores, mapa y dos gráficos.">
+</div>
+
+::: {.notes}
+El dashboard inicial ofrece siete controles: precio, barrios, dormitorios, superficie, años de construcción, garaje y chimenea; conserva los tres indicadores, el mapa y los dos gráficos. Todas las salidas utilizan datos(). Se reemplazará el origen de esta variable reactiva para integrar querychat, conservando las salidas.
+:::
+
+## `querychat` {.ia-lista .paquete-intro}
+
+<img class="paquete-hex" src="assets/paquetes/querychat.png" alt="Hexsticker de querychat">
+
+La motivación es aprovechar la capacidad de los modelos de lenguaje para generar SQL a partir de una solicitud. `querychat` ejecuta la consulta y conecta su resultado con Shiny.
+
+- Reúne `ellmer`, `shinychat` y herramientas de consulta y selección.
+- El origen puede ser un data frame precargado o una tabla en DuckDB, PostgreSQL, SQLite u otra base compatible con DBI.
+- Entrega datos, SQL y título como valores reactivos para actualizar las vistas.
+
+En este caso se trabaja con una tabla registrada; `querychat` también permite registrar varias. Una integración a medida con `ellmer` puede definir tools de consulta a una base de datos, como en [CensoLab](https://censolab.cl/){target="_blank" rel="noopener"}.
+
+::: {.referencia}
+[querychat · Fuentes de datos](https://posit-dev.github.io/querychat/r/articles/data-sources.html){target="_blank" rel="noopener"}
+:::
+
+## Los datos de viviendas {.codigo-animado}
+
+Se conservan las 74 columnas de Ames para permitir filtros más complejos que los controles iniciales. Se estandarizan nombres, categorías y unidades; se agregan tres superficies en m².
+
+```{.r code-line-numbers="true"}
+viviendas <- modeldata::ames |>
+  rename(
+    barrio = Neighborhood, precio = Sale_Price,
+    superficie_pies2 = Gr_Liv_Area, garaje = Garage_Cars,
+    chimeneas = Fireplaces, dormitorios = Bedroom_AbvGr,
+    anio_construccion = Year_Built,
+    latitud = Latitude, longitud = Longitude
+  ) |>
+  rename_with(tolower) |>
+  mutate(
+    across(where(is.factor), as.character),
+    superficie = round(superficie_pies2 * 0.092903, 1),
+    superficie_terreno = round(lot_area * 0.092903, 1),
+    superficie_sotano = round(total_bsmt_sf * 0.092903, 1)
+  )
+```
+
+El resultado tiene 77 columnas: baños, calidad, estado, climatización y otras características. Los precios siguen en USD nominales; Ames contiene ventas históricas.
+
+## Origen de los datos {.codigo-animado}
+
+Con un data frame, `querychat` crea internamente una base DuckDB en memoria. También puede utilizar una tabla existente mediante una conexión DBI.
+
+```{.r code-line-numbers="true"}
+# Data frame precargado
+qc <- QueryChat$new(viviendas, table_name = "viviendas")
+
+# Tabla existente en una base de datos
+con <- DBI::dbConnect(duckdb::duckdb(), dbdir = "viviendas.duckdb")
+qc <- QueryChat$new(con, table_name = "viviendas")
+```
+
+Son dos alternativas para definir el mismo origen consultable. En este caso se utiliza el data frame preparado con Ames.
+
+::: {.referencia}
+[querychat · Data frames y conexiones DBI](https://posit-dev.github.io/querychat/r/articles/data-sources.html){target="_blank" rel="noopener"}
+:::
+
+## Configuración de `QueryChat` {.codigo-animado}
+
+Se entrega la tabla de 77 columnas y se describen sus unidades. El chat puede combinar características que no tienen un control en el sidebar inicial.
+
+```{.r code-line-numbers="true"}
+library(querychat)
+
+qc <- QueryChat$new(
+  viviendas,
+  table_name = "viviendas",
+  tools = c("filter", "query"),
+  greeting = "Se puede filtrar por precio, barrio, garaje o chimeneas.",
+  data_description = "Ventas históricas de Ames; precio en USD nominales."
+)
+```
+
+Se habilitan las herramientas de selección y consulta. La descripción aporta el significado de los datos y sus unidades.
+
+## Integración con `page_sidebar()` {auto-animate="true" auto-animate-id="querychat-ui" .codigo-animado}
+
+```{.r code-line-numbers="true"}
+ui <- page_sidebar(
+  title = "Viviendas de Ames",
+  sidebar = sidebar(
+    width = 350,
+    sliderInput("precio", "Rango de precio · USD", ...),
+    selectizeInput("barrios", "Barrios", ..., multiple = TRUE),
+    layout_columns(numericInput("dormitorios_min", ...),
+                   numericInput("superficie_min", ...)),
+    sliderInput("anio", "Año de construcción", ...),
+    layout_columns(checkboxInput("garaje", ...),
+                   checkboxInput("chimenea", ...))
+  ),
+  layout_columns(
+    # Se conservan los tres indicadores.
+    card(
+      card_header(textOutput("seleccion")),
+      leafletOutput("mapa", height = "100%")
+    )
+    # Se conservan los dos gráficos.
+  )
+)
+```
+
+El título del mapa ya utiliza textOutput("seleccion"). El dashboard inicial conserva sus siete controles y las salidas.
+
+## Integración con `page_sidebar()` {auto-animate="true" auto-animate-id="querychat-ui" .codigo-animado}
+
+```{.r code-line-numbers="3,9-14"}
+ui <- page_sidebar(
+  title = "Viviendas de Ames",
+  sidebar = qc$sidebar(width = 350),
+  layout_columns(
+    # Se conservan los tres indicadores.
+    card(
+      card_header(textOutput("seleccion")),
+      leafletOutput("mapa", height = "100%"),
+      card_footer(
+        tags$details(
+          tags$summary("SQL de la selección"),
+          verbatimTextOutput("sql")
+        )
+      )
+    )
+    # Se conservan los dos gráficos.
+  )
+)
+```
+
+Se reemplazan los controles por el chat y se agrega verbatimTextOutput("sql"). El título utiliza la salida "seleccion", conectada a titulo() en server.
+
+## Datos reactivos del chat {auto-animate="true" auto-animate-id="querychat-server" .codigo-animado}
+
+```{.r code-line-numbers="true"}
+server <- function(input, output, session) {
+  datos <- reactive({
+    viviendas |>
+      filter(
+        between(precio, input$precio[1], input$precio[2]),
+        length(input$barrios) == 0 | barrio %in% input$barrios,
+        dormitorios >= input$dormitorios_min,
+        superficie >= input$superficie_min,
+        between(anio_construccion, input$anio[1], input$anio[2]),
+        !input$garaje | garaje > 0,
+        !input$chimenea | chimeneas > 0
+      )
+  })
+  titulo <- reactive("Viviendas seleccionadas")
+
+  output$cantidad <- renderText(formato(nrow(datos())))
+  output$precio <- renderText({ ... })
+  output$superficie <- renderText({ ... })
+  output$seleccion <- renderText(titulo())
+  # Se conservan el mapa, los gráficos y las otras salidas.
+}
+```
+
+Los indicadores, el mapa y los gráficos utilizan datos(), que inicialmente depende de los siete controles. Esta versión no muestra SQL.
+
+## Datos reactivos del chat {auto-animate="true" auto-animate-id="querychat-server" .codigo-animado}
+
+```{.r code-line-numbers="2-5,13-15"}
+server <- function(input, output, session) {
+  consulta <- qc$server(history = FALSE)
+  datos <- reactive(consulta$df())
+  sql <- reactive(consulta$sql())
+  titulo <- reactive(consulta$title())
+
+  output$cantidad <- renderText(formato(nrow(datos())))
+  output$precio <- renderText({ ... })
+  output$superficie <- renderText({ ... })
+  output$seleccion <- renderText({
+    if (is.null(titulo())) "Todas las viviendas" else titulo()
+  })
+  output$sql <- renderText({
+    if (is.null(sql())) "SELECT * FROM viviendas" else sql()
+  })
+  # Se conservan el mapa, los gráficos y las otras salidas.
+}
+```
+
+`qc$server()` devuelve una lista con valores reactivos: `df()`, `sql()` y `title()`. Se separan en `datos()`, `sql()` y `titulo()` para conservar los renders del dashboard.
+
+## Herramientas de consulta y selección {.ia-lista}
+
+- `query` ejecuta un cálculo y devuelve sus resultados al chat: «Calcula el precio mediano por barrio».
+- `update_dashboard` cambia las vistas: «Muestra viviendas con tres dormitorios, dos baños completos, aire acondicionado central y construidas después de 2000».
+- `reset_dashboard` recupera la selección completa: «Restablece todas las viviendas».
+
+::: {.referencia}
+[querychat · Herramientas de consulta y actualización](https://posit-dev.github.io/querychat/r/articles/tools.html){target="_blank" rel="noopener"}
+:::
+
+## Una selección actualiza las vistas {.ia-lista}
+
+1. El chat solicita `update_dashboard` con el SQL y un título.
+2. La consulta devuelve las viviendas seleccionadas y conserva sus columnas.
+3. Cambia `consulta$df()`, se actualiza `datos()` y Shiny recalcula los indicadores y los gráficos.
+4. `leafletProxy()` actualiza las marcas del mapa sin reconstruir la cartografía.
+
+::: {.notes}
+La base original se conserva. Una actualización del dashboard cambia la selección; no modifica precios ni elimina registros. Una selección sin filas muestra indicadores vacíos, gráficos con un mensaje y un mapa sin marcas.
+:::
+
+## Dashboard de viviendas · Demo {.demo-servidor data-app-url="http://127.0.0.1:8784/"}
+
+<div class="app-servidor" data-native-app="8784" data-app-title="Dashboard de viviendas con querychat">
+<img src="assets/publicacion/ames-querychat.png" alt="Dashboard de viviendas de Ames con tres indicadores, mapa y dos gráficos.">
+</div>
+
+## Dashboard de viviendas · Repaso {.repaso-codeblock}
+
+::: {.codeblock file="apps/viviendas-querychat/app.R"}
+- 3 Se agrega querychat.
+- 28-53 Se entrega el data frame completo de 77 columnas y se describen las unidades y las características disponibles.
+- 65 El chat reemplaza los siete controles del dashboard inicial.
+- 77-78 Se agrega el detalle con el SQL real de la selección.
+- 94-97 datos() y titulo() toman su contenido del chat; sql() permite mostrar la consulta.
+- 109-111 Se agrega la salida del SQL. Los indicadores, el mapa y los gráficos conservan su código.
+:::
+
+## Integración de consultas y vistas {.ia-lista}
+
+- Las vistas presentan resultados calculados sobre una selección compartida.
+- El chat permite expresar combinaciones de filtros y consultar resúmenes con SQL.
+- Shiny conecta esos cambios con los indicadores, el mapa y los gráficos.
+
+::: {.referencia}
+[Apps y scripts del cierre del curso](assets/publicacion/apps-sesion-04.zip){target="_blank" rel="noopener"}
 :::
 
 ## Material de consulta {.referencias}
 
-- [Temas compartidos entre Shiny y Quarto](https://rstudio.github.io/bslib/articles/brand-yml/){target="_blank" rel="noopener"}
-- [Reportes parametrizados en Quarto](https://quarto.org/docs/computations/parameters.html){target="_blank" rel="noopener"}
-- [Reactividad en Mastering Shiny](https://mastering-shiny.org/reactivity-objects.html){target="_blank" rel="noopener"}
-- [Clientes de chat en ellmer](https://ellmer.tidyverse.org/){target="_blank" rel="noopener"}
+- [Posit Connect Cloud · Publicación de aplicaciones Shiny](https://docs.posit.co/connect-cloud/how-to/r/shiny-r.html){target="_blank" rel="noopener"}
+- [Posit Publisher · Flujo de publicación desde el IDE](https://posit-dev.github.io/publisher/vscode.html){target="_blank" rel="noopener"}
+- [ellmer · Herramientas y ejecución de funciones](https://ellmer.tidyverse.org/articles/tool-calling.html){target="_blank" rel="noopener"}
+- [shinychat · Conversaciones en Shiny](https://posit-dev.github.io/shinychat/r/){target="_blank" rel="noopener"}
+- [querychat · Construcción de dashboards](https://posit-dev.github.io/querychat/r/articles/build.html){target="_blank" rel="noopener"}

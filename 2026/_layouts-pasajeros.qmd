@@ -190,24 +190,16 @@ Se agrega la grilla inferior con anchos 6/6. Al final de la grilla principal, `c
 shiny_demo("apps/04-airpassengers-layouts/app.R", height = 700, viewer_css = estilo_pasajeros)
 ```
 
-## App 04 · Repaso {.codigo-completo .codigo-app-ampliada}
+## App 04 · Repaso {.repaso-codeblock}
 
-<div class="codewindow r ventana-archivo" name="app.R" data-chrome="none">
-
-```{r}
-#| echo: false
-#| results: asis
-code_block("apps/04-airpassengers-layouts/app.R", c(
-  "12-17" = "El sidebar conserva los controles de horizonte y nivel.",
-  "19-40" = "La grilla exterior iguala las dos filas; dentro se conservan los anchos 4/8 arriba y 6/6 abajo.",
-  "46-55" = "pronostico() calcula el forecast; resumen() lo transforma en el dataframe mensual.",
-  "58-67" = "Los value boxes muestran el acumulado y el mes de mayor demanda prevista.",
-  "70-84" = "El gráfico, las barras y la tabla leen las variables reactivas.",
-  "87" = "shinyApp() reúne ui y server."
-))
-```
-
-</div>
+::: {.codeblock file="apps/04-airpassengers-layouts/app.R" marker="highlight" code_size="16"}
+- 12-16 El sidebar conserva los controles de horizonte y nivel.
+- 18-40 La grilla exterior iguala las dos filas; dentro se conservan los anchos 4/8 arriba y 6/6 abajo.
+- 45-54 pronostico() calcula el forecast; resumen() lo transforma en el dataframe mensual.
+- 57-66 Los value boxes muestran el acumulado y el mes de mayor demanda prevista.
+- 69-83 El gráfico, las barras y la tabla leen las variables reactivas.
+- 86 shinyApp() reúne ui y server.
+:::
 
 ## App 05 {.demo-layout data-app-url="live/05-airpassengers-layouts/"}
 
@@ -217,17 +209,16 @@ code_block("apps/04-airpassengers-layouts/app.R", c(
 shiny_demo("apps/05-airpassengers-layouts/app.R", height = 700, viewer_css = estilo_pasajeros)
 ```
 
-## App 05 · Repaso {.codigo-completo .codigo-app-ampliada}
+## App 05 · Repaso {.repaso-codeblock}
 
-<div class="codewindow r ventana-archivo" name="app.R" data-chrome="none">
-
-```{r}
-#| echo: false
-#| results: asis
-repaso_pasajeros("05", "ui")
-```
-
-</div>
+::: {.codeblock file="apps/05-airpassengers-layouts/app.R" marker="highlight" code_size="16"}
+- 12-16 El sidebar conserva horizonte y nivel.
+- 18-25 Los value boxes permanecen visibles junto a las vistas.
+- 27-34 navset_card_pill agrupa Serie, Por mes y Tabla sin cambiar los outputs.
+- 40-49 pronostico() y resumen() conservan los cálculos reactivos.
+- 52-61 Los indicadores leen los pasajeros previstos de resumen().
+- 64-78 El gráfico, las barras y la tabla se actualizan con la misma selección de horizonte y nivel.
+:::
 
 ## App 04/05 · Reactividad
 

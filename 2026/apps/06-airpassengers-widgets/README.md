@@ -4,6 +4,6 @@ Ejecutar con `shiny::runApp("2026/apps/06-airpassengers-widgets")`. Requiere shi
 
 Los cálculos reactivos y la distribución se conservan. Serie y barras usan highcharter; la tabla usa DT con seis filas por página para ajustarse a la tarjeta.
 
-`_shinylive-dependencies.R` es un manifiesto de exportación para la versión de highcharter disponible en WebR. No se ejecuta como parte de la app ni se muestra en su repaso.
+La exportación Shinylive utiliza el highcharter actual de `https://jbkunst.r-universe.dev`, que incluye su binario WebAssembly y las dependencias declaradas por el paquete. No requiere un manifiesto adicional por app.
 
 El horizonte de pronóstico va de 6 a 48 meses, en pasos de 6, con 12 meses como valor inicial.

@@ -1,6 +1,6 @@
 # Dashboard estratégico con Ames
 
-Balance anual centrado en montos, con un único input: el año del resumen. Tres value boxes comparan el monto transado actual, el anterior y su variación absoluta y porcentual. Los tres usan `fill = TRUE` dentro de una fila de 150 px; el gráfico ocupa el espacio restante mediante `minmax(0, 1fr)`. El encabezado conserva su altura natural. Elegir un año modifica los indicadores y la barra destacada; el gráfico conserva los cuatro años y su eje parte de cero. Todos los montos se expresan en millones de USD nominales.
+Balance anual centrado en montos, con un único input: el año del resumen. Tres value boxes comparan el monto transado actual, el anterior y su variación absoluta y porcentual. Se apilan en una columna que ocupa un cuarto del ancho; el gráfico usa los tres cuartos restantes y comparte toda la altura disponible mediante `minmax(0, 1fr)`. El encabezado conserva su altura natural. Elegir un año modifica los indicadores y la barra destacada; el gráfico conserva los cuatro años y su eje parte de cero. Todos los montos se expresan en millones de USD nominales.
 
 Desde `2026/`: `shiny::runApp("apps/app-dash-estrategico")`.
 

@@ -27,23 +27,5 @@
 <script src="assets/slide-links.js"></script>
 
 <script defer src="assets/layout-demo.js?v=plain-native-table-4"></script>
-<script src="assets/code-highlights.js"></script>
 <script src="assets/widgets-highlights.js"></script>
-<script src="assets/code-tooltips.js"></script>
-<script>
-
-
-  for (const block of document.querySelectorAll("[data-app-marks]")) {
-    const lines = block.querySelectorAll("code > span");
-    for (const entry of block.dataset.appMarks.split(" ")) {
-      const [number, name] = entry.split(":");
-      const line = lines[Number(number) - 1];
-      if (!line || line.querySelector(":scope > mark")) continue;
-
-      const mark = document.createElement("mark");
-      if (name) mark.className = `marca-${name}`;
-      mark.append(...line.childNodes);
-      line.append(mark);
-    }
-  }
-</script>
+<script src="assets/app-code.js"></script>

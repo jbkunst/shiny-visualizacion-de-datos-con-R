@@ -296,49 +296,6 @@
   text-align: center;
 }
 
-.reveal .codigo-completo pre,
-.reveal .codigo-completo pre code {
-  max-height: none;
-}
-.reveal .slides .codigo-completo pre > code {
-  font-size: 16px;
-  line-height: 1.13;
-  padding: 12px 20px;
-}
-.reveal .codigo-completo { --code-max-height: 670px; }
-
-.reveal .slides #app-01-repaso pre > code {
-  font-size: 18px;
-  line-height: 22px;
-}
-
-.reveal .slides #app-01-repaso pre.workshop-code > code > span {
-  line-height: inherit;
-}
-
-.reveal #app-01-repaso {
-  --code-max-height: 710px;
-}
-
-.reveal .slides section.slide.codigo-app-ampliada:not(.quarto-title-block):not(.section-slide) {
-  padding-top: 124px;
-}
-
-.reveal .slides section.slide.codigo-app-ampliada pre.workshop-code > code {
-  padding-block: 8px;
-  font-size: 16px;
-  line-height: 18.5px;
-  max-height: none;
-}
-
-.reveal .codigo-app-ampliada pre.workshop-code > code > span {
-  line-height: inherit;
-}
-
-.reveal .slides section.slide#app-03-repaso pre.workshop-code > code {
-  line-height: 17.5px;
-}
-
 .reveal .codigo-animado div.sourceCode {
   overflow: clip;
 }
@@ -448,15 +405,6 @@
 .reveal .slides section.slide .secuencia-serie .fb-panel { margin: 0; }
 .reveal .secuencia-serie .flipbook .textarea { padding: 10px 16px; }
 .reveal .secuencia-serie .flipbook .fb-body { font: 16px/1.3 monospace; zoom: 1.15; }
-
-.reveal #la-estructura-de-una-shinyapp div.sourceCode pre code.has-line-highlights
-  > span:not(.highlight-line) {
-  opacity: 1;
-}
-
-.reveal #la-estructura-de-una-shinyapp pre.workshop-code .highlight-line {
-  background: var(--codigo-resaltado);
-}
 
 .reveal .slides section.slide.demo-airpassengers:not(.quarto-title-block):not(.section-slide) {
   padding-top: 128px;
@@ -583,7 +531,6 @@ body:has(.reveal .captura-app.present) {
 .reveal .secuencia-reactiva:has(> .vista-salida.current-fragment) .marca-salida {
   background: var(--codigo-resaltado);
 }
-
 
 .reveal .workshop-cover .browser-frame {
   background: #0a182a;
@@ -971,18 +918,17 @@ body:has(.reveal .captura-app.present) {
   min-width: 100%;
 }
 
-.reveal .slides .ventana-archivo {
+/* Hexstickers compartidos para las presentaciones de paquetes. */
+.reveal .paquete-intro img.paquete-hex {
+  position: absolute;
+  right: 96px;
+  bottom: 48px;
+  width: 140px;
+  height: auto;
   margin: 0;
-  --codewindow-header-height: 32px;
 }
-.reveal .slides .ventana-archivo .textarea {
-  padding: 0;
-}
-.reveal .slides .ventana-archivo pre.workshop-code {
-  margin: 0;
-}
-.reveal .slides section.slide:is(#app-02-repaso, #app-03-repaso) .ventana-archivo pre.workshop-code > code {
-  line-height: 16.5px;
+.reveal .paquete-intro > .referencia {
+  max-width: calc(100% - 180px);
 }
 
 /* Programa compartido de las cuatro presentaciones */
@@ -1041,4 +987,71 @@ body:has(.reveal .captura-app.present) {
   color: var(--muted);
   font-size: 21px;
   line-height: 1.2;
+}
+
+/* Repasos con la extensión pública jbkunst/quarto-codeblock. */
+/* El marco aporta el único borde; el código interno no dibuja otro contorno. */
+.reveal .slides .cb-window :is(div.sourceCode, pre.sourceCode) {
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.reveal :is(.repaso-codeblock, .codeblock-estructura) .cb-viewer {
+  margin-top: 24px;
+  --cb-marker-color: var(--codigo-resaltado);
+}
+.reveal :is(.repaso-codeblock, .codeblock-estructura) .cb-window {
+  --codewindow-bg: var(--paper-raised);
+  --codewindow-header-bg: #e7ecee;
+  --codewindow-color: var(--text);
+  --codewindow-header-height: 32px;
+  overflow: visible;
+  font-family: monospace;
+  font-size: 22px;
+  line-height: 1;
+  color: var(--codewindow-color);
+  border: 1px solid var(--rule);
+}
+.reveal :is(.repaso-codeblock, .codeblock-estructura) .cb-window .header .file {
+  font-size: inherit;
+  line-height: 1;
+}
+.reveal :is(.repaso-codeblock, .codeblock-estructura) .cb-window .header .file svg {
+  flex: none;
+  height: 1em;
+  width: 1.3em;
+}
+.reveal :is(.repaso-codeblock, .codeblock-estructura) .cb-window .textarea { padding: 0; }
+.reveal :is(.repaso-codeblock, .codeblock-estructura) .cb-viewer pre {
+  height: 620px;
+  max-height: 620px;
+  overflow: auto;
+}
+.reveal :is(.repaso-codeblock, .codeblock-estructura) .cb-viewer pre code {
+  max-height: none;
+  overflow: visible;
+  white-space: pre;
+  overflow-wrap: normal;
+  padding: 12px 20px;
+  line-height: 1.2;
+}
+.reveal :is(.repaso-codeblock, .codeblock-estructura) .cb-viewer pre code > span {
+  line-height: inherit;
+}
+.reveal :is(.repaso-codeblock, .codeblock-estructura) .cb-line > a:first-child::before {
+  color: var(--numero-linea);
+}
+.reveal :is(.repaso-codeblock, .codeblock-estructura) .cb-note {
+  font-size: 24px;
+  font-weight: normal;
+  line-height: 1.3;
+}
+
+.reveal .slides :is(.repaso-codeblock, .codeblock-estructura) .cb-note strong {
+  font-weight: inherit;
+}
+.reveal .codeblock-estructura .cb-viewer pre {
+  height: auto;
+  max-height: 350px;
 }

@@ -25,8 +25,7 @@ ui <- page_sidebar(
   theme = bs_theme(version = 5, primary = "#174a70", base_font = "system-ui"),
   tags$style("body { font-size: 14px; }"),
   sidebar = sidebar(
-    width = 240, resizable = FALSE,
-    dateInput("fecha", "Calendario · fecha de corte",
+    width = 240,     dateInput("fecha", "Calendario · fecha de corte",
       value = "2009-06-15", min = "2006-01-01", max = "2009-12-31",
       format = "dd/mm/yyyy", language = "es", weekstart = 1),
     numericInput("meta", "Meta mensual · ventas", value = 120, min = 1, step = 10),

@@ -7,20 +7,23 @@ local({
   titulos <- c(
     "Interfaz, servidor y primera app",
     "Layouts, gráficos y mapas",
-    "Construcción de dashboards y reportes",
-    "Reportes parametrizados y publicación de apps"
+    "Dashboards y temas visuales",
+    "Publicación de apps e integración de IA",
+    "Reportes con Quarto"
   )
   temas <- c(
-    "Pasajeros internacionales, inputs, outputs y expresiones reactivas",
-    "bslib, gráficos interactivos y app de países",
-    "Jerarquía visual, indicadores y reporte de una página",
-    "Reactlog, descarga con Quarto y borrador con ellmer"
+    "App de pasajeros, inputs, outputs y expresiones reactivas",
+    "Layouts con bslib, HTMLWidgets y buscador de viviendas con Ames",
+    "Tipos, componentes y planificación de dashboards; temas con bslib",
+    "Connect Cloud, Posit Publisher, ellmer, shinychat y querychat",
+    "Markdown, bloques de código, dashboards y reportes parametrizados"
   )
   actual <- params$presentacion
+  visibles <- if (actual == 5) seq_along(titulos) else seq_len(4)
   tags <- htmltools::tags
   programa <- tags$nav(
     class = "programa-presentaciones", `aria-label` = "Presentaciones del curso",
-    tags$ol(style = "list-style: none;", lapply(seq_along(titulos), function(i) {
+    tags$ol(style = "list-style: none;", lapply(visibles, function(i) {
       tags$li(tags$a(
         href = if (i == actual) "#programa" else sprintf("slides-%02d.html", i),
         `aria-current` = if (i == actual) "step",

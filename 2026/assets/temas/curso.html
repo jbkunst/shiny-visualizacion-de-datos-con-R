@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<style>body{background-color:white;}</style>
+<script src="lib/jquery-3.7.1/jquery.min.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+<link href="lib/bootstrap-curso-5.3.8/bootstrap.min.css" rel="stylesheet" />
+<script src="lib/bootstrap-curso-5.3.8/bootstrap.bundle.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=IBM%20Plex%20Sans&amp;display=swap" rel="stylesheet"/>
+<script src="lib/bs3compat-0.12.0/transition.js"></script>
+<script src="lib/bs3compat-0.12.0/tabs.js"></script>
+<script src="lib/bs3compat-0.12.0/bs3compat.js"></script>
+<link href="lib/htmltools-fill-0.5.9/fill.css" rel="stylesheet" />
+<script src="lib/bslib-component-js-0.12.0/components.min.js"></script>
+<script src="lib/bslib-component-js-0.12.0/web-components.min.js" type="module"></script>
+<link href="lib/bslib-component-css-0.12.0/components.css" rel="stylesheet" />
+<script src="lib/ionrangeslider-javascript-2.3.1/js/ion.rangeSlider.min.js"></script>
+<script src="lib/strftime-0.9.2/strftime-min.js"></script>
+<link href="lib/ionrangeslider-css-2.3.1/css/ion.rangeSlider.css" rel="stylesheet" />
+<script src="lib/bslib-tag-require-0.12.0/tag-require.js"></script>
+    <title>Estudio Verde</title>
+  <style>html { height: 100%; }</style>
+  <style>body{font-size:14px}.navbar .navbar-nav{width:auto;flex-wrap:nowrap;gap:16px;margin:0;padding:0;align-items:center}.navbar .navbar-nav>li{width:auto;flex:0 0 auto}.navbar .navbar-nav a{white-space:nowrap}.shiny-input-container {width:100%;margin-bottom:0} .card-body {gap:12px} .table {margin-bottom:0} .bslib-page-navbar>.container-fluid {min-height:0} .irs {margin-bottom:8px} .irs--shiny .irs-bar {background:var(--bs-primary);border-color:var(--bs-primary)} .irs--shiny :is(.irs-single,.irs-from,.irs-to){background:var(--bs-primary);color:#F4F4F1}</style>
+  <style>.vista-identidad{font-size:26px!important;font-weight:600!important;line-height:1.1!important;margin:0!important;color:var(--bs-navbar-brand-color)!important}.navbar{border-bottom:3px solid #0E4F5A}.navbar .navbar-nav>li>a,.navbar .navbar-nav>li>a:hover,.navbar .navbar-nav>li>a:focus{color:#F4F4F1!important;opacity:1}.btn-primary{--bs-btn-color:#F4F4F1;--bs-btn-hover-color:#F4F4F1;--bs-btn-active-color:#F4F4F1;color:#F4F4F1}.table{--bs-table-color:#2D3F5D;--bs-table-striped-color:#2D3F5D}.irs--shiny .irs-handle{background:#0E4F5A;border:1px solid #2D3F5D}input[type=checkbox]{accent-color:#0E4F5A;width:1rem;height:1rem}.vista-controles .card-body{gap:4px}</style>
+</head>
+<body class="bslib-page-fill bslib-gap-spacing bslib-flow-mobile html-fill-container bslib-page-navbar" style="padding:0px;gap:0px;">
+  <nav class="navbar navbar-default navbar-static-top navbar-expand" data-bs-theme="light" role="navigation" style="background-color:#0E4F5A !important;">
+    <div class="container-fluid">
+      <div class="navbar-header">
+        <span class="navbar-brand">
+          <h1 class="vista-identidad">Estudio Verde</h1>
+        </span>
+      </div>
+      <ul class="nav navbar-nav nav-underline" data-tabsetid="3708">
+        <li class="active">
+          <a href="#tab-3708-1" data-toggle="tab" data-bs-toggle="tab" data-value="Resumen">Resumen</a>
+        </li>
+        <li>
+          <a href="#tab-3708-2" data-toggle="tab" data-bs-toggle="tab" data-value="Detalle">Detalle</a>
+        </li>
+      </ul>
+    </div>
+  </nav>
+  <div class="container-fluid html-fill-item html-fill-container">
+    <div class="tab-content html-fill-item html-fill-container" data-tabsetid="3708">
+      <div class="tab-pane active html-fill-item html-fill-container bslib-gap-spacing" data-value="Resumen" id="tab-3708-1" style="--bslib-navbar-margin:0;">
+        <bslib-layout-columns class="bslib-grid grid bslib-mb-spacing html-fill-item" col-widths-sm="6,6,6,6" data-require-bs-caller="layout_columns()" data-require-bs-version="5" style="--bslib-grid--row-heights:240px minmax(0, 1fr);">
+          <div class="bslib-grid-item bslib-gap-spacing html-fill-container">
+            <div class="card bslib-card bslib-mb-spacing html-fill-item html-fill-container vista-controles" data-bslib-card-init data-require-bs-caller="card()" data-require-bs-version="5">
+              <div class="card-header bslib-gap-spacing">
+                Selección · 
+                <span class="badge text-bg-success">Datos disponibles</span>
+              </div>
+              <div class="card-body bslib-gap-spacing html-fill-item html-fill-container" style="margin-top:auto;margin-bottom:auto;flex:1 1 auto;">
+                <div class="form-group shiny-input-container">
+                  <label class="control-label" id="horizonte-label" for="horizonte">Meses de pronóstico</label>
+                  <input class="js-range-slider" id="horizonte" data-skin="shiny" data-min="6" data-max="48" data-from="12" data-step="6" data-grid="true" data-grid-num="7" data-grid-snap="false" data-prettify-separator="," data-prettify-enabled="true" data-keyboard="true" data-data-type="number"/>
+                </div>
+                <button class="btn btn-default action-button btn-primary btn-sm" id="aplicar" type="button"><span class="action-label">Aplicar</span></button>
+                <div class="form-group shiny-input-container">
+                  <div class="checkbox">
+                    <label>
+                      <input id="intervalo" type="checkbox" class="shiny-input-checkbox" checked="checked"/>
+                      <span>Incluir intervalo</span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+              <script data-bslib-card-init>bslib.Card.initializeAllCards();</script>
+            </div>
+          </div>
+          <div class="bslib-grid-item bslib-gap-spacing html-fill-container">
+            <bslib-layout-columns class="bslib-grid grid bslib-mb-spacing html-fill-item" col-widths-sm="12,12" data-require-bs-caller="layout_columns()" data-require-bs-version="5" style="gap:12px; --bslib-grid--row-heights:minmax(0, 1fr);">
+              <div class="bslib-grid-item bslib-gap-spacing html-fill-container">
+                <div class="card bslib-card bslib-mb-spacing html-fill-item html-fill-container bslib-value-box showcase-left-center" data-bslib-card-init data-require-bs-caller="card() value_box()" data-require-bs-version="5 5" style="min-height:0px; color:#F4F4F1;background-color:#0E4F5A;--bslib-color-fg:#F4F4F1;--bslib-color-bg:#0E4F5A;">
+                  <div class="card-body bslib-gap-spacing html-fill-item html-fill-container" style="margin-top:auto;margin-bottom:auto;flex:1 1 auto; padding:0;">
+                    <div class="value-box-grid html-fill-item" style="--bslib-grid-height:auto;--bslib-grid-height-mobile:auto;---bslib-value-box-showcase-w:30%;---bslib-value-box-showcase-w-fs:1fr;---bslib-value-box-showcase-max-h:100px;---bslib-value-box-showcase-max-h-fs:67%;">
+                      <div class="value-box-showcase html-fill-item html-fill-container">
+                        <span style="color:#F4F4F1"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" class="bi bi-people " style="height:1.6rem;width:1.6rem;fill:currentColor;vertical-align:-0.125em;" aria-hidden="true" role="img" ><path d="M15 14s1 0 1-1-1-4-5-4-5 3-5 4 1 1 1 1h8Zm-7.978-1A.261.261 0 0 1 7 12.996c.001-.264.167-1.03.76-1.72C8.312 10.629 9.282 10 11 10c1.717 0 2.687.63 3.24 1.276.593.69.758 1.457.76 1.72l-.008.002a.274.274 0 0 1-.014.002H7.022ZM11 7a2 2 0 1 0 0-4 2 2 0 0 0 0 4Zm3-2a3 3 0 1 1-6 0 3 3 0 0 1 6 0ZM6.936 9.28a5.88 5.88 0 0 0-1.23-.247A7.35 7.35 0 0 0 5 9c-4 0-5 3-5 4 0 .667.333 1 1 1h4.216A2.238 2.238 0 0 1 5 13c0-1.01.377-2.042 1.09-2.904.243-.294.526-.569.846-.816ZM4.92 10A5.493 5.493 0 0 0 4 13H1c0-.26.164-1.03.76-1.724.545-.636 1.492-1.256 3.16-1.275ZM1.5 5.5a3 3 0 1 1 6 0 3 3 0 0 1-6 0Zm3-2a2 2 0 1 0 0 4 2 2 0 0 0 0-4Z"></path></svg></span>
+                      </div>
+                      <div class="value-box-area html-fill-item html-fill-container">
+                        <p class="value-box-title">Pasajeros previstos</p>
+                        <p class="value-box-value">1.284.500</p>
+                      </div>
+                    </div>
+                  </div>
+                  <script data-bslib-card-init>bslib.Card.initializeAllCards();</script>
+                </div>
+              </div>
+              <div class="bslib-grid-item bslib-gap-spacing html-fill-container">
+                <div class="card bslib-card bslib-mb-spacing html-fill-item html-fill-container bslib-value-box showcase-left-center" data-bslib-card-init data-require-bs-caller="card() value_box()" data-require-bs-version="5 5" style="min-height:0px; color:#2D3F5D;background-color:#FFFFFF;--bslib-color-fg:#2D3F5D;--bslib-color-bg:#FFFFFF;">
+                  <div class="card-body bslib-gap-spacing html-fill-item html-fill-container" style="margin-top:auto;margin-bottom:auto;flex:1 1 auto; padding:0;">
+                    <div class="value-box-grid html-fill-item" style="--bslib-grid-height:auto;--bslib-grid-height-mobile:auto;---bslib-value-box-showcase-w:30%;---bslib-value-box-showcase-w-fs:1fr;---bslib-value-box-showcase-max-h:100px;---bslib-value-box-showcase-max-h-fs:67%;">
+                      <div class="value-box-showcase html-fill-item html-fill-container">
+                        <span style="color:#0E4F5A"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" class="bi bi-calendar-event " style="height:1.6rem;width:1.6rem;fill:currentColor;vertical-align:-0.125em;" aria-hidden="true" role="img" ><path d="M11 6.5a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 .5.5v1a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5v-1z"></path>
+<path d="M3.5 0a.5.5 0 0 1 .5.5V1h8V.5a.5.5 0 0 1 1 0V1h1a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2h1V.5a.5.5 0 0 1 .5-.5zM1 4v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V4H1z"></path></svg></span>
+                      </div>
+                      <div class="value-box-area html-fill-item html-fill-container">
+                        <p class="value-box-title">Mes del máximo</p>
+                        <p class="value-box-value">Jul 2027</p>
+                      </div>
+                    </div>
+                  </div>
+                  <script data-bslib-card-init>bslib.Card.initializeAllCards();</script>
+                </div>
+              </div>
+            </bslib-layout-columns>
+          </div>
+          <div class="bslib-grid-item bslib-gap-spacing html-fill-container">
+            <div class="card bslib-card bslib-mb-spacing html-fill-item html-fill-container" data-bslib-card-init data-require-bs-caller="card()" data-require-bs-version="5">
+              <div class="card-header bslib-gap-spacing">Pronóstico por mes</div>
+              <div class="card-body bslib-gap-spacing html-fill-item html-fill-container" style="margin-top:auto;margin-bottom:auto;flex:1 1 auto;">
+                <table class="table table-sm table-striped table-hover">
+                  <thead>
+                    <tr>
+                      <th>Mes</th>
+                      <th>Pasajeros</th>
+                      <th>Inferior</th>
+                      <th>Superior</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>2027-01</td>
+                      <td>102.500</td>
+                      <td>92.200</td>
+                      <td>112.800</td>
+                    </tr>
+                    <tr>
+                      <td>2027-02</td>
+                      <td>105.000</td>
+                      <td>94.400</td>
+                      <td>115.600</td>
+                    </tr>
+                    <tr>
+                      <td>2027-03</td>
+                      <td>107.500</td>
+                      <td>96.600</td>
+                      <td>118.400</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <script data-bslib-card-init>bslib.Card.initializeAllCards();</script>
+            </div>
+          </div>
+          <div class="bslib-grid-item bslib-gap-spacing html-fill-container">
+            <div class="card bslib-card bslib-mb-spacing html-fill-item html-fill-container" data-bslib-card-init data-full-screen="false" data-require-bs-caller="card()" data-require-bs-version="5" id="bslib-card-5597">
+              <div class="card-header bslib-gap-spacing">Pasajeros por mes · ggplot2</div>
+              <div class="card-body bslib-gap-spacing html-fill-item html-fill-container" style="margin-top:auto;margin-bottom:auto;flex:1 1 auto;">
+                <img src="curso-plot.png" alt="Serie de pasajeros con el estilo del tema" style="display:block;width:100%;height:100%;object-fit:contain;min-height:0"/>
+              </div>
+              <bslib-tooltip placement="auto" bsOptions="[]" data-require-bs-version="5" data-require-bs-caller="tooltip()">
+                <template>Expand</template>
+                <button aria-expanded="false" aria-label="Expand card" class="bslib-full-screen-enter badge rounded-pill"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" style="height:1em;width:1em;fill:currentColor;" aria-hidden="true" role="img"><path d="M20 5C20 4.4 19.6 4 19 4H13C12.4 4 12 3.6 12 3C12 2.4 12.4 2 13 2H21C21.6 2 22 2.4 22 3V11C22 11.6 21.6 12 21 12C20.4 12 20 11.6 20 11V5ZM4 19C4 19.6 4.4 20 5 20H11C11.6 20 12 20.4 12 21C12 21.6 11.6 22 11 22H3C2.4 22 2 21.6 2 21V13C2 12.4 2.4 12 3 12C3.6 12 4 12.4 4 13V19Z"/></svg></button>
+              </bslib-tooltip>
+              <script data-bslib-card-init>bslib.Card.initializeAllCards();</script>
+            </div>
+          </div>
+        </bslib-layout-columns>
+      </div>
+      <div class="tab-pane html-fill-item html-fill-container bslib-gap-spacing" data-value="Detalle" id="tab-3708-2" style="--bslib-navbar-margin:0;">
+        <p>La misma composición permite comparar colores, tipografía y bordes.</p>
+      </div>
+    </div>
+  </div>
+</body>
+<script>$(function(){ $('#horizonte').ionRangeSlider({skin:'shiny',min:6,max:48,from:12,step:6,grid:true}); });</script>
+</html>

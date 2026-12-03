@@ -3,13 +3,13 @@ title: "Aplicaciones y visualización de datos"
 subtitle: 'Interfaz, servidor y primera app<span class="cover-byline">Joshua Kunst · <a href="https://jkunst.com/" target="_blank" rel="noopener">jkunst.com</a></span>'
 params:
   presentacion: 1
-revealjs-plugins: [codefrag, codewindow, flipbook]
+revealjs-plugins: [codewindow, flipbook]
 ---
 
 ```{r}
 #| include: false
 if (.Platform$OS.type == "windows") Sys.setlocale("LC_CTYPE", ".UTF-8")
-source("R/code-block.R", encoding = "UTF-8")
+source("R/shiny-demo.R", encoding = "UTF-8")
 source("_extensions/flipbook/flipbook.R", encoding = "UTF-8")
 source("R/componentes-shiny.R", encoding = "UTF-8")
 
@@ -160,26 +160,18 @@ Explora series del Banco Central de Chile.
 | **38 · Evaluación de modelos** | [Subajuste y sobreajuste](https://jkunst.com/visual-data-lab/live/standard/underfitting-overfitting/){target="_blank" rel="noopener"} | Qué ocurre con los datos de prueba al aumentar la flexibilidad del modelo. |
 | **39 · Clustering** | [K-means en imágenes](https://jbkunst-kmeans-images.share.connect.posit.cloud/){target="_blank" rel="noopener"} | Cuánto detalle conserva una imagen al reducir su paleta a $k$ colores. |
 
-## La estructura de una ShinyApp
+## La estructura de una ShinyApp {.codeblock-estructura}
 
 Cuando la app se guarda en un solo archivo, se usa el nombre `app.R` para que Shiny la reconozca al ejecutar la carpeta.
 
 - `ui` define la página y ubica los controles y las salidas.
 - `server` lee los valores de los controles y calcula las salidas.
 
-<div class="codewindow r ventana-archivo" name="app.R" data-chrome="none">
-
-```{r}
-#| echo: false
-#| results: asis
-code_block("R/anatomia-shiny.R", c(
-  "4" = "Interfaz. page_sidebar crea la pantalla con un panel para los controles.",
-  "6-7" = "Servidor. Este bloque contiene la respuesta a los inputs.",
-  "9-12" = "Aplicación y arranque. shinyApp reúne ui y server en app; runApp(app) la inicia."
-))
-```
-
-</div>
+::: {.codeblock file="R/anatomia-shiny.R" marker="highlight" code_size="18"}
+- 4 Interfaz. page_sidebar crea la pantalla con un panel para los controles.
+- 6-7 Servidor. Este bloque contiene la respuesta a los inputs.
+- 9-12 Aplicación y arranque. shinyApp reúne ui y server en app; runApp(app) la inicia.
+:::
 
 ## La estructura de una ShinyApp · R vs Python {.onda-comparacion}
 
@@ -661,26 +653,18 @@ El nombre después de `$` coincide con el ID definido en la `ui`.
 :::::
 ::::::
 
-## App 01 · Repaso {.codigo-completo}
+## App 01 · Repaso {.repaso-codeblock}
 
-<div class="codewindow r ventana-archivo" name="app.R" data-chrome="none">
-
-```{r}
-#| echo: false
-#| results: asis
-code_block("apps/01-airpassengers/app.R", c(
-  "8-10" = "page_sidebar define la zona de controles y la zona principal.",
-  "11-12" = "sliderInput tiene el ID interno horizonte y la etiqueta visible Meses de pronóstico. min y max fijan el rango, value el valor inicial y step el paso.",
-  "13-14" = "selectInput tiene el ID interno color y la etiqueta visible Color. Las opciones vinculan el nombre visible con su valor interno. Coral entrega coral3.",
-  "16-19" = "La tarjeta agrupa el encabezado y plotOutput(\"serie\"), que reserva espacio para la salida con ID serie.",
-  "22-24" = "Dentro de server, renderPlot registra el gráfico en output$serie. El ID serie coincide con el de plotOutput en la interfaz. Las demás salidas se declaran en este mismo nivel.",
-  "26" = "forecast usa input$horizonte como h. Este valor numérico viene del sliderInput con ID horizonte.",
-  "28-29" = "plot usa input$color como fcol. Este valor viene del selectInput con ID color y define el color de la línea del pronóstico.",
-  "34" = "shinyApp combina ui y server para ejecutar la app."
-))
-```
-
-</div>
+::: {.codeblock file="apps/01-airpassengers/app.R" marker="highlight" code_size="18"}
+- 8-10 page_sidebar define la zona de controles y la zona principal.
+- 11-12 sliderInput tiene el ID interno horizonte y la etiqueta visible Meses de pronóstico. min y max fijan el rango, value el valor inicial y step el paso.
+- 13-14 selectInput tiene el ID interno color y la etiqueta visible Color. Las opciones vinculan el nombre visible con su valor interno. Coral entrega coral3.
+- 16-19 La tarjeta agrupa el encabezado y plotOutput("serie"), que reserva espacio para la salida con ID serie.
+- 22-24 Dentro de server, renderPlot registra el gráfico en output$serie. El ID serie coincide con el de plotOutput en la interfaz. Las demás salidas se declaran en este mismo nivel.
+- 26 forecast usa input$horizonte como h. Este valor numérico viene del sliderInput con ID horizonte.
+- 28-29 plot usa input$color como fcol. Este valor viene del selectInput con ID color y define el color de la línea del pronóstico.
+- 34 shinyApp combina ui y server para ejecutar la app.
+:::
 
 ## App 02 · Nuevos inputs y outputs {.contenido-centrado}
 
@@ -780,22 +764,14 @@ estilo_demo_pronostico <- paste(
 shiny_demo("apps/02-airpassengers/app.R", height = 700, viewer_css = estilo_demo_pronostico)
 ```
 
-## App 02 · Repaso {.codigo-completo .codigo-app-ampliada}
+## App 02 · Repaso {.repaso-codeblock}
 
-<div class="codewindow r ventana-archivo" name="app.R" data-chrome="none">
-
-```{r}
-#| echo: false
-#| results: asis
-code_block("apps/02-airpassengers/app.R", c(
-  "13-14" = "El deslizador nivel permite elegir 80 %, 85 %, 90 %, 95 % y 99 %. Shiny entrega el valor como número.",
-  "18-25" = "El gráfico y la tabla ocupan tarjetas separadas. tableOutput reserva el espacio de pronosticos.",
-  "29-34" = "El gráfico lee horizonte, nivel y color. forecast recibe input$nivel directamente.",
-  "36-40" = "renderTable usa horizonte y nivel para calcular ajuste. La última expresión, as.data.frame(ajuste), entrega la tabla."
-))
-```
-
-</div>
+::: {.codeblock file="apps/02-airpassengers/app.R" marker="highlight" code_size="16"}
+- 13-14 El deslizador nivel permite elegir 80 %, 85 %, 90 %, 95 % y 99 %. Shiny entrega el valor como número.
+- 18-25 El gráfico y la tabla ocupan tarjetas separadas. tableOutput reserva el espacio de pronosticos.
+- 29-34 El gráfico lee horizonte, nivel y color. forecast recibe input$nivel directamente.
+- 36-40 renderTable usa horizonte y nivel para calcular ajuste. La última expresión, as.data.frame(ajuste), entrega la tabla.
+:::
 
 # Inputs y outputs {.section-slide}
 
@@ -1038,21 +1014,13 @@ Ahora el gráfico y la tabla leen `pronostico()`. Shiny comparte el resultado en
 shiny_demo("apps/03-airpassengers/app.R", height = 700, viewer_css = estilo_demo_pronostico)
 ```
 
-## App 03 · Repaso {.codigo-completo .codigo-app-ampliada}
+## App 03 · Repaso {.repaso-codeblock}
 
-<div class="codewindow r ventana-archivo" name="app.R" data-chrome="none">
-
-```{r}
-#| echo: false
-#| results: asis
-code_block("apps/03-airpassengers/app.R", c(
-  "30-32" = "pronostico depende del horizonte y del nivel. Shiny reutiliza su resultado mientras ambos inputs sigan iguales.",
-  "34-37" = "El gráfico lee pronostico() y el color. Si cambia el color, se redibuja con el pronóstico que ya está calculado.",
-  "39-41" = "La tabla lee pronostico() y convierte el resultado a un data frame."
-))
-```
-
-</div>
+::: {.codeblock file="apps/03-airpassengers/app.R" marker="highlight" code_size="16"}
+- 30-32 pronostico depende del horizonte y del nivel. Shiny reutiliza su resultado mientras ambos inputs sigan iguales.
+- 34-37 El gráfico lee pronostico() y el color. Si cambia el color, se redibuja con el pronóstico que ya está calculado.
+- 39-41 La tabla lee pronostico() y convierte el resultado a un data frame.
+:::
 
 ## App 03 · Reactividad
 

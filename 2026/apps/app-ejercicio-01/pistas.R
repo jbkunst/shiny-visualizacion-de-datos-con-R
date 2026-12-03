@@ -1,16 +1,29 @@
-# Se prueban los filtros con valores fijos.
 library(dplyr)
+
+# Ayuda 1: se eligen y renombran los campos.
 casas <- modeldata::ames |>
-  select(barrio = Neighborhood, precio = Sale_Price,
-         plazas_garaje = Garage_Cars)
+  select(
+    precio = Sale_Price,
+    barrio = Neighborhood,
+    plazas_garaje = Garage_Cars,
+    chimeneas = Fireplaces,
+    lat = Latitude,
+    lon = Longitude
+  )
 
-precio_maximo <- 200000
-solo_garaje <- TRUE
+# Ayuda 2: se prueba el rango con valores fijos.
+rango <- c(100000, 200000)
+datos <- filter(casas, precio >= rango[1], precio <= rango[2])
 
-datos <- filter(casas, precio <= precio_maximo)
-if (solo_garaje) {
-  datos <- filter(datos, plazas_garaje > 0)
-}
-
-nrow(datos)
+# Ayuda 3: se combinan las condiciones de garaje y chimenea.
+datos <- filter(datos, plazas_garaje > 0, chimeneas == 0)
 DT::datatable(datos, rownames = FALSE)
+
+# Ayuda 4: se ubican los resultados.
+leaflet::leaflet(datos) |>
+  leaflet::addProviderTiles("Esri.WorldGrayCanvas") |>
+  leaflet::addCircleMarkers(
+    lng = ~lon,
+    lat = ~lat,
+    label = ~paste(barrio, precio)
+  )

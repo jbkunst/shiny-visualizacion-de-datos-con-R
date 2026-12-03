@@ -6,7 +6,9 @@
 <script src="libs/quarto-html/tippy.umd.min.js"></script>
 <link href="libs/quarto-html/tippy.css" rel="stylesheet">
 <link href="libs/quarto-html/light-border.css" rel="stylesheet">
-<link href="libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
+<link href="libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="libs/quarto-contrib/codeblock/codeblock.js?v=1c233b64c068c9e3e6074e28e3e2e88d"></script>
+<link href="libs/quarto-contrib/codeblock/codeblock.css?v=5e1cd8acc69e87f56a1f599ac0321fe7" rel="stylesheet"><meta charset="utf-8">
   <meta name="generator" content="quarto-1.11.9">
 
   <meta name="author" content="Diplomado en Data Science, MatPUC">
@@ -101,10 +103,11 @@
     code span.vs { color: #20794d; } /* VerbatimString */
     code span.wa { color: #5e5e5e; font-style: italic; } /* Warning */
   </style>
-  <link rel="stylesheet" href="libs/revealjs/dist/theme/quarto-91cf6306d372ac2623087400bb0ddc7a.css">
-  <link rel="stylesheet" href="assets/curso.css">
+  <link rel="stylesheet" href="libs/revealjs/dist/theme/quarto-de2933c0b99bc6dc2002b31e236be327.css">
+  <link rel="stylesheet" href="assets/curso.css?v=14aa0db9b7bb0c409385909bc99a8e9f">
   <link rel="stylesheet" href="assets/portada-posicion.css">
   <link rel="stylesheet" href="assets/teoria-dashboard.css">
+  <link rel="stylesheet" href="assets/temas-slides.css">
   <link href="libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
   <link href="libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
@@ -204,7 +207,7 @@
 
 <section id="title-slide" class="quarto-title-block portada-posicion">
   <h1 class="title">Aplicaciones y visualización de datos</h1>
-  <p class="subtitle">Construcción de dashboards y reportes<span class="cover-byline">Joshua Kunst · <a href="https://jkunst.com/" target="_blank" rel="noopener">jkunst.com</a></span></p>
+  <p class="subtitle">Dashboards y temas visuales<span class="cover-byline">Joshua Kunst · <a href="https://jkunst.com/" target="_blank" rel="noopener">jkunst.com</a></span></p>
 
 <div class="quarto-title-authors">
 <div class="quarto-title-author">
@@ -224,7 +227,7 @@ Diplomado en Data Science, MatPUC
         <span class="programa-numero">01</span>
         <span>
           <span class="programa-titulo">Interfaz, servidor y primera app</span>
-          <span class="programa-temas">Pasajeros internacionales, inputs, outputs y expresiones reactivas</span>
+          <span class="programa-temas">App de pasajeros, inputs, outputs y expresiones reactivas</span>
         </span>
       </a>
     </li>
@@ -233,7 +236,7 @@ Diplomado en Data Science, MatPUC
         <span class="programa-numero">02</span>
         <span>
           <span class="programa-titulo">Layouts, gráficos y mapas</span>
-          <span class="programa-temas">bslib, gráficos interactivos y app de países</span>
+          <span class="programa-temas">Layouts con bslib, HTMLWidgets y buscador de viviendas con Ames</span>
         </span>
       </a>
     </li>
@@ -241,8 +244,8 @@ Diplomado en Data Science, MatPUC
       <a href="#programa" aria-current="step">
         <span class="programa-numero">03</span>
         <span>
-          <span class="programa-titulo">Construcción de dashboards y reportes</span>
-          <span class="programa-temas">Jerarquía visual, indicadores y reporte de una página</span>
+          <span class="programa-titulo">Dashboards y temas visuales</span>
+          <span class="programa-temas">Tipos, componentes y planificación de dashboards; temas con bslib</span>
         </span>
       </a>
     </li>
@@ -250,8 +253,8 @@ Diplomado en Data Science, MatPUC
       <a href="slides-04.html">
         <span class="programa-numero">04</span>
         <span>
-          <span class="programa-titulo">Reportes parametrizados y publicación de apps</span>
-          <span class="programa-temas">Reactlog, descarga con Quarto y borrador con ellmer</span>
+          <span class="programa-titulo">Publicación de apps e integración de IA</span>
+          <span class="programa-temas">Connect Cloud, Posit Publisher, ellmer, shinychat y querychat</span>
         </span>
       </a>
     </li>
@@ -266,10 +269,9 @@ Diplomado en Data Science, MatPUC
 <section id="dashboards-en-la-analítica-actual" class="slide level2 resumen-dashboard">
 <h2>Dashboards en la analítica actual</h2>
 <ul>
-<li>Reúnen métricas en una interfaz visual para seguir el desempeño.</li>
-<li>Coordinan a los equipos con métricas compartidas, destacan situaciones que requieren atención y apoyan decisiones.</li>
+<li>Reúnen indicadores, gráficos y tablas en una misma interfaz.</li>
+<li>Permiten explorar los datos mediante controles y comparar los resultados de una selección.</li>
 <li>Su utilidad depende de un propósito claro, usuarios definidos y datos consistentes.</li>
-<li>La IA amplía la consulta de datos; la confianza requiere fuentes y definiciones compartidas.</li>
 </ul>
 <div class="referencia">
 <p><a href="https://www.databricks.com/blog/what-are-dashboards" target="_blank" rel="noopener">Databricks · Resumen y relevancia para la analítica actual</a></p>
@@ -277,7 +279,7 @@ Diplomado en Data Science, MatPUC
 </section>
 <section id="tipos-de-dashboard" class="slide level2 tabla-dashboard clasificacion-dashboard">
 <h2>Tipos de dashboard</h2>
-<p>Los tipos se distinguen por su uso y pueden combinarse en una misma app.</p>
+<p>Una forma de categorizar los dashboards es según su uso.</p>
 <table class="caption-top">
 <colgroup>
 <col style="width: 20%">
@@ -375,7 +377,7 @@ Diplomado en Data Science, MatPUC
   <text class="dashmap-endpoint" x="152" y="591">Corto plazo</text>
   <text class="dashmap-axis-title" x="735" y="591" text-anchor="middle">Período de análisis</text>
   <text class="dashmap-endpoint" x="1370" y="591" text-anchor="end">Largo plazo</text>
-  <text class="dashmap-note" x="152" y="36">Posiciones orientativas; los tipos pueden combinarse.</text>
+  <text class="dashmap-note" x="152" y="36">Posiciones orientativas según el uso.</text>
 
   <g transform="translate(152 374)">
     <rect class="dashmap-box" width="350" height="166" rx="12"></rect>
@@ -433,6 +435,7 @@ Diplomado en Data Science, MatPUC
 <p>Adaptación de <a href="https://campus.datacamp.com/courses/dashboard-design-concepts/types-of-dashboards?ex=11" target="_blank" rel="noopener">DataCamp · Tipos de dashboard</a> y <a href="https://www.databricks.com/blog/what-are-dashboards" target="_blank" rel="noopener">Databricks · Clasificación por uso</a>.</p>
 </div>
 <aside class="notes">
+<p>Acá los tipos se ordenan según el detalle de los datos y el período que abarcan. Un dashboard operacional muestra información más puntual y reciente; uno estratégico resume una mirada de más largo plazo. Al construir una Shiny app, esa diferencia orienta el contenido que mostramos, los filtros disponibles y la frecuencia de actualización.</p>
 <p>El plano toma de DataCamp el horizonte temporal y el nivel de agregación. La posición de cada tipo es orientativa. Los recuadros sustituyen los círculos y rombos, y expresan directamente audiencia, interactividad, frecuencia de actualización y cobertura. Las frecuencias se ajustan al marco presentado en la tabla anterior, basado en Databricks. Interactividad y cobertura describen usos habituales y pueden variar según la app. El diseño retoma la tipografía, los trazos y los recuadros de los grafos de reactividad del curso.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
@@ -446,162 +449,9 @@ Diplomado en Data Science, MatPUC
           display:block!important;
       }</style></aside>
 </section>
-<section id="componentes-de-un-dashboard" class="slide level2 tabla-dashboard componentes-dashboard">
-<h2>Componentes de un dashboard</h2>
-<table class="caption-top" aria-label="Componentes de un dashboard, su función y una representación visual">
-<thead>
-<tr class="header">
-<th data-quarto-table-cell-role="th">Componente</th>
-<th data-quarto-table-cell-role="th">Función</th>
-<th data-quarto-table-cell-role="th">Vista</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Indicador o KPI</td>
-<td>Resume una medida relevante.</td>
-<td><svg class="mini-componente" viewbox="0 0 184 48" role="img" aria-label="Tarjeta con una cifra">
-<rect class="mini-marco" x="1" y="1" width="182" height="46" rx="5"></rect><text x="12" y="18" class="mini-etiqueta">Indicador</text><text x="12" y="40" class="mini-valor">128</text>
-</svg></td>
-</tr>
-<tr class="even">
-<td>Gráfico</td>
-<td>Muestra patrones y relaciones.</td>
-<td><svg class="mini-componente" viewbox="0 0 184 48" role="img" aria-label="Gráfico de cuatro columnas">
-<path class="mini-trazo" d="M9 43H175"></path><rect class="mini-relleno" x="22" y="26" width="25" height="17"></rect><rect class="mini-relleno" x="60" y="15" width="25" height="28"></rect><rect class="mini-relleno" x="98" y="23" width="25" height="20"></rect><rect class="mini-relleno" x="136" y="5" width="25" height="38"></rect>
-</svg></td>
-</tr>
-<tr class="odd">
-<td>Filtro</td>
-<td>Delimita los datos visibles.</td>
-<td><svg class="mini-componente" viewbox="0 0 184 48" role="img" aria-label="Selector desplegable">
-<rect class="mini-marco" x="1" y="6" width="182" height="36" rx="5"></rect><text x="12" y="30" class="mini-texto">Todas</text><path class="mini-trazo" d="m157 21 7 7 7-7"></path>
-</svg></td>
-</tr>
-<tr class="even">
-<td>Detalle</td>
-<td>Desglosa un resultado seleccionado.</td>
-<td><svg class="mini-componente" viewbox="0 0 184 48" role="img" aria-label="Acceso del resumen al detalle">
-<rect class="mini-marco" x="1" y="9" width="72" height="30" rx="4"></rect><text x="8" y="29" class="mini-etiqueta">Resumen</text><path class="mini-trazo" d="M81 24h22m-6-6 6 6-6 6"></path><path class="mini-trazo" d="M115 13h65m-65 11h65m-65 11h65"></path>
-</svg></td>
-</tr>
-<tr class="odd">
-<td>Umbral</td>
-<td>Señala un límite de atención.</td>
-<td><svg class="mini-componente" viewbox="0 0 184 48" role="img" aria-label="Indicador con un límite señalado">
-<rect class="mini-fondo" x="9" y="22" width="166" height="14" rx="3"></rect><rect class="mini-relleno" x="9" y="22" width="94" height="14" rx="3"></rect><path class="mini-trazo" d="M129 15v28"></path><text x="109" y="12" class="mini-etiqueta">Límite</text>
-</svg></td>
-</tr>
-<tr class="even">
-<td>Anotación</td>
-<td>Aporta contexto a un evento.</td>
-<td><svg class="mini-componente" viewbox="0 0 184 48" role="img" aria-label="Línea con una nota sobre un evento">
-<path class="mini-trazo" d="m8 42 31-9 29 4 31-17 35 12 42-9"></path><rect class="mini-marco" x="67" y="1" width="65" height="20" rx="4"></rect><text x="75" y="16" class="mini-etiqueta">Evento</text>
-</svg></td>
-</tr>
-<tr class="odd">
-<td>Referencia</td>
-<td>Permite comparar un resultado.</td>
-<td><svg class="mini-componente" viewbox="0 0 184 48" role="img" aria-label="Resultado comparado con una meta">
-<rect class="mini-relleno" x="9" y="23" width="112" height="15"></rect><path class="mini-trazo mini-discontinuo" d="M148 16v28"></path><text x="132" y="12" class="mini-etiqueta">Meta</text>
-</svg></td>
-</tr>
-</tbody>
-</table>
-<div class="referencia">
-<p><a href="https://www.databricks.com/blog/what-are-dashboards" target="_blank" rel="noopener">Databricks · Componentes de un dashboard</a></p>
-</div>
-</section>
-<section id="dashboard-reporte-scorecard-y-visualización" class="slide level2 tabla-dashboard formatos-dashboard">
-<h2>Dashboard, reporte, scorecard y visualización</h2>
-<table class="caption-top">
-<thead>
-<tr class="header">
-<th>Producto</th>
-<th>Propósito</th>
-<th>Forma habitual</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Dashboard</td>
-<td>Seguimiento del desempeño.</td>
-<td>Vistas y filtros.</td>
-</tr>
-<tr class="even">
-<td>Reporte</td>
-<td>Explicación de un período.</td>
-<td>Texto, tablas y gráficos.</td>
-</tr>
-<tr class="odd">
-<td>Scorecard</td>
-<td>Cumplimiento de metas.</td>
-<td>Indicadores y objetivos.</td>
-</tr>
-<tr class="even">
-<td>Visualización</td>
-<td>Comunicación de un patrón.</td>
-<td>Un gráfico.</td>
-</tr>
-</tbody>
-</table>
-<p>Los formatos pueden combinarse según el propósito.</p>
-<div class="referencia">
-<p><a href="https://www.databricks.com/blog/what-are-dashboards" target="_blank" rel="noopener">Databricks · Diferencias entre formatos</a></p>
-</div>
-</section>
-<section id="información-según-el-propósito-del-dashboard" class="slide level2 tabla-dashboard informacion-dashboard">
-<h2>Información según el propósito del dashboard</h2>
-<p>El contenido depende del propósito; no todos los aspectos deben aparecer.</p>
-<table class="caption-top">
-<colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>Aspecto</th>
-<th>Contenido</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Resultado</td>
-<td>Estado actual del indicador.</td>
-</tr>
-<tr class="even">
-<td>Tiempo</td>
-<td>Período y evolución.</td>
-</tr>
-<tr class="odd">
-<td>Magnitud</td>
-<td>Tamaño del resultado y del cambio.</td>
-</tr>
-<tr class="even">
-<td>Referencia</td>
-<td>Meta, período anterior o grupo comparable.</td>
-</tr>
-<tr class="odd">
-<td>Explicación (opcional)</td>
-<td>Desgloses para investigar factores asociados.</td>
-</tr>
-<tr class="even">
-<td>Responsable (opcional)</td>
-<td>Persona o equipo a cargo; puede definirse fuera del dashboard.</td>
-</tr>
-<tr class="odd">
-<td>Acción (opcional)</td>
-<td>Siguiente paso; puede quedar a criterio del usuario.</td>
-</tr>
-</tbody>
-</table>
-<div class="referencia">
-<p><a href="https://www.databricks.com/blog/what-are-dashboards" target="_blank" rel="noopener">Databricks · Información para interpretar y actuar</a></p>
-</div>
-</section>
 <section id="dashboard-operacional" class="slide level2 demo-ames" data-app-url="live/app-dash-operacional/">
 <h2>Dashboard operacional</h2>
-<p>Operacional · Orientada a equipos de operación y supervisión para seguir las ventas diarias.</p>
+<p>El calendario define el corte diario; la tabla conserva el detalle de las ventas de ese día.</p>
 <iframe class="ames-app" src="live/app-dash-operacional/" title="Dashboard operacional con Ames" loading="lazy" allow="cross-origin-isolated">
 </iframe>
 <p class="rasgos-dashboard">
@@ -623,7 +473,7 @@ Interactividad: baja–media · Actualización: frecuente · Cobertura: proceso 
 </section>
 <section id="dashboard-táctico" class="slide level2 demo-ames" data-app-url="live/app-dash-tactico/">
 <h2>Dashboard táctico</h2>
-<p>Táctico · Orientada a jefaturas de área para comparar barrios por trimestre.</p>
+<p>El trimestre resume las ventas por barrio y permite compararlas con un período de referencia.</p>
 <iframe class="ames-app" src="live/app-dash-tactico/" title="Dashboard táctico con Ames" loading="lazy" allow="cross-origin-isolated">
 </iframe>
 <p class="rasgos-dashboard">
@@ -643,38 +493,16 @@ Interactividad: media–alta · Actualización: diaria–semanal · Cobertura: �
           display:block!important;
       }</style></aside>
 </section>
-<section id="dashboard-estratégico" class="slide level2 demo-ames" data-app-url="live/app-dash-estrategico/">
-<h2>Dashboard estratégico</h2>
-<p>Estratégico · Orientada a la dirección para revisar montos y variaciones anuales.</p>
-<iframe class="ames-app" src="live/app-dash-estrategico/" title="Dashboard estratégico con Ames" loading="lazy" allow="cross-origin-isolated">
-</iframe>
-<p class="rasgos-dashboard">
-Interactividad: baja–media · Actualización: semanal–mensual · Cobertura: organización
-</p>
-<aside class="notes">
-<p>Usuario: dirección. La app tiene un único input, el año del resumen. Los value boxes muestran el monto transado del año, el del anterior y su variación en millones de USD y porcentaje. Los tres value boxes llenan una fila de 150 px y el gráfico ocupa el espacio restante. Las barras parten de cero y se conservan todos los años como contexto; se destaca el elegido. Se usan 2006–2009 porque 2010 contiene solo enero a julio. El monto transado suma precios de registros de la base y no mide ingresos de una empresa ni rentabilidad. Los USD son nominales. La fuente es modeldata::ames, documentada en <a href="https://modeldata.tidymodels.org/reference/ames.html" target="_blank" rel="noopener">Datos Ames</a>.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
-</section>
 <section id="dashboard-analítico" class="slide level2 demo-ames" data-app-url="live/app-dash-analitico/">
 <h2>Dashboard analítico</h2>
-<p>Analítico · Orientada a analistas y equipos de datos para explorar relaciones entre variables.</p>
+<p>Los filtros delimitan la muestra; el gráfico permite seleccionar puntos y explorar sus relaciones.</p>
 <iframe class="ames-app" src="live/app-dash-analitico/" title="Dashboard analítico con Ames" loading="lazy" allow="cross-origin-isolated">
 </iframe>
 <p class="rasgos-dashboard">
 Interactividad: alta · Actualización: bajo demanda · Cobertura: varios ámbitos
 </p>
 <aside class="notes">
-<p>Usuario: analistas y equipos de datos. Ocho inputs permiten cambiar años, barrio, rango de precio, condición de venta, variable explicativa, correlación, ajuste y número de grupos por cuantiles. Los controles se organizan en un acordeón con un panel abierto a la vez. La cobertura incluye precio, superficie habitable, terreno, garaje y año de construcción. Se muestran Pearson o Spearman, un ajuste lineal o cuadrático y su R² en la muestra, una matriz de correlaciones, una tabla por grupos y el detalle de registros. Los filtros globales recalculan el análisis. El rectángulo agrega un filtro para la correlación, la matriz, el ajuste y las tablas; el gráfico conserva los puntos y ejes globales como contexto. El doble clic restablece la selección. Se conserva el rectángulo durante el recálculo con brushOpts(resetOnNew = FALSE), y se limpia al cambiar los filtros globales o la variable. Los empates pueden reducir el número de grupos. Las asociaciones y el R² en la muestra no prueban causas ni desempeño predictivo en datos nuevos. Las superficies se convierten a m² con el factor 0.09290304. Fuentes: <a href="https://modeldata.tidymodels.org/reference/ames.html" target="_blank" rel="noopener">Datos Ames</a>, <a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/cor.html" target="_blank" rel="noopener">cor()</a>, <a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/lm.html" target="_blank" rel="noopener">lm()</a> y <a href="https://shiny.posit.co/r/reference/shiny/latest/brushedpoints.html" target="_blank" rel="noopener">brushedPoints()</a>.</p>
+<p>Usuario: analistas y equipos de datos. Ocho inputs permiten cambiar años, barrio, rango de precio, condición de venta, variable explicativa, correlación, ajuste y número de grupos por cuantiles. Seis controles generales se organizan en un acordeón con un panel abierto a la vez; al entrar se muestra la selección de ventas. El ajuste se ubica junto al gráfico y la cantidad de grupos en la pestaña Grupos, según la vista que modifican. La cobertura incluye precio, superficie habitable, terreno, garaje y año de construcción. Se muestran Pearson o Spearman, un ajuste lineal o cuadrático y su R² en la muestra, una matriz de correlaciones, una tabla por grupos y el detalle de registros. Los filtros globales recalculan el análisis. El rectángulo agrega un filtro para la correlación, la matriz, el ajuste y las tablas; el gráfico conserva los puntos y ejes globales como contexto. El doble clic restablece la selección. Se conserva el rectángulo durante el recálculo con brushOpts(resetOnNew = FALSE), y se limpia al cambiar los filtros globales o la variable. Los empates pueden reducir el número de grupos. Las asociaciones y el R² en la muestra no prueban causas ni desempeño predictivo en datos nuevos. Las superficies se convierten a m² con el factor 0.09290304. Fuentes: <a href="https://modeldata.tidymodels.org/reference/ames.html" target="_blank" rel="noopener">Datos Ames</a>, <a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/cor.html" target="_blank" rel="noopener">cor()</a>, <a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/lm.html" target="_blank" rel="noopener">lm()</a> y <a href="https://shiny.posit.co/r/reference/shiny/latest/brushedpoints.html" target="_blank" rel="noopener">brushedPoints()</a>.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -687,394 +515,719 @@ Interactividad: alta · Actualización: bajo demanda · Cobertura: varios ámbit
           display:block!important;
       }</style></aside>
 </section>
-<section id="jerarquía-visual-y-filtros" class="slide level2 teoria03">
-<h2>Jerarquía visual y filtros</h2>
-<p>En octubre, llegaron a tiempo 82 de 100 servicios de una red de buses, frente a una meta del 90 %. Para localizar la brecha, el dashboard analítico muestra todas las rutas del mes y permite consultar su detalle.</p>
-<div class="cuadros03 dos03">
-<div class="cuadro03">
-<h3>
-Comparación · Octubre
-</h3>
-<table class="caption-top">
+<section id="dashboard-estratégico" class="slide level2 demo-ames" data-app-url="live/app-dash-estrategico/">
+<h2>Dashboard estratégico</h2>
+<p>La selección de un año muestra indicadores resumidos y conserva la serie completa como contexto.</p>
+<iframe class="ames-app" src="live/app-dash-estrategico/" title="Dashboard estratégico con Ames" loading="lazy" allow="cross-origin-isolated">
+</iframe>
+<p class="rasgos-dashboard">
+Interactividad: baja–media · Actualización: semanal–mensual · Cobertura: organización
+</p>
+<aside class="notes">
+<p>Usuario: dirección. La app tiene un único input, el año del resumen. Los value boxes muestran el monto transado del año, el del anterior y su variación en millones de USD y porcentaje. Los tres value boxes se apilan en una columna a la izquierda y el gráfico ocupa los tres cuartos restantes del ancho, con toda la altura disponible. Las barras parten de cero y se conservan todos los años como contexto; se destaca el elegido. Se usan 2006–2009 porque 2010 contiene solo enero a julio. El monto transado suma precios de registros de la base y no mide ingresos de una empresa ni rentabilidad. Los USD son nominales. La fuente es modeldata::ames, documentada en <a href="https://modeldata.tidymodels.org/reference/ames.html" target="_blank" rel="noopener">Datos Ames</a>.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="componentes-de-un-dashboard" class="slide level2 tabla-dashboard componentes-dashboard">
+<h2>Componentes de un dashboard</h2>
+<table class="caption-top" aria-label="Componentes de un dashboard, su propósito, funciones de apoyo y una representación visual">
 <thead>
 <tr class="header">
-<th>Ruta</th>
-<th style="text-align: right;">A tiempo</th>
-<th style="text-align: right;">Puntualidad</th>
+<th data-quarto-table-cell-role="th">Componente</th>
+<th data-quarto-table-cell-role="th">Propósito</th>
+<th data-quarto-table-cell-role="th">Funciones de apoyo</th>
+<th data-quarto-table-cell-role="th">Vista</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>B</td>
-<td style="text-align: right;">28 de 40</td>
-<td style="text-align: right;"><strong>70 %</strong></td>
+<td>Indicador o KPI</td>
+<td>Resume una medida relevante.</td>
+<td class="funciones-componente"><a href="https://rstudio.github.io/bslib/reference/value_box.html" target="_blank" rel="noopener"><code>value_box()</code></a></td>
+<td><svg class="mini-componente" viewbox="0 0 184 48" role="img" aria-label="Tarjeta con una cifra">
+<rect class="mini-marco" x="1" y="1" width="182" height="46" rx="5"></rect><text x="12" y="18" class="mini-etiqueta">Indicador</text><text x="12" y="40" class="mini-valor">128</text>
+</svg></td>
 </tr>
 <tr class="even">
-<td>A</td>
-<td style="text-align: right;">36 de 40</td>
-<td style="text-align: right;">90 %</td>
+<td>Gráfico</td>
+<td>Muestra patrones y relaciones.</td>
+<td class="funciones-componente"><a href="https://shiny.posit.co/r/reference/shiny/latest/plotoutput.html" target="_blank" rel="noopener"><code>plotOutput()</code></a> / <a href="https://shiny.posit.co/r/reference/shiny/latest/renderplot.html" target="_blank" rel="noopener"><code>renderPlot()</code></a></td>
+<td><svg class="mini-componente" viewbox="0 0 184 48" role="img" aria-label="Gráfico de cuatro columnas">
+<path class="mini-trazo" d="M9 43H175"></path><rect class="mini-relleno" x="22" y="26" width="25" height="17"></rect><rect class="mini-relleno" x="60" y="15" width="25" height="28"></rect><rect class="mini-relleno" x="98" y="23" width="25" height="20"></rect><rect class="mini-relleno" x="136" y="5" width="25" height="38"></rect>
+</svg></td>
 </tr>
 <tr class="odd">
-<td>C</td>
-<td style="text-align: right;">18 de 20</td>
-<td style="text-align: right;">90 %</td>
+<td>Filtro</td>
+<td>Delimita los datos visibles.</td>
+<td class="funciones-componente"><a href="https://shiny.posit.co/r/reference/shiny/latest/selectinput.html" target="_blank" rel="noopener"><code>selectInput()</code></a> / <a href="https://shiny.posit.co/r/reference/shiny/latest/sliderinput.html" target="_blank" rel="noopener"><code>sliderInput()</code></a></td>
+<td><svg class="mini-componente" viewbox="0 0 184 48" role="img" aria-label="Selector desplegable">
+<rect class="mini-marco" x="1" y="6" width="182" height="36" rx="5"></rect><text x="12" y="30" class="mini-texto">Todas</text><path class="mini-trazo" d="m157 21 7 7 7-7"></path>
+</svg></td>
+</tr>
+<tr class="even">
+<td>Detalle</td>
+<td>Desglosa un resultado seleccionado.</td>
+<td class="funciones-componente"><a href="https://shiny.posit.co/r/reference/shiny/latest/rendertable.html" target="_blank" rel="noopener"><code>tableOutput()</code></a> / <a href="https://shiny.posit.co/r/reference/shiny/latest/rendertable.html" target="_blank" rel="noopener"><code>renderTable()</code></a></td>
+<td><svg class="mini-componente" viewbox="0 0 184 48" role="img" aria-label="Acceso del resumen al detalle">
+<rect class="mini-marco" x="1" y="9" width="72" height="30" rx="4"></rect><text x="8" y="29" class="mini-etiqueta">Resumen</text><path class="mini-trazo" d="M81 24h22m-6-6 6 6-6 6"></path><path class="mini-trazo" d="M115 13h65m-65 11h65m-65 11h65"></path>
+</svg></td>
+</tr>
+<tr class="odd">
+<td>Umbral</td>
+<td>Señala un límite de atención.</td>
+<td class="funciones-componente"><a href="https://shiny.posit.co/r/reference/shiny/latest/conditionalpanel.html" target="_blank" rel="noopener"><code>conditionalPanel()</code></a></td>
+<td><svg class="mini-componente" viewbox="0 0 184 48" role="img" aria-label="Indicador con un límite señalado">
+<rect class="mini-fondo" x="9" y="22" width="166" height="14" rx="3"></rect><rect class="mini-relleno" x="9" y="22" width="94" height="14" rx="3"></rect><path class="mini-trazo" d="M129 15v28"></path><text x="109" y="12" class="mini-etiqueta">Límite</text>
+</svg></td>
+</tr>
+<tr class="even">
+<td>Anotación</td>
+<td>Aporta contexto a un evento.</td>
+<td class="funciones-componente"><a href="https://rstudio.github.io/bslib/reference/tooltip.html" target="_blank" rel="noopener"><code>tooltip()</code></a> / <a href="https://rstudio.github.io/bslib/reference/card_body.html" target="_blank" rel="noopener"><code>card_footer()</code></a></td>
+<td><svg class="mini-componente" viewbox="0 0 184 48" role="img" aria-label="Línea con una nota sobre un evento">
+<path class="mini-trazo" d="m8 42 31-9 29 4 31-17 35 12 42-9"></path><rect class="mini-marco" x="67" y="1" width="65" height="20" rx="4"></rect><text x="75" y="16" class="mini-etiqueta">Evento</text>
+</svg></td>
+</tr>
+<tr class="odd">
+<td>Referencia</td>
+<td>Permite comparar un resultado.</td>
+<td class="funciones-componente"><a href="https://stat.ethz.ch/R-manual/R-devel/library/graphics/html/abline.html" target="_blank" rel="noopener"><code>abline()</code></a> / <a href="https://ggplot2.tidyverse.org/reference/geom_abline.html" target="_blank" rel="noopener"><code>geom_hline()</code></a></td>
+<td><svg class="mini-componente" viewbox="0 0 184 48" role="img" aria-label="Resultado comparado con una meta">
+<rect class="mini-relleno" x="9" y="23" width="112" height="15"></rect><path class="mini-trazo mini-discontinuo" d="M148 16v28"></path><text x="132" y="12" class="mini-etiqueta">Meta</text>
+</svg></td>
 </tr>
 </tbody>
 </table>
-</div>
-<div class="cuadro03 fragment">
-<h3>
-Detalle · Ruta B
-</h3>
-<p>De los 40 servicios de la ruta B, 12 llegaron tarde. Se consultan sus horarios para investigar cuándo se producen los atrasos.</p>
-</div>
-</div>
-<p>El <strong>mes</strong> filtra toda la página. El selector de <strong>ruta</strong> se ubica junto al detalle: al elegir B, las rutas A y C siguen visibles para comparar.</p>
 <div class="referencia">
-<p><a href="https://dashboarddesignpatterns.github.io/patterns.html" target="_blank" rel="noopener">Dashboard Design Patterns · Composición e interacción</a></p>
+<p><a href="https://www.databricks.com/blog/what-are-dashboards" target="_blank" rel="noopener">Databricks · Componentes de un dashboard</a></p>
 </div>
 </section>
-<section id="funciones-del-color" class="slide level2 teoria03">
-<h2>Funciones del color</h2>
-<p>Ya se identificó la ruta B. Al preparar el gráfico, se elige el color según la lectura que se quiere facilitar.</p>
-<div class="cuadros03">
-<div class="cuadro03">
-<h3>
-Distinguir rutas
-</h3>
-<p><span class="muestra03" style="--tono:#26648b">A</span> <span class="muestra03" style="--tono:#99551e">B</span> <span class="muestra03" style="--tono:#685183">C</span></p>
-<p>Un color por ruta permite seguirla a través de varios meses.</p>
+<section id="planificación-de-un-dashboard" class="slide level2 tabla-dashboard planificacion-dashboard">
+<h2>Planificación de un dashboard</h2>
+<p>Las decisiones de la interfaz se toman a partir de la tarea.</p>
+<table class="caption-top">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Paso</th>
+<th>Decisión</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1. Acotar la tarea</td>
+<td>Se decide el resultado que debe obtener el usuario y el alcance de la consulta.</td>
+</tr>
+<tr class="even">
+<td>2. Elegir las salidas</td>
+<td>Se decide la información que aporta cada vista y se evitan salidas que repiten el mismo resultado.</td>
+</tr>
+<tr class="odd">
+<td>3. Delimitar la interacción</td>
+<td>Se decide qué puede cambiar el usuario, qué queda fijo y qué opciones y rangos se permiten.</td>
+</tr>
+<tr class="even">
+<td>4. Organizar las vistas</td>
+<td>Se decide lo que permanece visible, el detalle que se abre a demanda y la ubicación de controles globales y locales.</td>
+</tr>
+<tr class="odd">
+<td>5. Conectar y comprobar</td>
+<td>Se comprueba que cada control afecte las vistas previstas y que los casos sin resultados tengan una respuesta clara.</td>
+</tr>
+</tbody>
+</table>
+<div class="referencia">
+<p><a href="https://rstudio.github.io/bslib/articles/dashboards/index.html" target="_blank" rel="noopener">bslib · Dashboards con Shiny</a> · <a href="https://shiny.posit.co/r/reference/shiny/latest/validate.html" target="_blank" rel="noopener">Shiny · Validación de selecciones</a></p>
 </div>
-<div class="cuadro03">
-<h3>
-Representar magnitud
-</h3>
-<p><span class="muestra03" style="--tono:#e2efed;color:#234">70 %</span> <span class="muestra03" style="--tono:#a4c8c4;color:#234">80 %</span> <span class="muestra03" style="--tono:#176b68">90 %</span></p>
-<p>Una escala ordenada muestra niveles de puntualidad.</p>
+<aside class="notes">
+<p>Esta secuencia es una propuesta de trabajo del curso para planificar una Shiny app. La documentación de Shiny y bslib respalda los componentes y mecanismos de implementación.</p>
+<p>Definir los controles es una decisión central de diseño: se ofrecen las selecciones que ayudan a resolver la tarea. selectInput() delimita las opciones mediante choices; sliderInput() define los límites y pasos del rango. Las combinaciones entre controles también se revisan para conservar resultados válidos e interpretables. En el servidor, validate() y need() permiten comprobar las condiciones necesarias para producir las salidas. Las referencias técnicas son <a href="https://shiny.posit.co/r/reference/shiny/latest/selectinput.html" target="_blank" rel="noopener">selectInput()</a>, <a href="https://shiny.posit.co/r/reference/shiny/latest/sliderinput.html" target="_blank" rel="noopener">sliderInput()</a> y <a href="https://shiny.posit.co/r/reference/shiny/latest/validate.html" target="_blank" rel="noopener">validate() y need()</a>.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="patrones-de-dashboard-datos" class="slide level2 patrones-dashboard">
+<h2>Patrones de dashboard · Datos</h2>
+<div class="patrones-logo">
+<a href="https://dashboarddesignpatterns.github.io/" target="_blank" rel="noopener"><img src="assets/dashboards/patterns/logo-transparente.png" alt="Dashboard Design Patterns"></a>
 </div>
-<div class="cuadro03">
-<h3>
-Destacar la selección
-</h3>
-<p><span class="muestra03" style="--tono:#e2e7e9;color:#345">A</span> <span class="muestra03" style="--tono:#176b68">B</span> <span class="muestra03" style="--tono:#e2e7e9;color:#345">C</span></p>
-<p>Para el reporte de octubre se elige este uso: B lleva el acento y una etiqueta.</p>
+<div class="patrones-contenido">
+<p>El catálogo reúne alternativas para decidir cuánto detalle se conserva en el dashboard.</p>
+<div class="patrones-figura">
+<img class="patrones-imagen" src="assets/dashboards/patterns/datos-transparente.png" alt="Patrones de datos: registros detallados, agregaciones, umbrales y filtros, medidas derivadas y valores individuales.">
 </div>
 </div>
 <div class="referencia">
-<p><a href="https://clauswilke.com/dataviz/color-basics.html" target="_blank" rel="noopener">Wilke · Funciones del color</a></p>
+<p>Bach et al.&nbsp;· Fondo adaptado a transparencia · <a href="https://dashboarddesignpatterns.github.io/patterns.html" target="_blank" rel="noopener">Dashboard Design Patterns · Catálogo de patrones</a></p>
 </div>
 </section>
-<section id="títulos-y-anotaciones" class="slide level2 teoria03">
-<h2>Títulos y anotaciones</h2>
-<div class="cuadros03 dos03">
-<div class="cuadro03">
-<h3>
-Dashboard
-</h3>
-<p><strong>Puntualidad por ruta</strong></p>
-<p>El mes y la ruta se pueden cambiar. El título identifica la medida que se está explorando.</p>
+<section id="patrones-de-dashboard-representación-visual" class="slide level2 patrones-dashboard">
+<h2>Patrones de dashboard · Representación visual</h2>
+<div class="patrones-logo">
+<a href="https://dashboarddesignpatterns.github.io/" target="_blank" rel="noopener"><img src="assets/dashboards/patterns/logo-transparente.png" alt="Dashboard Design Patterns"></a>
 </div>
-<div class="cuadro03">
-<h3>
-Reporte de octubre
-</h3>
-<p><strong>La ruta B concentró 12 de los 18 atrasos de la red</strong></p>
-<div role="img" aria-label="Servicios atrasados en octubre: ruta B, 12; ruta A, 4; ruta C, 2.">
-<div class="puntualidad03" style="margin:.4em 0">
-<span style="width:100%;text-align:left">B · 12</span>
-</div>
-<div class="puntualidad03" style="margin:.4em 0">
-<span style="width:33.33%;background:#c4d7d6;color:#234;text-align:left">A · 4</span>
-</div>
-<div class="puntualidad03" style="margin:.4em 0">
-<span style="width:16.67%;background:#c4d7d6;color:#234;text-align:left">C · 2</span>
+<div class="patrones-contenido">
+<p>Las representaciones permiten mostrar el detalle o resumir una medida en la interfaz.</p>
+<div class="patrones-figura">
+<img class="patrones-imagen" src="assets/dashboards/patterns/representacion-transparente.png" alt="Patrones de representación visual: listas, tablas, gráficos detallados, minigráficos, medidores, indicadores, flechas y cifras.">
 </div>
 </div>
-</div>
-</div>
-<p>El reporte fija el período y comunica lo que se encontró al explorar el tablero.</p>
 <div class="referencia">
-<p><a href="https://www.storytellingwithdata.com/blog/2020/7/1/words-are-your-friendbut-only-if-you-choose-them-wisely" target="_blank" rel="noopener">Storytelling with Data · Títulos y anotaciones</a></p>
+<p>Bach et al.&nbsp;· Fondo adaptado a transparencia · <a href="https://dashboarddesignpatterns.github.io/patterns.html" target="_blank" rel="noopener">Dashboard Design Patterns · Catálogo de patrones</a></p>
 </div>
 </section>
-<section id="un-dashboard-para-comparar-países" class="slide level2">
-<h2>Un dashboard para comparar países</h2>
-<p>Se retoma el ejercicio de países de la clase 02. Aplicamos la misma secuencia: seleccionar un grupo, comparar sus integrantes y guardar el hallazgo. Ahora el grupo es un continente y la medida es la esperanza de vida.</p>
+<section id="patrones-de-dashboard-metadatos" class="slide level2 patrones-dashboard">
+<h2>Patrones de dashboard · Metadatos</h2>
+<div class="patrones-logo">
+<a href="https://dashboarddesignpatterns.github.io/" target="_blank" rel="noopener"><img src="assets/dashboards/patterns/logo-transparente.png" alt="Dashboard Design Patterns"></a>
+</div>
+<div class="patrones-contenido">
+<p>La fuente, las definiciones y la actualización aportan contexto a las salidas de la app.</p>
+<div class="patrones-figura">
+<img class="patrones-imagen" src="assets/dashboards/patterns/metadatos-transparente.png" alt="Patrones de metadatos: fuente, advertencias, descripción de datos, fecha de actualización y anotaciones.">
+</div>
+</div>
+<div class="referencia">
+<p>Bach et al.&nbsp;· Fondo adaptado a transparencia · <a href="https://dashboarddesignpatterns.github.io/patterns.html" target="_blank" rel="noopener">Dashboard Design Patterns · Catálogo de patrones</a></p>
+</div>
+</section></section>
+<section>
+<section id="temas" class="title-slide slide level1 section-slide">
+<h1>Temas</h1>
+
+</section>
+<section id="temas-1" class="slide level2 temas-referencia-2025">
+<h2>Temas</h2>
 <ul>
-<li>El continente define qué países entran en la comparación.</li>
-<li>El indicador resume el grupo. El gráfico permite identificar los países que lo componen.</li>
-<li>La ficha conserva la selección después de cerrar el dashboard.</li>
+<li>Al principio, las apps suelen parecerse porque nos concentramos en su funcionalidad.</li>
+<li>Existen funciones y paquetes para adecuar el lenguaje visual de cada aplicación.</li>
 </ul>
 <div class="referencia">
-<p><a href="assets/paises/dashboard-paises.zip" target="_blank" rel="noopener">Abrir el proyecto de clase (.zip)</a></p>
+<p><a href="https://rstudio.github.io/bslib/articles/theming/" target="_blank" rel="noopener">bslib · Temas para aplicaciones Shiny</a></p>
+</div>
+<div class="temas-imagen-2025">
+<img src="assets/temas/shinythemes.png" alt="La misma aplicación con distintos temas, referencia del curso 2025.">
+</div>
+</section>
+<section id="temas-bootswatch" class="slide level2 temas-referencia-2025">
+<h2>Temas · Bootswatch</h2>
+<p>Los temas predefinidos son lo más fácil de implementar, sin cambiar el resto del código. Las opciones se encuentran en el <a href="https://bootswatch.com/" target="_blank" rel="noopener">catálogo de Bootswatch</a>.</p>
+<p>Se aplica <code>theme = bs_theme(bootswatch = "lux")</code> dentro de <code>page_sidebar()</code> o <code>page_fillable()</code>, por ejemplo.</p>
+<div class="temas-imagen-2025">
+<img src="assets/temas/bootswatch.png" alt="Catálogo de temas predefinidos de Bootswatch.">
+</div>
+</section>
+<section id="app-07-tema" class="slide level2 codigo-animado" data-auto-animate="true" data-auto-animate-id="tema-app07">
+<h2 data-id="quarto-animate-title">App 07 · Tema</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy" data-id="quarto-animate-code"><code class="sourceCode r hljs"><span id="cb1-1" class="hljs-ln-code"><a href="" aria-label="1"></a>ui <span class="ot">&lt;-</span> <span class="fu">page_sidebar</span>(</span>
+<span id="cb1-2" class="hljs-ln-code"><a href="" aria-label="2"></a>  <span class="at">title =</span> <span class="st">"La app de pasajeros"</span>,</span>
+<span id="cb1-3" class="hljs-ln-code"><a href="" aria-label="3"></a>  <span class="at">sidebar =</span> <span class="fu">sidebar</span>(</span>
+<span id="cb1-4" class="hljs-ln-code"><a href="" aria-label="4"></a>    <span class="fu">sliderInput</span>(<span class="st">"horizonte"</span>, <span class="st">"Meses de pronóstico"</span>, <span class="dv">6</span>, <span class="dv">48</span>, <span class="dv">12</span>, <span class="at">step =</span> <span class="dv">6</span>),</span>
+<span id="cb1-5" class="hljs-ln-code"><a href="" aria-label="5"></a>    <span class="fu">sliderInput</span>(<span class="st">"nivel"</span>, <span class="st">"Nivel del intervalo"</span>, <span class="dv">80</span>, <span class="dv">95</span>, <span class="dv">95</span>, <span class="at">step =</span> <span class="dv">5</span>, <span class="at">post =</span> <span class="st">"%"</span>)</span>
+<span id="cb1-6" class="hljs-ln-code"><a href="" aria-label="6"></a>  ),</span>
+<span id="cb1-7" class="hljs-ln-code"><a href="" aria-label="7"></a>  ...</span>
+<span id="cb1-8" class="hljs-ln-code"><a href="" aria-label="8"></a>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Se recupera la interfaz de la App 06.</p>
+</section>
+<section id="app-07-tema-1" class="slide level2 codigo-animado" data-auto-animate="true" data-auto-animate-id="tema-app07">
+<h2 data-id="quarto-animate-title">App 07 · Tema</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2" data-code-line-numbers="3"><pre class="sourceCode numberSource r number-lines code-with-copy" data-id="quarto-animate-code"><code class="sourceCode r hljs"><span id="cb2-1" class="hljs-ln-code"><a href="" aria-label="1"></a>ui <span class="ot">&lt;-</span> <span class="fu">page_sidebar</span>(</span>
+<span id="cb2-2" class="hljs-ln-code"><a href="" aria-label="2"></a>  <span class="at">title =</span> <span class="st">"La app de pasajeros"</span>,</span>
+<span id="cb2-3" class="hljs-ln-code"><a href="" aria-label="3"></a>  <span class="at">theme =</span> <span class="fu">bs_theme</span>(<span class="at">bootswatch =</span> <span class="st">"lux"</span>),</span>
+<span id="cb2-4" class="hljs-ln-code"><a href="" aria-label="4"></a>  <span class="at">sidebar =</span> <span class="fu">sidebar</span>(</span>
+<span id="cb2-5" class="hljs-ln-code"><a href="" aria-label="5"></a>    <span class="fu">sliderInput</span>(<span class="st">"horizonte"</span>, <span class="st">"Meses de pronóstico"</span>, <span class="dv">6</span>, <span class="dv">48</span>, <span class="dv">12</span>, <span class="at">step =</span> <span class="dv">6</span>),</span>
+<span id="cb2-6" class="hljs-ln-code"><a href="" aria-label="6"></a>    <span class="fu">sliderInput</span>(<span class="st">"nivel"</span>, <span class="st">"Nivel del intervalo"</span>, <span class="dv">80</span>, <span class="dv">95</span>, <span class="dv">95</span>, <span class="at">step =</span> <span class="dv">5</span>, <span class="at">post =</span> <span class="st">"%"</span>)</span>
+<span id="cb2-7" class="hljs-ln-code"><a href="" aria-label="7"></a>  ),</span>
+<span id="cb2-8" class="hljs-ln-code"><a href="" aria-label="8"></a>  ...</span>
+<span id="cb2-9" class="hljs-ln-code"><a href="" aria-label="9"></a>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Se agrega el tema predefinido; se conserva el resto de la App 06.</p>
+</section>
+<section id="app-07" class="slide level2 demo-tema" data-app-url="live/07-airpassengers-bootswatch/">
+<h2>App 07</h2>
+<iframe class="tema-app" src="live/07-airpassengers-bootswatch/" title="App 07 · Pasajeros" loading="lazy" allow="cross-origin-isolated">
+</iframe>
+</section>
+<section id="app-07-repaso" class="slide level2 repaso-codeblock">
+<h2>App 07 · Repaso</h2>
+<div class="cb-viewer" data-annotation="tooltip" data-coverage="block" data-marker="highlight" data-muted="true" data-animation="true" style="--cb-code-size:16px">
+<div class="cb-window">
+<div class="header">
+<div class="file">
+<svg viewbox="0 0 724 561" style="height: 1em;"><path d="M361.453,485.937 C162.329,485.937 0.906,377.828 0.906,244.469 C0.906,111.109 162.329,3.000 361.453,3.000 C560.578,3.000 722.000,111.109 722.000,244.469 C722.000,377.828 560.578,485.937 361.453,485.937 ZM416.641,97.406 C265.289,97.406 142.594,171.314 142.594,262.484 C142.594,353.654 265.289,427.562 416.641,427.562 C567.992,427.562 679.687,377.033 679.687,262.484 C679.687,147.971 567.992,97.406 416.641,97.406 Z" fill="#a9a8ad" fill-rule="evenodd"></path><path d="M550.000,377.000 C550.000,377.000 571.822,383.585 584.500,390.000 C588.899,392.226 596.510,396.668 602.000,402.500 C607.378,408.212 610.000,414.000 610.000,414.000 L696.000,559.000 L557.000,559.062 L492.000,437.000 C492.000,437.000 478.690,414.131 470.500,407.500 C463.668,401.969 460.755,400.000 454.000,400.000 C449.298,400.000 420.974,400.000 420.974,400.000 L421.000,558.974 L298.000,559.026 L298.000,152.938 L545.000,152.938 C545.000,152.938 657.500,154.967 657.500,262.000 C657.500,369.033 550.000,377.000 550.000,377.000 ZM496.500,241.024 L422.037,240.976 L422.000,310.026 L496.500,310.002 C496.500,310.002 531.000,309.895 531.000,274.877 C531.000,239.155 496.500,241.024 496.500,241.024 Z" fill="rgb(39,109,195)" fill-rule="evenodd"></path></svg>app.R
+</div>
+</div>
+<div class="textarea">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3" data-code-copy="false"><pre class="sourceCode numberSource r numberLines number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="" aria-label="1"></a><span class="fu">library</span>(shiny)</span>
+<span id="cb3-2"><a href="" aria-label="2"></a><span class="fu">library</span>(bslib)</span>
+<span id="cb3-3"><a href="" aria-label="3"></a><span class="fu">library</span>(forecast)</span>
+<span id="cb3-4"><a href="" aria-label="4"></a><span class="fu">library</span>(highcharter)</span>
+<span id="cb3-5"><a href="" aria-label="5"></a><span class="fu">library</span>(DT)</span>
+<span id="cb3-6"><a href="" aria-label="6"></a></span>
+<span id="cb3-7"><a href="" aria-label="7"></a>url <span class="ot">&lt;-</span> <span class="st">"https://jkunst.com/shiny-visualizacion-de-datos-con-R/2026/datos/passengers.csv"</span></span>
+<span id="cb3-8"><a href="" aria-label="8"></a>pasajeros <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(url)</span>
+<span id="cb3-9"><a href="" aria-label="9"></a>serie <span class="ot">&lt;-</span> <span class="fu">ts</span>(pasajeros<span class="sc">$</span>internacional, <span class="at">start =</span> <span class="fu">c</span>(<span class="dv">2010</span>, <span class="dv">1</span>), <span class="at">frequency =</span> <span class="dv">12</span>)</span>
+<span id="cb3-10"><a href="" aria-label="10"></a></span>
+<span id="cb3-11"><a href="" aria-label="11"></a><span class="co"># Layout</span></span>
+<span id="cb3-12"><a href="" aria-label="12"></a>ui <span class="ot">&lt;-</span> <span class="fu">page_sidebar</span>(</span>
+<span id="cb3-13"><a href="" aria-label="13"></a>  <span class="at">title =</span> <span class="st">"La app de pasajeros"</span>,</span>
+<span id="cb3-14"><a href="" aria-label="14"></a>  <span class="at">theme =</span> <span class="fu">bs_theme</span>(<span class="at">bootswatch =</span> <span class="st">"lux"</span>),</span>
+<span id="cb3-15"><a href="" aria-label="15"></a>  <span class="co"># Controles</span></span>
+<span id="cb3-16"><a href="" aria-label="16"></a>  <span class="at">sidebar =</span> <span class="fu">sidebar</span>(</span>
+<span id="cb3-17"><a href="" aria-label="17"></a>    <span class="fu">sliderInput</span>(<span class="st">"horizonte"</span>, <span class="st">"Meses de pronóstico"</span>, <span class="dv">6</span>, <span class="dv">48</span>, <span class="dv">12</span>, <span class="at">step =</span> <span class="dv">6</span>),</span>
+<span id="cb3-18"><a href="" aria-label="18"></a>    <span class="fu">sliderInput</span>(<span class="st">"nivel"</span>, <span class="st">"Nivel del intervalo"</span>, <span class="dv">80</span>, <span class="dv">95</span>, <span class="dv">95</span>,</span>
+<span id="cb3-19"><a href="" aria-label="19"></a>                <span class="at">step =</span> <span class="dv">5</span>, <span class="at">post =</span> <span class="st">"%"</span>)</span>
+<span id="cb3-20"><a href="" aria-label="20"></a>  ),</span>
+<span id="cb3-21"><a href="" aria-label="21"></a>  <span class="co"># Indicadores</span></span>
+<span id="cb3-22"><a href="" aria-label="22"></a>  <span class="fu">layout_columns</span>(</span>
+<span id="cb3-23"><a href="" aria-label="23"></a>    <span class="fu">layout_columns</span>(</span>
+<span id="cb3-24"><a href="" aria-label="24"></a>      <span class="fu">value_box</span>(<span class="st">"Pasajeros previstos acumulados"</span>, <span class="fu">textOutput</span>(<span class="st">"acumulado"</span>),</span>
+<span id="cb3-25"><a href="" aria-label="25"></a>        <span class="at">showcase =</span> bsicons<span class="sc">::</span><span class="fu">bs_icon</span>(<span class="st">"people"</span>, <span class="at">size =</span> <span class="st">"2rem"</span>)),</span>
+<span id="cb3-26"><a href="" aria-label="26"></a>      <span class="fu">value_box</span>(<span class="st">"Mes del máximo esperado"</span>, <span class="fu">textOutput</span>(<span class="st">"mes_maximo"</span>),</span>
+<span id="cb3-27"><a href="" aria-label="27"></a>        <span class="at">showcase =</span> bsicons<span class="sc">::</span><span class="fu">bs_icon</span>(<span class="st">"calendar-event"</span>, <span class="at">size =</span> <span class="st">"2rem"</span>)),</span>
+<span id="cb3-28"><a href="" aria-label="28"></a>      <span class="at">col_widths =</span> <span class="fu">c</span>(<span class="dv">12</span>, <span class="dv">12</span>), <span class="at">gap =</span> <span class="dv">16</span></span>
+<span id="cb3-29"><a href="" aria-label="29"></a>    ),</span>
+<span id="cb3-30"><a href="" aria-label="30"></a>    <span class="co"># Tarjetas</span></span>
+<span id="cb3-31"><a href="" aria-label="31"></a>    <span class="fu">card</span>(<span class="fu">card_header</span>(<span class="st">"Pasajeros y pronóstico"</span>), <span class="fu">highchartOutput</span>(<span class="st">"serie"</span>, <span class="at">height =</span> <span class="st">"100%"</span>), <span class="at">full_screen =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb3-32"><a href="" aria-label="32"></a>    <span class="at">col_widths =</span> <span class="fu">c</span>(<span class="dv">4</span>, <span class="dv">8</span>)</span>
+<span id="cb3-33"><a href="" aria-label="33"></a>  ),</span>
+<span id="cb3-34"><a href="" aria-label="34"></a>  <span class="fu">layout_columns</span>(</span>
+<span id="cb3-35"><a href="" aria-label="35"></a>    <span class="fu">card</span>(<span class="fu">card_header</span>(<span class="st">"Pronóstico por mes"</span>), <span class="fu">DTOutput</span>(<span class="st">"pronosticos"</span>), <span class="at">full_screen =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb3-36"><a href="" aria-label="36"></a>    <span class="fu">card</span>(<span class="fu">card_header</span>(<span class="st">"Pasajeros previstos por mes"</span>), <span class="fu">highchartOutput</span>(<span class="st">"barras"</span>, <span class="at">height =</span> <span class="st">"100%"</span>), <span class="at">full_screen =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb3-37"><a href="" aria-label="37"></a>    <span class="at">col_widths =</span> <span class="fu">c</span>(<span class="dv">6</span>, <span class="dv">6</span>)</span>
+<span id="cb3-38"><a href="" aria-label="38"></a>  )</span>
+<span id="cb3-39"><a href="" aria-label="39"></a>)</span>
+<span id="cb3-40"><a href="" aria-label="40"></a></span>
+<span id="cb3-41"><a href="" aria-label="41"></a><span class="co"># Servidor</span></span>
+<span id="cb3-42"><a href="" aria-label="42"></a>server <span class="ot">&lt;-</span> <span class="cf">function</span>(input, output, session) {</span>
+<span id="cb3-43"><a href="" aria-label="43"></a>  <span class="co"># Pronóstico</span></span>
+<span id="cb3-44"><a href="" aria-label="44"></a>  pronostico <span class="ot">&lt;-</span> <span class="fu">reactive</span>({</span>
+<span id="cb3-45"><a href="" aria-label="45"></a>    <span class="fu">forecast</span>(serie, <span class="at">h =</span> input<span class="sc">$</span>horizonte, <span class="at">level =</span> input<span class="sc">$</span>nivel)</span>
+<span id="cb3-46"><a href="" aria-label="46"></a>  })</span>
+<span id="cb3-47"><a href="" aria-label="47"></a></span>
+<span id="cb3-48"><a href="" aria-label="48"></a>  <span class="co"># Resumen</span></span>
+<span id="cb3-49"><a href="" aria-label="49"></a>  resumen <span class="ot">&lt;-</span> <span class="fu">reactive</span>({</span>
+<span id="cb3-50"><a href="" aria-label="50"></a>    <span class="fu">as.data.frame</span>(<span class="fu">pronostico</span>()) <span class="sc">|&gt;</span></span>
+<span id="cb3-51"><a href="" aria-label="51"></a>      tibble<span class="sc">::</span><span class="fu">as_tibble</span>(<span class="at">rownames =</span> <span class="st">"mes"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb3-52"><a href="" aria-label="52"></a>      <span class="fu">setNames</span>(<span class="fu">c</span>(<span class="st">"mes"</span>, <span class="st">"pasajeros"</span>, <span class="st">"inferior"</span>, <span class="st">"superior"</span>))</span>
+<span id="cb3-53"><a href="" aria-label="53"></a>  })</span>
+<span id="cb3-54"><a href="" aria-label="54"></a></span>
+<span id="cb3-55"><a href="" aria-label="55"></a>  <span class="co"># Acumulado</span></span>
+<span id="cb3-56"><a href="" aria-label="56"></a>  output<span class="sc">$</span>acumulado <span class="ot">&lt;-</span> <span class="fu">renderText</span>({</span>
+<span id="cb3-57"><a href="" aria-label="57"></a>    <span class="fu">format</span>(<span class="fu">round</span>(<span class="fu">sum</span>(<span class="fu">resumen</span>()<span class="sc">$</span>pasajeros)),</span>
+<span id="cb3-58"><a href="" aria-label="58"></a>           <span class="at">big.mark =</span> <span class="st">"."</span>, <span class="at">decimal.mark =</span> <span class="st">","</span>, <span class="at">scientific =</span> <span class="cn">FALSE</span>, <span class="at">trim =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb3-59"><a href="" aria-label="59"></a>  })</span>
+<span id="cb3-60"><a href="" aria-label="60"></a></span>
+<span id="cb3-61"><a href="" aria-label="61"></a>  <span class="co"># Máximo</span></span>
+<span id="cb3-62"><a href="" aria-label="62"></a>  output<span class="sc">$</span>mes_maximo <span class="ot">&lt;-</span> <span class="fu">renderText</span>({</span>
+<span id="cb3-63"><a href="" aria-label="63"></a>    datos <span class="ot">&lt;-</span> <span class="fu">resumen</span>()</span>
+<span id="cb3-64"><a href="" aria-label="64"></a>    datos<span class="sc">$</span>mes[<span class="fu">which.max</span>(datos<span class="sc">$</span>pasajeros)]</span>
+<span id="cb3-65"><a href="" aria-label="65"></a>  })</span>
+<span id="cb3-66"><a href="" aria-label="66"></a></span>
+<span id="cb3-67"><a href="" aria-label="67"></a>  <span class="co"># Outputs del gráfico y la tabla</span></span>
+<span id="cb3-68"><a href="" aria-label="68"></a>  output<span class="sc">$</span>serie <span class="ot">&lt;-</span> <span class="fu">renderHighchart</span>({</span>
+<span id="cb3-69"><a href="" aria-label="69"></a>    <span class="fu">hchart</span>(<span class="fu">pronostico</span>())</span>
+<span id="cb3-70"><a href="" aria-label="70"></a>  })</span>
+<span id="cb3-71"><a href="" aria-label="71"></a></span>
+<span id="cb3-72"><a href="" aria-label="72"></a>  <span class="co"># Gráfico de barras</span></span>
+<span id="cb3-73"><a href="" aria-label="73"></a>  output<span class="sc">$</span>barras <span class="ot">&lt;-</span> <span class="fu">renderHighchart</span>({</span>
+<span id="cb3-74"><a href="" aria-label="74"></a>    <span class="fu">hchart</span>(<span class="fu">resumen</span>(), <span class="st">"column"</span>, <span class="fu">hcaes</span>(<span class="at">x =</span> mes, <span class="at">y =</span> pasajeros))</span>
+<span id="cb3-75"><a href="" aria-label="75"></a>  })</span>
+<span id="cb3-76"><a href="" aria-label="76"></a></span>
+<span id="cb3-77"><a href="" aria-label="77"></a>  <span class="co"># Tabla</span></span>
+<span id="cb3-78"><a href="" aria-label="78"></a>  output<span class="sc">$</span>pronosticos <span class="ot">&lt;-</span> <span class="fu">renderDT</span>({</span>
+<span id="cb3-79"><a href="" aria-label="79"></a>    <span class="fu">datatable</span>(<span class="fu">resumen</span>(), <span class="at">rownames =</span> <span class="cn">FALSE</span>, <span class="at">options =</span> <span class="fu">list</span>(<span class="at">pageLength =</span> <span class="dv">6</span>, <span class="at">dom =</span> <span class="st">"tp"</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb3-80"><a href="" aria-label="80"></a>      <span class="fu">formatRound</span>(<span class="at">columns =</span> <span class="dv">2</span><span class="sc">:</span><span class="dv">4</span>, <span class="at">digits =</span> <span class="dv">1</span>)</span>
+<span id="cb3-81"><a href="" aria-label="81"></a>  }, <span class="at">server =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb3-82"><a href="" aria-label="82"></a>}</span>
+<span id="cb3-83"><a href="" aria-label="83"></a></span>
+<span id="cb3-84"><a href="" aria-label="84"></a><span class="fu">shinyApp</span>(ui, server)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+<div class="cb-note" data-first="14" data-last="14">
+Se agrega el tema predefinido en page_sidebar().
+</div>
+<div class="cb-note" data-first="31" data-last="36">
+full_screen = TRUE permite ampliar un gráfico o la tabla para revisar el detalle y volver a la vista del dashboard.
+</div>
+</div>
+</section>
+<section id="aplicación-de-temas-a-gráficos-en-r" class="slide level2 thematic-explicacion">
+<h2>Aplicación de temas a gráficos en R</h2>
+<p>El tema de la interfaz no cambia por sí solo los gráficos de <code>renderPlot()</code>. El paquete thematic permite incorporar colores y tipografías de la aplicación en ggplot2, gráficos base y lattice.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="" aria-label="1"></a><span class="fu">library</span>(shiny)</span>
+<span id="cb4-2"><a href="" aria-label="2"></a><span class="fu">library</span>(bslib)</span>
+<span id="cb4-3"><a href="" aria-label="3"></a><span class="fu">library</span>(ggplot2)</span>
+<span id="cb4-4"><a href="" aria-label="4"></a><span class="fu">library</span>(thematic)</span>
+<span id="cb4-5"><a href="" aria-label="5"></a></span>
+<span id="cb4-6"><a href="" aria-label="6"></a><span class="fu">thematic_shiny</span>(<span class="at">font =</span> <span class="st">"auto"</span>)</span>
+<span id="cb4-7"><a href="" aria-label="7"></a></span>
+<span id="cb4-8"><a href="" aria-label="8"></a>ui <span class="ot">&lt;-</span> <span class="fu">page_sidebar</span>(...)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Se activa una vez en <code>app.R</code>, después de cargar los paquetes y antes de definir <code>ui</code>. <code>font = "auto"</code> permite incorporar también la tipografía de la interfaz.</p>
+<div class="referencia">
+<p><a href="https://rstudio.github.io/thematic/articles/auto.html" target="_blank" rel="noopener">thematic · Temas automáticos en Shiny</a></p>
+</div>
+<p><img class="thematic-hex" src="assets/temas/thematic-logo.png" alt="Logo del paquete thematic"></p>
+</section>
+<section id="thematic" class="slide level2 demo-tema" data-app-url="live/app-thematic/">
+<h2>thematic</h2>
+<iframe class="tema-app" src="live/app-thematic/" title="thematic · Tipografías y colores en gráficos R" loading="lazy" allow="cross-origin-isolated">
+</iframe>
+</section>
+<section id="bs_theme" class="slide level2">
+<h2><code>bs_theme()</code></h2>
+<p>Los temas predefinidos son un punto de partida. <code>bs_theme()</code> permite ajustar el lenguaje visual de la aplicación: tipografías, colores de fondo y de los componentes, bordes, tamaños y espacios.</p>
+<p><code>bs_theme_preview()</code> abre una vista interactiva para explorar los temas y sus parámetros.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="" aria-label="1"></a><span class="fu">library</span>(bslib)</span>
+<span id="cb5-2"><a href="" aria-label="2"></a></span>
+<span id="cb5-3"><a href="" aria-label="3"></a><span class="fu">bs_theme_preview</span>()</span>
+<span id="cb5-4"><a href="" aria-label="4"></a></span>
+<span id="cb5-5"><a href="" aria-label="5"></a><span class="co"># Para una app existente</span></span>
+<span id="cb5-6"><a href="" aria-label="6"></a><span class="fu">run_with_themer</span>(app)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="referencia">
+<p><a href="https://rstudio.github.io/bslib/reference/bs_theme_preview.html" target="_blank" rel="noopener">bslib · Vista previa de temas</a></p>
+</div>
+</section>
+<section id="aplicación-de-estilos" class="slide level2 tema-comparacion">
+<h2>Aplicación de estilos</h2>
+<div class="tema-columnas">
+<div class="tema-codigo">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="" aria-label="1"></a>tema <span class="ot">&lt;-</span> <span class="fu">bs_theme</span>(</span>
+<span id="cb6-2"><a href="" aria-label="2"></a>  <span class="at">version =</span> <span class="dv">5</span>,</span>
+<span id="cb6-3"><a href="" aria-label="3"></a>  <span class="at">bg =</span> <span class="st">"#FFFFFF"</span>,</span>
+<span id="cb6-4"><a href="" aria-label="4"></a>  <span class="at">fg =</span> <span class="st">"#303030"</span>,</span>
+<span id="cb6-5"><a href="" aria-label="5"></a>  <span class="at">primary =</span> <span class="st">"#EC0000"</span>,</span>
+<span id="cb6-6"><a href="" aria-label="6"></a>  <span class="at">secondary =</span> <span class="st">"#EC0000"</span>,</span>
+<span id="cb6-7"><a href="" aria-label="7"></a>  <span class="st">"navbar-bg"</span> <span class="ot">=</span> <span class="st">"#EC0000"</span>,</span>
+<span id="cb6-8"><a href="" aria-label="8"></a>  <span class="at">base_font =</span> <span class="fu">font_google</span>(</span>
+<span id="cb6-9"><a href="" aria-label="9"></a>    <span class="st">"Open Sans"</span></span>
+<span id="cb6-10"><a href="" aria-label="10"></a>  ),</span>
+<span id="cb6-11"><a href="" aria-label="11"></a>  <span class="at">heading_font =</span></span>
+<span id="cb6-12"><a href="" aria-label="12"></a>    <span class="st">"Open Sans"</span>,</span>
+<span id="cb6-13"><a href="" aria-label="13"></a>  <span class="st">"border-radius"</span> <span class="ot">=</span></span>
+<span id="cb6-14"><a href="" aria-label="14"></a>    <span class="st">"0.25rem"</span></span>
+<span id="cb6-15"><a href="" aria-label="15"></a>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="tema-resultado">
+<iframe src="assets/temas/santander.html" title="Vista de identidad visual" loading="lazy">
+</iframe>
+</div>
+</div>
+<p>El rojo identifica la navbar, los controles y el gráfico.</p>
+</section>
+<section id="aplicación-de-estilos-1" class="slide level2 tema-comparacion">
+<h2>Aplicación de estilos</h2>
+<div class="tema-columnas">
+<div class="tema-codigo">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="" aria-label="1"></a>tema <span class="ot">&lt;-</span> <span class="fu">bs_theme</span>(</span>
+<span id="cb7-2"><a href="" aria-label="2"></a>  <span class="at">version =</span> <span class="dv">5</span>,</span>
+<span id="cb7-3"><a href="" aria-label="3"></a>  <span class="at">bg =</span> <span class="st">"#EBEBEB"</span>,</span>
+<span id="cb7-4"><a href="" aria-label="4"></a>  <span class="at">fg =</span> <span class="st">"#333333"</span>,</span>
+<span id="cb7-5"><a href="" aria-label="5"></a>  <span class="at">primary =</span> <span class="st">"#2968C8"</span>,</span>
+<span id="cb7-6"><a href="" aria-label="6"></a>  <span class="at">secondary =</span> <span class="st">"#FFE600"</span>,</span>
+<span id="cb7-7"><a href="" aria-label="7"></a>  <span class="st">"navbar-bg"</span> <span class="ot">=</span> <span class="st">"#FFE600"</span>,</span>
+<span id="cb7-8"><a href="" aria-label="8"></a>  <span class="st">"card-bg"</span> <span class="ot">=</span> <span class="st">"#FFFFFF"</span>,</span>
+<span id="cb7-9"><a href="" aria-label="9"></a>  <span class="at">base_font =</span> <span class="fu">font_google</span>(</span>
+<span id="cb7-10"><a href="" aria-label="10"></a>    <span class="st">"Montserrat"</span></span>
+<span id="cb7-11"><a href="" aria-label="11"></a>  ),</span>
+<span id="cb7-12"><a href="" aria-label="12"></a>  <span class="at">heading_font =</span></span>
+<span id="cb7-13"><a href="" aria-label="13"></a>    <span class="st">"Montserrat"</span>,</span>
+<span id="cb7-14"><a href="" aria-label="14"></a>  <span class="st">"border-radius"</span> <span class="ot">=</span></span>
+<span id="cb7-15"><a href="" aria-label="15"></a>    <span class="st">"0.4rem"</span></span>
+<span id="cb7-16"><a href="" aria-label="16"></a>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="tema-resultado">
+<iframe src="assets/temas/mercadolibre.html" title="Vista de identidad visual" loading="lazy">
+</iframe>
+</div>
+</div>
+<p>Se conserva la navbar amarilla y el acento azul; el fondo es gris y las tarjetas son blancas.</p>
+</section>
+<section id="aplicación-de-estilos-2" class="slide level2 tema-comparacion">
+<h2>Aplicación de estilos</h2>
+<div class="tema-columnas">
+<div class="tema-codigo">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="" aria-label="1"></a>tema <span class="ot">&lt;-</span> <span class="fu">bs_theme</span>(</span>
+<span id="cb8-2"><a href="" aria-label="2"></a>  <span class="at">version =</span> <span class="dv">5</span>,</span>
+<span id="cb8-3"><a href="" aria-label="3"></a>  <span class="at">bg =</span> <span class="st">"#F5F5F5"</span>,</span>
+<span id="cb8-4"><a href="" aria-label="4"></a>  <span class="at">fg =</span> <span class="st">"#343E49"</span>,</span>
+<span id="cb8-5"><a href="" aria-label="5"></a>  <span class="at">primary =</span> <span class="st">"#AAD500"</span>,</span>
+<span id="cb8-6"><a href="" aria-label="6"></a>  <span class="at">secondary =</span> <span class="st">"#495867"</span>,</span>
+<span id="cb8-7"><a href="" aria-label="7"></a>  <span class="st">"navbar-bg"</span> <span class="ot">=</span> <span class="st">"#FAFAFA"</span>,</span>
+<span id="cb8-8"><a href="" aria-label="8"></a>  navbar_light_brand_color</span>
+<span id="cb8-9"><a href="" aria-label="9"></a>    <span class="ot">=</span> <span class="st">"#AAD500"</span>,</span>
+<span id="cb8-10"><a href="" aria-label="10"></a>  <span class="st">"card-bg"</span> <span class="ot">=</span> <span class="st">"#FFFFFF"</span>,</span>
+<span id="cb8-11"><a href="" aria-label="11"></a>  <span class="at">base_font =</span> <span class="fu">font_google</span>(</span>
+<span id="cb8-12"><a href="" aria-label="12"></a>    <span class="st">"Outfit"</span></span>
+<span id="cb8-13"><a href="" aria-label="13"></a>  ),</span>
+<span id="cb8-14"><a href="" aria-label="14"></a>  <span class="at">heading_font =</span> <span class="st">"Outfit"</span>,</span>
+<span id="cb8-15"><a href="" aria-label="15"></a>  <span class="st">"border-radius"</span> <span class="ot">=</span></span>
+<span id="cb8-16"><a href="" aria-label="16"></a>    <span class="st">"1.5rem"</span></span>
+<span id="cb8-17"><a href="" aria-label="17"></a>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="tema-resultado">
+<iframe src="assets/temas/falabella.html" title="Vista de identidad visual" loading="lazy">
+</iframe>
+</div>
+</div>
+<p>La navbar es gris clara, el nombre es verde y las tarjetas son blancas.</p>
+</section>
+<section id="aplicación-de-estilos-3" class="slide level2 tema-comparacion">
+<h2>Aplicación de estilos</h2>
+<div class="tema-columnas">
+<div class="tema-codigo">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="" aria-label="1"></a>tema <span class="ot">&lt;-</span> <span class="fu">bs_theme</span>(</span>
+<span id="cb9-2"><a href="" aria-label="2"></a>  <span class="at">version =</span> <span class="dv">5</span>,</span>
+<span id="cb9-3"><a href="" aria-label="3"></a>  <span class="at">bg =</span> <span class="st">"#F4F4F1"</span>,</span>
+<span id="cb9-4"><a href="" aria-label="4"></a>  <span class="at">fg =</span> <span class="st">"#172B4D"</span>,</span>
+<span id="cb9-5"><a href="" aria-label="5"></a>  <span class="at">primary =</span> <span class="st">"#0E4F5A"</span>,</span>
+<span id="cb9-6"><a href="" aria-label="6"></a>  <span class="at">secondary =</span> <span class="st">"#607D84"</span>,</span>
+<span id="cb9-7"><a href="" aria-label="7"></a>  <span class="st">"navbar-bg"</span> <span class="ot">=</span> <span class="st">"#0E4F5A"</span>,</span>
+<span id="cb9-8"><a href="" aria-label="8"></a>  <span class="st">"card-bg"</span> <span class="ot">=</span> <span class="st">"#FFFFFF"</span>,</span>
+<span id="cb9-9"><a href="" aria-label="9"></a>  <span class="at">base_font =</span> <span class="fu">font_google</span>(</span>
+<span id="cb9-10"><a href="" aria-label="10"></a>    <span class="st">"IBM Plex Sans"</span>,</span>
+<span id="cb9-11"><a href="" aria-label="11"></a>    <span class="at">local =</span> <span class="cn">FALSE</span></span>
+<span id="cb9-12"><a href="" aria-label="12"></a>  ),</span>
+<span id="cb9-13"><a href="" aria-label="13"></a>  <span class="at">heading_font =</span></span>
+<span id="cb9-14"><a href="" aria-label="14"></a>    <span class="st">"IBM Plex Sans"</span>,</span>
+<span id="cb9-15"><a href="" aria-label="15"></a>  <span class="st">"border-radius"</span> <span class="ot">=</span></span>
+<span id="cb9-16"><a href="" aria-label="16"></a>    <span class="st">"0.65rem"</span></span>
+<span id="cb9-17"><a href="" aria-label="17"></a>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div class="tema-resultado">
+<iframe src="assets/temas/curso.html" title="Vista de identidad visual" loading="lazy">
+</iframe>
+</div>
+</div>
+<p>Se combinan el verde de CensoLab y la tipografía IBM Plex Sans usada en aEstudio.</p>
+</section>
+<section id="app-08-tema" class="slide level2 codigo-animado" data-auto-animate="true" data-auto-animate-id="tema-app08">
+<h2 data-id="quarto-animate-title">App 08 · Tema</h2>
+<div data-id="app08-ui">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode numberSource r number-lines code-with-copy" data-id="quarto-animate-code"><code class="sourceCode r hljs"><span id="cb10-1" class="hljs-ln-code"><a href="" aria-label="1"></a>ui <span class="ot">&lt;-</span> <span class="fu">page_sidebar</span>(</span>
+<span id="cb10-2" class="hljs-ln-code"><a href="" aria-label="2"></a>  <span class="at">title =</span> <span class="st">"La app de pasajeros"</span>,</span>
+<span id="cb10-3" class="hljs-ln-code"><a href="" aria-label="3"></a>  <span class="at">theme =</span> <span class="fu">bs_theme</span>(<span class="at">bootswatch =</span> <span class="st">"lux"</span>),</span>
+<span id="cb10-4" class="hljs-ln-code"><a href="" aria-label="4"></a>  ...</span>
+<span id="cb10-5" class="hljs-ln-code"><a href="" aria-label="5"></a>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Se conserva la UI de la App 07, con su sidebar y la misma distribución de resultados.</p>
+</section>
+<section id="app-08-tema-1" class="slide level2 codigo-animado" data-auto-animate="true" data-auto-animate-id="tema-app08">
+<h2 data-id="quarto-animate-title">App 08 · Tema</h2>
+<div data-id="app08-definicion">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11" data-code-line-numbers="1-12"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="" aria-label="1"></a>tema_curso <span class="ot">&lt;-</span> <span class="fu">bs_theme</span>(</span>
+<span id="cb11-2"><a href="" aria-label="2"></a>  <span class="at">version =</span> <span class="dv">5</span>,</span>
+<span id="cb11-3"><a href="" aria-label="3"></a>  <span class="at">bg =</span> <span class="st">"#F4F4F1"</span>,</span>
+<span id="cb11-4"><a href="" aria-label="4"></a>  <span class="at">fg =</span> <span class="st">"#172B4D"</span>,</span>
+<span id="cb11-5"><a href="" aria-label="5"></a>  <span class="at">primary =</span> <span class="st">"#0E4F5A"</span>,</span>
+<span id="cb11-6"><a href="" aria-label="6"></a>  <span class="at">secondary =</span> <span class="st">"#607D84"</span>,</span>
+<span id="cb11-7"><a href="" aria-label="7"></a>  <span class="st">"navbar-bg"</span> <span class="ot">=</span> <span class="st">"#0E4F5A"</span>,</span>
+<span id="cb11-8"><a href="" aria-label="8"></a>  <span class="st">"card-bg"</span> <span class="ot">=</span> <span class="st">"#FFFFFF"</span>,</span>
+<span id="cb11-9"><a href="" aria-label="9"></a>  <span class="at">base_font =</span> <span class="fu">font_google</span>(<span class="st">"IBM Plex Sans"</span>, <span class="at">local =</span> <span class="cn">FALSE</span>),</span>
+<span id="cb11-10"><a href="" aria-label="10"></a>  <span class="at">heading_font =</span> <span class="st">"IBM Plex Sans"</span>,</span>
+<span id="cb11-11"><a href="" aria-label="11"></a>  <span class="st">"border-radius"</span> <span class="ot">=</span> <span class="st">"0.65rem"</span></span>
+<span id="cb11-12"><a href="" aria-label="12"></a>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div data-id="app08-ui">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="" aria-label="1"></a>ui <span class="ot">&lt;-</span> <span class="fu">page_sidebar</span>(</span>
+<span id="cb12-2"><a href="" aria-label="2"></a>  <span class="at">title =</span> <span class="st">"La app de pasajeros"</span>,</span>
+<span id="cb12-3"><a href="" aria-label="3"></a>  <span class="at">theme =</span> <span class="fu">bs_theme</span>(<span class="at">bootswatch =</span> <span class="st">"lux"</span>),</span>
+<span id="cb12-4"><a href="" aria-label="4"></a>  ...</span>
+<span id="cb12-5"><a href="" aria-label="5"></a>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Se define el tema antes de construir la interfaz.</p>
+</section>
+<section id="app-08-tema-2" class="slide level2 codigo-animado" data-auto-animate="true" data-auto-animate-id="tema-app08">
+<h2 data-id="quarto-animate-title">App 08 · Tema</h2>
+<div data-id="app08-definicion">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="" aria-label="1"></a>tema_curso <span class="ot">&lt;-</span> <span class="fu">bs_theme</span>(</span>
+<span id="cb13-2"><a href="" aria-label="2"></a>  <span class="at">version =</span> <span class="dv">5</span>,</span>
+<span id="cb13-3"><a href="" aria-label="3"></a>  <span class="at">bg =</span> <span class="st">"#F4F4F1"</span>,</span>
+<span id="cb13-4"><a href="" aria-label="4"></a>  <span class="at">fg =</span> <span class="st">"#172B4D"</span>,</span>
+<span id="cb13-5"><a href="" aria-label="5"></a>  <span class="at">primary =</span> <span class="st">"#0E4F5A"</span>,</span>
+<span id="cb13-6"><a href="" aria-label="6"></a>  <span class="at">secondary =</span> <span class="st">"#607D84"</span>,</span>
+<span id="cb13-7"><a href="" aria-label="7"></a>  <span class="st">"navbar-bg"</span> <span class="ot">=</span> <span class="st">"#0E4F5A"</span>,</span>
+<span id="cb13-8"><a href="" aria-label="8"></a>  <span class="st">"card-bg"</span> <span class="ot">=</span> <span class="st">"#FFFFFF"</span>,</span>
+<span id="cb13-9"><a href="" aria-label="9"></a>  <span class="at">base_font =</span> <span class="fu">font_google</span>(<span class="st">"IBM Plex Sans"</span>, <span class="at">local =</span> <span class="cn">FALSE</span>),</span>
+<span id="cb13-10"><a href="" aria-label="10"></a>  <span class="at">heading_font =</span> <span class="st">"IBM Plex Sans"</span>,</span>
+<span id="cb13-11"><a href="" aria-label="11"></a>  <span class="st">"border-radius"</span> <span class="ot">=</span> <span class="st">"0.65rem"</span></span>
+<span id="cb13-12"><a href="" aria-label="12"></a>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div data-id="app08-ui">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14" data-code-line-numbers="3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="" aria-label="1"></a>ui <span class="ot">&lt;-</span> <span class="fu">page_sidebar</span>(</span>
+<span id="cb14-2"><a href="" aria-label="2"></a>  <span class="at">title =</span> <span class="st">"La app de pasajeros"</span>,</span>
+<span id="cb14-3"><a href="" aria-label="3"></a>  <span class="at">theme =</span> tema_curso,</span>
+<span id="cb14-4"><a href="" aria-label="4"></a>  ...</span>
+<span id="cb14-5"><a href="" aria-label="5"></a>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Se aplica <code>tema_curso</code> en el argumento <code>theme</code> de la página.</p>
+</section>
+<section id="app-08-gráficos" class="slide level2 codigo-animado">
+<h2>App 08 · Gráficos</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15" data-code-line-numbers="3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="" aria-label="1"></a><span class="fu">library</span>(highcharter)</span>
+<span id="cb15-2"><a href="" aria-label="2"></a></span>
+<span id="cb15-3"><a href="" aria-label="3"></a><span class="fu">hc_set_theme</span>(<span class="st">"bslib"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Así como thematic adapta los gráficos R, el preset <code>bslib</code> permite que highcharter tome los colores y la tipografía de Bootstrap. Se activa una vez, antes de crear los gráficos.</p>
+<div class="referencia">
+<p><a href="https://jkunst.com/highcharter/articles/themes.html#inherit-a-shiny-apps-theme" target="_blank" rel="noopener">highcharter · Herencia del tema de una Shiny app</a></p>
+</div>
+</section>
+<section id="app-08" class="slide level2 demo-tema" data-app-url="live/08-airpassengers-tema/">
+<h2>App 08</h2>
+<iframe class="tema-app" src="live/08-airpassengers-tema/" title="App 08 · Pasajeros" loading="lazy" allow="cross-origin-isolated">
+</iframe>
+</section>
+<section id="app-08-repaso" class="slide level2 repaso-codeblock">
+<h2>App 08 · Repaso</h2>
+<div class="cb-viewer" data-annotation="tooltip" data-coverage="block" data-marker="highlight" data-muted="true" data-animation="true" style="--cb-code-size:16px">
+<div class="cb-window">
+<div class="header">
+<div class="file">
+<svg viewbox="0 0 724 561" style="height: 1em;"><path d="M361.453,485.937 C162.329,485.937 0.906,377.828 0.906,244.469 C0.906,111.109 162.329,3.000 361.453,3.000 C560.578,3.000 722.000,111.109 722.000,244.469 C722.000,377.828 560.578,485.937 361.453,485.937 ZM416.641,97.406 C265.289,97.406 142.594,171.314 142.594,262.484 C142.594,353.654 265.289,427.562 416.641,427.562 C567.992,427.562 679.687,377.033 679.687,262.484 C679.687,147.971 567.992,97.406 416.641,97.406 Z" fill="#a9a8ad" fill-rule="evenodd"></path><path d="M550.000,377.000 C550.000,377.000 571.822,383.585 584.500,390.000 C588.899,392.226 596.510,396.668 602.000,402.500 C607.378,408.212 610.000,414.000 610.000,414.000 L696.000,559.000 L557.000,559.062 L492.000,437.000 C492.000,437.000 478.690,414.131 470.500,407.500 C463.668,401.969 460.755,400.000 454.000,400.000 C449.298,400.000 420.974,400.000 420.974,400.000 L421.000,558.974 L298.000,559.026 L298.000,152.938 L545.000,152.938 C545.000,152.938 657.500,154.967 657.500,262.000 C657.500,369.033 550.000,377.000 550.000,377.000 ZM496.500,241.024 L422.037,240.976 L422.000,310.026 L496.500,310.002 C496.500,310.002 531.000,309.895 531.000,274.877 C531.000,239.155 496.500,241.024 496.500,241.024 Z" fill="rgb(39,109,195)" fill-rule="evenodd"></path></svg>app.R
+</div>
+</div>
+<div class="textarea">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16" data-code-copy="false"><pre class="sourceCode numberSource r numberLines number-lines code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="" aria-label="1"></a><span class="fu">library</span>(shiny)</span>
+<span id="cb16-2"><a href="" aria-label="2"></a><span class="fu">library</span>(bslib)</span>
+<span id="cb16-3"><a href="" aria-label="3"></a><span class="fu">library</span>(forecast)</span>
+<span id="cb16-4"><a href="" aria-label="4"></a><span class="fu">library</span>(highcharter)</span>
+<span id="cb16-5"><a href="" aria-label="5"></a><span class="fu">library</span>(DT)</span>
+<span id="cb16-6"><a href="" aria-label="6"></a></span>
+<span id="cb16-7"><a href="" aria-label="7"></a>url <span class="ot">&lt;-</span> <span class="st">"https://jkunst.com/shiny-visualizacion-de-datos-con-R/2026/datos/passengers.csv"</span></span>
+<span id="cb16-8"><a href="" aria-label="8"></a>pasajeros <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(url)</span>
+<span id="cb16-9"><a href="" aria-label="9"></a>serie <span class="ot">&lt;-</span> <span class="fu">ts</span>(pasajeros<span class="sc">$</span>internacional, <span class="at">start =</span> <span class="fu">c</span>(<span class="dv">2010</span>, <span class="dv">1</span>), <span class="at">frequency =</span> <span class="dv">12</span>)</span>
+<span id="cb16-10"><a href="" aria-label="10"></a></span>
+<span id="cb16-11"><a href="" aria-label="11"></a>tema_curso <span class="ot">&lt;-</span> <span class="fu">bs_theme</span>(</span>
+<span id="cb16-12"><a href="" aria-label="12"></a>  <span class="at">version =</span> <span class="dv">5</span>,</span>
+<span id="cb16-13"><a href="" aria-label="13"></a>  <span class="at">bg =</span> <span class="st">"#F4F4F1"</span>,</span>
+<span id="cb16-14"><a href="" aria-label="14"></a>  <span class="at">fg =</span> <span class="st">"#172B4D"</span>,</span>
+<span id="cb16-15"><a href="" aria-label="15"></a>  <span class="at">primary =</span> <span class="st">"#0E4F5A"</span>,</span>
+<span id="cb16-16"><a href="" aria-label="16"></a>  <span class="at">secondary =</span> <span class="st">"#607D84"</span>,</span>
+<span id="cb16-17"><a href="" aria-label="17"></a>  <span class="st">"navbar-bg"</span> <span class="ot">=</span> <span class="st">"#0E4F5A"</span>,</span>
+<span id="cb16-18"><a href="" aria-label="18"></a>  <span class="st">"card-bg"</span> <span class="ot">=</span> <span class="st">"#FFFFFF"</span>,</span>
+<span id="cb16-19"><a href="" aria-label="19"></a>  <span class="at">base_font =</span> <span class="fu">font_google</span>(<span class="st">"IBM Plex Sans"</span>, <span class="at">local =</span> <span class="cn">FALSE</span>),</span>
+<span id="cb16-20"><a href="" aria-label="20"></a>  <span class="at">heading_font =</span> <span class="st">"IBM Plex Sans"</span>,</span>
+<span id="cb16-21"><a href="" aria-label="21"></a>  <span class="st">"border-radius"</span> <span class="ot">=</span> <span class="st">"0.65rem"</span></span>
+<span id="cb16-22"><a href="" aria-label="22"></a>)</span>
+<span id="cb16-23"><a href="" aria-label="23"></a></span>
+<span id="cb16-24"><a href="" aria-label="24"></a><span class="fu">hc_set_theme</span>(<span class="st">"bslib"</span>)</span>
+<span id="cb16-25"><a href="" aria-label="25"></a></span>
+<span id="cb16-26"><a href="" aria-label="26"></a><span class="co"># Layout</span></span>
+<span id="cb16-27"><a href="" aria-label="27"></a>ui <span class="ot">&lt;-</span> <span class="fu">page_sidebar</span>(</span>
+<span id="cb16-28"><a href="" aria-label="28"></a>  <span class="at">title =</span> <span class="st">"La app de pasajeros"</span>,</span>
+<span id="cb16-29"><a href="" aria-label="29"></a>  <span class="at">theme =</span> tema_curso,</span>
+<span id="cb16-30"><a href="" aria-label="30"></a>  <span class="co"># Controles</span></span>
+<span id="cb16-31"><a href="" aria-label="31"></a>  <span class="at">sidebar =</span> <span class="fu">sidebar</span>(</span>
+<span id="cb16-32"><a href="" aria-label="32"></a>    <span class="fu">sliderInput</span>(<span class="st">"horizonte"</span>, <span class="st">"Meses de pronóstico"</span>, <span class="dv">6</span>, <span class="dv">48</span>, <span class="dv">12</span>, <span class="at">step =</span> <span class="dv">6</span>),</span>
+<span id="cb16-33"><a href="" aria-label="33"></a>    <span class="fu">sliderInput</span>(<span class="st">"nivel"</span>, <span class="st">"Nivel del intervalo"</span>, <span class="dv">80</span>, <span class="dv">95</span>, <span class="dv">95</span>,</span>
+<span id="cb16-34"><a href="" aria-label="34"></a>                <span class="at">step =</span> <span class="dv">5</span>, <span class="at">post =</span> <span class="st">"%"</span>)</span>
+<span id="cb16-35"><a href="" aria-label="35"></a>  ),</span>
+<span id="cb16-36"><a href="" aria-label="36"></a>  <span class="co"># Indicadores</span></span>
+<span id="cb16-37"><a href="" aria-label="37"></a>  <span class="fu">layout_columns</span>(</span>
+<span id="cb16-38"><a href="" aria-label="38"></a>    <span class="fu">layout_columns</span>(</span>
+<span id="cb16-39"><a href="" aria-label="39"></a>      <span class="fu">value_box</span>(<span class="st">"Pasajeros previstos acumulados"</span>, <span class="fu">textOutput</span>(<span class="st">"acumulado"</span>),</span>
+<span id="cb16-40"><a href="" aria-label="40"></a>        <span class="at">showcase =</span> tags<span class="sc">$</span><span class="fu">span</span>(<span class="at">class =</span> <span class="st">"text-primary"</span>,</span>
+<span id="cb16-41"><a href="" aria-label="41"></a>          bsicons<span class="sc">::</span><span class="fu">bs_icon</span>(<span class="st">"people"</span>, <span class="at">size =</span> <span class="st">"2rem"</span>))),</span>
+<span id="cb16-42"><a href="" aria-label="42"></a>      <span class="fu">value_box</span>(<span class="st">"Mes del máximo esperado"</span>, <span class="fu">textOutput</span>(<span class="st">"mes_maximo"</span>),</span>
+<span id="cb16-43"><a href="" aria-label="43"></a>        <span class="at">showcase =</span> tags<span class="sc">$</span><span class="fu">span</span>(<span class="at">class =</span> <span class="st">"text-primary"</span>,</span>
+<span id="cb16-44"><a href="" aria-label="44"></a>          bsicons<span class="sc">::</span><span class="fu">bs_icon</span>(<span class="st">"calendar-event"</span>, <span class="at">size =</span> <span class="st">"2rem"</span>))),</span>
+<span id="cb16-45"><a href="" aria-label="45"></a>      <span class="at">col_widths =</span> <span class="fu">c</span>(<span class="dv">12</span>, <span class="dv">12</span>), <span class="at">gap =</span> <span class="dv">16</span></span>
+<span id="cb16-46"><a href="" aria-label="46"></a>    ),</span>
+<span id="cb16-47"><a href="" aria-label="47"></a>    <span class="co"># Tarjetas</span></span>
+<span id="cb16-48"><a href="" aria-label="48"></a>    <span class="fu">card</span>(<span class="fu">card_header</span>(<span class="st">"Pasajeros y pronóstico"</span>), <span class="fu">highchartOutput</span>(<span class="st">"serie"</span>, <span class="at">height =</span> <span class="st">"100%"</span>), <span class="at">full_screen =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb16-49"><a href="" aria-label="49"></a>    <span class="at">col_widths =</span> <span class="fu">c</span>(<span class="dv">4</span>, <span class="dv">8</span>)</span>
+<span id="cb16-50"><a href="" aria-label="50"></a>  ),</span>
+<span id="cb16-51"><a href="" aria-label="51"></a>  <span class="fu">layout_columns</span>(</span>
+<span id="cb16-52"><a href="" aria-label="52"></a>    <span class="fu">card</span>(<span class="fu">card_header</span>(<span class="st">"Pronóstico por mes"</span>), <span class="fu">DTOutput</span>(<span class="st">"pronosticos"</span>), <span class="at">full_screen =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb16-53"><a href="" aria-label="53"></a>    <span class="fu">card</span>(<span class="fu">card_header</span>(<span class="st">"Pasajeros previstos por mes"</span>), <span class="fu">highchartOutput</span>(<span class="st">"barras"</span>, <span class="at">height =</span> <span class="st">"100%"</span>), <span class="at">full_screen =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb16-54"><a href="" aria-label="54"></a>    <span class="at">col_widths =</span> <span class="fu">c</span>(<span class="dv">6</span>, <span class="dv">6</span>)</span>
+<span id="cb16-55"><a href="" aria-label="55"></a>  )</span>
+<span id="cb16-56"><a href="" aria-label="56"></a>)</span>
+<span id="cb16-57"><a href="" aria-label="57"></a></span>
+<span id="cb16-58"><a href="" aria-label="58"></a><span class="co"># Servidor</span></span>
+<span id="cb16-59"><a href="" aria-label="59"></a>server <span class="ot">&lt;-</span> <span class="cf">function</span>(input, output, session) {</span>
+<span id="cb16-60"><a href="" aria-label="60"></a>  <span class="co"># Pronóstico</span></span>
+<span id="cb16-61"><a href="" aria-label="61"></a>  pronostico <span class="ot">&lt;-</span> <span class="fu">reactive</span>({</span>
+<span id="cb16-62"><a href="" aria-label="62"></a>    <span class="fu">forecast</span>(serie, <span class="at">h =</span> input<span class="sc">$</span>horizonte, <span class="at">level =</span> input<span class="sc">$</span>nivel)</span>
+<span id="cb16-63"><a href="" aria-label="63"></a>  })</span>
+<span id="cb16-64"><a href="" aria-label="64"></a></span>
+<span id="cb16-65"><a href="" aria-label="65"></a>  <span class="co"># Resumen</span></span>
+<span id="cb16-66"><a href="" aria-label="66"></a>  resumen <span class="ot">&lt;-</span> <span class="fu">reactive</span>({</span>
+<span id="cb16-67"><a href="" aria-label="67"></a>    <span class="fu">as.data.frame</span>(<span class="fu">pronostico</span>()) <span class="sc">|&gt;</span></span>
+<span id="cb16-68"><a href="" aria-label="68"></a>      tibble<span class="sc">::</span><span class="fu">as_tibble</span>(<span class="at">rownames =</span> <span class="st">"mes"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb16-69"><a href="" aria-label="69"></a>      <span class="fu">setNames</span>(<span class="fu">c</span>(<span class="st">"mes"</span>, <span class="st">"pasajeros"</span>, <span class="st">"inferior"</span>, <span class="st">"superior"</span>))</span>
+<span id="cb16-70"><a href="" aria-label="70"></a>  })</span>
+<span id="cb16-71"><a href="" aria-label="71"></a></span>
+<span id="cb16-72"><a href="" aria-label="72"></a>  <span class="co"># Acumulado</span></span>
+<span id="cb16-73"><a href="" aria-label="73"></a>  output<span class="sc">$</span>acumulado <span class="ot">&lt;-</span> <span class="fu">renderText</span>({</span>
+<span id="cb16-74"><a href="" aria-label="74"></a>    <span class="fu">format</span>(<span class="fu">round</span>(<span class="fu">sum</span>(<span class="fu">resumen</span>()<span class="sc">$</span>pasajeros)),</span>
+<span id="cb16-75"><a href="" aria-label="75"></a>           <span class="at">big.mark =</span> <span class="st">"."</span>, <span class="at">decimal.mark =</span> <span class="st">","</span>, <span class="at">scientific =</span> <span class="cn">FALSE</span>, <span class="at">trim =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb16-76"><a href="" aria-label="76"></a>  })</span>
+<span id="cb16-77"><a href="" aria-label="77"></a></span>
+<span id="cb16-78"><a href="" aria-label="78"></a>  <span class="co"># Máximo</span></span>
+<span id="cb16-79"><a href="" aria-label="79"></a>  output<span class="sc">$</span>mes_maximo <span class="ot">&lt;-</span> <span class="fu">renderText</span>({</span>
+<span id="cb16-80"><a href="" aria-label="80"></a>    datos <span class="ot">&lt;-</span> <span class="fu">resumen</span>()</span>
+<span id="cb16-81"><a href="" aria-label="81"></a>    datos<span class="sc">$</span>mes[<span class="fu">which.max</span>(datos<span class="sc">$</span>pasajeros)]</span>
+<span id="cb16-82"><a href="" aria-label="82"></a>  })</span>
+<span id="cb16-83"><a href="" aria-label="83"></a></span>
+<span id="cb16-84"><a href="" aria-label="84"></a>  <span class="co"># Outputs del gráfico y la tabla</span></span>
+<span id="cb16-85"><a href="" aria-label="85"></a>  output<span class="sc">$</span>serie <span class="ot">&lt;-</span> <span class="fu">renderHighchart</span>({</span>
+<span id="cb16-86"><a href="" aria-label="86"></a>    <span class="fu">hchart</span>(<span class="fu">pronostico</span>())</span>
+<span id="cb16-87"><a href="" aria-label="87"></a>  })</span>
+<span id="cb16-88"><a href="" aria-label="88"></a></span>
+<span id="cb16-89"><a href="" aria-label="89"></a>  <span class="co"># Gráfico de barras</span></span>
+<span id="cb16-90"><a href="" aria-label="90"></a>  output<span class="sc">$</span>barras <span class="ot">&lt;-</span> <span class="fu">renderHighchart</span>({</span>
+<span id="cb16-91"><a href="" aria-label="91"></a>    <span class="fu">hchart</span>(<span class="fu">resumen</span>(), <span class="st">"column"</span>, <span class="fu">hcaes</span>(<span class="at">x =</span> mes, <span class="at">y =</span> pasajeros))</span>
+<span id="cb16-92"><a href="" aria-label="92"></a>  })</span>
+<span id="cb16-93"><a href="" aria-label="93"></a></span>
+<span id="cb16-94"><a href="" aria-label="94"></a>  <span class="co"># Tabla</span></span>
+<span id="cb16-95"><a href="" aria-label="95"></a>  output<span class="sc">$</span>pronosticos <span class="ot">&lt;-</span> <span class="fu">renderDT</span>({</span>
+<span id="cb16-96"><a href="" aria-label="96"></a>    <span class="fu">datatable</span>(<span class="fu">resumen</span>(), <span class="at">rownames =</span> <span class="cn">FALSE</span>, <span class="at">class =</span> <span class="st">"compact stripe hover"</span>, <span class="at">options =</span> <span class="fu">list</span>(<span class="at">pageLength =</span> <span class="dv">6</span>, <span class="at">dom =</span> <span class="st">"tp"</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb16-97"><a href="" aria-label="97"></a>      <span class="fu">formatRound</span>(<span class="at">columns =</span> <span class="dv">2</span><span class="sc">:</span><span class="dv">4</span>, <span class="at">digits =</span> <span class="dv">1</span>) <span class="sc">|&gt;</span></span>
+<span id="cb16-98"><a href="" aria-label="98"></a>      <span class="fu">formatStyle</span>(<span class="at">columns =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>, <span class="at">padding =</span> <span class="st">"3px 8px"</span>)</span>
+<span id="cb16-99"><a href="" aria-label="99"></a>  }, <span class="at">server =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb16-100"><a href="" aria-label="100"></a>}</span>
+<span id="cb16-101"><a href="" aria-label="101"></a></span>
+<span id="cb16-102"><a href="" aria-label="102"></a><span class="fu">shinyApp</span>(ui, server)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+<div class="cb-note" data-first="11" data-last="22">
+Se define tema_curso con el verde de CensoLab, IBM Plex Sans y tarjetas blancas.
+</div>
+<div class="cb-note" data-first="24" data-last="24">
+hc_set_theme(“bslib”) aplica el estilo de Bootstrap a highcharter.
+</div>
+<div class="cb-note" data-first="29" data-last="29">
+Se sustituye Lux por tema_curso; se conserva page_sidebar().
+</div>
+<div class="cb-note" data-first="39" data-last="44">
+text-primary hace que los dos iconos usen el color principal del tema.
+</div>
+<div class="cb-note" data-first="95" data-last="99">
+Las clases compact, stripe y hover y el padding ajustan la presentación de la tabla; se conservan seis filas por página.
+</div>
 </div>
 <aside class="notes">
-<p>Se abre el proyecto en RStudio, se ejecuta app.R y se comparte pantalla. Se empieza en Europa y se vuelve a la app después de cada decisión.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
-</section>
-<section id="antes-del-gráfico-se-define-la-tarea" class="slide level2">
-<h2>Antes del gráfico se define la tarea</h2>
-<p>Una coordinadora prepara una ficha sobre longevidad en Europa. Necesita identificar al país que encabeza el grupo y comprobar cuán cerca está el segundo.</p>
-<table class="caption-top">
-<colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>Decisión de diseño</th>
-<th>Aplicación al caso</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Datos · qué</td>
-<td>Una fila por país, un continente y una medida en años, todos de 2007.</td>
-</tr>
-<tr class="even">
-<td>Tarea · para qué</td>
-<td>Ordenar los países y comparar los dos primeros.</td>
-</tr>
-<tr class="odd">
-<td>Representación · cómo</td>
-<td>Posición sobre una escala común, orden descendente y valores legibles.</td>
-</tr>
-</tbody>
-</table>
-<p>Este recorrido adapta el marco de Tamara Munzner. Si la tarea cambia a explorar la relación con el ingreso, vuelve a tener sentido la dispersión.</p>
-<div class="referencia">
-<p><a href="https://www.cs.ubc.ca/~tmm/vadbook/" target="_blank" rel="noopener">Munzner · Visualization Analysis and Design</a></p>
-</div>
-</section>
-<section id="del-encargo-al-boceto" class="slide level2">
-<h2>Estructura del dashboard</h2>
-<table class="caption-top">
-<colgroup>
-<col style="width: 33%">
-<col style="width: 33%">
-<col style="width: 33%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>Zona de la pantalla</th>
-<th>Contenido</th>
-<th>Qué permite leer</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Contexto compartido</td>
-<td>Continente y año, visibles al entrar</td>
-<td>A qué población se refiere la página.</td>
-</tr>
-<tr class="even">
-<td>Resumen</td>
-<td>Número de países y mediana en años</td>
-<td>Tamaño del grupo y valor central.</td>
-</tr>
-<tr class="odd">
-<td>Comparación principal</td>
-<td>Ranking ordenado</td>
-<td>Qué país encabeza el grupo y quién le sigue.</td>
-</tr>
-<tr class="even">
-<td>Detalle bajo demanda</td>
-<td>Tabla completa en el acordeón</td>
-<td>El valor exacto de cualquier país.</td>
-</tr>
-</tbody>
-</table>
-<p>Se dibuja primero esta composición en papel. La tabla se despliega al necesitarla y el filtro que afecta a toda la página conserva una posición estable.</p>
-<div class="referencia">
-<p><a href="https://dashboarddesignpatterns.github.io/" target="_blank" rel="noopener">Bach et al.&nbsp;· Dashboard Design Patterns</a></p>
-</div>
-</section>
-<section id="la-vista-inicial" class="slide level2">
-<h2>La vista inicial</h2>
-<p><img data-src="assets/paises/dashboard.png" alt="Dashboard ejecutado con Europa seleccionado, 30 países, mediana y ranking." height="500"></p>
-<p>Se empieza por el grupo y su mediana. El ranking permite identificar al país que encabeza la comparación.</p>
-</section>
-<section id="el-mismo-grupo-dos-lecturas" class="slide level2">
-<h2>El mismo grupo, dos lecturas</h2>
-<div class="cell">
-<div class="cell-output-display">
-<div>
-<figure>
-<p><img data-src="slides-03_files/figure-revealjs/unnamed-chunk-3-1.png" alt="A la izquierda, ingreso y esperanza de vida en Europa. A la derecha, los cinco países con mayor esperanza de vida." width="1152"></p>
-</figure>
-</div>
-</div>
-</div>
-<p>La dispersión permite comparar países de ingreso parecido. El orden de las barras permite encontrar a Islandia de inmediato. Ambas vistas usan los mismos 30 países de Europa en 2007.</p>
-</section>
-<section id="una-cifra-necesita-una-unidad" class="slide level2">
-<h2>Una cifra necesita una unidad</h2>
-<div class="columns">
-<div class="column" style="width:50%;">
-<h3 id="países">30 países</h3>
-<p>Es el número de observaciones que entran en la vista de Europa.</p>
-</div><div class="column" style="width:50%;">
-<h3 id="años">78.6 años</h3>
-<p>Es la mediana de esperanza de vida entre esos países. Cada país pesa lo mismo.</p>
-</div></div>
-<p>Al cambiar de continente se recalculan ambos indicadores. Una media ponderada por población respondería a otra pregunta.</p>
-</section>
-<section id="de-la-selección-a-los-indicadores" class="slide level2">
-<h2>Indicadores reactivos</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="" aria-label="1"></a>seleccion <span class="ot">&lt;-</span> <span class="fu">reactive</span>(<span class="fu">seleccionar</span>(input<span class="sc">$</span>continente))</span>
-<span id="cb1-2"><a href="" aria-label="2"></a></span>
-<span id="cb1-3"><a href="" aria-label="3"></a>output<span class="sc">$</span>cantidad <span class="ot">&lt;-</span> <span class="fu">renderText</span>(<span class="fu">nrow</span>(<span class="fu">seleccion</span>()))</span>
-<span id="cb1-4"><a href="" aria-label="4"></a></span>
-<span id="cb1-5"><a href="" aria-label="5"></a>output<span class="sc">$</span>mediana <span class="ot">&lt;-</span> <span class="fu">renderText</span>({</span>
-<span id="cb1-6"><a href="" aria-label="6"></a>  <span class="fu">sprintf</span>(<span class="st">"%.1f años"</span>, <span class="fu">median</span>(<span class="fu">seleccion</span>()<span class="sc">$</span>esperanza_de_vida))</span>
-<span id="cb1-7"><a href="" aria-label="7"></a>})</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Se reutiliza la misma selección en el gráfico y la tabla. Así las cifras de las tarjetas describen exactamente los países que se ven debajo.</p>
-</section>
-<section id="jerarquía-en-la-página" class="slide level2">
-<h2>Jerarquía en la página</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="" aria-label="1"></a><span class="fu">layout_columns</span>(</span>
-<span id="cb2-2"><a href="" aria-label="2"></a>  <span class="fu">value_box</span>(<span class="st">"Países incluidos"</span>, <span class="fu">textOutput</span>(<span class="st">"cantidad"</span>)),</span>
-<span id="cb2-3"><a href="" aria-label="3"></a>  <span class="fu">value_box</span>(<span class="st">"Mediana entre países"</span>, <span class="fu">textOutput</span>(<span class="st">"mediana"</span>)),</span>
-<span id="cb2-4"><a href="" aria-label="4"></a>  <span class="at">col_widths =</span> <span class="fu">c</span>(<span class="dv">5</span>, <span class="dv">7</span>)</span>
-<span id="cb2-5"><a href="" aria-label="5"></a>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Se lee primero el tamaño del grupo y después su mediana. A continuación se reserva una tarjeta completa para el ranking. La tabla de detalle queda dentro de un acordeón.</p>
-<aside class="notes">
-<p>Se reduce el ancho del navegador, se abre la tabla y se cambia a Oceanía. Allí aparecen dos barras y el indicador muestra dos países.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
-</section>
-<section id="una-decisión-de-color" class="slide level2">
-<h2>Una decisión de color</h2>
-<p>En el ranking, el tono más intenso identifica al país con mayor esperanza de vida. La posición y la longitud de las barras muestran el orden y la magnitud.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="" aria-label="1"></a>colores <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fu">rep</span>(<span class="st">"#C4D7D6"</span>, <span class="fu">nrow</span>(cinco) <span class="sc">-</span> <span class="dv">1</span>), <span class="st">"#176B68"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Las filas se dibujan de abajo hacia arriba. Con Oceanía, la misma regla pinta una barra clara y una de acento.</p>
-</section>
-<section id="el-mismo-ranking-dos-mensajes" class="slide level2">
-<h2>El mismo ranking, dos mensajes</h2>
-<div class="cell">
-<div class="cell-output-display">
-<div>
-<figure>
-<p><img data-src="slides-03_files/figure-revealjs/foco-europa-1.png" alt="Dos gráficos con los mismos cinco países. A la izquierda aparecen por nombre y en cinco colores. A la derecha se ordenan por esperanza de vida y se destaca Islandia." width="1152"></p>
-</figure>
-</div>
-</div>
-</div>
-<p>Se conservan los cinco valores y la escala desde cero. Al ordenar, retirar colores redundantes y etiquetar los valores, se percibe la cercanía entre Islandia y Suiza.</p>
-<div class="referencia">
-<p><a href="https://www.storytellingwithdata.com/blog/two-tips-for-better-graphs" target="_blank" rel="noopener">Knaflic · Reducir ruido y dirigir la atención</a></p>
-</div>
-</section>
-<section id="del-título-descriptivo-al-hallazgo" class="slide level2">
-<h2>Titular del reporte</h2>
-<table class="caption-top">
-<colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>En el dashboard</th>
-<th>En la ficha de Europa</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>«Mayor esperanza de vida por país» sigue siendo válido al cambiar el filtro.</td>
-<td>«Islandia y Suiza encabezan el grupo, separadas por 0,06 años» expresa el resultado de esta selección.</td>
-</tr>
-</tbody>
-</table>
-<p>La diferencia se calcula con los valores originales, 81,757 y 81,701. Después se redondea para el titular. El color identifica al primero y las cifras muestran el tamaño de la diferencia.</p>
-</section>
-<section id="prueba-de-lectura-en-clase" class="slide level2">
-<h2>Prueba de lectura en clase</h2>
-<ol type="1">
-<li>Se comparte la vista de Europa durante diez segundos. Cada participante anota el país que encabeza el grupo y la unidad.</li>
-<li>Se abre el detalle y se verifica el margen respecto del segundo país. Se registra qué hubo que buscar.</li>
-<li>Se cambia a Oceanía. Se comprueba que el título, el contador y las dos barras describen la nueva selección.</li>
-</ol>
-<p>Si se reconoce al líder pero se interpreta la cifra como porcentaje, se corrige la etiqueta. Si el lector tiene que abrir la tabla para encontrar al líder, se revisa el orden de la vista.</p>
-</section>
-<section id="el-tema-del-dashboard" class="slide level2">
-<h2>El tema del dashboard</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="" aria-label="1"></a>ui <span class="ot">&lt;-</span> <span class="fu">page_sidebar</span>(</span>
-<span id="cb4-2"><a href="" aria-label="2"></a>  <span class="at">title =</span> <span class="st">"Esperanza de vida por continente · 2007"</span>,</span>
-<span id="cb4-3"><a href="" aria-label="3"></a>  <span class="at">theme =</span> <span class="fu">bs_theme</span>(<span class="at">primary =</span> <span class="st">"#176B68"</span>),</span>
-<span id="cb4-4"><a href="" aria-label="4"></a>  <span class="at">sidebar =</span> <span class="fu">sidebar</span>(controles),</span>
-<span id="cb4-5"><a href="" aria-label="5"></a>  contenido</span>
-<span id="cb4-6"><a href="" aria-label="6"></a>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
-<p>El tema define el acento de los componentes Bootstrap. El gráfico base recibe su paleta al dibujarse. En clase se modifica <code>primary</code> y se observa el botón de descarga.</p>
-</section>
-<section id="una-identidad-compartida" class="slide level2">
-<h2>Una identidad compartida</h2>
-<div class="columns">
-<div class="column" style="width:52%;">
-<p><code>_brand.yml</code></p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode numberSource yaml number-lines code-with-copy"><code class="sourceCode yaml"><span id="cb5-1"><a href="" aria-label="1"></a><span class="fu">color</span><span class="kw">:</span></span>
-<span id="cb5-2"><a href="" aria-label="2"></a><span class="at">  </span><span class="fu">primary</span><span class="kw">:</span><span class="at"> </span><span class="st">"#176B68"</span></span>
-<span id="cb5-3"><a href="" aria-label="3"></a><span class="fu">typography</span><span class="kw">:</span></span>
-<span id="cb5-4"><a href="" aria-label="4"></a><span class="at">  </span><span class="fu">base</span><span class="kw">:</span><span class="at"> Arial</span></span>
-<span id="cb5-5"><a href="" aria-label="5"></a><span class="at">  </span><span class="fu">headings</span><span class="kw">:</span><span class="at"> Arial</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
-</div><div class="column" style="width:48%;">
-<p>En la app se aplica el archivo con <code>bs_theme(brand = "_brand.yml")</code>.</p>
-<p>Al renderizar la ficha HTML, Quarto lee la marca de la carpeta. Se pueden actualizar el color y la tipografía en un solo lugar.</p>
-</div></div>
-<div class="referencia">
-<p><a href="https://rstudio.github.io/bslib/articles/brand-yml/" target="_blank" rel="noopener">Marca compartida en bslib</a></p>
-</div>
-</section>
-<section id="la-marca-en-los-dos-productos" class="slide level2">
-<h2>La marca en los dos productos</h2>
-<div class="columns">
-<div class="column" style="width:52%;">
-<p>Dashboard interactivo</p>
-<p><img data-src="assets/paises/dashboard.png" style="width:100.0%" alt="Vista inicial de Europa en Shiny."></p>
-</div><div class="column" style="width:48%;">
-<p>Ficha HTML de la misma selección</p>
-<p><img data-src="assets/paises/ficha.png" style="width:100.0%" alt="Ficha de Europa con el titular, ranking y fuente."></p>
-</div></div>
-</section>
-<section id="del-dashboard-a-una-página" class="slide level2">
-<h2>Ficha de resultados</h2>
-<p>Europa · 2007</p>
-<blockquote>
-<p>Islandia registra la mayor esperanza de vida entre los 30 países europeos incluidos, con 81,8 años.</p>
-</blockquote>
-<p>Se conserva la cifra, el grupo comparado, el año y la fuente. El ranking acompaña el titular para que se pueda contrastar con los países siguientes.</p>
-<div class="referencia">
-<p><a href="assets/paises/ficha-europa.zip" target="_blank" rel="noopener">Descargar la ficha de ejemplo (.zip)</a></p>
-</div>
-</section>
-<section id="taller-cambio-de-audiencia" class="slide level2">
-<h2>Taller · Cambio de audiencia</h2>
-<ol type="1">
-<li>Se abre el dashboard en Europa y se conserva una referencia del resultado.</li>
-<li>Se cambia a Américas y se contrasta el país que encabeza el ranking con la tabla.</li>
-<li>Se mueve el ranking antes de los indicadores y se comparte por chat la primera lectura de cada composición.</li>
-</ol>
-<p>Se cierra con una decisión de diseño por grupo: qué componente merece más espacio y qué dato permite justificarlo.</p>
-<aside class="notes">
-<p>Se destinan 15 minutos a editar el layout en parejas y 5 minutos a comparar dos pantallas. Se abre la presentación 04 con Américas seleccionado.</p>
+<p>Respecto de App 07, cambian únicamente la definición y aplicación del tema, la activación del preset de highcharter, el color de los iconos y el formato compacto de DT. Se conservan el sidebar, la distribución, los controles, los cálculos, los outputs y full_screen = TRUE de App 07. navbar_options() y nav_panel() no forman parte de App 08. La exportación Shinylive utiliza el binario WebAssembly actual de highcharter publicado en el R-universe del autor. La misma API hc_set_theme(“bslib”) funciona en R y en el navegador, sin helpers de compatibilidad por app.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -1304,103 +1457,36 @@ Reporte de octubre
       });
     </script>
     <div class="workshop-cover" aria-hidden="true">
-
       <div class="browser-frame">
-
         <div class="browser-bar">
-
           <span class="browser-address">jkunst.com/shiny-visualizacion-de-datos-con-R/2026/</span>
-
         </div>
-
         <div class="shiny-shell">
-
           <aside class="shiny-sidebar">
-
             <div class="cover-controls">
-
               <div><span class="cover-placeholder"></span><span class="cover-select"></span></div>
-
               <div><span class="cover-placeholder"></span><span class="cover-range"></span></div>
-
               <div><span class="cover-placeholder"></span><span class="cover-colors"><i></i><i></i><i></i></span></div>
-
             </div>
-
           </aside>
-
           <main class="shiny-main">
-
             <div class="visual-header">
-
               <span id="workshop-action">01 · Introducción</span>
-
               <strong id="workshop-scene">Interfaz y servidor</strong>
-
             </div>
-
             <canvas id="workshop-canvas"></canvas>
-
             <div class="tool-call"><code id="workshop-tool">input$horizonte</code></div>
-
           </main>
-
         </div>
-
       </div>
-
     </div>
 
-    
-
     <script src="assets/cover.js?v=posicion-comun-4"></script>
-
     <script src="assets/slide-links.js"></script>
 
-    
-
     <script defer="" src="assets/layout-demo.js?v=plain-native-table-4"></script>
-
-    <script src="assets/code-highlights.js"></script>
-
     <script src="assets/widgets-highlights.js"></script>
-
-    <script src="assets/code-tooltips.js"></script>
-
-    <script>
-
-    
-
-    
-
-      for (const block of document.querySelectorAll("[data-app-marks]")) {
-
-        const lines = block.querySelectorAll("code > span");
-
-        for (const entry of block.dataset.appMarks.split(" ")) {
-
-          const [number, name] = entry.split(":");
-
-          const line = lines[Number(number) - 1];
-
-          if (!line || line.querySelector(":scope > mark")) continue;
-
-    
-
-          const mark = document.createElement("mark");
-
-          if (name) mark.className = `marca-${name}`;
-
-          mark.append(...line.childNodes);
-
-          line.append(mark);
-
-        }
-
-      }
-
-    </script>
-
+    <script src="assets/app-code.js?v=388eaf1985f0ed6d3525dc8803455c38"></script>
     
 
     <script>

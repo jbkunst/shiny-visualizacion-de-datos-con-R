@@ -89,22 +89,3 @@ codigo_widget_shiny <- function(paso = "base") {
   cat(sprintf('```{.r .numberLines data-id="widgets-app-code" data-widget-highlight-lines="%s"}', lineas),
       codigo, "```", sep = "\n")
 }
-
-repaso_widgets <- function() {
-  ruta <- "apps/06-airpassengers-widgets/app.R"
-  fuente <- readLines(ruta, encoding = "UTF-8")
-  rango <- function(desde, hasta) {
-    a <- which(grepl(desde, fuente, fixed = TRUE))[1L]
-    b <- which(grepl(hasta, fuente, fixed = TRUE))[1L]
-    paste(a, b, sep = "-")
-  }
-  notas <- c("Highcharter y DT aportan las funciones Output de la UI y render del servidor.",
-    "La UI conserva la distribución y conecta las tarjetas con los nuevos outputs.",
-    "pronostico() y resumen() conservan los mismos cálculos reactivos.",
-    "hchart() recibe el forecast para la serie y el dataframe para las barras.",
-    "renderDT() devuelve la tabla interactiva de resumen().")
-  names(notas) <- c("4-5", rango("# Indicadores", "col_widths = c(6, 6)"),
-    rango("# Pronóstico", "# Acumulado"), rango("output$serie", "# Tabla"),
-    rango("output$pronosticos", "}, server = FALSE)"))
-  code_block(ruta, notas)
-}

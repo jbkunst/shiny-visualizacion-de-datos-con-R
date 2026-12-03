@@ -1,7 +1,7 @@
 ---
 title: "Aplicaciones y visualización de datos"
-subtitle: 'Construcción de dashboards y reportes<span class="cover-byline">Joshua Kunst · <a href="https://jkunst.com/" target="_blank" rel="noopener">jkunst.com</a></span>'
-css: [assets/curso.css, assets/portada-posicion.css, assets/teoria-dashboard.css]
+subtitle: 'Dashboards y temas visuales<span class="cover-byline">Joshua Kunst · <a href="https://jkunst.com/" target="_blank" rel="noopener">jkunst.com</a></span>'
+css: [assets/curso.css, assets/portada-posicion.css, assets/teoria-dashboard.css, assets/temas-slides.css]
 params:
   presentacion: 3
 ---
@@ -17,10 +17,9 @@ if (.Platform$OS.type == "windows") Sys.setlocale("LC_CTYPE", ".UTF-8")
 
 ## Dashboards en la analítica actual {.resumen-dashboard}
 
-- Reúnen métricas en una interfaz visual para seguir el desempeño.
-- Coordinan a los equipos con métricas compartidas, destacan situaciones que requieren atención y apoyan decisiones.
+- Reúnen indicadores, gráficos y tablas en una misma interfaz.
+- Permiten explorar los datos mediante controles y comparar los resultados de una selección.
 - Su utilidad depende de un propósito claro, usuarios definidos y datos consistentes.
-- La IA amplía la consulta de datos; la confianza requiere fuentes y definiciones compartidas.
 
 ::: {.referencia}
 [Databricks · Resumen y relevancia para la analítica actual](https://www.databricks.com/blog/what-are-dashboards){target="_blank" rel="noopener"}
@@ -28,7 +27,7 @@ if (.Platform$OS.type == "windows") Sys.setlocale("LC_CTYPE", ".UTF-8")
 
 ## Tipos de dashboard {.tabla-dashboard .clasificacion-dashboard}
 
-Los tipos se distinguen por su uso y pueden combinarse en una misma app.
+Una forma de categorizar los dashboards es según su uso.
 
 | Tipo | Usuarios | Horizonte | Actualización | Indicadores |
 |---|---|---|---|---|
@@ -59,67 +58,14 @@ Adaptación de [DataCamp · Tipos de dashboard](https://campus.datacamp.com/cour
 :::
 
 ::: {.notes}
+Acá los tipos se ordenan según el detalle de los datos y el período que abarcan. Un dashboard operacional muestra información más puntual y reciente; uno estratégico resume una mirada de más largo plazo. Al construir una Shiny app, esa diferencia orienta el contenido que mostramos, los filtros disponibles y la frecuencia de actualización.
+
 El plano toma de DataCamp el horizonte temporal y el nivel de agregación. La posición de cada tipo es orientativa. Los recuadros sustituyen los círculos y rombos, y expresan directamente audiencia, interactividad, frecuencia de actualización y cobertura. Las frecuencias se ajustan al marco presentado en la tabla anterior, basado en Databricks. Interactividad y cobertura describen usos habituales y pueden variar según la app. El diseño retoma la tipografía, los trazos y los recuadros de los grafos de reactividad del curso.
-:::
-
-## Componentes de un dashboard {.tabla-dashboard .componentes-dashboard}
-
-```{=html}
-<table aria-label="Componentes de un dashboard, su función y una representación visual">
-  <colgroup><col><col><col></colgroup>
-  <thead><tr><th>Componente</th><th>Función</th><th>Vista</th></tr></thead>
-  <tbody>
-    <tr><td>Indicador o KPI</td><td>Resume una medida relevante.</td><td><svg class="mini-componente" viewBox="0 0 184 48" role="img" aria-label="Tarjeta con una cifra"><rect class="mini-marco" x="1" y="1" width="182" height="46" rx="5"/><text x="12" y="18" class="mini-etiqueta">Indicador</text><text x="12" y="40" class="mini-valor">128</text></svg></td></tr>
-    <tr><td>Gráfico</td><td>Muestra patrones y relaciones.</td><td><svg class="mini-componente" viewBox="0 0 184 48" role="img" aria-label="Gráfico de cuatro columnas"><path class="mini-trazo" d="M9 43H175"/><rect class="mini-relleno" x="22" y="26" width="25" height="17"/><rect class="mini-relleno" x="60" y="15" width="25" height="28"/><rect class="mini-relleno" x="98" y="23" width="25" height="20"/><rect class="mini-relleno" x="136" y="5" width="25" height="38"/></svg></td></tr>
-    <tr><td>Filtro</td><td>Delimita los datos visibles.</td><td><svg class="mini-componente" viewBox="0 0 184 48" role="img" aria-label="Selector desplegable"><rect class="mini-marco" x="1" y="6" width="182" height="36" rx="5"/><text x="12" y="30" class="mini-texto">Todas</text><path class="mini-trazo" d="m157 21 7 7 7-7"/></svg></td></tr>
-    <tr><td>Detalle</td><td>Desglosa un resultado seleccionado.</td><td><svg class="mini-componente" viewBox="0 0 184 48" role="img" aria-label="Acceso del resumen al detalle"><rect class="mini-marco" x="1" y="9" width="72" height="30" rx="4"/><text x="8" y="29" class="mini-etiqueta">Resumen</text><path class="mini-trazo" d="M81 24h22m-6-6 6 6-6 6"/><path class="mini-trazo" d="M115 13h65m-65 11h65m-65 11h65"/></svg></td></tr>
-    <tr><td>Umbral</td><td>Señala un límite de atención.</td><td><svg class="mini-componente" viewBox="0 0 184 48" role="img" aria-label="Indicador con un límite señalado"><rect class="mini-fondo" x="9" y="22" width="166" height="14" rx="3"/><rect class="mini-relleno" x="9" y="22" width="94" height="14" rx="3"/><path class="mini-trazo" d="M129 15v28"/><text x="109" y="12" class="mini-etiqueta">Límite</text></svg></td></tr>
-    <tr><td>Anotación</td><td>Aporta contexto a un evento.</td><td><svg class="mini-componente" viewBox="0 0 184 48" role="img" aria-label="Línea con una nota sobre un evento"><path class="mini-trazo" d="m8 42 31-9 29 4 31-17 35 12 42-9"/><rect class="mini-marco" x="67" y="1" width="65" height="20" rx="4"/><text x="75" y="16" class="mini-etiqueta">Evento</text></svg></td></tr>
-    <tr><td>Referencia</td><td>Permite comparar un resultado.</td><td><svg class="mini-componente" viewBox="0 0 184 48" role="img" aria-label="Resultado comparado con una meta"><rect class="mini-relleno" x="9" y="23" width="112" height="15"/><path class="mini-trazo mini-discontinuo" d="M148 16v28"/><text x="132" y="12" class="mini-etiqueta">Meta</text></svg></td></tr>
-  </tbody>
-</table>
-```
-
-::: {.referencia}
-[Databricks · Componentes de un dashboard](https://www.databricks.com/blog/what-are-dashboards){target="_blank" rel="noopener"}
-:::
-
-## Dashboard, reporte, scorecard y visualización {.tabla-dashboard .formatos-dashboard}
-
-| Producto | Propósito | Forma habitual |
-|---|---|---|
-| Dashboard | Seguimiento del desempeño. | Vistas y filtros. |
-| Reporte | Explicación de un período. | Texto, tablas y gráficos. |
-| Scorecard | Cumplimiento de metas. | Indicadores y objetivos. |
-| Visualización | Comunicación de un patrón. | Un gráfico. |
-
-Los formatos pueden combinarse según el propósito.
-
-::: {.referencia}
-[Databricks · Diferencias entre formatos](https://www.databricks.com/blog/what-are-dashboards){target="_blank" rel="noopener"}
-:::
-
-## Información según el propósito del dashboard {.tabla-dashboard .informacion-dashboard}
-
-El contenido depende del propósito; no todos los aspectos deben aparecer.
-
-| Aspecto | Contenido |
-|---|---|
-| Resultado | Estado actual del indicador. |
-| Tiempo | Período y evolución. |
-| Magnitud | Tamaño del resultado y del cambio. |
-| Referencia | Meta, período anterior o grupo comparable. |
-| Explicación (opcional) | Desgloses para investigar factores asociados. |
-| Responsable (opcional) | Persona o equipo a cargo; puede definirse fuera del dashboard. |
-| Acción (opcional) | Siguiente paso; puede quedar a criterio del usuario. |
-
-::: {.referencia}
-[Databricks · Información para interpretar y actuar](https://www.databricks.com/blog/what-are-dashboards){target="_blank" rel="noopener"}
 :::
 
 ## Dashboard operacional {.demo-ames data-app-url="live/app-dash-operacional/"}
 
-Operacional · Orientada a equipos de operación y supervisión para seguir las ventas diarias.
+El calendario define el corte diario; la tabla conserva el detalle de las ventas de ese día.
 
 <iframe class="ames-app" src="live/app-dash-operacional/" title="Dashboard operacional con Ames" loading="lazy" allow="cross-origin-isolated"></iframe>
 
@@ -131,7 +77,7 @@ Usuario: equipos de operación y supervisión. El calendario reproduce un corte 
 
 ## Dashboard táctico {.demo-ames data-app-url="live/app-dash-tactico/"}
 
-Táctico · Orientada a jefaturas de área para comparar barrios por trimestre.
+El trimestre resume las ventas por barrio y permite compararlas con un período de referencia.
 
 <iframe class="ames-app" src="live/app-dash-tactico/" title="Dashboard táctico con Ames" loading="lazy" allow="cross-origin-isolated"></iframe>
 
@@ -141,366 +87,473 @@ Táctico · Orientada a jefaturas de área para comparar barrios por trimestre.
 Usuario: jefaturas de área. La vista trimestral resume la operación por barrio. Un selector identifica el período completo y otro elige la comparación: trimestre anterior o mismo trimestre del año anterior. La segunda opción conserva la estación del año. Los barrios se seleccionan y ordenan por su número de ventas en el período actual; cambiar entre ventas y mediana del precio conserva ese conjunto. Se muestran cuatro controles, frente a los ocho del analítico. No se atribuyen metas, cuotas ni participación de mercado a la base. Los USD son nominales. La fuente es modeldata::ames, documentada en [Datos Ames](https://modeldata.tidymodels.org/reference/ames.html){target="_blank" rel="noopener"}.
 :::
 
-## Dashboard estratégico {.demo-ames data-app-url="live/app-dash-estrategico/"}
-
-Estratégico · Orientada a la dirección para revisar montos y variaciones anuales.
-
-<iframe class="ames-app" src="live/app-dash-estrategico/" title="Dashboard estratégico con Ames" loading="lazy" allow="cross-origin-isolated"></iframe>
-
-<p class="rasgos-dashboard">Interactividad: baja–media · Actualización: semanal–mensual · Cobertura: organización</p>
-
-::: {.notes}
-Usuario: dirección. La app tiene un único input, el año del resumen. Los value boxes muestran el monto transado del año, el del anterior y su variación en millones de USD y porcentaje. Los tres value boxes llenan una fila de 150 px y el gráfico ocupa el espacio restante. Las barras parten de cero y se conservan todos los años como contexto; se destaca el elegido. Se usan 2006–2009 porque 2010 contiene solo enero a julio. El monto transado suma precios de registros de la base y no mide ingresos de una empresa ni rentabilidad. Los USD son nominales. La fuente es modeldata::ames, documentada en [Datos Ames](https://modeldata.tidymodels.org/reference/ames.html){target="_blank" rel="noopener"}.
-:::
-
 ## Dashboard analítico {.demo-ames data-app-url="live/app-dash-analitico/"}
 
-Analítico · Orientada a analistas y equipos de datos para explorar relaciones entre variables.
+Los filtros delimitan la muestra; el gráfico permite seleccionar puntos y explorar sus relaciones.
 
 <iframe class="ames-app" src="live/app-dash-analitico/" title="Dashboard analítico con Ames" loading="lazy" allow="cross-origin-isolated"></iframe>
 
 <p class="rasgos-dashboard">Interactividad: alta · Actualización: bajo demanda · Cobertura: varios ámbitos</p>
 
 ::: {.notes}
-Usuario: analistas y equipos de datos. Ocho inputs permiten cambiar años, barrio, rango de precio, condición de venta, variable explicativa, correlación, ajuste y número de grupos por cuantiles. Los controles se organizan en un acordeón con un panel abierto a la vez. La cobertura incluye precio, superficie habitable, terreno, garaje y año de construcción. Se muestran Pearson o Spearman, un ajuste lineal o cuadrático y su R² en la muestra, una matriz de correlaciones, una tabla por grupos y el detalle de registros. Los filtros globales recalculan el análisis. El rectángulo agrega un filtro para la correlación, la matriz, el ajuste y las tablas; el gráfico conserva los puntos y ejes globales como contexto. El doble clic restablece la selección. Se conserva el rectángulo durante el recálculo con brushOpts(resetOnNew = FALSE), y se limpia al cambiar los filtros globales o la variable. Los empates pueden reducir el número de grupos. Las asociaciones y el R² en la muestra no prueban causas ni desempeño predictivo en datos nuevos. Las superficies se convierten a m² con el factor 0.09290304. Fuentes: [Datos Ames](https://modeldata.tidymodels.org/reference/ames.html){target="_blank" rel="noopener"}, [cor()](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/cor.html){target="_blank" rel="noopener"}, [lm()](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/lm.html){target="_blank" rel="noopener"} y [brushedPoints()](https://shiny.posit.co/r/reference/shiny/latest/brushedpoints.html){target="_blank" rel="noopener"}.
+Usuario: analistas y equipos de datos. Ocho inputs permiten cambiar años, barrio, rango de precio, condición de venta, variable explicativa, correlación, ajuste y número de grupos por cuantiles. Seis controles generales se organizan en un acordeón con un panel abierto a la vez; al entrar se muestra la selección de ventas. El ajuste se ubica junto al gráfico y la cantidad de grupos en la pestaña Grupos, según la vista que modifican. La cobertura incluye precio, superficie habitable, terreno, garaje y año de construcción. Se muestran Pearson o Spearman, un ajuste lineal o cuadrático y su R² en la muestra, una matriz de correlaciones, una tabla por grupos y el detalle de registros. Los filtros globales recalculan el análisis. El rectángulo agrega un filtro para la correlación, la matriz, el ajuste y las tablas; el gráfico conserva los puntos y ejes globales como contexto. El doble clic restablece la selección. Se conserva el rectángulo durante el recálculo con brushOpts(resetOnNew = FALSE), y se limpia al cambiar los filtros globales o la variable. Los empates pueden reducir el número de grupos. Las asociaciones y el R² en la muestra no prueban causas ni desempeño predictivo en datos nuevos. Las superficies se convierten a m² con el factor 0.09290304. Fuentes: [Datos Ames](https://modeldata.tidymodels.org/reference/ames.html){target="_blank" rel="noopener"}, [cor()](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/cor.html){target="_blank" rel="noopener"}, [lm()](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/lm.html){target="_blank" rel="noopener"} y [brushedPoints()](https://shiny.posit.co/r/reference/shiny/latest/brushedpoints.html){target="_blank" rel="noopener"}.
 :::
 
-## Jerarquía visual y filtros {.teoria03}
+## Dashboard estratégico {.demo-ames data-app-url="live/app-dash-estrategico/"}
 
-En octubre, llegaron a tiempo 82 de 100 servicios de una red de buses, frente a una meta del 90 %. Para localizar la brecha, el dashboard analítico muestra todas las rutas del mes y permite consultar su detalle.
+La selección de un año muestra indicadores resumidos y conserva la serie completa como contexto.
 
-::: {.cuadros03 .dos03}
-::: {.cuadro03}
-<h3>Comparación · Octubre</h3>
+<iframe class="ames-app" src="live/app-dash-estrategico/" title="Dashboard estratégico con Ames" loading="lazy" allow="cross-origin-isolated"></iframe>
 
-| Ruta | A tiempo | Puntualidad |
-|---|---:|---:|
-| B | 28 de 40 | **70 %** |
-| A | 36 de 40 | 90 % |
-| C | 18 de 20 | 90 % |
-:::
-::: {.cuadro03 .fragment}
-<h3>Detalle · Ruta B</h3>
+<p class="rasgos-dashboard">Interactividad: baja–media · Actualización: semanal–mensual · Cobertura: organización</p>
 
-De los 40 servicios de la ruta B, 12 llegaron tarde. Se consultan sus horarios para investigar cuándo se producen los atrasos.
-:::
+::: {.notes}
+Usuario: dirección. La app tiene un único input, el año del resumen. Los value boxes muestran el monto transado del año, el del anterior y su variación en millones de USD y porcentaje. Los tres value boxes se apilan en una columna a la izquierda y el gráfico ocupa los tres cuartos restantes del ancho, con toda la altura disponible. Las barras parten de cero y se conservan todos los años como contexto; se destaca el elegido. Se usan 2006–2009 porque 2010 contiene solo enero a julio. El monto transado suma precios de registros de la base y no mide ingresos de una empresa ni rentabilidad. Los USD son nominales. La fuente es modeldata::ames, documentada en [Datos Ames](https://modeldata.tidymodels.org/reference/ames.html){target="_blank" rel="noopener"}.
 :::
 
-El **mes** filtra toda la página. El selector de **ruta** se ubica junto al detalle: al elegir B, las rutas A y C siguen visibles para comparar.
+## Componentes de un dashboard {.tabla-dashboard .componentes-dashboard}
+
+```{=html}
+<table aria-label="Componentes de un dashboard, su propósito, funciones de apoyo y una representación visual">
+  <colgroup><col><col><col><col></colgroup>
+  <thead><tr><th>Componente</th><th>Propósito</th><th>Funciones de apoyo</th><th>Vista</th></tr></thead>
+  <tbody>
+    <tr><td>Indicador o KPI</td><td>Resume una medida relevante.</td><td class="funciones-componente"><a href="https://rstudio.github.io/bslib/reference/value_box.html" target="_blank" rel="noopener"><code>value_box()</code></a></td><td><svg class="mini-componente" viewBox="0 0 184 48" role="img" aria-label="Tarjeta con una cifra"><rect class="mini-marco" x="1" y="1" width="182" height="46" rx="5"/><text x="12" y="18" class="mini-etiqueta">Indicador</text><text x="12" y="40" class="mini-valor">128</text></svg></td></tr>
+    <tr><td>Gráfico</td><td>Muestra patrones y relaciones.</td><td class="funciones-componente"><a href="https://shiny.posit.co/r/reference/shiny/latest/plotoutput.html" target="_blank" rel="noopener"><code>plotOutput()</code></a> / <a href="https://shiny.posit.co/r/reference/shiny/latest/renderplot.html" target="_blank" rel="noopener"><code>renderPlot()</code></a></td><td><svg class="mini-componente" viewBox="0 0 184 48" role="img" aria-label="Gráfico de cuatro columnas"><path class="mini-trazo" d="M9 43H175"/><rect class="mini-relleno" x="22" y="26" width="25" height="17"/><rect class="mini-relleno" x="60" y="15" width="25" height="28"/><rect class="mini-relleno" x="98" y="23" width="25" height="20"/><rect class="mini-relleno" x="136" y="5" width="25" height="38"/></svg></td></tr>
+    <tr><td>Filtro</td><td>Delimita los datos visibles.</td><td class="funciones-componente"><a href="https://shiny.posit.co/r/reference/shiny/latest/selectinput.html" target="_blank" rel="noopener"><code>selectInput()</code></a> / <a href="https://shiny.posit.co/r/reference/shiny/latest/sliderinput.html" target="_blank" rel="noopener"><code>sliderInput()</code></a></td><td><svg class="mini-componente" viewBox="0 0 184 48" role="img" aria-label="Selector desplegable"><rect class="mini-marco" x="1" y="6" width="182" height="36" rx="5"/><text x="12" y="30" class="mini-texto">Todas</text><path class="mini-trazo" d="m157 21 7 7 7-7"/></svg></td></tr>
+    <tr><td>Detalle</td><td>Desglosa un resultado seleccionado.</td><td class="funciones-componente"><a href="https://shiny.posit.co/r/reference/shiny/latest/rendertable.html" target="_blank" rel="noopener"><code>tableOutput()</code></a> / <a href="https://shiny.posit.co/r/reference/shiny/latest/rendertable.html" target="_blank" rel="noopener"><code>renderTable()</code></a></td><td><svg class="mini-componente" viewBox="0 0 184 48" role="img" aria-label="Acceso del resumen al detalle"><rect class="mini-marco" x="1" y="9" width="72" height="30" rx="4"/><text x="8" y="29" class="mini-etiqueta">Resumen</text><path class="mini-trazo" d="M81 24h22m-6-6 6 6-6 6"/><path class="mini-trazo" d="M115 13h65m-65 11h65m-65 11h65"/></svg></td></tr>
+    <tr><td>Umbral</td><td>Señala un límite de atención.</td><td class="funciones-componente"><a href="https://shiny.posit.co/r/reference/shiny/latest/conditionalpanel.html" target="_blank" rel="noopener"><code>conditionalPanel()</code></a></td><td><svg class="mini-componente" viewBox="0 0 184 48" role="img" aria-label="Indicador con un límite señalado"><rect class="mini-fondo" x="9" y="22" width="166" height="14" rx="3"/><rect class="mini-relleno" x="9" y="22" width="94" height="14" rx="3"/><path class="mini-trazo" d="M129 15v28"/><text x="109" y="12" class="mini-etiqueta">Límite</text></svg></td></tr>
+    <tr><td>Anotación</td><td>Aporta contexto a un evento.</td><td class="funciones-componente"><a href="https://rstudio.github.io/bslib/reference/tooltip.html" target="_blank" rel="noopener"><code>tooltip()</code></a> / <a href="https://rstudio.github.io/bslib/reference/card_body.html" target="_blank" rel="noopener"><code>card_footer()</code></a></td><td><svg class="mini-componente" viewBox="0 0 184 48" role="img" aria-label="Línea con una nota sobre un evento"><path class="mini-trazo" d="m8 42 31-9 29 4 31-17 35 12 42-9"/><rect class="mini-marco" x="67" y="1" width="65" height="20" rx="4"/><text x="75" y="16" class="mini-etiqueta">Evento</text></svg></td></tr>
+    <tr><td>Referencia</td><td>Permite comparar un resultado.</td><td class="funciones-componente"><a href="https://stat.ethz.ch/R-manual/R-devel/library/graphics/html/abline.html" target="_blank" rel="noopener"><code>abline()</code></a> / <a href="https://ggplot2.tidyverse.org/reference/geom_abline.html" target="_blank" rel="noopener"><code>geom_hline()</code></a></td><td><svg class="mini-componente" viewBox="0 0 184 48" role="img" aria-label="Resultado comparado con una meta"><rect class="mini-relleno" x="9" y="23" width="112" height="15"/><path class="mini-trazo mini-discontinuo" d="M148 16v28"/><text x="132" y="12" class="mini-etiqueta">Meta</text></svg></td></tr>
+  </tbody>
+</table>
+```
 
 ::: {.referencia}
-[Dashboard Design Patterns · Composición e interacción](https://dashboarddesignpatterns.github.io/patterns.html){target="_blank" rel="noopener"}
+[Databricks · Componentes de un dashboard](https://www.databricks.com/blog/what-are-dashboards){target="_blank" rel="noopener"}
 :::
 
-## Funciones del color {.teoria03}
+## Planificación de un dashboard {.tabla-dashboard .planificacion-dashboard}
 
-Ya se identificó la ruta B. Al preparar el gráfico, se elige el color según la lectura que se quiere facilitar.
+Las decisiones de la interfaz se toman a partir de la tarea.
 
-::: {.cuadros03}
-::: {.cuadro03}
-<h3>Distinguir rutas</h3>
-
-<span class="muestra03" style="--tono:#26648b">A</span> <span class="muestra03" style="--tono:#99551e">B</span> <span class="muestra03" style="--tono:#685183">C</span>
-
-Un color por ruta permite seguirla a través de varios meses.
-:::
-::: {.cuadro03}
-<h3>Representar magnitud</h3>
-
-<span class="muestra03" style="--tono:#e2efed;color:#234">70 %</span> <span class="muestra03" style="--tono:#a4c8c4;color:#234">80 %</span> <span class="muestra03" style="--tono:#176b68">90 %</span>
-
-Una escala ordenada muestra niveles de puntualidad.
-:::
-::: {.cuadro03}
-<h3>Destacar la selección</h3>
-
-<span class="muestra03" style="--tono:#e2e7e9;color:#345">A</span> <span class="muestra03" style="--tono:#176b68">B</span> <span class="muestra03" style="--tono:#e2e7e9;color:#345">C</span>
-
-Para el reporte de octubre se elige este uso: B lleva el acento y una etiqueta.
-:::
-:::
+| Paso | Decisión |
+|---|---|
+| 1. Acotar la tarea | Se decide el resultado que debe obtener el usuario y el alcance de la consulta. |
+| 2. Elegir las salidas | Se decide la información que aporta cada vista y se evitan salidas que repiten el mismo resultado. |
+| 3. Delimitar la interacción | Se decide qué puede cambiar el usuario, qué queda fijo y qué opciones y rangos se permiten. |
+| 4. Organizar las vistas | Se decide lo que permanece visible, el detalle que se abre a demanda y la ubicación de controles globales y locales. |
+| 5. Conectar y comprobar | Se comprueba que cada control afecte las vistas previstas y que los casos sin resultados tengan una respuesta clara. |
 
 ::: {.referencia}
-[Wilke · Funciones del color](https://clauswilke.com/dataviz/color-basics.html){target="_blank" rel="noopener"}
-:::
-
-## Títulos y anotaciones {.teoria03}
-
-::: {.cuadros03 .dos03}
-::: {.cuadro03}
-<h3>Dashboard</h3>
-
-**Puntualidad por ruta**
-
-El mes y la ruta se pueden cambiar. El título identifica la medida que se está explorando.
-:::
-::: {.cuadro03}
-<h3>Reporte de octubre</h3>
-
-**La ruta B concentró 12 de los 18 atrasos de la red**
-
-<div role="img" aria-label="Servicios atrasados en octubre: ruta B, 12; ruta A, 4; ruta C, 2.">
-<div class="puntualidad03" style="margin:.4em 0"><span style="width:100%;text-align:left">B · 12</span></div>
-<div class="puntualidad03" style="margin:.4em 0"><span style="width:33.33%;background:#c4d7d6;color:#234;text-align:left">A · 4</span></div>
-<div class="puntualidad03" style="margin:.4em 0"><span style="width:16.67%;background:#c4d7d6;color:#234;text-align:left">C · 2</span></div>
-</div>
-:::
-:::
-
-El reporte fija el período y comunica lo que se encontró al explorar el tablero.
-
-::: {.referencia}
-[Storytelling with Data · Títulos y anotaciones](https://www.storytellingwithdata.com/blog/2020/7/1/words-are-your-friendbut-only-if-you-choose-them-wisely){target="_blank" rel="noopener"}
-:::
-
-## Un dashboard para comparar países
-
-Se retoma el ejercicio de países de la clase 02. Aplicamos la misma secuencia: seleccionar un grupo, comparar sus integrantes y guardar el hallazgo. Ahora el grupo es un continente y la medida es la esperanza de vida.
-
-- El continente define qué países entran en la comparación.
-- El indicador resume el grupo. El gráfico permite identificar los países que lo componen.
-- La ficha conserva la selección después de cerrar el dashboard.
-
-::: {.referencia}
-[Abrir el proyecto de clase (.zip)](assets/paises/dashboard-paises.zip){target="_blank" rel="noopener"}
+[bslib · Dashboards con Shiny](https://rstudio.github.io/bslib/articles/dashboards/index.html){target="_blank" rel="noopener"} · [Shiny · Validación de selecciones](https://shiny.posit.co/r/reference/shiny/latest/validate.html){target="_blank" rel="noopener"}
 :::
 
 ::: {.notes}
-Se abre el proyecto en RStudio, se ejecuta app.R y se comparte pantalla. Se empieza en Europa y se vuelve a la app después de cada decisión.
+Esta secuencia es una propuesta de trabajo del curso para planificar una Shiny app. La documentación de Shiny y bslib respalda los componentes y mecanismos de implementación.
+
+Definir los controles es una decisión central de diseño: se ofrecen las selecciones que ayudan a resolver la tarea. selectInput() delimita las opciones mediante choices; sliderInput() define los límites y pasos del rango. Las combinaciones entre controles también se revisan para conservar resultados válidos e interpretables. En el servidor, validate() y need() permiten comprobar las condiciones necesarias para producir las salidas. Las referencias técnicas son [selectInput()](https://shiny.posit.co/r/reference/shiny/latest/selectinput.html){target="_blank" rel="noopener"}, [sliderInput()](https://shiny.posit.co/r/reference/shiny/latest/sliderinput.html){target="_blank" rel="noopener"} y [validate() y need()](https://shiny.posit.co/r/reference/shiny/latest/validate.html){target="_blank" rel="noopener"}.
 :::
 
-## Antes del gráfico se define la tarea
+## Patrones de dashboard · Datos {.patrones-dashboard}
 
-Una coordinadora prepara una ficha sobre longevidad en Europa. Necesita identificar al país que encabeza el grupo y comprobar cuán cerca está el segundo.
+<div class="patrones-logo"><a href="https://dashboarddesignpatterns.github.io/" target="_blank" rel="noopener"><img src="assets/dashboards/patterns/logo-transparente.png" alt="Dashboard Design Patterns"></a></div>
 
-| Decisión de diseño | Aplicación al caso |
-|---|---|
-| Datos · qué | Una fila por país, un continente y una medida en años, todos de 2007. |
-| Tarea · para qué | Ordenar los países y comparar los dos primeros. |
-| Representación · cómo | Posición sobre una escala común, orden descendente y valores legibles. |
+::: {.patrones-contenido}
+El catálogo reúne alternativas para decidir cuánto detalle se conserva en el dashboard.
 
-Este recorrido adapta el marco de Tamara Munzner. Si la tarea cambia a explorar la relación con el ingreso, vuelve a tener sentido la dispersión.
+<div class="patrones-figura"><img class="patrones-imagen" src="assets/dashboards/patterns/datos-transparente.png" alt="Patrones de datos: registros detallados, agregaciones, umbrales y filtros, medidas derivadas y valores individuales."></div>
+:::
 
 ::: {.referencia}
-[Munzner · Visualization Analysis and Design](https://www.cs.ubc.ca/~tmm/vadbook/){target="_blank" rel="noopener"}
+Bach et al. · Fondo adaptado a transparencia · [Dashboard Design Patterns · Catálogo de patrones](https://dashboarddesignpatterns.github.io/patterns.html){target="_blank" rel="noopener"}
 :::
 
-## Estructura del dashboard {#del-encargo-al-boceto}
+## Patrones de dashboard · Representación visual {.patrones-dashboard}
 
-| Zona de la pantalla | Contenido | Qué permite leer |
-|---|---|---|
-| Contexto compartido | Continente y año, visibles al entrar | A qué población se refiere la página. |
-| Resumen | Número de países y mediana en años | Tamaño del grupo y valor central. |
-| Comparación principal | Ranking ordenado | Qué país encabeza el grupo y quién le sigue. |
-| Detalle bajo demanda | Tabla completa en el acordeón | El valor exacto de cualquier país. |
+<div class="patrones-logo"><a href="https://dashboarddesignpatterns.github.io/" target="_blank" rel="noopener"><img src="assets/dashboards/patterns/logo-transparente.png" alt="Dashboard Design Patterns"></a></div>
 
-Se dibuja primero esta composición en papel. La tabla se despliega al necesitarla y el filtro que afecta a toda la página conserva una posición estable.
+::: {.patrones-contenido}
+Las representaciones permiten mostrar el detalle o resumir una medida en la interfaz.
+
+<div class="patrones-figura"><img class="patrones-imagen" src="assets/dashboards/patterns/representacion-transparente.png" alt="Patrones de representación visual: listas, tablas, gráficos detallados, minigráficos, medidores, indicadores, flechas y cifras."></div>
+:::
 
 ::: {.referencia}
-[Bach et al. · Dashboard Design Patterns](https://dashboarddesignpatterns.github.io/){target="_blank" rel="noopener"}
+Bach et al. · Fondo adaptado a transparencia · [Dashboard Design Patterns · Catálogo de patrones](https://dashboarddesignpatterns.github.io/patterns.html){target="_blank" rel="noopener"}
 :::
 
-## La vista inicial
+## Patrones de dashboard · Metadatos {.patrones-dashboard}
 
-![](assets/paises/dashboard.png){height="500" fig-alt="Dashboard ejecutado con Europa seleccionado, 30 países, mediana y ranking."}
+<div class="patrones-logo"><a href="https://dashboarddesignpatterns.github.io/" target="_blank" rel="noopener"><img src="assets/dashboards/patterns/logo-transparente.png" alt="Dashboard Design Patterns"></a></div>
 
-Se empieza por el grupo y su mediana. El ranking permite identificar al país que encabeza la comparación.
+::: {.patrones-contenido}
+La fuente, las definiciones y la actualización aportan contexto a las salidas de la app.
 
-## El mismo grupo, dos lecturas
-
-```{r}
-#| echo: false
-#| fig-width: 12
-#| fig-height: 3.2
-#| fig-alt: "A la izquierda, ingreso y esperanza de vida en Europa. A la derecha, los cinco países con mayor esperanza de vida."
-paises <- read.csv("apps/07-dashboard-paises/paises.csv", fileEncoding = "UTF-8")
-europa <- subset(paises, continente == "Europa")
-par(mfrow = c(1, 2), mar = c(4, 5, 2, 1))
-plot(europa$pib_per_capita, europa$esperanza_de_vida, log = "x",
-     xlab = "PIB per cápita (escala log)", ylab = "Esperanza de vida (años)",
-     pch = 19, col = "#176B68", main = "Relación entre dos variables")
-cinco <- head(europa[order(-europa$esperanza_de_vida), ], 5)
-par(mar = c(4, 7, 2, 1))
-barplot(rev(cinco$esperanza_de_vida), names.arg = rev(cinco$pais),
-        horiz = TRUE, las = 1, xlim = c(0, 90), border = NA,
-        col = c(rep("#C4D7D6", 4), "#176B68"), xlab = "Años",
-        main = "Países con mayor esperanza de vida")
-```
-
-La dispersión permite comparar países de ingreso parecido. El orden de las barras permite encontrar a Islandia de inmediato. Ambas vistas usan los mismos 30 países de Europa en 2007.
-
-## Una cifra necesita una unidad
-
-:::: {.columns}
-::: {.column width="50%"}
-### 30 países
-Es el número de observaciones que entran en la vista de Europa.
+<div class="patrones-figura"><img class="patrones-imagen" src="assets/dashboards/patterns/metadatos-transparente.png" alt="Patrones de metadatos: fuente, advertencias, descripción de datos, fecha de actualización y anotaciones."></div>
 :::
-::: {.column width="50%"}
-### `r sprintf("%.1f", median(europa$esperanza_de_vida))` años
-Es la mediana de esperanza de vida entre esos países. Cada país pesa lo mismo.
-:::
-::::
-
-Al cambiar de continente se recalculan ambos indicadores. Una media ponderada por población respondería a otra pregunta.
-
-## Indicadores reactivos {#de-la-selección-a-los-indicadores}
-
-```r
-seleccion <- reactive(seleccionar(input$continente))
-
-output$cantidad <- renderText(nrow(seleccion()))
-
-output$mediana <- renderText({
-  sprintf("%.1f años", median(seleccion()$esperanza_de_vida))
-})
-```
-
-Se reutiliza la misma selección en el gráfico y la tabla. Así las cifras de las tarjetas describen exactamente los países que se ven debajo.
-
-## Jerarquía en la página
-
-```r
-layout_columns(
-  value_box("Países incluidos", textOutput("cantidad")),
-  value_box("Mediana entre países", textOutput("mediana")),
-  col_widths = c(5, 7)
-)
-```
-
-Se lee primero el tamaño del grupo y después su mediana. A continuación se reserva una tarjeta completa para el ranking. La tabla de detalle queda dentro de un acordeón.
-
-::: {.notes}
-Se reduce el ancho del navegador, se abre la tabla y se cambia a Oceanía. Allí aparecen dos barras y el indicador muestra dos países.
-:::
-
-## Una decisión de color
-
-En el ranking, el tono más intenso identifica al país con mayor esperanza de vida. La posición y la longitud de las barras muestran el orden y la magnitud.
-
-```r
-colores <- c(rep("#C4D7D6", nrow(cinco) - 1), "#176B68")
-```
-
-Las filas se dibujan de abajo hacia arriba. Con Oceanía, la misma regla pinta una barra clara y una de acento.
-
-## El mismo ranking, dos mensajes
-
-```{r foco-europa}
-#| echo: false
-#| fig-width: 12
-#| fig-height: 3.4
-#| fig-alt: "Dos gráficos con los mismos cinco países. A la izquierda aparecen por nombre y en cinco colores. A la derecha se ordenan por esperanza de vida y se destaca Islandia."
-pares <- cinco[order(cinco$pais), ]
-par(mfrow = c(1, 2), mar = c(4, 6, 2, 1))
-barplot(pares$esperanza_de_vida, names.arg = pares$pais,
-        horiz = TRUE, las = 1, border = NA, xlim = c(0, 91),
-        col = c("#648DA8", "#DC9657", "#72A389", "#AC83A2", "#CCA74E"),
-        main = "Cinco países europeos", xlab = "Esperanza de vida (años)")
-orden <- cinco[nrow(cinco):1, ]
-y <- barplot(orden$esperanza_de_vida, names.arg = orden$pais,
-             horiz = TRUE, las = 1, border = NA, xlim = c(0, 91),
-             col = c(rep("#C4D7D6", 4), "#176B68"),
-             main = "Islandia y Suiza encabezan el grupo", xlab = "Años")
-text(orden$esperanza_de_vida, y, formatC(orden$esperanza_de_vida,
-     format = "f", digits = 2, decimal.mark = ","), pos = 4, cex = .85)
-```
-
-Se conservan los cinco valores y la escala desde cero. Al ordenar, retirar colores redundantes y etiquetar los valores, se percibe la cercanía entre Islandia y Suiza.
 
 ::: {.referencia}
-[Knaflic · Reducir ruido y dirigir la atención](https://www.storytellingwithdata.com/blog/two-tips-for-better-graphs){target="_blank" rel="noopener"}
+Bach et al. · Fondo adaptado a transparencia · [Dashboard Design Patterns · Catálogo de patrones](https://dashboarddesignpatterns.github.io/patterns.html){target="_blank" rel="noopener"}
 :::
 
-## Titular del reporte {#del-título-descriptivo-al-hallazgo}
+# Temas {.section-slide}
 
-| En el dashboard | En la ficha de Europa |
-|---|---|
-| «Mayor esperanza de vida por país» sigue siendo válido al cambiar el filtro. | «Islandia y Suiza encabezan el grupo, separadas por 0,06 años» expresa el resultado de esta selección. |
+## Temas {.temas-referencia-2025}
 
-La diferencia se calcula con los valores originales, 81,757 y 81,701. Después se redondea para el titular. El color identifica al primero y las cifras muestran el tamaño de la diferencia.
+- Al principio, las apps suelen parecerse porque nos concentramos en su funcionalidad.
+- Existen funciones y paquetes para adecuar el lenguaje visual de cada aplicación.
 
-## Prueba de lectura en clase
+::: {.referencia}
+[bslib · Temas para aplicaciones Shiny](https://rstudio.github.io/bslib/articles/theming/){target="_blank" rel="noopener"}
+:::
 
-1. Se comparte la vista de Europa durante diez segundos. Cada participante anota el país que encabeza el grupo y la unidad.
-2. Se abre el detalle y se verifica el margen respecto del segundo país. Se registra qué hubo que buscar.
-3. Se cambia a Oceanía. Se comprueba que el título, el contador y las dos barras describen la nueva selección.
+<div class="temas-imagen-2025"><img src="assets/temas/shinythemes.png" alt="La misma aplicación con distintos temas, referencia del curso 2025."></div>
 
-Si se reconoce al líder pero se interpreta la cifra como porcentaje, se corrige la etiqueta. Si el lector tiene que abrir la tabla para encontrar al líder, se revisa el orden de la vista.
+## Temas · Bootswatch {.temas-referencia-2025}
 
-## El tema del dashboard
+Los temas predefinidos son lo más fácil de implementar, sin cambiar el resto del código. Las opciones se encuentran en el [catálogo de Bootswatch](https://bootswatch.com/){target="_blank" rel="noopener"}.
 
-```r
+Se aplica `theme = bs_theme(bootswatch = "lux")` dentro de `page_sidebar()` o `page_fillable()`, por ejemplo.
+
+<div class="temas-imagen-2025"><img src="assets/temas/bootswatch.png" alt="Catálogo de temas predefinidos de Bootswatch."></div>
+
+## App 07 · Tema {auto-animate="true" auto-animate-id="tema-app07" .codigo-animado}
+
+```{.r code-line-numbers="true"}
 ui <- page_sidebar(
-  title = "Esperanza de vida por continente · 2007",
-  theme = bs_theme(primary = "#176B68"),
-  sidebar = sidebar(controles),
-  contenido
+  title = "La app de pasajeros",
+  sidebar = sidebar(
+    sliderInput("horizonte", "Meses de pronóstico", 6, 48, 12, step = 6),
+    sliderInput("nivel", "Nivel del intervalo", 80, 95, 95, step = 5, post = "%")
+  ),
+  ...
 )
 ```
 
-El tema define el acento de los componentes Bootstrap. El gráfico base recibe su paleta al dibujarse. En clase se modifica `primary` y se observa el botón de descarga.
+Se recupera la interfaz de la App 06.
 
-## Una identidad compartida
+## App 07 · Tema {auto-animate="true" auto-animate-id="tema-app07" .codigo-animado}
 
-:::: {.columns}
-::: {.column width="52%"}
-`_brand.yml`
-
-```yaml
-color:
-  primary: "#176B68"
-typography:
-  base: Arial
-  headings: Arial
+```{.r code-line-numbers="3"}
+ui <- page_sidebar(
+  title = "La app de pasajeros",
+  theme = bs_theme(bootswatch = "lux"),
+  sidebar = sidebar(
+    sliderInput("horizonte", "Meses de pronóstico", 6, 48, 12, step = 6),
+    sliderInput("nivel", "Nivel del intervalo", 80, 95, 95, step = 5, post = "%")
+  ),
+  ...
+)
 ```
-:::
-::: {.column width="48%"}
-En la app se aplica el archivo con `bs_theme(brand = "_brand.yml")`.
 
-Al renderizar la ficha HTML, Quarto lee la marca de la carpeta. Se pueden actualizar el color y la tipografía en un solo lugar.
+Se agrega el tema predefinido; se conserva el resto de la App 06.
+
+## App 07 {.demo-tema data-app-url="live/07-airpassengers-bootswatch/"}
+
+<iframe class="tema-app" src="live/07-airpassengers-bootswatch/" title="App 07 · Pasajeros" loading="lazy" allow="cross-origin-isolated"></iframe>
+
+## App 07 · Repaso {.repaso-codeblock}
+
+::: {.codeblock file="apps/07-airpassengers-bootswatch/app.R" marker="highlight" code_size="16"}
+- 14 Se agrega el tema predefinido en page_sidebar().
+- 31-36 full_screen = TRUE permite ampliar un gráfico o la tabla para revisar el detalle y volver a la vista del dashboard.
 :::
-::::
+
+## Aplicación de temas a gráficos en R {.thematic-explicacion}
+
+El tema de la interfaz no cambia por sí solo los gráficos de `renderPlot()`. El paquete thematic permite incorporar colores y tipografías de la aplicación en ggplot2, gráficos base y lattice.
+
+```r
+library(shiny)
+library(bslib)
+library(ggplot2)
+library(thematic)
+
+thematic_shiny(font = "auto")
+
+ui <- page_sidebar(...)
+```
+
+Se activa una vez en `app.R`, después de cargar los paquetes y antes de definir `ui`. `font = "auto"` permite incorporar también la tipografía de la interfaz.
 
 ::: {.referencia}
-[Marca compartida en bslib](https://rstudio.github.io/bslib/articles/brand-yml/){target="_blank" rel="noopener"}
+[thematic · Temas automáticos en Shiny](https://rstudio.github.io/thematic/articles/auto.html){target="_blank" rel="noopener"}
 :::
 
-## La marca en los dos productos
+<img class="thematic-hex" src="assets/temas/thematic-logo.png" alt="Logo del paquete thematic">
 
-:::: {.columns}
-::: {.column width="52%"}
-Dashboard interactivo
+## thematic {.demo-tema data-app-url="live/app-thematic/"}
 
-![](assets/paises/dashboard.png){width="100%" fig-alt="Vista inicial de Europa en Shiny."}
-:::
-::: {.column width="48%"}
-Ficha HTML de la misma selección
+<iframe class="tema-app" src="live/app-thematic/" title="thematic · Tipografías y colores en gráficos R" loading="lazy" allow="cross-origin-isolated"></iframe>
 
-![](assets/paises/ficha.png){width="100%" fig-alt="Ficha de Europa con el titular, ranking y fuente."}
-:::
-::::
+## `bs_theme()`
 
-## Ficha de resultados {#del-dashboard-a-una-página}
+Los temas predefinidos son un punto de partida. `bs_theme()` permite ajustar el lenguaje visual de la aplicación: tipografías, colores de fondo y de los componentes, bordes, tamaños y espacios.
 
-Europa · 2007
+`bs_theme_preview()` abre una vista interactiva para explorar los temas y sus parámetros.
 
-> Islandia registra la mayor esperanza de vida entre los 30 países europeos incluidos, con 81,8 años.
+```r
+library(bslib)
 
-Se conserva la cifra, el grupo comparado, el año y la fuente. El ranking acompaña el titular para que se pueda contrastar con los países siguientes.
+bs_theme_preview()
+
+# Para una app existente
+run_with_themer(app)
+```
 
 ::: {.referencia}
-[Descargar la ficha de ejemplo (.zip)](assets/paises/ficha-europa.zip){target="_blank" rel="noopener"}
+[bslib · Vista previa de temas](https://rstudio.github.io/bslib/reference/bs_theme_preview.html){target="_blank" rel="noopener"}
 :::
 
-## Taller · Cambio de audiencia
+## Aplicación de estilos {.tema-comparacion}
 
-1. Se abre el dashboard en Europa y se conserva una referencia del resultado.
-2. Se cambia a Américas y se contrasta el país que encabeza el ranking con la tabla.
-3. Se mueve el ranking antes de los indicadores y se comparte por chat la primera lectura de cada composición.
+::::: {.tema-columnas}
+:::: {.tema-codigo}
 
-Se cierra con una decisión de diseño por grupo: qué componente merece más espacio y qué dato permite justificarlo.
+```{.r code-line-numbers="true"}
+tema <- bs_theme(
+  version = 5,
+  bg = "#FFFFFF",
+  fg = "#303030",
+  primary = "#EC0000",
+  secondary = "#EC0000",
+  "navbar-bg" = "#EC0000",
+  base_font = font_google(
+    "Open Sans"
+  ),
+  heading_font =
+    "Open Sans",
+  "border-radius" =
+    "0.25rem"
+)
+```
+
+::::
+:::: {.tema-resultado}
+<iframe src="assets/temas/santander.html" title="Vista de identidad visual" loading="lazy"></iframe>
+::::
+:::::
+
+El rojo identifica la navbar, los controles y el gráfico.
+
+
+## Aplicación de estilos {.tema-comparacion}
+
+::::: {.tema-columnas}
+:::: {.tema-codigo}
+
+```{.r code-line-numbers="true"}
+tema <- bs_theme(
+  version = 5,
+  bg = "#EBEBEB",
+  fg = "#333333",
+  primary = "#2968C8",
+  secondary = "#FFE600",
+  "navbar-bg" = "#FFE600",
+  "card-bg" = "#FFFFFF",
+  base_font = font_google(
+    "Montserrat"
+  ),
+  heading_font =
+    "Montserrat",
+  "border-radius" =
+    "0.4rem"
+)
+```
+
+::::
+:::: {.tema-resultado}
+<iframe src="assets/temas/mercadolibre.html" title="Vista de identidad visual" loading="lazy"></iframe>
+::::
+:::::
+
+Se conserva la navbar amarilla y el acento azul; el fondo es gris y las tarjetas son blancas.
+
+
+## Aplicación de estilos {.tema-comparacion}
+
+::::: {.tema-columnas}
+:::: {.tema-codigo}
+
+```{.r code-line-numbers="true"}
+tema <- bs_theme(
+  version = 5,
+  bg = "#F5F5F5",
+  fg = "#343E49",
+  primary = "#AAD500",
+  secondary = "#495867",
+  "navbar-bg" = "#FAFAFA",
+  navbar_light_brand_color
+    = "#AAD500",
+  "card-bg" = "#FFFFFF",
+  base_font = font_google(
+    "Outfit"
+  ),
+  heading_font = "Outfit",
+  "border-radius" =
+    "1.5rem"
+)
+```
+
+::::
+:::: {.tema-resultado}
+<iframe src="assets/temas/falabella.html" title="Vista de identidad visual" loading="lazy"></iframe>
+::::
+:::::
+
+La navbar es gris clara, el nombre es verde y las tarjetas son blancas.
+
+
+## Aplicación de estilos {.tema-comparacion}
+
+::::: {.tema-columnas}
+:::: {.tema-codigo}
+
+```{.r code-line-numbers="true"}
+tema <- bs_theme(
+  version = 5,
+  bg = "#F4F4F1",
+  fg = "#172B4D",
+  primary = "#0E4F5A",
+  secondary = "#607D84",
+  "navbar-bg" = "#0E4F5A",
+  "card-bg" = "#FFFFFF",
+  base_font = font_google(
+    "IBM Plex Sans",
+    local = FALSE
+  ),
+  heading_font =
+    "IBM Plex Sans",
+  "border-radius" =
+    "0.65rem"
+)
+```
+
+::::
+:::: {.tema-resultado}
+<iframe src="assets/temas/curso.html" title="Vista de identidad visual" loading="lazy"></iframe>
+::::
+:::::
+
+Se combinan el verde de CensoLab y la tipografía IBM Plex Sans usada en aEstudio.
+
+
+## App 08 · Tema {auto-animate="true" auto-animate-id="tema-app08" .codigo-animado}
+
+::: {data-id="app08-ui"}
+
+```{.r code-line-numbers="true"}
+ui <- page_sidebar(
+  title = "La app de pasajeros",
+  theme = bs_theme(bootswatch = "lux"),
+  ...
+)
+```
+
+:::
+
+Se conserva la UI de la App 07, con su sidebar y la misma distribución de resultados.
+
+## App 08 · Tema {auto-animate="true" auto-animate-id="tema-app08" .codigo-animado}
+
+::: {data-id="app08-definicion"}
+
+```{.r code-line-numbers="1-12"}
+tema_curso <- bs_theme(
+  version = 5,
+  bg = "#F4F4F1",
+  fg = "#172B4D",
+  primary = "#0E4F5A",
+  secondary = "#607D84",
+  "navbar-bg" = "#0E4F5A",
+  "card-bg" = "#FFFFFF",
+  base_font = font_google("IBM Plex Sans", local = FALSE),
+  heading_font = "IBM Plex Sans",
+  "border-radius" = "0.65rem"
+)
+```
+
+:::
+
+::: {data-id="app08-ui"}
+
+```{.r code-line-numbers="true"}
+ui <- page_sidebar(
+  title = "La app de pasajeros",
+  theme = bs_theme(bootswatch = "lux"),
+  ...
+)
+```
+
+:::
+
+Se define el tema antes de construir la interfaz.
+
+## App 08 · Tema {auto-animate="true" auto-animate-id="tema-app08" .codigo-animado}
+
+::: {data-id="app08-definicion"}
+
+```{.r code-line-numbers="true"}
+tema_curso <- bs_theme(
+  version = 5,
+  bg = "#F4F4F1",
+  fg = "#172B4D",
+  primary = "#0E4F5A",
+  secondary = "#607D84",
+  "navbar-bg" = "#0E4F5A",
+  "card-bg" = "#FFFFFF",
+  base_font = font_google("IBM Plex Sans", local = FALSE),
+  heading_font = "IBM Plex Sans",
+  "border-radius" = "0.65rem"
+)
+```
+
+:::
+
+::: {data-id="app08-ui"}
+
+```{.r code-line-numbers="3"}
+ui <- page_sidebar(
+  title = "La app de pasajeros",
+  theme = tema_curso,
+  ...
+)
+```
+
+:::
+
+Se aplica `tema_curso` en el argumento `theme` de la página.
+
+## App 08 · Gráficos {.codigo-animado}
+
+```{.r code-line-numbers="3"}
+library(highcharter)
+
+hc_set_theme("bslib")
+```
+
+Así como thematic adapta los gráficos R, el preset `bslib` permite que highcharter tome los colores y la tipografía de Bootstrap. Se activa una vez, antes de crear los gráficos.
+
+::: {.referencia}
+[highcharter · Herencia del tema de una Shiny app](https://jkunst.com/highcharter/articles/themes.html#inherit-a-shiny-apps-theme){target="_blank" rel="noopener"}
+:::
+
+## App 08 {.demo-tema data-app-url="live/08-airpassengers-tema/"}
+
+<iframe class="tema-app" src="live/08-airpassengers-tema/" title="App 08 · Pasajeros" loading="lazy" allow="cross-origin-isolated"></iframe>
+
+## App 08 · Repaso {.repaso-codeblock}
+
+::: {.codeblock file="apps/08-airpassengers-tema/app.R" marker="highlight" code_size="16"}
+- 11-22 Se define tema_curso con el verde de CensoLab, IBM Plex Sans y tarjetas blancas.
+- 24 hc_set_theme("bslib") aplica el estilo de Bootstrap a highcharter.
+- 29 Se sustituye Lux por tema_curso; se conserva page_sidebar().
+- 39-44 text-primary hace que los dos iconos usen el color principal del tema.
+- 95-99 Las clases compact, stripe y hover y el padding ajustan la presentación de la tabla; se conservan seis filas por página.
+:::
 
 ::: {.notes}
-Se destinan 15 minutos a editar el layout en parejas y 5 minutos a comparar dos pantallas. Se abre la presentación 04 con Américas seleccionado.
+Respecto de App 07, cambian únicamente la definición y aplicación del tema, la activación del preset de highcharter, el color de los iconos y el formato compacto de DT. Se conservan el sidebar, la distribución, los controles, los cálculos, los outputs y full_screen = TRUE de App 07. navbar_options() y nav_panel() no forman parte de App 08.
+La exportación Shinylive utiliza el binario WebAssembly actual de highcharter publicado en el R-universe del autor. La misma API hc_set_theme("bslib") funciona en R y en el navegador, sin helpers de compatibilidad por app.
 :::

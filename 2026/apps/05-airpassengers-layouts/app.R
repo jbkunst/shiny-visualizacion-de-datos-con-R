@@ -10,7 +10,6 @@ ui <- page_sidebar(
   title = "La app de pasajeros",
   # Controles
   sidebar = sidebar(
-    resizable = FALSE,
     sliderInput("horizonte", "Meses de pronóstico", 6, 48, 12, step = 6),
     sliderInput("nivel", "Nivel del intervalo", 80, 99, 95,
                 step = 5, post = "%")

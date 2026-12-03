@@ -1,9 +1,13 @@
 # Dashboard analítico con Ames
 
-Exploración del precio, superficie habitable, terreno, garaje y año de construcción. Ocho inputs se agrupan en dos paneles de acordeón, con uno abierto a la vez:
+Exploración del precio, superficie habitable, terreno, garaje y año de construcción. Los ocho inputs se distribuyen según su alcance. El sidebar de 300 px contiene dos paneles de acordeón, con uno abierto a la vez y la selección de ventas visible al entrar:
 
 - Selección: años, barrio, rango de precios y ventas de condición normal.
-- Análisis: variable explicativa, Pearson o Spearman, ajuste lineal/cuadrático/sin ajuste y cantidad de grupos por cuantiles.
+- Análisis: variable explicativa y Pearson o Spearman.
+- Gráfico: ajuste lineal/cuadrático/sin ajuste, junto al resultado que modifica.
+- Pestaña Grupos: cantidad de grupos por cuantiles, junto a su tabla.
+
+El sidebar conserva los filtros y las opciones generales. Las instrucciones de selección rectangular acompañan al gráfico. Los estilos se mantienen en `www/analitico.css`, compartido por la app local y la exportación Shinylive.
 
 El resumen sobre el gráfico muestra la correlación y el R² del ajuste en la muestra. Las pestañas permiten comparar una matriz de correlaciones, grupos de la variable y los registros. Por defecto se usan tres grupos; los límites proceden de cuantiles y los empates pueden reducir su número. Las filas se asignan por valor, sin dividir valores idénticos entre grupos.
 

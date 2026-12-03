@@ -6,7 +6,6 @@ library(palmerpenguins)
 ui <- page_sidebar(
   title = "Penguins dashboard",
   sidebar = sidebar(
-    resizable = FALSE,
     accordion(
       accordion_panel("Primary controls",
         selectInput("grupo", "Color by",

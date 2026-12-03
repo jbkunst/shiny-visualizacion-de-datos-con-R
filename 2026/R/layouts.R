@@ -136,49 +136,6 @@ esquema_pasajeros <- function(paso) {
   cat("</div>", "```", sep = "\n")
 }
 
-# The review uses the same annotated source-code helper as slides-01.
-repaso_pasajeros <- function(app = "04", parte = "ui") {
-  ruta <- paste0("apps/", app, "-airpassengers-layouts/app.R")
-  fuente <- readLines(ruta, encoding = "UTF-8")
-  linea <- function(texto) {
-    indice <- which(trimws(fuente) == trimws(texto))
-    stopifnot(length(indice) == 1L)
-    indice
-  }
-  cierre <- tail(which(fuente == "}"), 1L)
-  if (parte == "ui") {
-    inicio <- 1L
-    fin <- linea("# Servidor") - 1L
-    cortes <- list(c(linea("# Controles") + 1L, linea("# Indicadores") - 1L),
-                   c(linea("# Indicadores") + 1L, linea("# Tarjetas") - 1L),
-                   c(if (app == "04") which(grepl("^    col_widths =", fuente)) else linea("    navset_card_pill("), fin))
-    notas <- c("El sidebar conserva horizonte y nivel.",
-               "Los value boxes se crean directamente dentro de la UI.",
-               if (app == "04") "La grilla interior apila los indicadores. La exterior distribuye 4/8 columnas arriba y 6/6 debajo."
-               else "navset_card_pill agrupa las vistas Serie, Por mes y Tabla. Los indicadores permanecen fuera de los paneles.")
-  } else if (parte == "calculos") {
-    inicio <- linea("  # Pronóstico") + 1L
-    fin <- linea("  # Outputs del gráfico y la tabla") - 1L
-    cortes <- list(c(inicio, linea("  # Resumen") - 1L),
-                   c(linea("  # Resumen") + 1L, linea("  # Acumulado") - 1L),
-                   c(linea("  # Acumulado") + 1L, fin))
-    notas <- c("pronostico() obtiene el forecast según horizonte y nivel.",
-               "resumen() transforma el forecast en el dataframe mensual.",
-               "El acumulado suma los pasajeros previstos; which.max() localiza el mes de mayor demanda prevista.")
-  } else {
-    inicio <- linea("  # Outputs del gráfico y la tabla") + 1L
-    fin <- cierre - 1L
-    cortes <- list(c(inicio, linea("  # Gráfico de barras") - 1L),
-                   c(linea("  # Gráfico de barras") + 1L, linea("  # Tabla") - 1L),
-                   c(linea("  # Tabla") + 1L, fin))
-    notas <- c("El gráfico principal representa la historia y el pronóstico.",
-               "Las barras leen los pasajeros previstos de resumen().",
-               "La tabla muestra el mismo dataframe mediante renderTable().")
-  }
-  rangos <- vapply(cortes, function(x) paste(x - inicio + 1L, collapse = "-"), character(1))
-  code_block(ruta, setNames(notas, rangos), line_range = c(inicio, fin))
-}
-
 outputs_pasajeros <- function(paso) {
   fuente <- readLines("apps/04-airpassengers-layouts/app.R", encoding = "UTF-8")
   pos <- function(x) which(trimws(fuente) == x)

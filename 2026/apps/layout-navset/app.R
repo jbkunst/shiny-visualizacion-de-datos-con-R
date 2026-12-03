@@ -4,7 +4,6 @@ library(bslib)
 ui <- page_sidebar(
   title = "Tabsets",
   sidebar = sidebar(
-    resizable = FALSE,
     sliderInput("n", "Number of observations:",
                 min = 1, max = 1000, value = 500),
     radioButtons("dist", "Distribution type:",

@@ -14,7 +14,7 @@ indicador <- value_box_theme(bg = "#edf2f5", fg = "#174a70")
 ui <- page_fillable(
   title = "Ames · Balance anual",
   theme = bs_theme(version = 5, primary = "#174a70", base_font = "system-ui"),
-  tags$style("body { font-size: 14px; } h3 { margin-top: .4rem; } .value-box-area { padding: 1rem 1.25rem; } .value-box-value { font-size: 2rem; } .value-box-value small { font-size: .85rem; display: block; margin-top: .4rem; }"),
+  tags$style("body { font-size: 14px; } h3 { margin-top: .4rem; } .value-box-area { padding: 1rem 1.25rem; } .value-box-value { font-size: 2rem; } .value-box-value small { font-size: .85rem; display: block; margin-top: .4rem; } .shiny-plot-output > img { display: block; width: 100%; height: 100%; object-fit: contain; }"),
   layout_columns(
     tags$div(h3("Ames · Balance anual"), p("Resumen del monto transado · millones de USD nominales")),
     selectInput("anio", "Año del resumen", anual$anio, selected = 2009),
@@ -32,7 +32,7 @@ ui <- page_fillable(
         tags$div(textOutput("variacion", inline = TRUE),
           tags$small(textOutput("cambio_monto", inline = TRUE))),
         theme = indicador, fill = TRUE, min_height = 0),
-      col_widths = c(4, 4, 4), row_heights = "minmax(0, 1fr)"
+      col_widths = c(12, 12, 12), row_heights = "minmax(0, 1fr)"
     ),
     card(
       card_header("Monto transado por año · millones de USD nominales"),
@@ -42,10 +42,11 @@ ui <- page_fillable(
         a("Datos: modeldata::ames", href = "https://modeldata.tidymodels.org/reference/ames.html",
           target = "_blank", rel = "noopener"),
         " · Se usan años completos de 2006–2009."
-      )
+      ),
+      min_height = 0
     ),
-    col_widths = c(12, 12),
-    row_heights = c("150px", "minmax(0, 1fr)")
+    col_widths = c(3, 9),
+    row_heights = "minmax(0, 1fr)"
   )
 )
 

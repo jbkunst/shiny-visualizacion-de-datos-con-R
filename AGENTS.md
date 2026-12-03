@@ -1,5 +1,7 @@
 # Edición activa
 
+Conserva el diseño y las dimensiones de las apps existentes, incluido el ancho del sidebar. Modifica una aplicación solo en lo necesario para incorporar la funcionalidad solicitada; no aproveches el cambio para ajustar estilos, distribución, formatos u otras salidas sin petición del usuario.
+
 Trabaja por defecto en el directorio del año más reciente disponible. Consulta ediciones anteriores como referencia solo cuando el usuario lo solicite. Limita los cambios a las presentaciones indicadas y a los recursos que utilizan.
 
 Busca primero en los fuentes de la edición activa: archivos .qmd, R/, apps/ y estilos en assets/. Consulta los HTML generados y slides-*_files/ para comprobar el render o diagnosticar lo que ocurre en el navegador.
@@ -65,7 +67,7 @@ En el material de 2026, usa las funciones actuales de bslib para layouts. Omite 
 - Mantén el texto explicativo con su tamaño habitual; aplica el estilo secundario solo a la referencia. Conserva los títulos a la izquierda y los nombres de funciones en monospace.
 
 
-- En las demos de layouts, usa `sidebar(resizable = FALSE, ...)` para evitar el tirador lateral que puede confundirse con una barra de scroll.
+- En todas las apps y ejemplos, omite el argumento `resizable` de los sidebars y conserva el redimensionamiento predeterminado de bslib. No desactives el tirador lateral.
 
 - Mantén el contador de diapositivas discreto, con un tamaño de 16 px.
 
@@ -98,6 +100,8 @@ En el material de 2026, usa las funciones actuales de bslib para layouts. Omite 
 - En la conversión a HTMLWidgets muestra un solo bloque de código con UI simplificada (las tres tarjetas) y server simplificado (los tres outputs), sin envolturas. Conserva los tres visibles durante toda la secuencia: base, conversión de serie, conversión de tabla y conversión de columnas. Usa auto-animate entre estados y amarillo en las líneas de UI y server del widget que cambia. Cada cambio se acumula sobre los anteriores y lleva una explicación breve. No aísles los widgets en bloques separados ni conviertas los tres simultáneamente.
 
 ## Demos Shinylive independientes de 2026
+
+- Todas las demos comparten el enlace del título definido mediante `data-app-url` en el encabezado. `2026/assets/slide-links.js` crea el icono SVG con la clase `.app-standalone-link`; no se agregan flechas de texto ni enlaces alternativos desde otros scripts. Para las apps con servidor R local se usa la URL del servidor en `data-app-url`, conservando el mismo título «App NN» y el mismo icono que las demos Shinylive.
 
 - Cada demo Shinylive embebida tiene una versión independiente en `2026/live/<carpeta-de-la-app>/`. En el encabezado de su lámina se usa `data-app-url="live/<carpeta-de-la-app>/"`; `assets/slide-links.js` agrega junto al título el icono de ventana con flecha, con etiqueta accesible, `target="_blank"` y `rel="noopener"`. Se conserva el título y su identificador automático. El enlace se agrega a la demo, no a las láminas de código ni a los repasos.
 - Las versiones independientes se generan desde `2026/` con `Rscript R/exportar-apps.R`, usando los mismos fuentes de `apps/`, sin el CSS que ajusta el visor embebido. Se exportan con `shinylive::export(..., destdir = "live", subdir = <carpeta>)` para compartir un único runtime y los paquetes en `live/shinylive/`. Al incorporar una demo, se agrega al script de exportación y se conserva su manifiesto `_shinylive-dependencies.R` cuando exista. Se comprueba que cada enlace resuelva a un `index.html`, que `app.json` incluya el código actualizado y que los recursos compartidos carguen. Si no hay navegador disponible, la revisión visual y de interacción queda pendiente.

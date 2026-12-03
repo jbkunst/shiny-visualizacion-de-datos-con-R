@@ -1,0 +1,53 @@
+/* Composiciones de la sesión 04; tipografía y colores del curso compartidos. */
+.reveal .slides section.slide.ia-lista > :is(ul, ol) {
+  margin-top: 40px;
+}
+.reveal .slides section.slide.ia-lista > :is(ul, ol) > li + li {
+  margin-top: 32px;
+}
+.reveal .publicacion-indice > ol > li > ul {
+  list-style: none;
+  margin: 12px 0 0;
+  padding-left: 24px;
+}
+.reveal .publicacion-indice > ol > li > ul > li + li {
+  margin-top: 12px;
+}
+.reveal .slides section.slide.publicacion-imagen > p:has(img) {
+  display: flex;
+  justify-content: center;
+  margin: 24px 0;
+}
+.reveal .publicacion-imagen img {
+  max-height: 550px;
+  max-width: 100%;
+  object-fit: contain;
+  margin: 0;
+}
+.reveal .publicacion-dos-columnas .columns {
+  align-items: center;
+  gap: 40px;
+  margin-top: 24px;
+}
+.reveal .publicacion-dos-columnas .column img {
+  max-height: 530px;
+  object-fit: contain;
+  margin: 0;
+}
+.reveal .publicacion-dos-columnas li + li { margin-top: 20px; }
+.reveal .slides section.slide.codigo-animado div.sourceCode { overflow: visible; }
+.reveal .demo-servidor .app-servidor { height: 690px; margin: 24px 0; }
+.reveal .app-servidor :is(img, iframe) {
+  width: 100%; height: 100%; object-fit: contain; border: 1px solid var(--rule);
+  max-width: 100%; max-height: 100%;
+  border-radius: 8px; background: white; margin: 0; box-sizing: border-box;
+}
+.reveal .slides section.demo-servidor > p { font-size: 24px; }
+.reveal .diagrama-tools img {
+  display: block;
+  width: 100%;
+  height: 610px;
+  max-height: 610px;
+  object-fit: contain;
+  margin: 24px auto;
+}
