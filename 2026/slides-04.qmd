@@ -775,6 +775,6 @@ La base original se conserva. Una actualización del dashboard cambia la selecci
 - [shinychat · Conversaciones en Shiny](https://posit-dev.github.io/shinychat/r/){target="_blank" rel="noopener"}
 - [querychat · Construcción de dashboards](https://posit-dev.github.io/querychat/r/articles/build.html){target="_blank" rel="noopener"}
 
-# Gracias {.section-slide .portada-cierre}
+# Aplicaciones y visualización de datos {.section-slide .portada-cierre}
 
-{{< meta title >}}
+{{< meta subtitle >}}
