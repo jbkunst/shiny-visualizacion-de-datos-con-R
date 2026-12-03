@@ -774,3 +774,7 @@ La base original se conserva. Una actualización del dashboard cambia la selecci
 - [ellmer · Herramientas y ejecución de funciones](https://ellmer.tidyverse.org/articles/tool-calling.html){target="_blank" rel="noopener"}
 - [shinychat · Conversaciones en Shiny](https://posit-dev.github.io/shinychat/r/){target="_blank" rel="noopener"}
 - [querychat · Construcción de dashboards](https://posit-dev.github.io/querychat/r/articles/build.html){target="_blank" rel="noopener"}
+
+# Gracias {.section-slide .portada-cierre}
+
+{{< meta title >}}

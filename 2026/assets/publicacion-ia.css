@@ -1,4 +1,16 @@
 /* Composiciones de la sesión 04; tipografía y colores del curso compartidos. */
+@media screen {
+  .reveal .workshop-cover.is-visible {
+    z-index: 2;
+    pointer-events: none;
+  }
+  .reveal:not(.overview):has(.workshop-cover.is-visible) .portada-cierre.present {
+    visibility: hidden;
+  }
+  .reveal:not(.overview):has(.portada-cierre.present) .slides {
+    pointer-events: none;
+  }
+}
 .reveal .slides section.slide.ia-lista > :is(ul, ol) {
   margin-top: 40px;
 }

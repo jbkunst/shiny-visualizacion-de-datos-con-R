@@ -11,6 +11,7 @@
   const revealRoot = document.querySelector(".reveal");
   const slides = revealRoot?.querySelector(":scope > .slides");
   const coverTitle = slides?.querySelector(":scope > .quarto-title-block.portada-posicion");
+  const closingSlide = slides?.querySelector(".portada-cierre");
   const positionedCover = Boolean(coverTitle);
 
   if (revealRoot && slides) revealRoot.insertBefore(cover, slides);
@@ -56,6 +57,7 @@
     canvas.width = Math.round(width * pixelRatio);
     canvas.height = Math.round(height * pixelRatio);
     context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+    if (reducedMotion) draw();
   }
 
   function position(point, scene, now) {
@@ -147,13 +149,20 @@
 
   function updateVisibility() {
     const currentSlide = window.Reveal?.getCurrentSlide();
-    active = currentSlide?.id === "title-slide" && !(positionedCover && window.Reveal?.isOverview?.());
+    const isClosing = Boolean(closingSlide && currentSlide === closingSlide);
+    active = (currentSlide?.id === "title-slide" || isClosing) && !(positionedCover && window.Reveal?.isOverview?.());
     cover.classList.toggle("is-visible", active);
     if (positionedCover) cover.setAttribute("aria-hidden", String(!active));
 
     if (active) {
+      if (positionedCover && closingSlide) {
+        const source = isClosing ? closingSlide : coverTitle;
+        cover.querySelector(".cover-copy .title").textContent = source.querySelector("h1, h2").textContent;
+        // El texto del subtítulo precede a la firma y su enlace.
+        cover.querySelector(".cover-copy .subtitle").firstChild.textContent = source.querySelector("p").firstChild.textContent;
+      }
       resize();
-      if (frame === null) frame = requestAnimationFrame(draw);
+      if (!reducedMotion && frame === null) frame = requestAnimationFrame(draw);
     } else if (frame !== null) {
       cancelAnimationFrame(frame);
       frame = null;
