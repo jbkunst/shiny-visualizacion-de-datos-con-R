@@ -7,19 +7,20 @@ ofertas actuales. La superficie se convierte de pies cuadrados a m².
 
 ## Ejecución
 
-Abre R en `2026/` o en la carpeta extraída del ZIP de la sesión 04. Este puerto permite abrir la demo desde la presentación.
+Abre R en `2026/` o en la carpeta extraída del ZIP de la sesión 04. El siguiente comando inicia el dashboard en tu computador.
 
 ```r
 source("R/preparar-sesion-04.R")
 shiny::runApp("apps/ames-querychat", port = 8784)
 ```
 
-El cliente predeterminado de querychat usa OpenAI. La credencial `OPENAI_API_KEY`
-se configura en el entorno antes de iniciar R. No se incluye ninguna credencial en
-el proyecto ni se solicita al visitante de la app. Se puede configurar otro cliente
-de ellmer mediante la opción `querychat.client`; véase la documentación de modelos.
-Sin credencial se puede revisar el dashboard inicial; las solicitudes al modelo
-requieren un proveedor configurado.
+Para conversar, configura `OPENAI_API_KEY` en el entorno antes de iniciar R.
+La app crea un cliente de querychat con `client = "openai/gpt-5.6-luna"`.
+
+En [la demo de Shinylive](https://jkunst.com/shiny-visualizacion-de-datos-con-R/2026/live/ames-querychat/) y en R sin credencial, el
+dashboard muestra las 2.930 ventas, los tres indicadores, el mapa y los dos gráficos.
+En «SQL de la selección» aparece la consulta inicial `SELECT * FROM viviendas`.
+El panel lateral explica cómo activar el chat en R.
 
 ## Recorrido
 
@@ -35,7 +36,7 @@ conserva las columnas originales y actualiza `consulta$df()`, `consulta$sql()` y
 interpretación. Ninguna de estas acciones modifica los registros originales.
 La selección es propia de cada sesión; el historial está desactivado en este ejemplo.
 
-Los datos se registran automáticamente en DuckDB en memoria. No es necesaria una
+Al activar el chat, querychat registra los datos en DuckDB en memoria. No es necesaria una
 base externa ni se guardan cambios de precios. La cartografía utiliza
 `Esri.WorldGrayCanvas` y conserva su atribución. Una selección vacía limpia las marcas
 y presenta un mensaje en los gráficos.
@@ -43,8 +44,8 @@ y presenta un mensaje en los gráficos.
 ## Publicación
 
 En Positron se abre esta carpeta, se selecciona `app.R` en Posit Publisher, se
-revisan archivos y paquetes y se configura `OPENAI_API_KEY` en Secrets. La app usa
-un servidor R; no se exporta a Shinylive ni distribuye una clave en el navegador.
+incluye el paquete `querychat` entre las dependencias y se configura `OPENAI_API_KEY`
+en Secrets. El servidor R utiliza la credencial al recibir las preguntas.
 
 ## Referencias
 
@@ -57,7 +58,7 @@ un servidor R; no se exporta a Shinylive ni distribuye una clave en el navegador
 
 `apps/ames-dashboard/app.R` contiene la versión sin chat. Se conservan el
 tema, las dimensiones, los tres indicadores, el mapa y los dos gráficos.
-Se reemplaza el sidebar de filtros por `qc$sidebar()` y se inicializa
+Con el chat activo, se reemplaza el sidebar de filtros por `qc$sidebar()` y se inicializa
 `consulta <- qc$server(history = FALSE)`. Las variables reactivas `datos()`,
 `sql()` y `titulo()` toman los valores de esa consulta. Los indicadores, los gráficos
 y el observer del mapa son idénticos en las dos versiones. El detalle del SQL y

@@ -3,7 +3,7 @@ title: "Aplicaciones y visualización de datos"
 subtitle: 'Publicación de apps e integración de IA<span class="cover-byline">Joshua Kunst · <a href="https://jkunst.com/" target="_blank" rel="noopener">jkunst.com</a></span>'
 css: [assets/curso.css, assets/portada-posicion.css, assets/publicacion-ia.css]
 revealjs-plugins: [codewindow]
-include-after-body: [assets/cover.html, assets/apps-servidor.html]
+include-after-body: assets/cover.html
 params:
   presentacion: 4
 ---
@@ -110,7 +110,7 @@ En una sesión interactiva de R, `runStaticServer()` abre [la app en este equipo
 :::
 
 ::: {.notes}
-La app necesita paquetes compatibles con webR. Las apps de chat de esta sesión se ejecutan en un servidor de R, donde se configura la credencial del proveedor.
+La app necesita paquetes compatibles con webR. Las tres demos públicas funcionan con Shinylive. Para conversar con el modelo, se ejecuta la misma app en R con la credencial del proveedor.
 :::
 
 ## Compartir una aplicación · 3. Red local {.codigo-animado}
@@ -327,10 +327,10 @@ ui <- page_sidebar(
     # ... sliders de horizonte y nivel
     accordion(
       accordion_panel("Chat",
-        if (nzchar(Sys.getenv("OPENAI_API_KEY"))) {
+        if (chat_disponible) {
           chat_ui("chat")
         } else {
-          p("Para usar el chat, configura OPENAI_API_KEY en .Renviron y reinicia R.")
+          p("Para usar el chat, configura OPENAI_API_KEY y ejecuta esta app en R.")
         }
       ),
       open = FALSE, class = "chat-accordion"
@@ -339,7 +339,7 @@ ui <- page_sidebar(
 )
 ```
 
-Con clave, el acordeón muestra el chat. Sin clave, indica cómo activarlo y permite explorar el pronóstico.
+`chat_disponible` comprueba que la app corre en R con `OPENAI_API_KEY`. En el navegador, el acordeón indica cómo activar el chat en tu equipo.
 
 ## App 09 · `server` {auto-animate="true" auto-animate-id="server-app09" .codigo-animado}
 
@@ -469,30 +469,28 @@ server <- function(input, output, session) {
 
 Cada mensaje activa `observeEvent()`. Con la clave configurada, `chat_append()` muestra la respuesta y las llamadas a herramientas a medida que llegan.
 
-## App 09 {.demo-servidor data-app-url="http://127.0.0.1:8789/"}
+## App 09 {.demo-shinylive data-app-url="live/09-airpassengers-chat/"}
 
-<div class="app-servidor" data-native-app="8789" data-app-dir="airpassengers-09-chat" data-app-title="App 09 · Pronóstico con chat">
-<img src="assets/publicacion/app09-chat.png" alt="App 09 conserva el dashboard de pasajeros y agrega un acordeón de chat en el sidebar.">
-</div>
+<iframe class="app-live" data-src="live/09-airpassengers-chat/" title="Pronóstico de pasajeros" allow="cross-origin-isolated"></iframe>
 
 ## App 09 · Repaso {.repaso-codeblock}
 
 ::: {.codeblock file="apps/airpassengers-09-chat/app.R" marker="highlight" code_size="16"}
 - 32-39 Se agrega `fillable = TRUE` al sidebar y se distribuye el espacio libre entre el acordeón y el chat.
-- 43-58 Se agrega el panel Chat. `nzchar(Sys.getenv("OPENAI_API_KEY"))` decide si muestra `chat_ui()` o las instrucciones para activarlo.
-- 97-101 Se define `actualizar_controles()` con dos llamadas a `updateSliderInput()` para modificar el horizonte y el nivel.
-- 104-106 Se define `obtener_pronostico()` para leer el pronóstico mensual con `isolate(resumen())`.
-- 108-116 Se crea un cliente de OpenAI por sesión. El mensaje de sistema indica cuándo cambiar los controles y cuándo consultar las cifras.
-- 117-128 Se registran las dos funciones con `chat$register_tool()`. El modelo recibe sus descripciones y los tipos de argumentos.
-- 130-133 Se agrega `observeEvent()` para enviar cada mensaje con `stream_async()` y mostrar la respuesta con `chat_append()`.
+- 43-61 Se añade el panel Chat al acordeón. `chat_disponible` decide si muestra `chat_ui()` o las instrucciones para activarlo en R.
+- 100-104 Se define `actualizar_controles()` con dos llamadas a `updateSliderInput()` para modificar el horizonte y el nivel.
+- 107-109 Se define `obtener_pronostico()` para leer el pronóstico mensual con `isolate(resumen())`.
+- 140-150 Se crea un cliente de OpenAI por sesión cuando el chat está habilitado. El mensaje de sistema indica cuándo cambiar los controles y cuándo consultar las cifras.
+- 151-162 Se registran las dos funciones con `chat$register_tool()`. El modelo recibe sus descripciones y los tipos de argumentos.
+- 164-167 Se agrega `observeEvent()` para enviar cada mensaje con `stream_async()` y mostrar la respuesta con `chat_append()`.
 :::
 
 ## App 09 · Ejecución {.codigo-animado}
 
-Desde la raíz del repositorio, inicia la app en el puerto que usa esta presentación. Puedes explorar el pronóstico sin clave. Para conversar, configura `OPENAI_API_KEY` antes de iniciar R.
+En la demo pública puedes cambiar el horizonte y el nivel del pronóstico. Para usar también el chat, configura `OPENAI_API_KEY` en `.Renviron`, reinicia R y ejecuta la app desde la raíz del repositorio.
 
 ```{.r code-line-numbers="true"}
-shiny::runApp("2026/apps/airpassengers-09-chat", port = 8789)
+shiny::runApp("2026/apps/airpassengers-09-chat")
 ```
 
 Se abre el chat, se solicita «Usa 24 meses y un nivel de 90 por ciento» y luego se consulta el pronóstico mensual.
@@ -503,26 +501,22 @@ Se abre el chat, se solicita «Usa 24 meses y un nivel de 90 por ciento» y lueg
 
 # Consulta de datos con `querychat` {.section-slide}
 
-## Ames · Filtros manuales {#dashboard-de-viviendas .demo-servidor data-app-url="http://127.0.0.1:8793/"}
+## Ames · Filtros manuales {#dashboard-de-viviendas .demo-shinylive data-app-url="live/ames-dashboard/"}
 
-<div class="app-servidor" data-native-app="8793" data-app-dir="ames-dashboard" data-app-title="Dashboard de viviendas sin chat">
-<img src="assets/publicacion/ames-dashboard.png" alt="Dashboard de viviendas con filtros de precio, garaje y chimenea, tres indicadores, mapa y dos gráficos.">
-</div>
+<iframe class="app-live" data-src="live/ames-dashboard/" title="Viviendas de Ames con filtros manuales" allow="cross-origin-isolated"></iframe>
 
 ::: {.notes}
-Para mostrar la demo, inicia una sesión de R desde la raíz del repositorio y ejecuta `shiny::runApp("2026/apps/ames-dashboard", port = 8793)`. Mantén esa sesión abierta mientras presentas.
+En la demo pública, activa el filtro de garaje y observa el recuento de viviendas, el precio mediano y las marcas del mapa.
 
 El dashboard inicial ofrece siete controles: precio, barrios, dormitorios, superficie, años de construcción, garaje y chimenea; conserva los tres indicadores, el mapa y los dos gráficos. Todas las salidas utilizan datos(). Se reemplazará el origen de esta variable reactiva para integrar querychat, conservando las salidas.
 :::
 
-## Ames · Consultas con `querychat` {#dashboard-de-viviendas-demo .demo-servidor data-app-url="http://127.0.0.1:8784/"}
+## Ames · Consultas con `querychat` {#dashboard-de-viviendas-demo .demo-shinylive data-app-url="live/ames-querychat/"}
 
-<div class="app-servidor" data-native-app="8784" data-app-dir="ames-querychat" data-app-title="Dashboard de viviendas con querychat">
-<img src="assets/publicacion/ames-querychat.png" alt="Dashboard de viviendas de Ames con tres indicadores, mapa y dos gráficos.">
-</div>
+<iframe class="app-live" data-src="live/ames-querychat/" title="Viviendas de Ames con querychat" allow="cross-origin-isolated"></iframe>
 
 ::: {.notes}
-Para mostrar la demo, inicia una sesión de R desde la raíz del repositorio y ejecuta `shiny::runApp("2026/apps/ames-querychat", port = 8784)`. Mantén esa sesión abierta mientras presentas.
+En la demo pública, explora el mapa y abre «SQL de la selección». Para usar el chat, configura `OPENAI_API_KEY` en `.Renviron`, reinicia R y ejecuta `shiny::runApp("2026/apps/ames-querychat")` desde la raíz del repositorio.
 
 En el chat se solicita «Muestra viviendas con dos baños completos y aire acondicionado». Los indicadores, el mapa y los gráficos muestran la selección. En «SQL de la selección» se pueden revisar las dos condiciones.
 :::
@@ -596,6 +590,7 @@ library(querychat)
 qc <- QueryChat$new(
   viviendas,
   table_name = "viviendas",
+  client = "openai/gpt-5.6-luna",
   tools = c("filter", "query"),
   greeting = "Se puede filtrar por precio, barrio, garaje o chimeneas.",
   data_description = "Ventas históricas de Ames; precio en USD nominales."
@@ -611,8 +606,8 @@ ui <- page_sidebar(
   title = "Viviendas de Ames",
   sidebar = sidebar(
     width = 350,
-    sliderInput("precio", "Rango de precio · USD", ...),
-    selectizeInput("barrios", "Barrios", ..., multiple = TRUE),
+    sliderInput("rango_precio", "Rango de precio · USD", ...),
+    selectizeInput("filtro_barrios", "Barrios", ..., multiple = TRUE),
     layout_columns(numericInput("dormitorios_min", ...),
                    numericInput("superficie_min", ...)),
     sliderInput("anio", "Año de construcción", ...),
@@ -664,8 +659,8 @@ server <- function(input, output, session) {
   datos <- reactive({
     viviendas |>
       filter(
-        between(precio, input$precio[1], input$precio[2]),
-        length(input$barrios) == 0 | barrio %in% input$barrios,
+        between(precio, input$rango_precio[1], input$rango_precio[2]),
+        length(input$filtro_barrios) == 0 | barrio %in% input$filtro_barrios,
         dormitorios >= input$dormitorios_min,
         superficie >= input$superficie_min,
         between(anio_construccion, input$anio[1], input$anio[2]),
@@ -733,12 +728,12 @@ La base original se conserva. Una actualización del dashboard cambia la selecci
 ## Dashboard de viviendas · Repaso {.repaso-codeblock}
 
 ::: {.codeblock file="apps/ames-querychat/app.R"}
-- 28-31 Se crea `qc` con `QueryChat$new()`, se entregan las 77 columnas de `viviendas` y se habilitan las herramientas `filter` y `query`.
-- 47-52 En `extra_instructions` se indica usar `update_dashboard` para filtrar las vistas y `query` para responder con un cálculo.
-- 65 `qc$sidebar(width = 350)` reemplaza el `sidebar()` que contenía los siete controles de viviendas.
-- 77-78 Se añade `verbatimTextOutput("sql")` al pie del mapa, dentro del desplegable «SQL de la selección».
-- 94-97 En `datos()`, `consulta$df()` reemplaza los filtros escritos con `filter()`. `consulta$sql()` y `consulta$title()` entregan la consulta y el título.
-- 109-111 Se agrega `output$sql` con `renderText()` para mostrar la consulta aplicada. Antes del primer filtro se muestra `SELECT * FROM viviendas`.
+- 30-36 Con el chat activo se crea `qc` para `viviendas`. Se elige `openai/gpt-5.6-luna` y se habilitan las herramientas `filter` y `query`.
+- 52-58 En `extra_instructions` se indica usar `update_dashboard` para filtrar las vistas y `query` para responder con un cálculo.
+- 71-79 Con el chat activo se usa `qc$sidebar()`. La demo pública muestra en el panel cómo activar las consultas en R.
+- 91-92 Se añade `verbatimTextOutput("sql")` al pie del mapa, dentro del desplegable «SQL de la selección».
+- 108-117 Con el chat activo, `datos()` lee la selección de `consulta$df()`. En la demo pública, lee toda la tabla `viviendas`.
+- 129-131 Se agrega `output$sql` con `renderText()` para mostrar la consulta aplicada. Antes del primer filtro se muestra `SELECT * FROM viviendas`.
 :::
 
 ## Integración de consultas y vistas {.ia-lista}

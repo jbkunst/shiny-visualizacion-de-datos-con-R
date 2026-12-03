@@ -9,6 +9,9 @@ apps <- c(
   "06-airpassengers-widgets" = "App 06 · HTMLWidgets",
   "07-airpassengers-bootswatch" = "App 07 · Bootswatch",
   "08-airpassengers-tema" = "App 08 · Tema jbk",
+  "09-airpassengers-chat" = "App 09 · Pronóstico con chat",
+  "ames-dashboard" = "Ames · Filtros manuales",
+  "ames-querychat" = "Ames · Consultas con querychat",
   "app-thematic" = "Temas en los gráficos R",
   "app-dash-operacional" = "Dashboard operacional con Ames",
   "app-dash-tactico" = "Dashboard táctico con Ames",
@@ -21,7 +24,7 @@ apps <- c(
   "layout-accordion" = "accordion()"
 )
 
-# Estas ocho demos conservan su URL pública aunque cambie la carpeta fuente.
+# Las demos de pasajeros usan el identificador numerado en su URL pública.
 fuentes <- c(
   "01-airpassengers" = "airpassengers-01-start",
   "02-airpassengers" = "airpassengers-02-components",
@@ -30,7 +33,8 @@ fuentes <- c(
   "05-airpassengers-layouts" = "airpassengers-05-navigation",
   "06-airpassengers-widgets" = "airpassengers-06-htmlwidgets",
   "07-airpassengers-bootswatch" = "airpassengers-07-bootswatch",
-  "08-airpassengers-tema" = "airpassengers-08-custom-theme"
+  "08-airpassengers-tema" = "airpassengers-08-custom-theme",
+  "09-airpassengers-chat" = "airpassengers-09-chat"
 )
 
 seleccion <- commandArgs(trailingOnly = TRUE)

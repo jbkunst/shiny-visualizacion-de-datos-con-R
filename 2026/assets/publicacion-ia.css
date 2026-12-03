@@ -36,19 +36,12 @@
 }
 .reveal .publicacion-dos-columnas li + li { margin-top: 20px; }
 .reveal .slides section.slide.codigo-animado div.sourceCode { overflow: visible; }
-.reveal .demo-servidor .app-servidor {
-  height: 690px; margin: 24px 0;
-  display: grid; grid-template-rows: minmax(0, 1fr) auto;
+.reveal .demo-shinylive iframe.app-live {
+  display: block;
+  width: 100%; height: 690px; max-width: 100%; max-height: none;
+  margin: 24px 0; box-sizing: border-box;
+  border: 1px solid var(--rule); border-radius: 8px; background: white;
 }
-.reveal .app-servidor :is(img, object) {
-  width: 100%; height: 100%; object-fit: contain; border: 1px solid var(--rule);
-  max-width: 100%; max-height: 100%;
-  border-radius: 8px; background: white; margin: 0; box-sizing: border-box;
-}
-.reveal .app-servidor .app-local-command {
-  margin: 8px 0 0; font-size: 20px; line-height: 1.3;
-}
-.reveal .slides section.demo-servidor > p { font-size: 24px; }
 .reveal .diagrama-tools img {
   display: block;
   width: 100%;

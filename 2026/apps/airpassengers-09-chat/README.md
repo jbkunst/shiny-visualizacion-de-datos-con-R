@@ -8,7 +8,7 @@ el contenido quepa también con 48 meses de pronóstico.
 El indicador acumulado se expresa en millones para mantener completo el valor
 al usar 48 meses. El data frame conserva los valores en las unidades originales.
 
-Abre R en `2026/` o en la carpeta extraída del ZIP de la sesión 04. Este puerto permite abrir la demo desde la presentación.
+La [demo de Shinylive](https://jkunst.com/shiny-visualizacion-de-datos-con-R/2026/live/09-airpassengers-chat/) permite cambiar el horizonte y el nivel y consultar los resultados desde el navegador. Para conversar con el pronóstico, abre R en `2026/` o en la carpeta extraída del ZIP de la sesión 04 y ejecuta:
 
 ```r
 shiny::runApp("apps/airpassengers-09-chat", port = 8789)
@@ -42,7 +42,7 @@ del usuario, cuando los inputs ya están actualizados.
 3. «Muestra el pronóstico mensual y resume el mes del máximo».
 4. Modificar manualmente el horizonte y consultar nuevamente los valores.
 
-La app se ejecuta en un servidor R. La credencial no se distribuye al navegador.
+La conversación se ejecuta en la sesión de R de tu equipo, que lee la credencial de `.Renviron`.
 La carpeta contiene únicamente `app.R` y este README; no requiere helpers ni una
 configuración de publicación preexistente.
 

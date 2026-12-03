@@ -6,7 +6,9 @@ gráficos. Los datos, el tema, las dimensiones y las salidas visuales son los mi
 en [la versión con querychat](../ames-querychat/). Cambian el origen de las variables reactivas y el sidebar.
 Se incluyen dormitorios y año de construcción para las consultas posteriores.
 
-Abre R en `2026/` o en la carpeta extraída del ZIP de la sesión 04. Este puerto permite abrir la demo desde la presentación.
+Prueba los siete filtros en [la demo de Shinylive](https://jkunst.com/shiny-visualizacion-de-datos-con-R/2026/live/ames-dashboard/).
+
+Para ejecutar la app localmente, abre R en `2026/` o en la carpeta extraída del ZIP de la sesión 04.
 
 ```r
 shiny::runApp("apps/ames-dashboard", port = 8793)

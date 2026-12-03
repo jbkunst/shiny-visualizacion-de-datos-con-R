@@ -35,10 +35,11 @@ ui <- page_sidebar(
   title = "Viviendas de Ames",
   theme = tema,
   sidebar = sidebar(
-    width = 350,     sliderInput("precio", "Rango de precio · USD",
+    width = 350,
+    sliderInput("rango_precio", "Rango de precio · USD",
                 min = min(viviendas$precio), max = max(viviendas$precio),
                 value = range(viviendas$precio), step = 1000),
-    selectizeInput("barrios", "Barrios", choices = sort(unique(viviendas$barrio)),
+    selectizeInput("filtro_barrios", "Barrios", choices = sort(unique(viviendas$barrio)),
                    selected = NULL, multiple = TRUE,
                    options = list(placeholder = "Todos los barrios")),
     layout_columns(
@@ -85,8 +86,8 @@ server <- function(input, output, session) {
   datos <- reactive({
     viviendas |>
       filter(
-        between(precio, input$precio[1], input$precio[2]),
-        length(input$barrios) == 0 | barrio %in% input$barrios,
+        between(precio, input$rango_precio[1], input$rango_precio[2]),
+        length(input$filtro_barrios) == 0 | barrio %in% input$filtro_barrios,
         dormitorios >= input$dormitorios_min,
         superficie >= input$superficie_min,
         anio_construccion >= input$anio[1],
@@ -109,24 +110,26 @@ server <- function(input, output, session) {
   })
 
 
+  marcar_viviendas <- function(mapa, casas) {
+    casas <- filter(casas, is.finite(latitud), is.finite(longitud))
+    if (nrow(casas) == 0) return(mapa)
+    addCircleMarkers(
+      mapa, data = casas, lng = ~longitud, lat = ~latitud, radius = 4,
+      color = "#0E4F5A", stroke = FALSE, fillOpacity = 0.65,
+      popup = ~paste0(htmltools::htmlEscape(barrio), " · USD ",
+                      format(precio, big.mark = ".", decimal.mark = ",", trim = TRUE))
+    )
+  }
+
   output$mapa <- renderLeaflet({
     leaflet() |>
       addProviderTiles(providers$Esri.WorldGrayCanvas) |>
-      setView(lng = -93.63, lat = 42.03, zoom = 12)
+      setView(lng = -93.63, lat = 42.03, zoom = 12) |>
+      marcar_viviendas(isolate(datos()))
   })
-  observe({
-    casas <- datos() |>
-      filter(is.finite(latitud), is.finite(longitud))
-    proxy <- leafletProxy("mapa", data = casas) |> clearMarkers()
-    if (nrow(casas)) {
-      proxy |> addCircleMarkers(
-        lng = ~longitud, lat = ~latitud, radius = 4,
-        color = "#0E4F5A", stroke = FALSE, fillOpacity = 0.65,
-        popup = ~paste0(htmltools::htmlEscape(barrio), " · USD ",
-                        format(precio, big.mark = ".", decimal.mark = ",", trim = TRUE))
-      )
-    }
-  })
+  observeEvent(datos(), {
+    leafletProxy("mapa") |> clearMarkers() |> marcar_viviendas(datos())
+  }, ignoreInit = TRUE)
 
   output$precios <- renderPlot({
     validate(need(nrow(datos()), "La selección no contiene viviendas."))
