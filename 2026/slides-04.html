@@ -340,16 +340,32 @@ Diplomado en Data Science, MatPUC
 </section>
 <section id="compartir-una-aplicación-2.-shinylive" class="slide level2 codigo-animado">
 <h2>Compartir una aplicación · 2. Shinylive</h2>
-<p>Shinylive exporta la app para ejecutarla en el navegador. Desde la raíz del repositorio se generan los archivos del sitio:</p>
+<p>Desde la raíz del repositorio se exporta la App 08. El navegador ejecuta el código de R mediante webR.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="" aria-label="1"></a>shinylive<span class="sc">::</span><span class="fu">export</span>(</span>
 <span id="cb1-2"><a href="" aria-label="2"></a>  <span class="at">appdir =</span> <span class="st">"2026/apps/airpassengers-08-custom-theme"</span>,</span>
 <span id="cb1-3"><a href="" aria-label="3"></a>  <span class="at">destdir =</span> <span class="st">"2026/sitio"</span></span>
-<span id="cb1-4"><a href="" aria-label="4"></a>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Los archivos de <code>2026/sitio</code> se publican en un sitio estático, como GitHub Pages. La app utiliza los paquetes compatibles con webR.</p>
-<p>Las apps de chat de esta sesión se ejecutan en un servidor de R, donde se configura la credencial del proveedor.</p>
+<span id="cb1-4"><a href="" aria-label="4"></a>)</span>
+<span id="cb1-5"><a href="" aria-label="5"></a></span>
+<span id="cb1-6"><a href="" aria-label="6"></a><span class="co"># Vista local: http://127.0.0.1:8000/</span></span>
+<span id="cb1-7"><a href="" aria-label="7"></a>httpuv<span class="sc">::</span><span class="fu">runStaticServer</span>(<span class="st">"2026/sitio"</span>, <span class="at">port =</span> <span class="dv">8000</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<p>En una sesión interactiva de R, <code>runStaticServer()</code> abre <a href="http://127.0.0.1:8000/" target="_blank" rel="noopener">la app en este equipo</a>. Para compartirla, se publica el contenido de <code>2026/sitio</code> en un sitio estático como GitHub Pages.</p>
+<p><a href="https://jkunst.com/visual-data-lab/live/standard/arma-process/" target="_blank" rel="noopener">Visual Data Lab · Simulación ARMA</a> usa Shinylive. Al mover los controles AR y MA cambian la serie simulada y su autocorrelación.</p>
 <div class="referencia">
-<p><a href="https://posit-dev.github.io/r-shinylive/" target="_blank" rel="noopener">Shinylive para R · Exportación de aplicaciones</a></p>
+<p><a href="https://posit-dev.github.io/r-shinylive/#usage" target="_blank" rel="noopener">Shinylive para R · Exportación</a> · <a href="https://rstudio.github.io/httpuv/reference/runStaticServer.html" target="_blank" rel="noopener">httpuv · Servidor local</a></p>
 </div>
+<aside class="notes">
+<p>La app necesita paquetes compatibles con webR. Las apps de chat de esta sesión se ejecutan en un servidor de R, donde se configura la credencial del proveedor.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </section>
 <section id="compartir-una-aplicación-3.-red-local" class="slide level2 codigo-animado">
 <h2>Compartir una aplicación · 3. Red local</h2>

@@ -873,20 +873,36 @@ Se añade full_screen = TRUE a las tres llamadas a card() para ampliar cada grá
 </section>
 <section id="aplicación-de-temas-a-gráficos-en-r" class="slide level2 paquete-intro">
 <h2>Aplicación de temas a gráficos en R</h2>
-<p>El tema de la interfaz no cambia por sí solo los gráficos de <code>renderPlot()</code>. El paquete thematic permite incorporar colores y tipografías de la aplicación en ggplot2, gráficos base y lattice.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="" aria-label="1"></a><span class="fu">library</span>(shiny)</span>
-<span id="cb4-2"><a href="" aria-label="2"></a><span class="fu">library</span>(bslib)</span>
-<span id="cb4-3"><a href="" aria-label="3"></a><span class="fu">library</span>(ggplot2)</span>
-<span id="cb4-4"><a href="" aria-label="4"></a><span class="fu">library</span>(thematic)</span>
+<p><code>thematic_shiny()</code> aplica los colores de la página a los gráficos de <code>renderPlot()</code>.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="" aria-label="1"></a>ui <span class="ot">&lt;-</span> <span class="fu">page_fluid</span>(</span>
+<span id="cb4-2"><a href="" aria-label="2"></a>  <span class="at">theme =</span> <span class="fu">bs_theme</span>(<span class="at">base_font =</span> <span class="fu">font_google</span>(<span class="st">"IBM Plex Sans"</span>, <span class="at">local =</span> <span class="cn">FALSE</span>)),</span>
+<span id="cb4-3"><a href="" aria-label="3"></a>  <span class="fu">plotOutput</span>(<span class="st">"serie"</span>)</span>
+<span id="cb4-4"><a href="" aria-label="4"></a>)</span>
 <span id="cb4-5"><a href="" aria-label="5"></a></span>
-<span id="cb4-6"><a href="" aria-label="6"></a><span class="fu">thematic_shiny</span>(<span class="at">font =</span> <span class="st">"auto"</span>)</span>
-<span id="cb4-7"><a href="" aria-label="7"></a></span>
-<span id="cb4-8"><a href="" aria-label="8"></a>ui <span class="ot">&lt;-</span> <span class="fu">page_sidebar</span>(...)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Se activa una vez en <code>app.R</code>, después de cargar los paquetes y antes de definir <code>ui</code>. <code>font = "auto"</code> permite incorporar también la tipografía de la interfaz.</p>
+<span id="cb4-6"><a href="" aria-label="6"></a>server <span class="ot">&lt;-</span> <span class="cf">function</span>(input, output, session) {</span>
+<span id="cb4-7"><a href="" aria-label="7"></a>  thematic<span class="sc">::</span><span class="fu">thematic_shiny</span>(<span class="at">font =</span> <span class="st">"auto"</span>)</span>
+<span id="cb4-8"><a href="" aria-label="8"></a>  output<span class="sc">$</span>serie <span class="ot">&lt;-</span> <span class="fu">renderPlot</span>(<span class="fu">plot</span>(AirPassengers))</span>
+<span id="cb4-9"><a href="" aria-label="9"></a>}</span>
+<span id="cb4-10"><a href="" aria-label="10"></a></span>
+<span id="cb4-11"><a href="" aria-label="11"></a><span class="fu">shinyApp</span>(ui, server)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<p><code>base_font</code> elige la letra de la página. El gráfico la usa con <code>font = "auto"</code> si está disponible en R.</p>
 <div class="referencia">
 <p><a href="https://rstudio.github.io/thematic/articles/auto.html" target="_blank" rel="noopener">thematic · Temas automáticos en Shiny</a></p>
 </div>
 <p><img class="paquete-hex" src="assets/temas/thematic-logo.png" alt="Logo del paquete thematic"></p>
+<aside class="notes">
+<p>El ejemplo usa shiny y bslib. thematic aplica el tema a gráficos de R base, ggplot2 y lattice. En el ejemplo, IBM Plex Sans también se puede ver en el título y los ejes del gráfico.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </section>
 <section id="thematic" class="slide level2 demo-tema" data-app-url="live/app-thematic/">
 <h2>thematic</h2>

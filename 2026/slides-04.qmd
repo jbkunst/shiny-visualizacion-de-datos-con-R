@@ -89,21 +89,28 @@ Antes de publicar, ejecuta `rsconnect::writeManifest()` en la carpeta de `app.R`
 
 ## Compartir una aplicación · 2. Shinylive {.codigo-animado}
 
-Shinylive exporta la app para ejecutarla en el navegador. Desde la raíz del repositorio se generan los archivos del sitio:
+Desde la raíz del repositorio se exporta la App 08. El navegador ejecuta el código de R mediante webR.
 
 ```{.r code-line-numbers="true"}
 shinylive::export(
   appdir = "2026/apps/airpassengers-08-custom-theme",
   destdir = "2026/sitio"
 )
+
+# Vista local: http://127.0.0.1:8000/
+httpuv::runStaticServer("2026/sitio", port = 8000)
 ```
 
-Los archivos de `2026/sitio` se publican en un sitio estático, como GitHub Pages. La app utiliza los paquetes compatibles con webR.
+En una sesión interactiva de R, `runStaticServer()` abre [la app en este equipo](http://127.0.0.1:8000/){target="_blank" rel="noopener"}. Para compartirla, se publica el contenido de `2026/sitio` en un sitio estático como GitHub Pages.
 
-Las apps de chat de esta sesión se ejecutan en un servidor de R, donde se configura la credencial del proveedor.
+[Visual Data Lab · Simulación ARMA](https://jkunst.com/visual-data-lab/live/standard/arma-process/){target="_blank" rel="noopener"} usa Shinylive. Al mover los controles AR y MA cambian la serie simulada y su autocorrelación.
 
 ::: {.referencia}
-[Shinylive para R · Exportación de aplicaciones](https://posit-dev.github.io/r-shinylive/){target="_blank" rel="noopener"}
+[Shinylive para R · Exportación](https://posit-dev.github.io/r-shinylive/#usage){target="_blank" rel="noopener"} · [httpuv · Servidor local](https://rstudio.github.io/httpuv/reference/runStaticServer.html){target="_blank" rel="noopener"}
+:::
+
+::: {.notes}
+La app necesita paquetes compatibles con webR. Las apps de chat de esta sesión se ejecutan en un servidor de R, donde se configura la credencial del proveedor.
 :::
 
 ## Compartir una aplicación · 3. Red local {.codigo-animado}

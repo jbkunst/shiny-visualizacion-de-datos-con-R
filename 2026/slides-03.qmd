@@ -262,26 +262,33 @@ Se añade `theme = bs_theme(bootswatch = "lux")` a `page_sidebar()` para aplicar
 
 ## Aplicación de temas a gráficos en R {.paquete-intro}
 
-El tema de la interfaz no cambia por sí solo los gráficos de `renderPlot()`. El paquete thematic permite incorporar colores y tipografías de la aplicación en ggplot2, gráficos base y lattice.
+`thematic_shiny()` aplica los colores de la página a los gráficos de `renderPlot()`.
 
 ```r
-library(shiny)
-library(bslib)
-library(ggplot2)
-library(thematic)
+ui <- page_fluid(
+  theme = bs_theme(base_font = font_google("IBM Plex Sans", local = FALSE)),
+  plotOutput("serie")
+)
 
-thematic_shiny(font = "auto")
+server <- function(input, output, session) {
+  thematic::thematic_shiny(font = "auto")
+  output$serie <- renderPlot(plot(AirPassengers))
+}
 
-ui <- page_sidebar(...)
+shinyApp(ui, server)
 ```
 
-Se activa una vez en `app.R`, después de cargar los paquetes y antes de definir `ui`. `font = "auto"` permite incorporar también la tipografía de la interfaz.
+`base_font` elige la letra de la página. El gráfico la usa con `font = "auto"` si está disponible en R.
 
 ::: {.referencia}
 [thematic · Temas automáticos en Shiny](https://rstudio.github.io/thematic/articles/auto.html){target="_blank" rel="noopener"}
 :::
 
 <img class="paquete-hex" src="assets/temas/thematic-logo.png" alt="Logo del paquete thematic">
+
+::: {.notes}
+El ejemplo usa shiny y bslib. thematic aplica el tema a gráficos de R base, ggplot2 y lattice. En el ejemplo, IBM Plex Sans también se puede ver en el título y los ejes del gráfico.
+:::
 
 ## thematic {.demo-tema data-app-url="live/app-thematic/"}
 
