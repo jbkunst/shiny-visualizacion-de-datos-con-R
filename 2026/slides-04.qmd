@@ -471,7 +471,7 @@ Cada mensaje activa `observeEvent()`. Con la clave configurada, `chat_append()` 
 
 ## App 09 {.demo-servidor data-app-url="http://127.0.0.1:8789/"}
 
-<div class="app-servidor" data-native-app="8789" data-app-title="App 09 · Pronóstico con chat">
+<div class="app-servidor" data-native-app="8789" data-app-dir="airpassengers-09-chat" data-app-title="App 09 · Pronóstico con chat">
 <img src="assets/publicacion/app09-chat.png" alt="App 09 conserva el dashboard de pasajeros y agrega un acordeón de chat en el sidebar.">
 </div>
 
@@ -505,7 +505,7 @@ Se abre el chat, se solicita «Usa 24 meses y un nivel de 90 por ciento» y lueg
 
 ## Ames · Filtros manuales {#dashboard-de-viviendas .demo-servidor data-app-url="http://127.0.0.1:8793/"}
 
-<div class="app-servidor" data-native-app="8793" data-app-title="Dashboard de viviendas sin chat">
+<div class="app-servidor" data-native-app="8793" data-app-dir="ames-dashboard" data-app-title="Dashboard de viviendas sin chat">
 <img src="assets/publicacion/ames-dashboard.png" alt="Dashboard de viviendas con filtros de precio, garaje y chimenea, tres indicadores, mapa y dos gráficos.">
 </div>
 
@@ -517,7 +517,7 @@ El dashboard inicial ofrece siete controles: precio, barrios, dormitorios, super
 
 ## Ames · Consultas con `querychat` {#dashboard-de-viviendas-demo .demo-servidor data-app-url="http://127.0.0.1:8784/"}
 
-<div class="app-servidor" data-native-app="8784" data-app-title="Dashboard de viviendas con querychat">
+<div class="app-servidor" data-native-app="8784" data-app-dir="ames-querychat" data-app-title="Dashboard de viviendas con querychat">
 <img src="assets/publicacion/ames-querychat.png" alt="Dashboard de viviendas de Ames con tres indicadores, mapa y dos gráficos.">
 </div>
 

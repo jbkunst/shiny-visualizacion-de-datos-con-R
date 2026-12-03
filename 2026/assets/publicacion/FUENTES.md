@@ -3,9 +3,9 @@
 - `connect-cloud.png`: captura de la página pública https://connect.posit.cloud/.
 - `publisher-deploy.png`: imagen oficial https://cdn.posit.co/publisher/assets/img/deploy-your-project-4.png.
 - `publisher-files.png`: imagen oficial https://cdn.posit.co/publisher/assets/img/project-files-tree-view.png.
-- `ames-querychat.png`: captura de `apps/viviendas-querychat/app.R` ejecutada localmente.
-- `ames-dashboard.png`: captura de `apps/viviendas-dashboard/app.R`, versión inicial con filtros y las mismas salidas que la versión con querychat.
-- `app09-chat.png`: captura de `apps/09-airpassengers-chat/app.R` con el acordeón abierto, ejecutada localmente.
+- `ames-querychat.png`: captura de la app de consultas, actualmente en `apps/ames-querychat/app.R`.
+- `ames-dashboard.png`: captura de la app de filtros manuales, actualmente en `apps/ames-dashboard/app.R`.
+- `app09-chat.png`: captura de la app de pasajeros con el acordeón abierto, actualmente en `apps/airpassengers-09-chat/app.R`.
 - `querychat-airbnb.png`: referencia de composición, https://posit-dev.github.io/querychat/r/reference/figures/airbnb.png.
 
 Consulta y capturas: 3 de diciembre de 2026. Las láminas enlazan directamente a la
