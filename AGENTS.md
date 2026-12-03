@@ -31,7 +31,7 @@ Las cuatro portadas incluyen «Joshua Kunst · jkunst.com» debajo del tema, en 
 
 Las cuatro portadas comparten la composición de `assets/portada-posicion.css` y `assets/cover.js`: el bloque de texto se centra cerca del 33 % horizontal y 67 % desde arriba; el dashboard, cerca del 66 % horizontal y 34 % desde arriba. Las posiciones se ajustan a la superficie de la portada. Se conservan la tipografía y la escala originales del texto y las dimensiones originales del dashboard (790 × 716 px). Una petición de mover o posicionar estos elementos no autoriza reducirlos, agrandarlos ni cambiar sus proporciones.
 
-Las cuatro presentaciones comienzan con el programa inmediatamente después de la portada, antes de cualquier sección o contenido. Se incluye `_programa-slides.qmd` una sola vez al inicio; no se deja el programa al final.
+Cada presentación incluye `_includes/programa.qmd` una sola vez, inmediatamente después de la portada y antes de la primera sección.
 
 En los títulos de las apps, escribe primero «App NN», con dos dígitos. Usa solo «App NN» para la demo. Para las demás láminas usa «App NN · sección», por ejemplo «App 04 · `server`», «App 04 · `ui`», «App 04 · Repaso» y «App 05 · Reactividad». En secuencias animadas, mantén el título de sección y explica el cambio puntual bajo el código.
 

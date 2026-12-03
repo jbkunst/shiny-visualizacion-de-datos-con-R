@@ -24,7 +24,7 @@ Uso interno. ✅ indica contenido de 2025 que se mantiene o se actualizó. Los p
 
 - ✅ Layouts con `bslib` (sidebar, tarjetas, columnas, navegación y acordeón).
 - ✅ Galería visual de layouts con miniaturas de la documentación oficial.
-- Cada ejemplo de layout muestra código e imagen y, en la lámina siguiente, una demo Shinylive: sidebar, navbar, pestañas, página sin sidebar, acordeón, filas, columnas, anchos, alturas y anidación.
+- Los ejemplos de sidebar, navbar, pestañas y acordeón muestran el código y la imagen, seguidos de una demo Shinylive. La secuencia de grillas usa tarjetas para ilustrar filas, columnas, anchos, alturas y anidación.
 - ✅ Distribución de outputs: App 04 y App 05 de pasajeros, con acumulado y mes del máximo en value boxes. `resumen()` es el dataframe del forecast. Secuencia con auto-animate, anidaci?n con proporciones y navegaci?n por pills, demos Shinylive y repaso de la reactividad.
 - ✅ HTMLWidgets (ggplot2, Plotly y Highcharts, con AirPassengers como enlace con la primera clase).
 - ✅ Tema claro y oscuro con `bs_theme()` (el tema de la Slide 03 de 2025 se adelanta para comparar el gráfico base con Highcharts).

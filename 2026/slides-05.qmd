@@ -30,7 +30,7 @@ texto <- c("### Precio de venta", "",
            "[Informe de Ames](quarto/ficha.html)")
 ```
 
-{{< include _programa-slides.qmd >}}
+{{< include _includes/programa.qmd >}}
 
 ## Anatomía de un documento Quarto {.bloque-quarto}
 

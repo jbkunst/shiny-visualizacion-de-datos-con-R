@@ -20,7 +20,7 @@ pasajeros <- read.csv("datos/passengers.csv")
 serie <- ts(pasajeros$internacional, start = c(2010, 1), frequency = 12)
 ```
 
-{{< include _programa-slides.qmd >}}
+{{< include _includes/programa.qmd >}}
 
 # Layouts {.section-slide}
 
@@ -62,9 +62,112 @@ Paneles laterales, navegación, tarjetas y grillas. Los contenedores se pueden c
 - Tarjetas y grillas para organizar resultados.
 - Los contenedores se combinan y anidan en `ui`.
 
-{{< include _layouts-ejemplos.qmd >}}
+## `page_sidebar()` {.layout-ejemplo}
 
-{{< include _layouts-acordeon.qmd >}}
+::: {.layout-uso}
+Útil para reunir los controles en un panel lateral y mantener el resultado principal a la vista.
+:::
+
+::::: {.columns}
+:::: {.column width="43%"}
+![](assets/2025/page_sidebar.png){fig-alt="Interfaz de referencia de page_sidebar()"}
+::::
+:::: {.column width="54%"}
+```{r}
+#| echo: false
+#| results: asis
+codigo_ui_layout("apps/layout-sidebar/app.R", "3-6")
+```
+::::
+:::::
+
+## `page_sidebar()` {.demo-layout data-app-url="live/layout-sidebar/"}
+
+El panel lateral puede contraerse. Al cerrarlo, la zona principal aprovecha el ancho liberado.
+
+```{r}
+#| echo: false
+#| results: asis
+shiny_demo("apps/layout-sidebar/app.R", height = 560)
+```
+
+## `page_navbar()` {.layout-nav-ejemplo .layout-navbar-apilado}
+
+::: {.layout-uso}
+Útil para separar el contenido de la app en páginas accesibles desde una barra superior.
+:::
+
+![](assets/2025/page_navbar.png){fig-alt="My App, con paneles One, Two y Three y un menú Links"}
+
+```{r}
+#| echo: false
+#| results: asis
+codigo_ui_layout("apps/layout-navbar/app.R", "3-11")
+```
+
+## `page_navbar()` {.demo-layout data-app-url="live/layout-navbar/"}
+
+La barra superior alterna entre paneles de la página. El menú Links agrupa enlaces adicionales.
+
+```{r}
+#| echo: false
+#| results: asis
+shiny_demo("apps/layout-navbar/app.R", height = 560)
+```
+
+## `navset_card_underline()` {.layout-nav-ejemplo}
+
+::: {.layout-uso}
+Útil para alternar resultados dentro de una tarjeta sin dividir toda la app en páginas.
+:::
+
+::::: {.columns}
+:::: {.column width="43%"}
+![](assets/2025/tabsets.png){fig-alt="Interfaz de referencia de navset_card_underline()"}
+::::
+:::: {.column width="54%"}
+```{r}
+#| echo: false
+#| results: asis
+codigo_ui_layout("apps/layout-navset/app.R", foco = "  navset_card_underline(")
+```
+::::
+:::::
+
+## `navset_card_underline()` {.demo-layout data-app-url="live/layout-navset/"}
+
+Las pestañas alternan el contenido dentro de una tarjeta y mantienen la estructura de la página.
+
+```{r}
+#| echo: false
+#| results: asis
+shiny_demo("apps/layout-navset/app.R", height = 560)
+```
+
+## `accordion()` {.layout-accordion-ejemplo}
+
+::::: {.columns}
+:::: {.column width="43%"}
+![](assets/2025/accordions.png){fig-alt="Acordeones en el sidebar y tres secciones para las densidades de pingüinos"}
+::::
+:::: {.column width="54%"}
+```{r}
+#| echo: false
+#| results: asis
+codigo_ui_layout("apps/layout-accordion/app.R", foco = "  accordion(")
+```
+::::
+:::::
+
+## `accordion()` {.demo-layout data-app-url="live/layout-accordion/"}
+
+Los paneles agrupan secciones plegables. En la zona principal, `multiple = FALSE` mantiene un solo gráfico abierto.
+
+```{r}
+#| echo: false
+#| results: asis
+shiny_demo("apps/layout-accordion/app.R", height = 560)
+```
 
 ## `page_fillable()` · Filas {auto-animate="true" auto-animate-id="grillas" .grilla-paso}
 
@@ -292,11 +395,533 @@ ui <- page_fillable(
 
 Las tarjetas 2 y 3 ocupan cada una las 12 columnas de la grilla interior. Por eso se apilan a la derecha.
 
-{{< include _layouts-referencias.qmd >}}
+## Referencias visuales de layouts {.course-links .referencias .lista-centrada}
 
-{{< include _layouts-pasajeros.qmd >}}
+- [Shiny · Grillas y columnas](https://shiny.posit.co/r/layouts/arrange/){target="_blank" rel="noopener"}: ejemplos sin sidebar, anidación y adaptación al ancho de pantalla.
+- [Shiny · Paneles y tarjetas](https://shiny.posit.co/r/layouts/panels-cards/){target="_blank" rel="noopener"}: agrupación visual del contenido.
+- [bslib · Páginas con navegación](https://rstudio.github.io/bslib/reference/page_navbar.html){target="_blank" rel="noopener"}: estructura de la página, paneles y componentes.
 
-{{< include _htmlwidgets.qmd >}}
+## App 04 · Nuevos outputs {.introduccion-pasajeros}
+
+Agregamos tres outputs:
+
+- Pasajeros previstos acumulados: un value box con icono de personas.
+- Mes de mayor demanda prevista: un value box con icono de calendario.
+- Pasajeros previstos por mes: un gráfico de barras.
+
+
+## App 04 · `server` {auto-animate="true" auto-animate-id="layout-servidor" .codigo-animado .servidor-progresivo}
+
+```{r}
+#| echo: false
+#| results: asis
+outputs_pasajeros("pronostico")
+```
+
+Reutilizamos `pronostico()` de la App 03. Calcula la proyección para el horizonte y el nivel elegidos.
+
+## App 04 · `server` {auto-animate="true" auto-animate-id="layout-servidor" .codigo-animado .servidor-progresivo}
+
+```{r}
+#| echo: false
+#| results: asis
+outputs_pasajeros("resumen")
+```
+
+`resumen()` organiza la proyección y sus límites en una fila por mes.
+
+## App 04 · `server` {auto-animate="true" auto-animate-id="layout-servidor" .codigo-animado .servidor-progresivo}
+
+```{r}
+#| echo: false
+#| results: asis
+outputs_pasajeros("acumulado")
+```
+
+El acumulado suma los pasajeros previstos para todo el horizonte. La serie ya está expresada en pasajeros.
+
+## App 04 · `server` {auto-animate="true" auto-animate-id="layout-servidor" .codigo-animado .servidor-progresivo}
+
+```{r}
+#| echo: false
+#| results: asis
+outputs_pasajeros("maximo")
+```
+
+`which.max()` identifica la fila de mayor demanda y el indicador muestra el mes correspondiente.
+
+## App 04 · `server` {auto-animate="true" auto-animate-id="layout-servidor" .codigo-animado .servidor-progresivo}
+
+```{r}
+#| echo: false
+#| results: asis
+outputs_pasajeros("barras")
+```
+
+Cada barra representa los pasajeros previstos para un mes del horizonte.
+
+## App 04 · `server` {auto-animate="true" auto-animate-id="layout-servidor" .codigo-animado .servidor-progresivo .servidor-completo}
+
+```{r}
+#| echo: false
+#| results: asis
+outputs_pasajeros("existentes")
+```
+
+El gráfico usa el pronóstico completo y la tabla muestra los valores mensuales de `resumen()`.
+
+## App 04 · `server` {auto-animate="true" auto-animate-id="layout-servidor" .codigo-animado .servidor-progresivo .servidor-completo}
+
+```{r}
+#| echo: false
+#| results: asis
+outputs_pasajeros("servidor")
+```
+
+La función `server` reúne los cálculos y las salidas de cada sesión.
+
+## App 04 · `ui` {auto-animate="true" auto-animate-id="layout-interfaz" .layout-paso}
+
+::::: {.columns}
+:::: {.column width="54%"}
+```{r}
+#| echo: false
+#| results: asis
+layout_pasajeros("inicial")
+```
+::::
+:::: {.column width="43%"}
+```{r}
+#| echo: false
+#| results: asis
+esquema_pasajeros("inicial")
+```
+::::
+:::::
+
+La interfaz de partida muestra la serie y la tabla junto al panel de controles.
+
+## App 04 · `ui` {auto-animate="true" auto-animate-id="layout-interfaz" .layout-paso}
+
+::::: {.columns}
+:::: {.column width="54%"}
+```{r}
+#| echo: false
+#| results: asis
+layout_pasajeros("indicadores")
+```
+::::
+:::: {.column width="43%"}
+```{r}
+#| echo: false
+#| results: asis
+esquema_pasajeros("indicadores")
+```
+::::
+:::::
+
+Los dos indicadores muestran el total previsto y el mes de mayor demanda.
+
+## App 04 · `ui` {auto-animate="true" auto-animate-id="layout-interfaz" .layout-paso}
+
+::::: {.columns}
+:::: {.column width="54%"}
+```{r}
+#| echo: false
+#| results: asis
+layout_pasajeros("barras")
+```
+::::
+:::: {.column width="43%"}
+```{r}
+#| echo: false
+#| results: asis
+esquema_pasajeros("barras")
+```
+::::
+:::::
+
+La nueva tarjeta reserva espacio para el gráfico de barras.
+
+## App 04 · `ui` {auto-animate="true" auto-animate-id="layout-interfaz" .layout-paso}
+
+::::: {.columns}
+:::: {.column width="54%"}
+```{r}
+#| echo: false
+#| results: asis
+layout_pasajeros("superior")
+```
+::::
+:::: {.column width="43%"}
+```{r}
+#| echo: false
+#| results: asis
+esquema_pasajeros("superior")
+```
+::::
+:::::
+
+La grilla interior apila los indicadores; `gap = 16` deja 16 px entre ellos. La exterior les asigna 4 columnas y deja 8 para la serie.
+
+## App 04 · `ui` {auto-animate="true" auto-animate-id="layout-interfaz" .layout-paso}
+
+::::: {.columns}
+:::: {.column width="54%"}
+```{r}
+#| echo: false
+#| results: asis
+layout_pasajeros("anidado")
+```
+::::
+:::: {.column width="43%"}
+```{r}
+#| echo: false
+#| results: asis
+esquema_pasajeros("anidado")
+```
+::::
+:::::
+
+Se agrega la grilla inferior con anchos 6/6. Al final de la grilla principal, `col_widths` crea dos filas y `row_heights` iguala sus alturas.
+
+## App 04 {.demo-layout data-app-url="live/04-airpassengers-layouts/"}
+
+```{r}
+#| echo: false
+#| results: asis
+shiny_demo("apps/airpassengers-04-columns/app.R", height = 700, viewer_css = estilo_pasajeros)
+```
+
+## App 04 · Repaso {.repaso-codeblock}
+
+::: {.codeblock file="apps/airpassengers-04-columns/app.R" marker="highlight" code_size="16"}
+- 12-16 El sidebar conserva los controles de horizonte y nivel.
+- 18-40 La grilla exterior iguala las dos filas; dentro se conservan los anchos 4/8 arriba y 6/6 abajo.
+- 45-54 pronostico() calcula el forecast; resumen() lo transforma en el dataframe mensual.
+- 57-66 Los value boxes muestran el acumulado y el mes de mayor demanda prevista.
+- 69-83 El gráfico, las barras y la tabla leen las variables reactivas.
+- 86 shinyApp() reúne ui y server.
+:::
+
+## App 05 {.demo-layout data-app-url="live/05-airpassengers-layouts/"}
+
+```{r}
+#| echo: false
+#| results: asis
+shiny_demo("apps/airpassengers-05-navigation/app.R", height = 700, viewer_css = estilo_pasajeros)
+```
+
+## App 05 · Repaso {.repaso-codeblock}
+
+::: {.codeblock file="apps/airpassengers-05-navigation/app.R" marker="highlight" code_size="16"}
+- 12-16 El sidebar conserva horizonte y nivel.
+- 18-25 Los value boxes permanecen visibles junto a las vistas.
+- 27-34 navset_card_pill agrupa Serie, Por mes y Tabla sin cambiar los outputs.
+- 40-49 pronostico() y resumen() conservan los cálculos reactivos.
+- 52-61 Los indicadores leen los pasajeros previstos de resumen().
+- 64-78 El gráfico, las barras y la tabla se actualizan con la misma selección de horizonte y nivel.
+:::
+
+## App 04/05 · Reactividad
+
+![](assets/airpassengers/reactividad-app-05.svg){width="100%" fig-alt="Horizonte y nivel alimentan pronostico(). La serie usa ese cálculo directamente. El acumulado, el mes máximo, la tabla y las barras usan resumen()."}
+
+Al cambiar el nivel, se recalculan los intervalos. Los indicadores y las barras leen el pronóstico puntual, por eso conservan sus valores.
+
+# HTMLWidgets {.section-slide}
+
+## HTMLWidgets {.intro-htmlwidgets}
+
+::::: {.columns}
+:::: {.column width="46%"}
+
+Los HTMLWidgets convierten objetos de R en gráficos, tablas y mapas interactivos.
+
+Podemos explorarlos en el navegador e integrarlos en una app Shiny o un documento Quarto.
+
+::: {.referencia}
+[Galería de HTMLWidgets](https://gallery.htmlwidgets.org/){target="_blank" rel="noopener"}
+:::
+
+::::
+:::: {.column width="50%"}
+
+::: {.fragment}
+- [plotly](https://plotly.com/r/){target="_blank" rel="noopener"}: gráficos interactivos y conversión desde ggplot2.
+- [highcharter](https://jkunst.com/highcharter/){target="_blank" rel="noopener"}: gráficos con Highcharts.
+- [echarts4r](https://echarts4r.john-coene.com/){target="_blank" rel="noopener"}: gráficos con Apache ECharts.
+- [DT](https://rstudio.github.io/DT/){target="_blank" rel="noopener"}: tablas con búsqueda, filtros y ordenamiento.
+- [leaflet](https://rstudio.github.io/leaflet/){target="_blank" rel="noopener"}: mapas interactivos.
+
+::: {.referencia}
+[Script de ejemplos del curso](R/script-htmlwidgets.R){target="_blank" rel="noopener"}
+:::
+:::
+
+::::
+:::::
+
+## {plotly} {.widget-ejemplo}
+
+::::: {.columns}
+:::: {.column width="46%"}
+```{r}
+#| echo: false
+#| warning: false
+#| message: false
+mostrar_widget("plotly")
+```
+::::
+:::: {.column width="51%"}
+```{r}
+#| echo: false
+#| results: asis
+codigo_widget("plotly")
+```
+::::
+:::::
+
+
+## {highcharter} {.widget-ejemplo}
+
+::::: {.columns}
+:::: {.column width="46%"}
+```{r}
+#| echo: false
+#| warning: false
+#| message: false
+mostrar_widget("highcharter")
+```
+::::
+:::: {.column width="51%"}
+```{r}
+#| echo: false
+#| results: asis
+codigo_widget("highcharter")
+```
+::::
+:::::
+
+
+## {DT} {.widget-ejemplo}
+
+::::: {.columns}
+:::: {.column width="60%"}
+```{r}
+#| echo: false
+#| warning: false
+#| message: false
+mostrar_widget("DT")
+```
+::::
+:::: {.column width="40%"}
+```{r}
+#| echo: false
+#| results: asis
+codigo_widget("DT")
+```
+::::
+:::::
+
+::: {.referencia}
+[Ames Housing](https://modeldata.tidymodels.org/reference/ames.html){target="_blank" rel="noopener"} · Una fila por venta.
+:::
+
+## {leaflet} {.widget-ejemplo}
+
+::::: {.columns}
+:::: {.column width="60%"}
+```{r}
+#| echo: false
+#| warning: false
+#| message: false
+mostrar_widget("leaflet")
+```
+::::
+:::: {.column width="40%"}
+```{r}
+#| echo: false
+#| results: asis
+codigo_widget("leaflet")
+```
+::::
+:::::
+
+::: {.widget-descripcion}
+La misma muestra de 1.000 ventas: cada punto es una venta y su color indica el precio en dólares.
+:::
+
+## HTMLWidgets en Shiny {.widget-funciones}
+
+Cada paquete usa una función `*Output()` en la UI y una función `render*()` en el server.
+
+::: {.widget-table-area}
+| Paquete | UI | Server |
+|---|---|---|
+| plotly | `plotlyOutput()` | `renderPlotly()` |
+| highcharter | `highchartOutput()` | `renderHighchart()` |
+| echarts4r | `echarts4rOutput()` | `renderEcharts4r()` |
+| DT | `DTOutput()` | `renderDT()` |
+| leaflet | `leafletOutput()` | `renderLeaflet()` |
+:::
+
+## HTMLWidgets en Shiny {auto-animate="true" auto-animate-id="widgets-shiny" .widget-cambio}
+
+```{r}
+#| echo: false
+#| results: asis
+codigo_widget_shiny("base")
+```
+
+Cargamos shiny, bslib y forecast. Partimos con tres salidas de Shiny. Cada identificador enlaza una tarjeta con su función de renderizado.
+
+## HTMLWidgets en Shiny {auto-animate="true" auto-animate-id="widgets-shiny" .widget-cambio}
+
+```{r}
+#| echo: false
+#| results: asis
+codigo_widget_shiny("serie")
+```
+
+::: {.widget-explicacion}
+Cargamos highcharter y conectamos el gráfico con `highchartOutput()` y `renderHighchart()`. El ID `serie` sigue conectando la tarjeta con `output$serie`.
+
+Al pasar la tabla a DT, se conserva el ID `pronosticos` en la interfaz y en el servidor.
+:::
+
+## HTMLWidgets en Shiny {auto-animate="true" auto-animate-id="widgets-shiny" .widget-cambio}
+
+```{r}
+#| echo: false
+#| results: asis
+codigo_widget_shiny("tabla")
+```
+
+::: {.widget-explicacion}
+Cargamos DT. `DTOutput("pronosticos")` reserva el espacio y `output$pronosticos <- renderDT(...)` muestra `resumen()` como tabla interactiva.
+:::
+
+## HTMLWidgets en Shiny {auto-animate="true" auto-animate-id="widgets-shiny" .widget-cambio}
+
+```{r}
+#| echo: false
+#| results: asis
+codigo_widget_shiny("barras")
+```
+
+::: {.widget-explicacion}
+Columnas: `hchart()` recibe `resumen()`, el tipo `"column"` y el mapeo de mes y pasajeros con `hcaes()`.
+:::
+
+## App 06 {.demo-layout data-app-url="live/06-airpassengers-widgets/"}
+
+```{r}
+#| echo: false
+#| results: asis
+shiny_demo("apps/airpassengers-06-htmlwidgets/app.R", height = 700,
+           viewer_css = estilo_widgets)
+```
+
+## App 06 · Repaso {.repaso-codeblock}
+
+::: {.codeblock file="apps/airpassengers-06-htmlwidgets/app.R" marker="highlight" code_size="16"}
+- 4-5 Highcharter y DT aportan las funciones Output de la UI y render del servidor.
+- 28-45 La UI conserva la distribución y conecta las tarjetas con los nuevos outputs.
+- 50-60 pronostico() y resumen() conservan los mismos cálculos reactivos.
+- 75-82 hchart() recibe el forecast para la serie y el dataframe para las barras.
+- 85-88 renderDT() devuelve la tabla interactiva de resumen().
+:::
+
+## Una app en varios archivos {.estructura-archivos}
+
+::::: {.archivos-columnas}
+
+:::: {.archivo-columna}
+<div class="codewindow r" name="global.R" data-chrome="none">
+
+```r
+library(shiny)
+library(bslib)
+library(forecast)
+library(highcharter)
+library(DT)
+
+url <- paste0(
+  "https://jkunst.com/",
+  "shiny-visualizacion-",
+  "de-datos-con-R/",
+  "2026/datos/passengers.csv"
+)
+pasajeros <- read.csv(url)
+serie <- ts(
+  pasajeros$internacional,
+  start = c(2010, 1),
+  frequency = 12
+)
+```
+
+</div>
+::::
+
+:::: {.archivo-columna}
+<div class="codewindow r" name="ui.R" data-chrome="none">
+
+```r
+page_sidebar(
+  sidebar = sidebar(
+    sliderInput(
+      "horizonte",
+      "Meses de pronóstico",
+      min = 6,
+      max = 48,
+      value = 12,
+      step = 6
+    ),
+    sliderInput(
+      "nivel",
+      "Nivel del intervalo",
+      min = 80,
+      max = 95,
+      value = 95,
+      step = 5,
+      post = "%"
+    )
+  ),
+  highchartOutput("serie")
+)
+```
+
+</div>
+::::
+
+:::: {.archivo-columna}
+<div class="codewindow r" name="server.R" data-chrome="none">
+
+```r
+function(input, output,
+         session) {
+  pronostico <- reactive({
+    forecast(
+      serie,
+      h = input$horizonte,
+      level = input$nivel
+    )
+  })
+
+  output$serie <-
+    renderHighchart({
+      hchart(pronostico())
+    })
+}
+```
+
+</div>
+::::
+
+:::::
+
+Cuando `app.R` crece, separar los datos, la interfaz y el servidor permite organizar el código por responsabilidades y facilita su mantenimiento.
 
 ## Ejercicio 01 · Portal inmobiliario con Ames
 

@@ -11,7 +11,7 @@ params:
 if (.Platform$OS.type == "windows") Sys.setlocale("LC_CTYPE", ".UTF-8")
 ```
 
-{{< include _programa-slides.qmd >}}
+{{< include _includes/programa.qmd >}}
 
 # Dashboards {.section-slide}
 

@@ -49,7 +49,7 @@ codigo_app <- function(patron, siguientes = 0L) {
 }
 ```
 
-{{< include _programa-slides.qmd >}}
+{{< include _includes/programa.qmd >}}
 
 ## Antes de partir {.preparacion-lenguajes}
 

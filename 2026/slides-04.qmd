@@ -8,7 +8,7 @@ params:
   presentacion: 4
 ---
 
-{{< include _programa-slides.qmd >}}
+{{< include _includes/programa.qmd >}}
 
 # Publicación de apps {.section-slide}
 
