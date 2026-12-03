@@ -4,7 +4,6 @@ Las cuatro presentaciones de Quarto/reveal.js cubren dos sesiones:
 
 - **Dashboards interactivos con R/Shiny:** slides 1 y 2.
 - **Dashboards y diseño de reportes:** slides 3 y 4.
-- Material complementario: [Presentación 05 · Reportes con Quarto](https://jkunst.com/shiny-visualizacion-de-datos-con-R/2026/slides-05.html).
 
 ## Mapa de las presentaciones
 
@@ -48,17 +47,6 @@ Uso interno. ✅ indica contenido de 2025 que se mantiene o se actualizó. Los p
 - ✅ Orden de ejecución (una vez al iniciar la app, una vez por sesión y en cada actualización pertinente).
 - ✅ Extensiones de Shiny (se suma un chat con shinychat y ellmer para preguntar por los países visibles).
 - ✅ Temas para seguir explorando (`bindCache()`, bookmarking y proxies de HTMLWidgets).
-
-### [Slide 05 · Reportes con Quarto](slides-05.qmd)
-
-El material de apoyo usa los datos de Ames para construir un dashboard estático y una ficha por barrio en HTML, Word y PDF con Typst. Los tres archivos fuente están en [quarto/](quarto/).
-
-Con Quarto CLI y los paquetes de R `rmarkdown`, `modeldata` y `ggplot2`, se pueden reproducir las salidas desde `2026/quarto/`:
-
-```sh
-quarto render
-quarto render ficha.qmd --to html -P barrio:Old_Town -o old-town.html
-```
 
 ### Material de 2025 que salió o cambió de lugar
 

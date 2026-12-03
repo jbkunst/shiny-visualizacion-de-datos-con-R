@@ -3,6 +3,8 @@ title: "Aplicaciones y visualización de datos"
 subtitle: 'Reportes con Quarto<span class="cover-byline">Joshua Kunst · <a href="https://jkunst.com/" target="_blank" rel="noopener">jkunst.com</a></span>'
 params:
   presentacion: 5
+header-includes:
+  - <meta name="robots" content="noindex">
 revealjs-plugins: [codewindow]
 format:
   revealjs:
