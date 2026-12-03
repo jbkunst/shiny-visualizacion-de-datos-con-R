@@ -1,6 +1,6 @@
 App 06 transforma los gráficos y la tabla de la App 04 en HTMLWidgets.
 
-Ejecutar con `shiny::runApp("2026/apps/06-airpassengers-widgets")`. Requiere shiny, bslib, forecast, tibble, bsicons, highcharter y DT.
+Ejecutar con `shiny::runApp("2026/apps/airpassengers-06-htmlwidgets")`. Requiere shiny, bslib, forecast, tibble, bsicons, highcharter y DT.
 
 Los cálculos reactivos y la distribución se conservan. Serie y barras usan highcharter; la tabla usa DT con seis filas por página para ajustarse a la tarjeta.
 

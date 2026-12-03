@@ -187,12 +187,12 @@ Se agrega la grilla inferior con anchos 6/6. Al final de la grilla principal, `c
 ```{r}
 #| echo: false
 #| results: asis
-shiny_demo("apps/04-airpassengers-layouts/app.R", height = 700, viewer_css = estilo_pasajeros)
+shiny_demo("apps/airpassengers-04-columns/app.R", height = 700, viewer_css = estilo_pasajeros)
 ```
 
 ## App 04 · Repaso {.repaso-codeblock}
 
-::: {.codeblock file="apps/04-airpassengers-layouts/app.R" marker="highlight" code_size="16"}
+::: {.codeblock file="apps/airpassengers-04-columns/app.R" marker="highlight" code_size="16"}
 - 12-16 El sidebar conserva los controles de horizonte y nivel.
 - 18-40 La grilla exterior iguala las dos filas; dentro se conservan los anchos 4/8 arriba y 6/6 abajo.
 - 45-54 pronostico() calcula el forecast; resumen() lo transforma en el dataframe mensual.
@@ -206,12 +206,12 @@ shiny_demo("apps/04-airpassengers-layouts/app.R", height = 700, viewer_css = est
 ```{r}
 #| echo: false
 #| results: asis
-shiny_demo("apps/05-airpassengers-layouts/app.R", height = 700, viewer_css = estilo_pasajeros)
+shiny_demo("apps/airpassengers-05-navigation/app.R", height = 700, viewer_css = estilo_pasajeros)
 ```
 
 ## App 05 · Repaso {.repaso-codeblock}
 
-::: {.codeblock file="apps/05-airpassengers-layouts/app.R" marker="highlight" code_size="16"}
+::: {.codeblock file="apps/airpassengers-05-navigation/app.R" marker="highlight" code_size="16"}
 - 12-16 El sidebar conserva horizonte y nivel.
 - 18-25 Los value boxes permanecen visibles junto a las vistas.
 - 27-34 navset_card_pill agrupa Serie, Por mes y Tabla sin cambiar los outputs.

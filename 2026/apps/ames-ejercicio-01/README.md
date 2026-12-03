@@ -1,6 +1,6 @@
 # Ejercicio 01 · Portal inmobiliario con Ames
 
-Se construye un buscador de viviendas con `modeldata::ames`, inspirado en las funciones de Portal Inmobiliario. Las ventas históricas simulan el catálogo de propiedades disponibles. La app inicial se ejecuta desde `2026/` con `shiny::runApp("apps/app-ejercicio-01")`.
+Se construye un buscador de viviendas con `modeldata::ames`, inspirado en las funciones de Portal Inmobiliario. Las ventas históricas simulan el catálogo de propiedades disponibles. La app inicial se ejecuta desde `2026/` con `shiny::runApp("apps/ames-ejercicio-01")`.
 
 La búsqueda filtra por rango de precios y por presencia o ausencia de garaje y chimenea. «Todos» omite el filtro correspondiente; el rango incluye ambos extremos. El barrio se conserva como información de cada vivienda.
 

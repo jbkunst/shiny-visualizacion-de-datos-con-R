@@ -5,7 +5,7 @@ El gráfico y la tabla usan la misma expresión reactiva. Cambiar el horizonte o
 Desde `2026/`, ejecuta en R:
 
 ```r
-shiny::runApp("apps/03-airpassengers")
+shiny::runApp("apps/airpassengers-03-reactive")
 ```
 
 El horizonte de pronóstico va de 6 a 48 meses, en pasos de 6, con 12 meses como valor inicial.

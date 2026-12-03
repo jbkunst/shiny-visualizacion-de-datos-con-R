@@ -1,6 +1,6 @@
 # La app de pasajeros
 
-Ejecutar desde R con `shiny::runApp("2026/apps/04-airpassengers-layouts")`. Requiere shiny, bslib, forecast, bsicons y tibble.
+Ejecutar desde R con `shiny::runApp("2026/apps/airpassengers-04-columns")`. Requiere shiny, bslib, forecast, bsicons y tibble.
 
 El acumulado suma únicamente los meses pronosticados. El máximo corresponde al máximo puntual dentro del horizonte seleccionado; si hay empate, se muestra el primer mes. `resumen()` es el dataframe completo del pronóstico con mes y límites del intervalo.
 

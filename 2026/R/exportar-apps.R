@@ -21,16 +21,33 @@ apps <- c(
   "layout-accordion" = "accordion()"
 )
 
+# Estas ocho demos conservan su URL pública aunque cambie la carpeta fuente.
+fuentes <- c(
+  "01-airpassengers" = "airpassengers-01-start",
+  "02-airpassengers" = "airpassengers-02-components",
+  "03-airpassengers" = "airpassengers-03-reactive",
+  "04-airpassengers-layouts" = "airpassengers-04-columns",
+  "05-airpassengers-layouts" = "airpassengers-05-navigation",
+  "06-airpassengers-widgets" = "airpassengers-06-htmlwidgets",
+  "07-airpassengers-bootswatch" = "airpassengers-07-bootswatch",
+  "08-airpassengers-tema" = "airpassengers-08-custom-theme"
+)
+
 seleccion <- commandArgs(trailingOnly = TRUE)
 if (length(seleccion)) {
+  # Se puede seleccionar una demo por su carpeta o por su nombre en live/.
+  for (ruta in names(fuentes)) {
+    seleccion[seleccion == fuentes[[ruta]]] <- ruta
+  }
   stopifnot(all(seleccion %in% names(apps)))
   apps <- apps[seleccion]
 }
 
 for (app in names(apps)) {
+  carpeta <- if (app %in% names(fuentes)) fuentes[[app]] else app
   message("Exportando ", app)
   shinylive::export(
-    appdir = file.path("apps", app),
+    appdir = file.path("apps", carpeta),
     destdir = "live",
     subdir = app,
     template_params = list(title = unname(apps[app]))

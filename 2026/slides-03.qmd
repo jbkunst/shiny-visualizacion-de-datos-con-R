@@ -27,14 +27,14 @@ if (.Platform$OS.type == "windows") Sys.setlocale("LC_CTYPE", ".UTF-8")
 
 ## Tipos de dashboard {.tabla-dashboard .clasificacion-dashboard}
 
-Una forma de categorizar los dashboards es según su uso.
+Las cuatro demos usan las ventas de viviendas en Ames. En cada una cambian el usuario, el horizonte y el nivel de detalle.
 
-| Tipo | Usuarios | Horizonte | Actualización | Indicadores |
+| Tipo | Usuarios | Horizonte | Actualización | Ejemplo en Ames |
 |---|---|---|---|---|
-| Operacional | Operación y supervisión | Hoy | Continua o frecuente | Pedidos, disponibilidad y cola de soporte. |
-| Analítico | Analistas y equipos de datos | Días a meses | Diaria o bajo demanda | Conversión, retención y factores asociados. |
-| Estratégico | Dirección | Trimestres y años | Semanal o mensual | Ingresos frente al plan, participación y clientes. |
-| Táctico | Jefaturas de área | Semanas a un trimestre | Diaria o semanal | Campañas, entregas y metas regionales. |
+| Operacional | Operación y supervisión | Hoy | Continua o frecuente | Ventas al cierre del día. |
+| Táctico | Jefaturas de área | Semanas a un trimestre | Diaria o semanal | Ventas trimestrales por barrio. |
+| Analítico | Analistas y equipos de datos | Días a meses | Diaria o bajo demanda | Relación entre superficie y precio. |
+| Estratégico | Dirección | Trimestres y años | Semanal o mensual | Monto anual y variación interanual. |
 
 ::: {.referencia}
 [Databricks · Tipos de dashboard](https://www.databricks.com/blog/what-are-dashboards){target="_blank" rel="noopener"}
@@ -202,7 +202,7 @@ Bach et al. · Fondo adaptado a transparencia · [Dashboard Design Patterns · C
 ## Temas {.temas-referencia-2025}
 
 - Al principio, las apps suelen parecerse porque nos concentramos en su funcionalidad.
-- Existen funciones y paquetes para adecuar el lenguaje visual de cada aplicación.
+- Retomamos la App 06 de pasajeros. En la 07 elegimos un tema de Bootswatch y en la 08 ajustamos los colores y la tipografía.
 
 ::: {.referencia}
 [bslib · Temas para aplicaciones Shiny](https://rstudio.github.io/bslib/articles/theming/){target="_blank" rel="noopener"}
@@ -255,12 +255,12 @@ Se agrega el tema predefinido; se conserva el resto de la App 06.
 
 ## App 07 · Repaso {.repaso-codeblock}
 
-::: {.codeblock file="apps/07-airpassengers-bootswatch/app.R" marker="highlight" code_size="16"}
+::: {.codeblock file="apps/airpassengers-07-bootswatch/app.R" marker="highlight" code_size="16"}
 - 14 Se agrega el tema predefinido en page_sidebar().
 - 31-36 full_screen = TRUE permite ampliar un gráfico o la tabla para revisar el detalle y volver a la vista del dashboard.
 :::
 
-## Aplicación de temas a gráficos en R {.thematic-explicacion}
+## Aplicación de temas a gráficos en R {.paquete-intro}
 
 El tema de la interfaz no cambia por sí solo los gráficos de `renderPlot()`. El paquete thematic permite incorporar colores y tipografías de la aplicación en ggplot2, gráficos base y lattice.
 
@@ -281,7 +281,7 @@ Se activa una vez en `app.R`, después de cargar los paquetes y antes de definir
 [thematic · Temas automáticos en Shiny](https://rstudio.github.io/thematic/articles/auto.html){target="_blank" rel="noopener"}
 :::
 
-<img class="thematic-hex" src="assets/temas/thematic-logo.png" alt="Logo del paquete thematic">
+<img class="paquete-hex" src="assets/temas/thematic-logo.png" alt="Logo del paquete thematic">
 
 ## thematic {.demo-tema data-app-url="live/app-thematic/"}
 
@@ -545,7 +545,7 @@ Así como thematic adapta los gráficos R, el preset `bslib` permite que highcha
 
 ## App 08 · Repaso {.repaso-codeblock}
 
-::: {.codeblock file="apps/08-airpassengers-tema/app.R" marker="highlight" code_size="16"}
+::: {.codeblock file="apps/airpassengers-08-custom-theme/app.R" marker="highlight" code_size="16"}
 - 11-22 Se define tema_curso con el verde de CensoLab, IBM Plex Sans y tarjetas blancas.
 - 24 hc_set_theme("bslib") aplica el estilo de Bootstrap a highcharter.
 - 29 Se sustituye Lux por tema_curso; se conserva page_sidebar().

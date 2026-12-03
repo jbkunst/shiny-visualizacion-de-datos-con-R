@@ -63,17 +63,10 @@
   height: 460px;
   margin-top: 24px;
 }
+.reveal #temas-1 .temas-imagen-2025 { height: 420px; }
 .reveal .temas-referencia-2025 .temas-imagen-2025 img {
   max-width: 100%;
   max-height: 100%;
   object-fit: contain;
   margin: 0;
 }
-.reveal .thematic-explicacion .thematic-hex {
-  position: absolute;
-  bottom: 48px;
-  right: 96px;
-  width: 130px;
-  margin: 0;
-}
-.reveal .thematic-explicacion > .referencia { max-width: calc(100% - 180px); }

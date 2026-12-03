@@ -374,15 +374,6 @@
   max-width: 1020px;
 }
 
-.reveal .presentacion-shiny img.shiny-hex {
-  position: absolute;
-  top: 154px;
-  right: 96px;
-  width: 214px;
-  height: auto;
-  margin: 0;
-}
-
 .reveal .presentacion-shiny > .motivos-shiny {
   margin-top: 38px;
 }

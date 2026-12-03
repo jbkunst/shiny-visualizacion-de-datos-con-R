@@ -7,11 +7,11 @@ ofertas actuales. La superficie se convierte de pies cuadrados a m².
 
 ## Ejecución
 
-Se requieren R y los paquetes del script `R/preparar-sesion-04.R`. Desde `2026/`:
+Abre R en `2026/` o en la carpeta extraída del ZIP de la sesión 04. Este puerto permite abrir la demo desde la presentación.
 
 ```r
 source("R/preparar-sesion-04.R")
-shiny::runApp("apps/viviendas-querychat")
+shiny::runApp("apps/ames-querychat", port = 8784)
 ```
 
 El cliente predeterminado de querychat usa OpenAI. La credencial `OPENAI_API_KEY`
@@ -55,7 +55,7 @@ un servidor R; no se exporta a Shinylive ni distribuye una clave en el navegador
 
 ## Integración con el dashboard inicial
 
-`apps/viviendas-dashboard/app.R` contiene la versión sin chat. Se conservan el
+`apps/ames-dashboard/app.R` contiene la versión sin chat. Se conservan el
 tema, las dimensiones, los tres indicadores, el mapa y los dos gráficos.
 Se reemplaza el sidebar de filtros por `qc$sidebar()` y se inicializa
 `consulta <- qc$server(history = FALSE)`. Las variables reactivas `datos()`,

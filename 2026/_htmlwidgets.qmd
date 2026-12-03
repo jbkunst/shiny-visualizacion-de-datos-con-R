@@ -188,13 +188,13 @@ Columnas: `hchart()` recibe `resumen()`, el tipo `"column"` y el mapeo de mes y 
 ```{r}
 #| echo: false
 #| results: asis
-shiny_demo("apps/06-airpassengers-widgets/app.R", height = 700,
+shiny_demo("apps/airpassengers-06-htmlwidgets/app.R", height = 700,
            viewer_css = estilo_widgets)
 ```
 
 ## App 06 · Repaso {.repaso-codeblock}
 
-::: {.codeblock file="apps/06-airpassengers-widgets/app.R" marker="highlight" code_size="16"}
+::: {.codeblock file="apps/airpassengers-06-htmlwidgets/app.R" marker="highlight" code_size="16"}
 - 4-5 Highcharter y DT aportan las funciones Output de la UI y render del servidor.
 - 28-45 La UI conserva la distribución y conecta las tarjetas con los nuevos outputs.
 - 50-60 pronostico() y resumen() conservan los mismos cálculos reactivos.

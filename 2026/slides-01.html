@@ -109,7 +109,7 @@
     code span.wa { color: #5e5e5e; font-style: italic; } /* Warning */
   </style>
   <link rel="stylesheet" href="libs/revealjs/dist/theme/quarto-de2933c0b99bc6dc2002b31e236be327.css">
-  <link rel="stylesheet" href="assets/curso.css?v=14aa0db9b7bb0c409385909bc99a8e9f">
+  <link rel="stylesheet" href="assets/curso.css?v=dea749549238500b5c1f9c8607db6b2f">
   <link rel="stylesheet" href="assets/portada-posicion.css">
   <link href="libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
@@ -317,9 +317,9 @@ Diplomado en Data Science, MatPUC
 <p><img data-src="assets/2025/otraapp2.png" alt="Aplicación con varios controles y resultados" height="390"></p>
 </div></div>
 </section>
-<section id="shiny-1" class="slide level2 contenido-centrado presentacion-shiny">
+<section id="shiny-1" class="slide level2 contenido-centrado presentacion-shiny paquete-intro">
 <h2>Shiny</h2>
-<p><img data-src="assets/2025/shiny.png" class="shiny-hex" alt="Logo hexagonal de Shiny"></p>
+<p><img data-src="assets/2025/shiny.png" class="paquete-hex" alt="Logo hexagonal de Shiny"></p>
 <p>Shiny es un framework de código abierto para crear aplicaciones web interactivas con R o Python.</p>
 <div class="motivos-shiny">
 <ul>
@@ -345,11 +345,11 @@ Diplomado en Data Science, MatPUC
 </section>
 <section id="visual-data-lab" class="slide level2 course-links visual-data-lab">
 <h2>Visual Data Lab</h2>
-<p><a href="https://jkunst.com/visual-data-lab/?utm_source=chatgpt.com" target="_blank" rel="noopener">Visual Data Lab</a> reúne aplicaciones Shiny para explorar modelos y algoritmos. Estos tres ejemplos retoman temas del diplomado.</p>
+<p><a href="https://jkunst.com/visual-data-lab/" target="_blank" rel="noopener">Visual Data Lab</a> reúne aplicaciones Shiny para explorar modelos y algoritmos. Estos tres ejemplos retoman temas del diplomado.</p>
 <ul>
-<li><a href="https://jbkunst-multiclass-decision-regions.share.connect.posit.cloud/?utm_source=chatgpt.com" target="_blank" rel="noopener">Regiones de decisión multiclase</a> · Compara nueve clasificadores sobre los mismos datos. ¿En qué regiones predicen clases distintas? (Sesiones 34–37).</li>
-<li><a href="https://jbkunst-dimensionality-reduction.share.connect.posit.cloud/" target="_blank" rel="noopener">Reducción de dimensionalidad</a> · Compara PCA y t-SNE. ¿Qué puntos siguen siendo vecinos? (Sesión 32).</li>
-<li><a href="https://jbkunst-shap-explorer.share.connect.posit.cloud/" target="_blank" rel="noopener">Explorador SHAP</a> · Muestra el aporte de cada variable a la predicción de un cliente. ¿Qué variables elevan o reducen el riesgo estimado respecto del valor base? (Sesión 5).</li>
+<li><a href="https://jbkunst-multiclass-decision-regions.share.connect.posit.cloud/" target="_blank" rel="noopener">Regiones de decisión multiclase</a> · Permite ver dónde coinciden y dónde discrepan nueve clasificadores sobre los mismos datos (sesiones 34–37).</li>
+<li><a href="https://jbkunst-dimensionality-reduction.share.connect.posit.cloud/" target="_blank" rel="noopener">Reducción de dimensionalidad</a> · Muestra qué puntos siguen siendo vecinos al comparar las proyecciones de PCA y t-SNE (sesión 32).</li>
+<li><a href="https://jbkunst-shap-explorer.share.connect.posit.cloud/" target="_blank" rel="noopener">Explorador SHAP</a> · Desglosa la diferencia entre el riesgo estimado de un cliente y el valor base según el aporte de cada variable (sesión 5).</li>
 </ul>
 </section>
 <section id="aplicaciones-que-conectan-con-el-diplomado" class="slide level2 course-links aplicaciones-diplomado">
@@ -370,7 +370,7 @@ Diplomado en Data Science, MatPUC
 </tr>
 <tr class="even">
 <td><strong>26 · Series de tiempo</strong></td>
-<td><a href="https://jkunst.com/visual-data-lab/live/standard/arma-process/index.html?utm_source=chatgpt.com" target="_blank" rel="noopener">Simulación ARMA</a></td>
+<td><a href="https://jkunst.com/visual-data-lab/live/standard/arma-process/index.html" target="_blank" rel="noopener">Simulación ARMA</a></td>
 <td>Cómo cambian la serie y su autocorrelación al variar el coeficiente del AR(1) que vieron en clase.</td>
 </tr>
 <tr class="odd">
@@ -380,7 +380,7 @@ Diplomado en Data Science, MatPUC
 </tr>
 <tr class="even">
 <td><strong>34–37 · Modelos de clasificación</strong></td>
-<td><a href="https://jbkunst-multiclass-decision-regions.share.connect.posit.cloud/?utm_source=chatgpt.com" target="_blank" rel="noopener">Regiones de decisión multiclase</a></td>
+<td><a href="https://jbkunst-multiclass-decision-regions.share.connect.posit.cloud/" target="_blank" rel="noopener">Regiones de decisión multiclase</a></td>
 <td>Dónde coinciden y dónde discrepan las fronteras de distintos clasificadores.</td>
 </tr>
 <tr class="odd">
@@ -2331,7 +2331,7 @@ La tabla lee pronostico() y convierte el resultado a un data frame.
 </section>
 <section id="app-03-reactividad" class="slide level2">
 <h2>App 03 · Reactividad</h2>
-<p>Al cambiar solo el color, se redibuja el gráfico. El pronóstico conserva su valor.</p>
+<p>El gráfico y la tabla leen el mismo <code>pronostico()</code>.</p>
 <div class="reactividad-contenido">
 <p><img data-src="assets/airpassengers/calculo-compartido.svg" style="width:100.0%" alt="El horizonte y el nivel actualizan un cálculo compartido, pronostico(), que alimenta el gráfico y la tabla. El color solo se conecta al gráfico."></p>
 <p>Cambiar el color solo redibuja el gráfico. Cambiar el horizonte o el nivel recalcula el pronóstico una vez para ambas salidas.</p>

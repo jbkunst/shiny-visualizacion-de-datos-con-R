@@ -109,7 +109,7 @@
     code span.wa { color: #5e5e5e; font-style: italic; } /* Warning */
   </style>
   <link rel="stylesheet" href="libs/revealjs/dist/theme/quarto-de2933c0b99bc6dc2002b31e236be327.css">
-  <link rel="stylesheet" href="assets/curso.css?v=14aa0db9b7bb0c409385909bc99a8e9f">
+  <link rel="stylesheet" href="assets/curso.css?v=dea749549238500b5c1f9c8607db6b2f">
   <link rel="stylesheet" href="assets/portada-posicion.css">
   <link rel="stylesheet" href="assets/slides-02.css">
   <link href="libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
@@ -360,9 +360,9 @@ Diplomado en Data Science, MatPUC
 <p><a href="https://shiny.posit.co/r/layouts/" target="_blank" rel="noopener">Referencia visual de Shiny</a></p>
 </div>
 </section>
-<section id="bslib" class="slide level2 contenido-centrado presentacion-bslib lista-centrada">
+<section id="bslib" class="slide level2 contenido-centrado presentacion-bslib lista-centrada paquete-intro">
 <h2>{bslib}</h2>
-<p><img data-src="assets/bslib-logo.png" class="bslib-hex" alt="Logo de bslib"></p>
+<p><img data-src="assets/bslib-logo.png" class="paquete-hex" alt="Logo de bslib"></p>
 <p>{bslib} proporciona componentes de interfaz para Shiny basados en Bootstrap.</p>
 <ul>
 <li>Páginas, navegación y paneles laterales.</li>
@@ -2136,7 +2136,7 @@ renderDT() devuelve la tabla interactiva de resumen().
 </section>
 <section id="ejercicio-01-portal-inmobiliario-con-ames" class="slide level2">
 <h2>Ejercicio 01 · Portal inmobiliario con Ames</h2>
-<p>Se construye un buscador de viviendas con <code>modeldata::ames</code>, inspirado en las funciones de Portal Inmobiliario. Las ventas históricas simulan el catálogo de propiedades disponibles.</p>
+<p>El ejercicio combina la tabla de DT y el mapa de Leaflet en un buscador inspirado en Portal Inmobiliario. Las ventas históricas de <code>modeldata::ames</code> simulan un catálogo de viviendas disponibles.</p>
 <ul>
 <li>La búsqueda filtra por rango de precios y por presencia o ausencia de garaje y chimenea.</li>
 <li>Una tabla presenta las viviendas que cumplen las condiciones.</li>
@@ -2144,7 +2144,7 @@ renderDT() devuelve la tabla interactiva de resumen().
 </ul>
 <p>La tabla y el mapa se actualizan juntos al cambiar los filtros: ambos leen la misma selección reactiva.</p>
 <div class="referencia">
-<p><a href="https://raw.githubusercontent.com/jbkunst/shiny-visualizacion-de-datos-con-R/main/2026/apps/app-ejercicio-01/app.R" target="_blank" rel="noopener">Abrir app.R inicial</a> · <a href="https://modeldata.tidymodels.org/reference/ames.html" target="_blank" rel="noopener">Datos Ames</a></p>
+<p><a href="https://raw.githubusercontent.com/jbkunst/shiny-visualizacion-de-datos-con-R/main/2026/apps/ames-ejercicio-01/app.R" target="_blank" rel="noopener">Abrir app.R inicial</a> · <a href="https://modeldata.tidymodels.org/reference/ames.html" target="_blank" rel="noopener">Datos Ames</a></p>
 </div>
 </section>
 <section id="ejercicio-01-ayudas" class="slide level2 pistas-ames">

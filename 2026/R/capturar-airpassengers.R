@@ -4,7 +4,7 @@ capturar <- function() {
   argumentos <- commandArgs(trailingOnly = FALSE)
   script <- sub("^--file=", "", grep("^--file=", argumentos, value = TRUE))
   curso <- dirname(dirname(normalizePath(script, mustWork = TRUE)))
-  app <- file.path(curso, "apps", "01-airpassengers")
+  app <- file.path(curso, "apps", "airpassengers-01-start")
   destino <- file.path(curso, "assets", "airpassengers")
   dir.create(destino, recursive = TRUE, showWarnings = FALSE)
 

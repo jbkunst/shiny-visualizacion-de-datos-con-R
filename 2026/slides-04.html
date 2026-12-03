@@ -104,7 +104,7 @@
     code span.wa { color: #5e5e5e; font-style: italic; } /* Warning */
   </style>
   <link rel="stylesheet" href="libs/revealjs/dist/theme/quarto-de2933c0b99bc6dc2002b31e236be327.css">
-  <link rel="stylesheet" href="assets/curso.css?v=14aa0db9b7bb0c409385909bc99a8e9f">
+  <link rel="stylesheet" href="assets/curso.css?v=dea749549238500b5c1f9c8607db6b2f">
   <link rel="stylesheet" href="assets/portada-posicion.css">
   <link rel="stylesheet" href="assets/publicacion-ia.css">
   <link href="libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
@@ -235,7 +235,7 @@ Diplomado en Data Science, MatPUC
       <a href="slides-02.html">
         <span class="programa-numero">02</span>
         <span>
-          <span class="programa-titulo">Layouts, gr&lt;U+00E1&gt;ficos y mapas</span>
+          <span class="programa-titulo">Layouts, gráficos y mapas</span>
           <span class="programa-temas">Layouts con bslib, HTMLWidgets y buscador de viviendas con Ames</span>
         </span>
       </a>
@@ -245,7 +245,7 @@ Diplomado en Data Science, MatPUC
         <span class="programa-numero">03</span>
         <span>
           <span class="programa-titulo">Dashboards y temas visuales</span>
-          <span class="programa-temas">Tipos, componentes y planificaci&lt;U+00F3&gt;n de dashboards; temas con bslib</span>
+          <span class="programa-temas">Tipos, componentes y planificación de dashboards; temas con bslib</span>
         </span>
       </a>
     </li>
@@ -253,7 +253,7 @@ Diplomado en Data Science, MatPUC
       <a href="#programa" aria-current="step">
         <span class="programa-numero">04</span>
         <span>
-          <span class="programa-titulo">Publicaci&lt;U+00F3&gt;n de apps e integraci&lt;U+00F3&gt;n de IA</span>
+          <span class="programa-titulo">Publicación de apps e integración de IA</span>
           <span class="programa-temas">Connect Cloud, Posit Publisher, ellmer, shinychat y querychat</span>
         </span>
       </a>
@@ -327,23 +327,22 @@ Diplomado en Data Science, MatPUC
 </section>
 <section id="compartir-una-aplicación-1.2.-github" class="slide level2 ia-lista">
 <h2>Compartir una aplicación · 1.2. GitHub</h2>
-<p>La publicación se configura en la interfaz de Connect Cloud, que obtiene el código desde GitHub.</p>
+<p>Antes de publicar, ejecuta <code>rsconnect::writeManifest()</code> en la carpeta de <code>app.R</code> y sube <code>manifest.json</code> a GitHub. Si usas <code>renv</code>, puedes subir <code>renv.lock</code>.</p>
 <ol type="1">
 <li>En Connect Cloud se pulsa <code>Publish</code> y se selecciona Shiny.</li>
 <li>Se eligen el repositorio y la rama.</li>
-<li>En <code>Primary file</code> se indica <code>2026/apps/08-airpassengers-tema/app.R</code>.</li>
+<li>En <code>Primary file</code> se indica <code>2026/apps/airpassengers-08-custom-theme/app.R</code>.</li>
 <li>Se configura la republicación automática al enviar cambios y se publica.</li>
 </ol>
-<p>El repositorio incluye <code>manifest.json</code> o <code>renv.lock</code> con las dependencias de R junto a la app.</p>
 <div class="referencia">
-<p><a href="https://docs.posit.co/connect-cloud/user/publish/github.html" target="_blank" rel="noopener">Connect Cloud · Publicación desde GitHub</a></p>
+<p><a href="https://docs.posit.co/connect-cloud/user/publish/github.html" target="_blank" rel="noopener">Connect Cloud · Publicación desde GitHub</a> · <a href="https://docs.posit.co/connect-cloud/how-to/r/dependencies.html" target="_blank" rel="noopener">Dependencias de R</a></p>
 </div>
 </section>
 <section id="compartir-una-aplicación-2.-shinylive" class="slide level2 codigo-animado">
 <h2>Compartir una aplicación · 2. Shinylive</h2>
 <p>Shinylive exporta la app para ejecutarla en el navegador. Desde la raíz del repositorio se generan los archivos del sitio:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="" aria-label="1"></a>shinylive<span class="sc">::</span><span class="fu">export</span>(</span>
-<span id="cb1-2"><a href="" aria-label="2"></a>  <span class="at">appdir =</span> <span class="st">"2026/apps/08-airpassengers-tema"</span>,</span>
+<span id="cb1-2"><a href="" aria-label="2"></a>  <span class="at">appdir =</span> <span class="st">"2026/apps/airpassengers-08-custom-theme"</span>,</span>
 <span id="cb1-3"><a href="" aria-label="3"></a>  <span class="at">destdir =</span> <span class="st">"2026/sitio"</span></span>
 <span id="cb1-4"><a href="" aria-label="4"></a>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Los archivos de <code>2026/sitio</code> se publican en un sitio estático, como GitHub Pages. La app utiliza los paquetes compatibles con webR.</p>
@@ -361,7 +360,7 @@ Diplomado en Data Science, MatPUC
 <span id="cb2-4"><a href="" aria-label="4"></a><span class="fu">paste0</span>(<span class="st">"http://"</span>, ip, <span class="st">":3838"</span>)</span>
 <span id="cb2-5"><a href="" aria-label="5"></a></span>
 <span id="cb2-6"><a href="" aria-label="6"></a>shiny<span class="sc">::</span><span class="fu">runApp</span>(</span>
-<span id="cb2-7"><a href="" aria-label="7"></a>  <span class="st">"2026/apps/08-airpassengers-tema"</span>,</span>
+<span id="cb2-7"><a href="" aria-label="7"></a>  <span class="st">"2026/apps/airpassengers-08-custom-theme"</span>,</span>
 <span id="cb2-8"><a href="" aria-label="8"></a>  <span class="at">host =</span> ip,</span>
 <span id="cb2-9"><a href="" aria-label="9"></a>  <span class="at">port =</span> <span class="dv">3838</span></span>
 <span id="cb2-10"><a href="" aria-label="10"></a>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
@@ -1062,8 +1061,8 @@ El observer conecta el mensaje y el stream. stream = “content” muestra las l
 </section>
 <section id="app-09-ejecución" class="slide level2 codigo-animado">
 <h2>App 09 · Ejecución</h2>
-<p>Desde la raíz del repositorio se inicia la app. Sin API key se pueden explorar los controles y las salidas; la clave activa el chat al reiniciar R.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="" aria-label="1"></a>shiny<span class="sc">::</span><span class="fu">runApp</span>(<span class="st">"2026/apps/09-airpassengers-chat"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Desde la raíz del repositorio, inicia la app en el puerto que usa esta presentación. Puedes explorar el pronóstico sin clave. Para conversar, configura <code>OPENAI_API_KEY</code> antes de iniciar R.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="" aria-label="1"></a>shiny<span class="sc">::</span><span class="fu">runApp</span>(<span class="st">"2026/apps/airpassengers-09-chat"</span>, <span class="at">port =</span> <span class="dv">8789</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Se abre el chat, se solicita «Usa 24 meses y un nivel de 90 por ciento» y luego se consulta el pronóstico mensual.</p>
 <div class="referencia">
 <p><a href="assets/publicacion/apps-sesion-04.zip" target="_blank" rel="noopener">Apps y scripts de la sesión</a></p>
@@ -1075,11 +1074,12 @@ El observer conecta el mensaje y el stream. stream = “content” muestra las l
 
 </section>
 <section id="dashboard-de-viviendas" class="slide level2 demo-servidor" data-app-url="http://127.0.0.1:8793/">
-<h2>Dashboard de viviendas</h2>
+<h2>Ames · Filtros manuales</h2>
 <div class="app-servidor" data-native-app="8793" data-app-title="Dashboard de viviendas sin chat">
 <p><img src="assets/publicacion/ames-dashboard.png" alt="Dashboard de viviendas con filtros de precio, garaje y chimenea, tres indicadores, mapa y dos gráficos."></p>
 </div>
 <aside class="notes">
+<p>Para mostrar la demo, inicia una sesión de R desde la raíz del repositorio y ejecuta <code>shiny::runApp("2026/apps/ames-dashboard", port = 8793)</code>. Mantén esa sesión abierta mientras presentas.</p>
 <p>El dashboard inicial ofrece siete controles: precio, barrios, dormitorios, superficie, años de construcción, garaje y chimenea; conserva los tres indicadores, el mapa y los dos gráficos. Todas las salidas utilizan datos(). Se reemplazará el origen de esta variable reactiva para integrar querychat, conservando las salidas.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
@@ -1282,10 +1282,23 @@ El observer conecta el mensaje y el stream. stream = “content” muestra las l
       }</style></aside>
 </section>
 <section id="dashboard-de-viviendas-demo" class="slide level2 demo-servidor" data-app-url="http://127.0.0.1:8784/">
-<h2>Dashboard de viviendas · Demo</h2>
+<h2>Ames · Consultas con <code>querychat</code></h2>
 <div class="app-servidor" data-native-app="8784" data-app-title="Dashboard de viviendas con querychat">
 <p><img src="assets/publicacion/ames-querychat.png" alt="Dashboard de viviendas de Ames con tres indicadores, mapa y dos gráficos."></p>
 </div>
+<aside class="notes">
+<p>Para mostrar la demo, inicia una sesión de R desde la raíz del repositorio y ejecuta <code>shiny::runApp("2026/apps/ames-querychat", port = 8784)</code>. Mantén esa sesión abierta mientras presentas.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </section>
 <section id="dashboard-de-viviendas-repaso" class="slide level2 repaso-codeblock">
 <h2>Dashboard de viviendas · Repaso</h2>

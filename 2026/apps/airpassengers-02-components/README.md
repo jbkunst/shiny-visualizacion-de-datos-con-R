@@ -5,7 +5,7 @@ Elige el horizonte, el color y el nivel del intervalo. El nivel permite elegir 8
 Desde `2026/`, ejecuta en R:
 
 ```r
-shiny::runApp("apps/02-airpassengers")
+shiny::runApp("apps/airpassengers-02-components")
 ```
 
 El horizonte de pronóstico va de 6 a 48 meses, en pasos de 6, con 12 meses como valor inicial.

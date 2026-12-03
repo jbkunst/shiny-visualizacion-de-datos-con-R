@@ -104,7 +104,7 @@
     code span.wa { color: #5e5e5e; font-style: italic; } /* Warning */
   </style>
   <link rel="stylesheet" href="libs/revealjs/dist/theme/quarto-de2933c0b99bc6dc2002b31e236be327.css">
-  <link rel="stylesheet" href="assets/curso.css?v=14aa0db9b7bb0c409385909bc99a8e9f">
+  <link rel="stylesheet" href="assets/curso.css?v=dea749549238500b5c1f9c8607db6b2f">
   <link rel="stylesheet" href="assets/portada-posicion.css">
   <link rel="stylesheet" href="assets/teoria-dashboard.css">
   <link rel="stylesheet" href="assets/temas-slides.css">
@@ -279,7 +279,7 @@ Diplomado en Data Science, MatPUC
 </section>
 <section id="tipos-de-dashboard" class="slide level2 tabla-dashboard clasificacion-dashboard">
 <h2>Tipos de dashboard</h2>
-<p>Una forma de categorizar los dashboards es según su uso.</p>
+<p>Las cuatro demos usan las ventas de viviendas en Ames. En cada una cambian el usuario, el horizonte y el nivel de detalle.</p>
 <table class="caption-top">
 <colgroup>
 <col style="width: 20%">
@@ -294,7 +294,7 @@ Diplomado en Data Science, MatPUC
 <th>Usuarios</th>
 <th>Horizonte</th>
 <th>Actualización</th>
-<th>Indicadores</th>
+<th>Ejemplo en Ames</th>
 </tr>
 </thead>
 <tbody>
@@ -303,28 +303,28 @@ Diplomado en Data Science, MatPUC
 <td>Operación y supervisión</td>
 <td>Hoy</td>
 <td>Continua o frecuente</td>
-<td>Pedidos, disponibilidad y cola de soporte.</td>
-</tr>
-<tr class="even">
-<td>Analítico</td>
-<td>Analistas y equipos de datos</td>
-<td>Días a meses</td>
-<td>Diaria o bajo demanda</td>
-<td>Conversión, retención y factores asociados.</td>
-</tr>
-<tr class="odd">
-<td>Estratégico</td>
-<td>Dirección</td>
-<td>Trimestres y años</td>
-<td>Semanal o mensual</td>
-<td>Ingresos frente al plan, participación y clientes.</td>
+<td>Ventas al cierre del día.</td>
 </tr>
 <tr class="even">
 <td>Táctico</td>
 <td>Jefaturas de área</td>
 <td>Semanas a un trimestre</td>
 <td>Diaria o semanal</td>
-<td>Campañas, entregas y metas regionales.</td>
+<td>Ventas trimestrales por barrio.</td>
+</tr>
+<tr class="odd">
+<td>Analítico</td>
+<td>Analistas y equipos de datos</td>
+<td>Días a meses</td>
+<td>Diaria o bajo demanda</td>
+<td>Relación entre superficie y precio.</td>
+</tr>
+<tr class="even">
+<td>Estratégico</td>
+<td>Dirección</td>
+<td>Trimestres y años</td>
+<td>Semanal o mensual</td>
+<td>Monto anual y variación interanual.</td>
 </tr>
 </tbody>
 </table>
@@ -720,7 +720,7 @@ Interactividad: baja–media · Actualización: semanal–mensual · Cobertura: 
 <h2>Temas</h2>
 <ul>
 <li>Al principio, las apps suelen parecerse porque nos concentramos en su funcionalidad.</li>
-<li>Existen funciones y paquetes para adecuar el lenguaje visual de cada aplicación.</li>
+<li>Retomamos la App 06 de pasajeros. En la 07 elegimos un tema de Bootswatch y en la 08 ajustamos los colores y la tipografía.</li>
 </ul>
 <div class="referencia">
 <p><a href="https://rstudio.github.io/bslib/articles/theming/" target="_blank" rel="noopener">bslib · Temas para aplicaciones Shiny</a></p>
@@ -871,7 +871,7 @@ full_screen = TRUE permite ampliar un gráfico o la tabla para revisar el detall
 </div>
 </div>
 </section>
-<section id="aplicación-de-temas-a-gráficos-en-r" class="slide level2 thematic-explicacion">
+<section id="aplicación-de-temas-a-gráficos-en-r" class="slide level2 paquete-intro">
 <h2>Aplicación de temas a gráficos en R</h2>
 <p>El tema de la interfaz no cambia por sí solo los gráficos de <code>renderPlot()</code>. El paquete thematic permite incorporar colores y tipografías de la aplicación en ggplot2, gráficos base y lattice.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="" aria-label="1"></a><span class="fu">library</span>(shiny)</span>
@@ -886,7 +886,7 @@ full_screen = TRUE permite ampliar un gráfico o la tabla para revisar el detall
 <div class="referencia">
 <p><a href="https://rstudio.github.io/thematic/articles/auto.html" target="_blank" rel="noopener">thematic · Temas automáticos en Shiny</a></p>
 </div>
-<p><img class="thematic-hex" src="assets/temas/thematic-logo.png" alt="Logo del paquete thematic"></p>
+<p><img class="paquete-hex" src="assets/temas/thematic-logo.png" alt="Logo del paquete thematic"></p>
 </section>
 <section id="thematic" class="slide level2 demo-tema" data-app-url="live/app-thematic/">
 <h2>thematic</h2>

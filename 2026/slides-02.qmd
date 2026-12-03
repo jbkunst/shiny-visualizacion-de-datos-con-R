@@ -52,9 +52,9 @@ Paneles laterales, navegación, tarjetas y grillas. Los contenedores se pueden c
 [Referencia visual de Shiny](https://shiny.posit.co/r/layouts/){target="_blank" rel="noopener"}
 :::
 
-## {bslib} {.contenido-centrado .presentacion-bslib .lista-centrada}
+## {bslib} {.contenido-centrado .presentacion-bslib .lista-centrada .paquete-intro}
 
-![](assets/bslib-logo.png){.bslib-hex fig-alt="Logo de bslib"}
+![](assets/bslib-logo.png){.paquete-hex fig-alt="Logo de bslib"}
 
 {bslib} proporciona componentes de interfaz para Shiny basados en Bootstrap.
 
@@ -300,7 +300,7 @@ Las tarjetas 2 y 3 ocupan cada una las 12 columnas de la grilla interior. Por es
 
 ## Ejercicio 01 · Portal inmobiliario con Ames
 
-Se construye un buscador de viviendas con `modeldata::ames`, inspirado en las funciones de Portal Inmobiliario. Las ventas históricas simulan el catálogo de propiedades disponibles.
+El ejercicio combina la tabla de DT y el mapa de Leaflet en un buscador inspirado en Portal Inmobiliario. Las ventas históricas de `modeldata::ames` simulan un catálogo de viviendas disponibles.
 
 - La búsqueda filtra por rango de precios y por presencia o ausencia de garaje y chimenea.
 - Una tabla presenta las viviendas que cumplen las condiciones.
@@ -309,7 +309,7 @@ Se construye un buscador de viviendas con `modeldata::ames`, inspirado en las fu
 La tabla y el mapa se actualizan juntos al cambiar los filtros: ambos leen la misma selección reactiva.
 
 ::: {.referencia}
-[Abrir app.R inicial](https://raw.githubusercontent.com/jbkunst/shiny-visualizacion-de-datos-con-R/main/2026/apps/app-ejercicio-01/app.R){target="_blank" rel="noopener"} · [Datos Ames](https://modeldata.tidymodels.org/reference/ames.html){target="_blank" rel="noopener"}
+[Abrir app.R inicial](https://raw.githubusercontent.com/jbkunst/shiny-visualizacion-de-datos-con-R/main/2026/apps/ames-ejercicio-01/app.R){target="_blank" rel="noopener"} · [Datos Ames](https://modeldata.tidymodels.org/reference/ames.html){target="_blank" rel="noopener"}
 :::
 
 ## Ejercicio 01 · Ayudas {.pistas-ames}

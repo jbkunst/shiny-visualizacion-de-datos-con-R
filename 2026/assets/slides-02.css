@@ -7,15 +7,6 @@
   max-width: 1020px;
 }
 
-.reveal .presentacion-bslib img.bslib-hex {
-  position: absolute;
-  top: 154px;
-  right: 96px;
-  width: 214px;
-  height: auto;
-  margin: 0;
-}
-
 .reveal .presentacion-bslib > ul {
   display: grid;
   gap: 24px;
@@ -274,6 +265,18 @@
 .reveal .widget-ejemplo table.dataTable :is(th, td) { font-size: inherit; }
 .reveal .widget-ejemplo table.dataTable :is(th, td) { padding: 6px; }
 .reveal .widget-ejemplo .dataTables_wrapper input { width: 100%; box-sizing: border-box; }
+/* El encabezado deja libres el widget, el código y sus controles. */
+.reveal #dt { --logo-widget: url("paquetes/datatables.png"); }
+.reveal #leaflet { --logo-widget: url("paquetes/leaflet.svg"); }
+.reveal #plotly { --logo-widget: url("paquetes/plotly.svg"); }
+.reveal #highcharter { --logo-widget: url("htmlwidgets/highcharter.png"); }
+.reveal .widget-ejemplo > h2::after {
+  content: "";
+  width: 132px;
+  height: 64px;
+  margin-left: auto;
+  background: var(--logo-widget, none) right center / contain no-repeat;
+}
 .reveal .widget-ejemplo img { max-height: 470px; object-fit: contain; }
 .reveal .widget-ejemplo .widget-descripcion { margin-top: 24px; }
 .reveal .slides section.slide.widget-ejemplo .widget-descripcion > p {

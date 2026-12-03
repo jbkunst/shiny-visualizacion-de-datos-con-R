@@ -24,7 +24,7 @@ codigo_onda <- function(lenguaje, estructura = FALSE) {
 }
 
 codigo_app <- function(patron, siguientes = 0L) {
-  fuente <- readLines("apps/01-airpassengers/app.R", encoding = "UTF-8")
+  fuente <- readLines("apps/airpassengers-01-start/app.R", encoding = "UTF-8")
   # En esta vista se sigue la conexión entre controles y salidas.
   inicio <- grep("^pasajeros <- read[.]csv", fuente)
   ui <- match("ui <- page_sidebar(", fuente)
@@ -107,9 +107,9 @@ Varios controles y salidas en la misma pantalla.
 :::
 :::
 
-## Shiny {.contenido-centrado .presentacion-shiny}
+## Shiny {.contenido-centrado .presentacion-shiny .paquete-intro}
 
-![](assets/2025/shiny.png){.shiny-hex fig-alt="Logo hexagonal de Shiny"}
+![](assets/2025/shiny.png){.paquete-hex fig-alt="Logo hexagonal de Shiny"}
 
 Shiny es un framework de código abierto para crear aplicaciones web interactivas con R o Python.
 
@@ -143,20 +143,20 @@ Explora series del Banco Central de Chile.
 
 ## Visual Data Lab {.course-links .visual-data-lab}
 
-[Visual Data Lab](https://jkunst.com/visual-data-lab/?utm_source=chatgpt.com){target="_blank" rel="noopener"} reúne aplicaciones Shiny para explorar modelos y algoritmos. Estos tres ejemplos retoman temas del diplomado.
+[Visual Data Lab](https://jkunst.com/visual-data-lab/){target="_blank" rel="noopener"} reúne aplicaciones Shiny para explorar modelos y algoritmos. Estos tres ejemplos retoman temas del diplomado.
 
-- [Regiones de decisión multiclase](https://jbkunst-multiclass-decision-regions.share.connect.posit.cloud/?utm_source=chatgpt.com){target="_blank" rel="noopener"} · Compara nueve clasificadores sobre los mismos datos. ¿En qué regiones predicen clases distintas? (Sesiones 34–37).
-- [Reducción de dimensionalidad](https://jbkunst-dimensionality-reduction.share.connect.posit.cloud/){target="_blank" rel="noopener"} · Compara PCA y t-SNE. ¿Qué puntos siguen siendo vecinos? (Sesión 32).
-- [Explorador SHAP](https://jbkunst-shap-explorer.share.connect.posit.cloud/){target="_blank" rel="noopener"} · Muestra el aporte de cada variable a la predicción de un cliente. ¿Qué variables elevan o reducen el riesgo estimado respecto del valor base? (Sesión 5).
+- [Regiones de decisión multiclase](https://jbkunst-multiclass-decision-regions.share.connect.posit.cloud/){target="_blank" rel="noopener"} · Permite ver dónde coinciden y dónde discrepan nueve clasificadores sobre los mismos datos (sesiones 34–37).
+- [Reducción de dimensionalidad](https://jbkunst-dimensionality-reduction.share.connect.posit.cloud/){target="_blank" rel="noopener"} · Muestra qué puntos siguen siendo vecinos al comparar las proyecciones de PCA y t-SNE (sesión 32).
+- [Explorador SHAP](https://jbkunst-shap-explorer.share.connect.posit.cloud/){target="_blank" rel="noopener"} · Desglosa la diferencia entre el riesgo estimado de un cliente y el valor base según el aporte de cada variable (sesión 5).
 
 ## Aplicaciones que conectan con el diplomado {.course-links .aplicaciones-diplomado}
 
 | Sesión | Aplicación Shiny | Qué permite explorar |
 |---|---|---|
 | **5 · Herramientas para ciencia de datos** | [Explorador SHAP](https://jbkunst-shap-explorer.share.connect.posit.cloud/){target="_blank" rel="noopener"} | El aporte de cada variable a una predicción individual. SHAP se mencionó en clase. |
-| **26 · Series de tiempo** | [Simulación ARMA](https://jkunst.com/visual-data-lab/live/standard/arma-process/index.html?utm_source=chatgpt.com){target="_blank" rel="noopener"} | Cómo cambian la serie y su autocorrelación al variar el coeficiente del AR(1) que vieron en clase. |
+| **26 · Series de tiempo** | [Simulación ARMA](https://jkunst.com/visual-data-lab/live/standard/arma-process/index.html){target="_blank" rel="noopener"} | Cómo cambian la serie y su autocorrelación al variar el coeficiente del AR(1) que vieron en clase. |
 | **32 · Reducción de dimensionalidad** | [Reducción de dimensionalidad](https://jbkunst-dimensionality-reduction.share.connect.posit.cloud/){target="_blank" rel="noopener"} | Cómo representan PCA y t-SNE las mismas observaciones en dos dimensiones. |
-| **34–37 · Modelos de clasificación** | [Regiones de decisión multiclase](https://jbkunst-multiclass-decision-regions.share.connect.posit.cloud/?utm_source=chatgpt.com){target="_blank" rel="noopener"} | Dónde coinciden y dónde discrepan las fronteras de distintos clasificadores. |
+| **34–37 · Modelos de clasificación** | [Regiones de decisión multiclase](https://jbkunst-multiclass-decision-regions.share.connect.posit.cloud/){target="_blank" rel="noopener"} | Dónde coinciden y dónde discrepan las fronteras de distintos clasificadores. |
 | **38 · Evaluación de modelos** | [Subajuste y sobreajuste](https://jkunst.com/visual-data-lab/live/standard/underfitting-overfitting/){target="_blank" rel="noopener"} | Qué ocurre con los datos de prueba al aumentar la flexibilidad del modelo. |
 | **39 · Clustering** | [K-means en imágenes](https://jbkunst-kmeans-images.share.connect.posit.cloud/){target="_blank" rel="noopener"} | Cuánto detalle conserva una imagen al reducir su paleta a $k$ colores. |
 
@@ -319,7 +319,7 @@ flipbook("R/pronostico-parametros.R", output_title = "Consola",
 ```{r}
 #| echo: false
 #| results: asis
-app_inicial <- readLines("apps/01-airpassengers/app.R", encoding = "UTF-8")
+app_inicial <- readLines("apps/airpassengers-01-start/app.R", encoding = "UTF-8")
 inicio_datos <- grep("^pasajeros <- read[.]csv", app_inicial)
 inicio_ui <- match("ui <- page_sidebar(", app_inicial)
 inicio_server <- match("server <- function(input, output, session) {", app_inicial)
@@ -408,7 +408,7 @@ cat(sprintf('```{.r code-line-numbers="%d-%d"}', inicio_salida - 1L, fin_salida)
 #| echo: false
 #| results: asis
 shiny_demo(
-  "apps/01-airpassengers/app.R", height = 700,
+  "apps/airpassengers-01-start/app.R", height = 700,
   viewer_css = paste(
     "html, body, .bslib-sidebar-layout .main, .card-body { overflow: hidden !important; }",
     ".bslib-sidebar-layout .main { padding-block: 12px; }",
@@ -655,7 +655,7 @@ El nombre después de `$` coincide con el ID definido en la `ui`.
 
 ## App 01 · Repaso {.repaso-codeblock}
 
-::: {.codeblock file="apps/01-airpassengers/app.R" marker="highlight" code_size="18"}
+::: {.codeblock file="apps/airpassengers-01-start/app.R" marker="highlight" code_size="18"}
 - 8-10 page_sidebar define la zona de controles y la zona principal.
 - 11-12 sliderInput tiene el ID interno horizonte y la etiqueta visible Meses de pronóstico. min y max fijan el rango, value el valor inicial y step el paso.
 - 13-14 selectInput tiene el ID interno color y la etiqueta visible Color. Las opciones vinculan el nombre visible con su valor interno. Coral entrega coral3.
@@ -679,7 +679,7 @@ El nombre después de `$` coincide con el ID definido en la `ui`.
 ```{r}
 #| echo: false
 #| results: asis
-servidor <- readLines("apps/02-airpassengers/app.R", encoding = "UTF-8")[28:41]
+servidor <- readLines("apps/airpassengers-02-components/app.R", encoding = "UTF-8")[28:41]
 calculo_nivel <- paste(trimws(servidor[3], which = "right"), trimws(servidor[4]))
 calculo_base <- sub(", level = input$nivel", "", calculo_nivel, fixed = TRUE)
 grafico <- c(servidor[2], "", calculo_base, "", servidor[5:7])
@@ -719,8 +719,8 @@ Pasamos `input$nivel` a las dos llamadas a `forecast()` para que el gráfico y l
 ```{r}
 #| echo: false
 #| results: asis
-interfaz_base <- readLines("apps/01-airpassengers/app.R", encoding = "UTF-8")[8:20]
-interfaz <- readLines("apps/02-airpassengers/app.R", encoding = "UTF-8")[8:26]
+interfaz_base <- readLines("apps/airpassengers-01-start/app.R", encoding = "UTF-8")[8:20]
+interfaz <- readLines("apps/airpassengers-02-components/app.R", encoding = "UTF-8")[8:26]
 cat('```r',
     interfaz_base, '```', sep = "\n")
 ```
@@ -761,12 +761,12 @@ estilo_demo_pronostico <- paste(
   ".bslib-page-main .card:first-child { flex: 0 0 auto; }",
   "#serie { height: 245px !important; min-height: 0 !important; }"
 )
-shiny_demo("apps/02-airpassengers/app.R", height = 700, viewer_css = estilo_demo_pronostico)
+shiny_demo("apps/airpassengers-02-components/app.R", height = 700, viewer_css = estilo_demo_pronostico)
 ```
 
 ## App 02 · Repaso {.repaso-codeblock}
 
-::: {.codeblock file="apps/02-airpassengers/app.R" marker="highlight" code_size="16"}
+::: {.codeblock file="apps/airpassengers-02-components/app.R" marker="highlight" code_size="16"}
 - 13-14 El deslizador nivel permite elegir 80 %, 85 %, 90 %, 95 % y 99 %. Shiny entrega el valor como número.
 - 18-25 El gráfico y la tabla ocupan tarjetas separadas. tableOutput reserva el espacio de pronosticos.
 - 29-34 El gráfico lee horizonte, nivel y color. forecast recibe input$nivel directamente.
@@ -979,7 +979,7 @@ El gráfico y la tabla necesitan el mismo pronóstico. Cada salida lo calcula po
 ```{r}
 #| echo: false
 #| results: asis
-servidor_compartido <- readLines("apps/03-airpassengers/app.R", encoding = "UTF-8")[28:43]
+servidor_compartido <- readLines("apps/airpassengers-03-reactive/app.R", encoding = "UTF-8")[28:43]
 cat('```r', servidor_compartido[3:5], '```', sep = "\n")
 ```
 
@@ -1011,12 +1011,12 @@ Ahora el gráfico y la tabla leen `pronostico()`. Shiny comparte el resultado en
 ```{r}
 #| echo: false
 #| results: asis
-shiny_demo("apps/03-airpassengers/app.R", height = 700, viewer_css = estilo_demo_pronostico)
+shiny_demo("apps/airpassengers-03-reactive/app.R", height = 700, viewer_css = estilo_demo_pronostico)
 ```
 
 ## App 03 · Repaso {.repaso-codeblock}
 
-::: {.codeblock file="apps/03-airpassengers/app.R" marker="highlight" code_size="16"}
+::: {.codeblock file="apps/airpassengers-03-reactive/app.R" marker="highlight" code_size="16"}
 - 30-32 pronostico depende del horizonte y del nivel. Shiny reutiliza su resultado mientras ambos inputs sigan iguales.
 - 34-37 El gráfico lee pronostico() y el color. Si cambia el color, se redibuja con el pronóstico que ya está calculado.
 - 39-41 La tabla lee pronostico() y convierte el resultado a un data frame.
@@ -1024,7 +1024,7 @@ shiny_demo("apps/03-airpassengers/app.R", height = 700, viewer_css = estilo_demo
 
 ## App 03 · Reactividad
 
-Al cambiar solo el color, se redibuja el gráfico. El pronóstico conserva su valor.
+El gráfico y la tabla leen el mismo `pronostico()`.
 
 ::: {.reactividad-contenido}
 

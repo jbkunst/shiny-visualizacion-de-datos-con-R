@@ -76,17 +76,15 @@ Se abre la carpeta de la App 08 en Positron o VS Code.
 
 ## Compartir una aplicación · 1.2. GitHub {.ia-lista}
 
-La publicación se configura en la interfaz de Connect Cloud, que obtiene el código desde GitHub.
+Antes de publicar, ejecuta `rsconnect::writeManifest()` en la carpeta de `app.R` y sube `manifest.json` a GitHub. Si usas `renv`, puedes subir `renv.lock`.
 
 1. En Connect Cloud se pulsa `Publish` y se selecciona Shiny.
 2. Se eligen el repositorio y la rama.
-3. En `Primary file` se indica `2026/apps/08-airpassengers-tema/app.R`.
+3. En `Primary file` se indica `2026/apps/airpassengers-08-custom-theme/app.R`.
 4. Se configura la republicación automática al enviar cambios y se publica.
 
-El repositorio incluye `manifest.json` o `renv.lock` con las dependencias de R junto a la app.
-
 ::: {.referencia}
-[Connect Cloud · Publicación desde GitHub](https://docs.posit.co/connect-cloud/user/publish/github.html){target="_blank" rel="noopener"}
+[Connect Cloud · Publicación desde GitHub](https://docs.posit.co/connect-cloud/user/publish/github.html){target="_blank" rel="noopener"} · [Dependencias de R](https://docs.posit.co/connect-cloud/how-to/r/dependencies.html){target="_blank" rel="noopener"}
 :::
 
 ## Compartir una aplicación · 2. Shinylive {.codigo-animado}
@@ -95,7 +93,7 @@ Shinylive exporta la app para ejecutarla en el navegador. Desde la raíz del rep
 
 ```{.r code-line-numbers="true"}
 shinylive::export(
-  appdir = "2026/apps/08-airpassengers-tema",
+  appdir = "2026/apps/airpassengers-08-custom-theme",
   destdir = "2026/sitio"
 )
 ```
@@ -119,7 +117,7 @@ ip <- getip::getip("local")
 paste0("http://", ip, ":3838")
 
 shiny::runApp(
-  "2026/apps/08-airpassengers-tema",
+  "2026/apps/airpassengers-08-custom-theme",
   host = ip,
   port = 3838
 )
@@ -488,7 +486,7 @@ Los puntos suspensivos abrevian los bloques ya presentados; el código ejecutabl
 
 ## App 09 · Repaso {.repaso-codeblock}
 
-::: {.codeblock file="apps/09-airpassengers-chat/app.R" marker="highlight" code_size="16"}
+::: {.codeblock file="apps/airpassengers-09-chat/app.R" marker="highlight" code_size="16"}
 - 6-7 Se agregan ellmer y shinychat.
 - 32-45 Se ajusta el chat para ocupar el alto disponible del sidebar.
 - 52-64 Se agrega el acordeón del chat, cerrado al iniciar, con altura flexible.
@@ -501,10 +499,10 @@ Los puntos suspensivos abrevian los bloques ya presentados; el código ejecutabl
 
 ## App 09 · Ejecución {.codigo-animado}
 
-Desde la raíz del repositorio se inicia la app. Sin API key se pueden explorar los controles y las salidas; la clave activa el chat al reiniciar R.
+Desde la raíz del repositorio, inicia la app en el puerto que usa esta presentación. Puedes explorar el pronóstico sin clave. Para conversar, configura `OPENAI_API_KEY` antes de iniciar R.
 
 ```{.r code-line-numbers="true"}
-shiny::runApp("2026/apps/09-airpassengers-chat")
+shiny::runApp("2026/apps/airpassengers-09-chat", port = 8789)
 ```
 
 Se abre el chat, se solicita «Usa 24 meses y un nivel de 90 por ciento» y luego se consulta el pronóstico mensual.
@@ -515,13 +513,15 @@ Se abre el chat, se solicita «Usa 24 meses y un nivel de 90 por ciento» y lueg
 
 # Consulta de datos con `querychat` {.section-slide}
 
-## Dashboard de viviendas {.demo-servidor data-app-url="http://127.0.0.1:8793/"}
+## Ames · Filtros manuales {#dashboard-de-viviendas .demo-servidor data-app-url="http://127.0.0.1:8793/"}
 
 <div class="app-servidor" data-native-app="8793" data-app-title="Dashboard de viviendas sin chat">
 <img src="assets/publicacion/ames-dashboard.png" alt="Dashboard de viviendas con filtros de precio, garaje y chimenea, tres indicadores, mapa y dos gráficos.">
 </div>
 
 ::: {.notes}
+Para mostrar la demo, inicia una sesión de R desde la raíz del repositorio y ejecuta `shiny::runApp("2026/apps/ames-dashboard", port = 8793)`. Mantén esa sesión abierta mientras presentas.
+
 El dashboard inicial ofrece siete controles: precio, barrios, dormitorios, superficie, años de construcción, garaje y chimenea; conserva los tres indicadores, el mapa y los dos gráficos. Todas las salidas utilizan datos(). Se reemplazará el origen de esta variable reactiva para integrar querychat, conservando las salidas.
 :::
 
@@ -728,15 +728,19 @@ server <- function(input, output, session) {
 La base original se conserva. Una actualización del dashboard cambia la selección; no modifica precios ni elimina registros. Una selección sin filas muestra indicadores vacíos, gráficos con un mensaje y un mapa sin marcas.
 :::
 
-## Dashboard de viviendas · Demo {.demo-servidor data-app-url="http://127.0.0.1:8784/"}
+## Ames · Consultas con `querychat` {#dashboard-de-viviendas-demo .demo-servidor data-app-url="http://127.0.0.1:8784/"}
 
 <div class="app-servidor" data-native-app="8784" data-app-title="Dashboard de viviendas con querychat">
 <img src="assets/publicacion/ames-querychat.png" alt="Dashboard de viviendas de Ames con tres indicadores, mapa y dos gráficos.">
 </div>
 
+::: {.notes}
+Para mostrar la demo, inicia una sesión de R desde la raíz del repositorio y ejecuta `shiny::runApp("2026/apps/ames-querychat", port = 8784)`. Mantén esa sesión abierta mientras presentas.
+:::
+
 ## Dashboard de viviendas · Repaso {.repaso-codeblock}
 
-::: {.codeblock file="apps/viviendas-querychat/app.R"}
+::: {.codeblock file="apps/ames-querychat/app.R"}
 - 3 Se agrega querychat.
 - 28-53 Se entrega el data frame completo de 77 columnas y se describen las unidades y las características disponibles.
 - 65 El chat reemplaza los siete controles del dashboard inicial.

@@ -40,7 +40,8 @@ galeria_layouts <- function() {
 
 # Los pasos muestran fragmentos de la app ejecutable.
 bloque_pasajeros <- function(desde, hasta, app = "04", resaltar = NULL) {
-  fuente <- readLines(paste0("apps/", app, "-airpassengers-layouts/app.R"), encoding = "UTF-8")
+  carpetas <- c("04" = "airpassengers-04-columns", "05" = "airpassengers-05-navigation")
+  fuente <- readLines(file.path("apps", carpetas[[app]], "app.R"), encoding = "UTF-8")
   inicio <- which(trimws(fuente) == trimws(desde))
   fin <- which(trimws(fuente) == trimws(hasta))
   stopifnot(length(inicio) == 1L, length(fin) == 1L, fin > inicio)
@@ -59,7 +60,7 @@ estilo_pasajeros <- paste(
 )
 
 ui_pasajeros <- function() {
-  codigo <- parse("apps/04-airpassengers-layouts/app.R", keep.source = FALSE)
+  codigo <- parse("apps/airpassengers-04-columns/app.R", keep.source = FALSE)
   asignacion <- Filter(function(x) is.call(x) && identical(x[[1]], as.name("<-")) && identical(x[[2]], as.name("ui")), as.list(codigo))
   asignacion[[1]][[3]]
 }
@@ -137,7 +138,7 @@ esquema_pasajeros <- function(paso) {
 }
 
 outputs_pasajeros <- function(paso) {
-  fuente <- readLines("apps/04-airpassengers-layouts/app.R", encoding = "UTF-8")
+  fuente <- readLines("apps/airpassengers-04-columns/app.R", encoding = "UTF-8")
   pos <- function(x) which(trimws(fuente) == x)
   bloque <- function(a, b) {
     x <- fuente[(pos(a) + 1L):(pos(b) - 1L)]

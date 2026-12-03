@@ -8,10 +8,10 @@ el contenido quepa también con 48 meses de pronóstico.
 El indicador acumulado se expresa en millones para mantener completo el valor
 al usar 48 meses. El data frame conserva los valores en las unidades originales.
 
-Desde la raíz del repositorio:
+Abre R en `2026/` o en la carpeta extraída del ZIP de la sesión 04. Este puerto permite abrir la demo desde la presentación.
 
 ```r
-shiny::runApp("2026/apps/09-airpassengers-chat")
+shiny::runApp("apps/airpassengers-09-chat", port = 8789)
 ```
 
 Las dependencias son shiny, bslib, forecast, highcharter, DT, tibble, bsicons,

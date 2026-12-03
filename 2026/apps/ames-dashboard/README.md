@@ -3,13 +3,13 @@
 La versión inicial usa siete controles para seleccionar
 ventas históricas de `modeldata::ames`. Presenta tres indicadores, un mapa y dos
 gráficos. Los datos, el tema, las dimensiones y las salidas visuales son los mismos que
-en `viviendas-querychat`; cambia el origen de las variables reactivas y el sidebar.
+en [la versión con querychat](../ames-querychat/). Cambian el origen de las variables reactivas y el sidebar.
 Se incluyen dormitorios y año de construcción para las consultas posteriores.
 
-Desde la raíz del repositorio:
+Abre R en `2026/` o en la carpeta extraída del ZIP de la sesión 04. Este puerto permite abrir la demo desde la presentación.
 
 ```r
-shiny::runApp("2026/apps/viviendas-dashboard")
+shiny::runApp("apps/ames-dashboard", port = 8793)
 ```
 
 Esta versión no necesita API key. `datos()` filtra las viviendas en R y
