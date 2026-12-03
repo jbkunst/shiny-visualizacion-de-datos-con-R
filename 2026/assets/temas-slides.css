@@ -21,6 +21,16 @@
 }
 .reveal .tema-comparacion .tema-codigo pre.sourceCode { overflow: visible; }
 .reveal .tema-comparacion .tema-codigo { min-width: 0; }
+.reveal .tema-codigo .muestra-color::before {
+  content: "";
+  display: inline-block;
+  box-sizing: border-box;
+  width: .55em;
+  height: .55em;
+  margin-right: .1em;
+  border: 1px solid rgba(0, 0, 0, .3);
+  background-color: var(--muestra-color);
+}
 .reveal .tema-comparacion iframe {
   display: block;
   width: 100%;

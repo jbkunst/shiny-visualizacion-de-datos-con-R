@@ -660,6 +660,9 @@ Se ejecuta consultar_tiempo("Renca", fecha) en R y se revisan los valores y sus 
 chat$register_tool() registra consultar_tiempo() con los argumentos ciudad y fecha. Al repetir chat$chat(solicitud), el modelo puede pedir esos datos.
 </div>
 </div>
+<div class="referencia">
+<p><a href="https://api.open-meteo.com/v1/forecast?latitude=-33.4019&amp;longitude=-70.70619&amp;daily=temperature_2m_min,temperature_2m_max,precipitation_probability_max&amp;timezone=UTC&amp;forecast_days=2" target="_blank" rel="noopener">Open-Meteo · Pronóstico de hoy y mañana en Renca (JSON)</a></p>
+</div>
 <aside class="notes">
 <p>Adaptación de R/02_ellmer_tool.R de shiny-chat-patterns, con las validaciones de ciudad, fecha y tiempo de espera del ejemplo de dos herramientas. El buscador se restringe a Chile y se devuelven ciudad, región y país. Se conserva la primera coincidencia dentro de ese país. El script está en 2026/R/ellmer-clima.R. La consulta directa a Open-Meteo no necesita la clave del modelo. La conversación sí necesita el proveedor configurado. Referencias: <a href="https://open-meteo.com/en/docs" target="_blank" rel="noopener">Open-Meteo · Pronósticos</a> y <a href="https://open-meteo.com/en/docs/geocoding-api" target="_blank" rel="noopener">Open-Meteo · Geocodificación</a>.</p>
 <style type="text/css">
@@ -801,36 +804,53 @@ chat$register_tool() registra consultar_tiempo() con los argumentos ciudad y fec
 </section>
 <section id="app-09-server-4" class="slide level2 codigo-animado" data-auto-animate="true" data-auto-animate-id="server-app09">
 <h2 data-id="quarto-animate-title">App 09 · <code>server</code></h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13" data-code-line-numbers="4-14"><pre class="sourceCode numberSource r number-lines code-with-copy" data-id="quarto-animate-code"><code class="sourceCode r hljs"><span id="cb13-1" class="hljs-ln-code"><a href="" aria-label="1"></a>server <span class="ot">&lt;-</span> <span class="cf">function</span>(input, output, session) {</span>
-<span id="cb13-2" class="hljs-ln-code"><a href="" aria-label="2"></a>  <span class="co"># ...</span></span>
-<span id="cb13-3" class="hljs-ln-code"><a href="" aria-label="3"></a>  chat <span class="ot">&lt;-</span> <span class="fu">chat_openai</span>(...)</span>
-<span id="cb13-4" class="hljs-ln-code"><a href="" aria-label="4"></a>  chat<span class="sc">$</span><span class="fu">register_tool</span>(<span class="fu">tool</span>(</span>
-<span id="cb13-5" class="hljs-ln-code"><a href="" aria-label="5"></a>    actualizar_controles, <span class="st">"Modifica horizonte y nivel de la app."</span>,</span>
-<span id="cb13-6" class="hljs-ln-code"><a href="" aria-label="6"></a>    <span class="at">arguments =</span> <span class="fu">list</span>(</span>
-<span id="cb13-7" class="hljs-ln-code"><a href="" aria-label="7"></a>      <span class="at">horizonte =</span> <span class="fu">type_integer</span>(<span class="st">"Meses: 6 a 48, en pasos de 6."</span>, <span class="at">required =</span> <span class="cn">FALSE</span>),</span>
-<span id="cb13-8" class="hljs-ln-code"><a href="" aria-label="8"></a>      <span class="at">nivel =</span> <span class="fu">type_integer</span>(<span class="st">"Nivel: 80, 85, 90 o 95."</span>, <span class="at">required =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb13-9" class="hljs-ln-code"><a href="" aria-label="9"></a>    )</span>
-<span id="cb13-10" class="hljs-ln-code"><a href="" aria-label="10"></a>  ))</span>
-<span id="cb13-11" class="hljs-ln-code"><a href="" aria-label="11"></a>  chat<span class="sc">$</span><span class="fu">register_tool</span>(<span class="fu">tool</span>(</span>
-<span id="cb13-12" class="hljs-ln-code"><a href="" aria-label="12"></a>    obtener_pronostico,</span>
-<span id="cb13-13" class="hljs-ln-code"><a href="" aria-label="13"></a>    <span class="st">"Devuelve el pronóstico mensual con los límites del intervalo."</span></span>
-<span id="cb13-14" class="hljs-ln-code"><a href="" aria-label="14"></a>  ))</span>
-<span id="cb13-15" class="hljs-ln-code"><a href="" aria-label="15"></a>}</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
-<p><code>actualizar_controles</code> recibe dos argumentos opcionales. <code>obtener_pronostico</code> lee el pronóstico de la sesión sin pedir argumentos.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13" data-code-line-numbers="8-16"><pre class="sourceCode numberSource r number-lines code-with-copy" data-id="quarto-animate-code"><code class="sourceCode r hljs"><span id="cb13-1" class="hljs-ln-code"><a href="" aria-label="1"></a>server <span class="ot">&lt;-</span> <span class="cf">function</span>(input, output, session) {</span>
+<span id="cb13-2" class="hljs-ln-code"><a href="" aria-label="2"></a>  pronostico <span class="ot">&lt;-</span> <span class="fu">reactive</span>({ ... })</span>
+<span id="cb13-3" class="hljs-ln-code"><a href="" aria-label="3"></a>  resumen <span class="ot">&lt;-</span> <span class="fu">reactive</span>({ ... })</span>
+<span id="cb13-4" class="hljs-ln-code"><a href="" aria-label="4"></a>  actualizar_controles <span class="ot">&lt;-</span> <span class="cf">function</span>(...) { ... }</span>
+<span id="cb13-5" class="hljs-ln-code"><a href="" aria-label="5"></a>  obtener_pronostico <span class="ot">&lt;-</span> <span class="cf">function</span>() { ... }</span>
+<span id="cb13-6" class="hljs-ln-code"><a href="" aria-label="6"></a></span>
+<span id="cb13-7" class="hljs-ln-code"><a href="" aria-label="7"></a>  chat <span class="ot">&lt;-</span> <span class="fu">chat_openai</span>(...)</span>
+<span id="cb13-8" class="hljs-ln-code"><a href="" aria-label="8"></a>  chat<span class="sc">$</span><span class="fu">register_tool</span>(<span class="fu">tool</span>(actualizar_controles,</span>
+<span id="cb13-9" class="hljs-ln-code"><a href="" aria-label="9"></a>    <span class="at">description =</span> <span class="st">"Modifica horizonte y nivel de la app; conserva los argumentos omitidos."</span>,</span>
+<span id="cb13-10" class="hljs-ln-code"><a href="" aria-label="10"></a>    <span class="at">arguments =</span> <span class="fu">list</span>(</span>
+<span id="cb13-11" class="hljs-ln-code"><a href="" aria-label="11"></a>      <span class="at">horizonte =</span> <span class="fu">type_integer</span>(<span class="st">"Meses: 6, 12, 18, 24, 30, 36, 42 o 48."</span>, <span class="at">required =</span> <span class="cn">FALSE</span>),</span>
+<span id="cb13-12" class="hljs-ln-code"><a href="" aria-label="12"></a>      <span class="at">nivel =</span> <span class="fu">type_integer</span>(<span class="st">"Nivel porcentual: 80, 85, 90 o 95."</span>, <span class="at">required =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb13-13" class="hljs-ln-code"><a href="" aria-label="13"></a>  )))</span>
+<span id="cb13-14" class="hljs-ln-code"><a href="" aria-label="14"></a>  chat<span class="sc">$</span><span class="fu">register_tool</span>(<span class="fu">tool</span>(obtener_pronostico,</span>
+<span id="cb13-15" class="hljs-ln-code"><a href="" aria-label="15"></a>    <span class="at">description =</span> <span class="st">"Devuelve el data frame actual: mes, pasajeros, inferior y superior."</span></span>
+<span id="cb13-16" class="hljs-ln-code"><a href="" aria-label="16"></a>  ))</span>
+<span id="cb13-17" class="hljs-ln-code"><a href="" aria-label="17"></a>  output<span class="sc">$</span>acumulado <span class="ot">&lt;-</span> <span class="fu">renderText</span>({ ... })</span>
+<span id="cb13-18" class="hljs-ln-code"><a href="" aria-label="18"></a>  output<span class="sc">$</span>mes_maximo <span class="ot">&lt;-</span> <span class="fu">renderText</span>({ ... })</span>
+<span id="cb13-19" class="hljs-ln-code"><a href="" aria-label="19"></a>  output<span class="sc">$</span>serie <span class="ot">&lt;-</span> <span class="fu">renderHighchart</span>({ ... })</span>
+<span id="cb13-20" class="hljs-ln-code"><a href="" aria-label="20"></a>  output<span class="sc">$</span>barras <span class="ot">&lt;-</span> <span class="fu">renderHighchart</span>({ ... })</span>
+<span id="cb13-21" class="hljs-ln-code"><a href="" aria-label="21"></a>  output<span class="sc">$</span>pronosticos <span class="ot">&lt;-</span> <span class="fu">renderDT</span>({ ... })</span>
+<span id="cb13-22" class="hljs-ln-code"><a href="" aria-label="22"></a>}</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<p><code>actualizar_controles()</code> acepta dos argumentos opcionales. <code>obtener_pronostico()</code> se llama sin argumentos.</p>
 </section>
 <section id="app-09-server-6" class="slide level2 codigo-animado" data-auto-animate="true" data-auto-animate-id="server-app09">
 <h2 data-id="quarto-animate-title">App 09 · <code>server</code></h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14" data-code-line-numbers="7-10"><pre class="sourceCode numberSource r number-lines code-with-copy" data-id="quarto-animate-code"><code class="sourceCode r hljs"><span id="cb14-1" class="hljs-ln-code"><a href="" aria-label="1"></a>server <span class="ot">&lt;-</span> <span class="cf">function</span>(input, output, session) {</span>
-<span id="cb14-2" class="hljs-ln-code"><a href="" aria-label="2"></a>  <span class="co"># ...</span></span>
-<span id="cb14-3" class="hljs-ln-code"><a href="" aria-label="3"></a>  chat <span class="ot">&lt;-</span> <span class="fu">chat_openai</span>(...)</span>
-<span id="cb14-4" class="hljs-ln-code"><a href="" aria-label="4"></a>  chat<span class="sc">$</span><span class="fu">register_tool</span>(<span class="fu">tool</span>(actualizar_controles, ...))</span>
-<span id="cb14-5" class="hljs-ln-code"><a href="" aria-label="5"></a>  chat<span class="sc">$</span><span class="fu">register_tool</span>(<span class="fu">tool</span>(obtener_pronostico, ...))</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14" data-code-line-numbers="11-14"><pre class="sourceCode numberSource r number-lines code-with-copy" data-id="quarto-animate-code"><code class="sourceCode r hljs"><span id="cb14-1" class="hljs-ln-code"><a href="" aria-label="1"></a>server <span class="ot">&lt;-</span> <span class="cf">function</span>(input, output, session) {</span>
+<span id="cb14-2" class="hljs-ln-code"><a href="" aria-label="2"></a>  pronostico <span class="ot">&lt;-</span> <span class="fu">reactive</span>({ ... })</span>
+<span id="cb14-3" class="hljs-ln-code"><a href="" aria-label="3"></a>  resumen <span class="ot">&lt;-</span> <span class="fu">reactive</span>({ ... })</span>
+<span id="cb14-4" class="hljs-ln-code"><a href="" aria-label="4"></a>  actualizar_controles <span class="ot">&lt;-</span> <span class="cf">function</span>(...) { ... }</span>
+<span id="cb14-5" class="hljs-ln-code"><a href="" aria-label="5"></a>  obtener_pronostico <span class="ot">&lt;-</span> <span class="cf">function</span>() { ... }</span>
 <span id="cb14-6" class="hljs-ln-code"><a href="" aria-label="6"></a></span>
-<span id="cb14-7" class="hljs-ln-code"><a href="" aria-label="7"></a>  <span class="fu">observeEvent</span>(input<span class="sc">$</span>chat_user_input, {</span>
-<span id="cb14-8" class="hljs-ln-code"><a href="" aria-label="8"></a>    stream <span class="ot">&lt;-</span> chat<span class="sc">$</span><span class="fu">stream_async</span>(<span class="sc">!!!</span>input<span class="sc">$</span>chat_user_input, <span class="at">stream =</span> <span class="st">"content"</span>)</span>
-<span id="cb14-9" class="hljs-ln-code"><a href="" aria-label="9"></a>    <span class="fu">chat_append</span>(<span class="st">"chat"</span>, stream)</span>
-<span id="cb14-10" class="hljs-ln-code"><a href="" aria-label="10"></a>  })</span>
-<span id="cb14-11" class="hljs-ln-code"><a href="" aria-label="11"></a>}</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb14-7" class="hljs-ln-code"><a href="" aria-label="7"></a>  chat <span class="ot">&lt;-</span> <span class="fu">chat_openai</span>(...)</span>
+<span id="cb14-8" class="hljs-ln-code"><a href="" aria-label="8"></a>  chat<span class="sc">$</span><span class="fu">register_tool</span>(<span class="fu">tool</span>(actualizar_controles, ...))</span>
+<span id="cb14-9" class="hljs-ln-code"><a href="" aria-label="9"></a>  chat<span class="sc">$</span><span class="fu">register_tool</span>(<span class="fu">tool</span>(obtener_pronostico, ...))</span>
+<span id="cb14-10" class="hljs-ln-code"><a href="" aria-label="10"></a></span>
+<span id="cb14-11" class="hljs-ln-code"><a href="" aria-label="11"></a>  <span class="fu">observeEvent</span>(input<span class="sc">$</span>chat_user_input, {</span>
+<span id="cb14-12" class="hljs-ln-code"><a href="" aria-label="12"></a>    stream <span class="ot">&lt;-</span> chat<span class="sc">$</span><span class="fu">stream_async</span>(<span class="sc">!!!</span>input<span class="sc">$</span>chat_user_input, <span class="at">stream =</span> <span class="st">"content"</span>)</span>
+<span id="cb14-13" class="hljs-ln-code"><a href="" aria-label="13"></a>    <span class="fu">chat_append</span>(<span class="st">"chat"</span>, stream)</span>
+<span id="cb14-14" class="hljs-ln-code"><a href="" aria-label="14"></a>  })</span>
+<span id="cb14-15" class="hljs-ln-code"><a href="" aria-label="15"></a></span>
+<span id="cb14-16" class="hljs-ln-code"><a href="" aria-label="16"></a>  output<span class="sc">$</span>acumulado <span class="ot">&lt;-</span> <span class="fu">renderText</span>({ ... })</span>
+<span id="cb14-17" class="hljs-ln-code"><a href="" aria-label="17"></a>  output<span class="sc">$</span>mes_maximo <span class="ot">&lt;-</span> <span class="fu">renderText</span>({ ... })</span>
+<span id="cb14-18" class="hljs-ln-code"><a href="" aria-label="18"></a>  output<span class="sc">$</span>serie <span class="ot">&lt;-</span> <span class="fu">renderHighchart</span>({ ... })</span>
+<span id="cb14-19" class="hljs-ln-code"><a href="" aria-label="19"></a>  output<span class="sc">$</span>barras <span class="ot">&lt;-</span> <span class="fu">renderHighchart</span>({ ... })</span>
+<span id="cb14-20" class="hljs-ln-code"><a href="" aria-label="20"></a>  output<span class="sc">$</span>pronosticos <span class="ot">&lt;-</span> <span class="fu">renderDT</span>({ ... })</span>
+<span id="cb14-21" class="hljs-ln-code"><a href="" aria-label="21"></a>}</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Cada mensaje activa <code>observeEvent()</code>. Con la clave configurada, <code>chat_append()</code> muestra la respuesta y las llamadas a herramientas a medida que llegan.</p>
 </section>
 <section id="app-09" class="slide level2 demo-shinylive" data-app-url="live/09-airpassengers-chat/">

@@ -285,6 +285,10 @@ El modelo solicita la herramienta; R ejecuta la función y devuelve el resultado
 - 70-80 `chat$register_tool()` registra `consultar_tiempo()` con los argumentos ciudad y fecha. Al repetir `chat$chat(solicitud)`, el modelo puede pedir esos datos.
 :::
 
+::: {.referencia}
+[Open-Meteo · Pronóstico de hoy y mañana en Renca (JSON)](https://api.open-meteo.com/v1/forecast?latitude=-33.4019&longitude=-70.70619&daily=temperature_2m_min,temperature_2m_max,precipitation_probability_max&timezone=UTC&forecast_days=2){target="_blank" rel="noopener"}
+:::
+
 ::: {.notes}
 Adaptación de R/02_ellmer_tool.R de shiny-chat-patterns, con las validaciones de ciudad, fecha y tiempo de espera del ejemplo de dos herramientas. El buscador se restringe a Chile y se devuelven ciudad, región y país. Se conserva la primera coincidencia dentro de ese país. El script está en 2026/R/ellmer-clima.R. La consulta directa a Open-Meteo no necesita la clave del modelo. La conversación sí necesita el proveedor configurado. Referencias: [Open-Meteo · Pronósticos](https://open-meteo.com/en/docs){target="_blank" rel="noopener"} y [Open-Meteo · Geocodificación](https://open-meteo.com/en/docs/geocoding-api){target="_blank" rel="noopener"}.
 :::
@@ -431,31 +435,42 @@ Se crea el cliente de `ellmer` antes de registrar las herramientas. Cada sesión
 
 ## App 09 · `server` {#app-09-server-4 auto-animate="true" auto-animate-id="server-app09" .codigo-animado}
 
-```{.r code-line-numbers="4-14"}
+```{.r code-line-numbers="8-16"}
 server <- function(input, output, session) {
-  # ...
+  pronostico <- reactive({ ... })
+  resumen <- reactive({ ... })
+  actualizar_controles <- function(...) { ... }
+  obtener_pronostico <- function() { ... }
+
   chat <- chat_openai(...)
-  chat$register_tool(tool(
-    actualizar_controles, "Modifica horizonte y nivel de la app.",
+  chat$register_tool(tool(actualizar_controles,
+    description = "Modifica horizonte y nivel de la app; conserva los argumentos omitidos.",
     arguments = list(
-      horizonte = type_integer("Meses: 6 a 48, en pasos de 6.", required = FALSE),
-      nivel = type_integer("Nivel: 80, 85, 90 o 95.", required = FALSE)
-    )
+      horizonte = type_integer("Meses: 6, 12, 18, 24, 30, 36, 42 o 48.", required = FALSE),
+      nivel = type_integer("Nivel porcentual: 80, 85, 90 o 95.", required = FALSE)
+  )))
+  chat$register_tool(tool(obtener_pronostico,
+    description = "Devuelve el data frame actual: mes, pasajeros, inferior y superior."
   ))
-  chat$register_tool(tool(
-    obtener_pronostico,
-    "Devuelve el pronóstico mensual con los límites del intervalo."
-  ))
+  output$acumulado <- renderText({ ... })
+  output$mes_maximo <- renderText({ ... })
+  output$serie <- renderHighchart({ ... })
+  output$barras <- renderHighchart({ ... })
+  output$pronosticos <- renderDT({ ... })
 }
 ```
 
-`actualizar_controles` recibe dos argumentos opcionales. `obtener_pronostico` lee el pronóstico de la sesión sin pedir argumentos.
+`actualizar_controles()` acepta dos argumentos opcionales. `obtener_pronostico()` se llama sin argumentos.
 
 ## App 09 · `server` {#app-09-server-6 auto-animate="true" auto-animate-id="server-app09" .codigo-animado}
 
-```{.r code-line-numbers="7-10"}
+```{.r code-line-numbers="11-14"}
 server <- function(input, output, session) {
-  # ...
+  pronostico <- reactive({ ... })
+  resumen <- reactive({ ... })
+  actualizar_controles <- function(...) { ... }
+  obtener_pronostico <- function() { ... }
+
   chat <- chat_openai(...)
   chat$register_tool(tool(actualizar_controles, ...))
   chat$register_tool(tool(obtener_pronostico, ...))
@@ -464,6 +479,12 @@ server <- function(input, output, session) {
     stream <- chat$stream_async(!!!input$chat_user_input, stream = "content")
     chat_append("chat", stream)
   })
+
+  output$acumulado <- renderText({ ... })
+  output$mes_maximo <- renderText({ ... })
+  output$serie <- renderHighchart({ ... })
+  output$barras <- renderHighchart({ ... })
+  output$pronosticos <- renderDT({ ... })
 }
 ```
 

@@ -1,6 +1,13 @@
-// Marcas estáticas de la anatomía de la app, independientes del visor Codeblock.
+// Marcas visuales en los bloques de código de la presentación.
 (() => {
   function prepare() {
+    for (const token of document.querySelectorAll(".tema-codigo code .st")) {
+      const color = token.textContent.match(/^"(#[0-9a-f]{6})"$/i);
+      if (color) {
+        token.classList.add("muestra-color");
+        token.style.setProperty("--muestra-color", color[1]);
+      }
+    }
     for (const block of document.querySelectorAll("[data-app-marks]")) {
       const lines = block.querySelectorAll("code > span");
       for (const entry of block.dataset.appMarks.split(" ")) {
