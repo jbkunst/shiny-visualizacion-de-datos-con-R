@@ -158,6 +158,7 @@ El código se ejecuta desde la raíz del repositorio. getip::getip("local") obti
 
 - Conecta R con proveedores como OpenAI, Anthropic, Google Gemini y Ollama.
 - Conserva el contexto de una conversación y permite definir un mensaje de sistema.
+- Extrae datos de documentos e imágenes con las columnas y los tipos que se indiquen en R.
 - Registra funciones de R como herramientas que el modelo puede solicitar.
 
 ::: {.referencia}
@@ -176,7 +177,7 @@ OPENAI_API_KEY="sk-proj-CLAVE_DE_EJEMPLO"
 ```
 :::
 
-Se reemplaza el valor ficticio por la clave personal, se guarda el archivo y se reinicia la sesión de R. `ellmer` lee la variable automáticamente al crear el cliente.
+Se reemplaza el valor ficticio por la clave personal, se guarda el archivo y se reinicia la sesión de R. `ellmer` usa esa variable al enviar una solicitud a OpenAI.
 
 La carga se comprueba con `nzchar(Sys.getenv("OPENAI_API_KEY"))`, que devuelve `TRUE` cuando la variable tiene un valor.
 
@@ -204,17 +205,52 @@ chat$chat("Hola, conversemos brevemente.")
 chat$chat("Consulta las temperaturas y la probabilidad de lluvia en Renca, Chile, mañana.")
 ```
 
-La conversación conserva los mensajes. Una herramienta permitirá consultar el tiempo con una función de R.
+Para responder con el pronóstico de mañana, el modelo necesita una fuente meteorológica.
 
 ::: {.referencia}
 [ellmer · Cliente de OpenAI](https://ellmer.tidyverse.org/reference/chat_openai.html){target="_blank" rel="noopener"}
 :::
 
+## Datos estructurados con `ellmer` {.publicacion-dos-columnas}
+
+:::: {.columns}
+::: {.column width="38%"}
+![](datos/reserva.png){alt="Reserva de vuelo con dos tramos. LA061 de SCL a PMC y LA062 de PMC a SCL."}
+
+[Abrir el PDF](datos/reserva.pdf){target="_blank" rel="noopener"} · [Abrir la imagen](datos/reserva.png){target="_blank" rel="noopener"}
+:::
+::: {.column width="62%"}
+```r
+tramo <- type_object(
+  vuelo = type_string(),
+  origen = type_string(),
+  destino = type_string()
+)
+
+vuelos <- chat$chat_structured(
+  "Extrae una fila por tramo.",
+  content_pdf_file("datos/reserva.pdf"),
+  type = type_array(tramo)
+)
+```
+:::
+::::
+
+`vuelos` es una tabla de dos filas. Para leer la imagen, usa `content_image_file("datos/reserva.png", resize = "none")`.
+
+::: {.referencia}
+[ellmer · Datos estructurados](https://ellmer.tidyverse.org/articles/structured-data.html#data-frames){target="_blank" rel="noopener"}
+:::
+
+::: {.notes}
+Ejecutar desde `2026/` o desde la carpeta extraída del ZIP de la sesión, con el cliente de la lámina anterior y un modelo que admita PDF o imágenes. La reserva es ficticia. Cada tramo aporta un vuelo, un origen y un destino. También se pueden extraer datos de texto. Para el pronóstico de Renca necesitamos que R consulte una fuente actual.
+:::
+
 ## Contexto y herramientas {.ia-lista}
 
 - El mensaje de sistema describe la tarea y la forma de responder.
-- Una conversación no obtiene automáticamente los datos de la sesión de R ni de una API meteorológica.
-- Una herramienta conecta una función de R con el modelo y devuelve resultados calculados o consultados.
+- Al adjuntar la reserva, el modelo puede leer los tramos que figuran en ella.
+- Para conocer el tiempo en Renca, el modelo pide una herramienta. R ejecuta la consulta a Open-Meteo y le devuelve el pronóstico.
 
 ## Llamadas a herramientas · Modelo incorrecto {.diagrama-tools}
 
@@ -276,7 +312,6 @@ ui <- page_sidebar(
     sliderInput("horizonte", "Meses de pronóstico", 6, 48, 12, step = 6),
     sliderInput("nivel", "Nivel del intervalo", 80, 95, 95, step = 5, post = "%")
   )
-  # Se conservan los indicadores, gráficos y tabla de App 08.
 )
 ```
 
@@ -284,24 +319,27 @@ Los dos `sliderInput()` de la App 08 son los controles que podrá modificar el c
 
 ## App 09 · Chat {auto-animate="true" auto-animate-id="chat-app09" .codigo-animado}
 
-```{.r code-line-numbers="6-11"}
+```{.r code-line-numbers="4,6-15"}
 ui <- page_sidebar(
   theme = tema_curso,
   sidebar = sidebar(
-    sliderInput("horizonte", "Meses de pronóstico", 6, 48, 12, step = 6),
-    sliderInput("nivel", "Nivel del intervalo", 80, 95, 95, step = 5, post = "%"),
+    fillable = TRUE, open = "desktop",
+    # ... sliders de horizonte y nivel
     accordion(
       accordion_panel("Chat",
-        chat_ui("chat", height = "100%", width = "100%", fill = TRUE)
+        if (nzchar(Sys.getenv("OPENAI_API_KEY"))) {
+          chat_ui("chat")
+        } else {
+          p("Para usar el chat, configura OPENAI_API_KEY en .Renviron y reinicia R.")
+        }
       ),
-      open = FALSE
+      open = FALSE, class = "chat-accordion"
     )
   )
-  # Se conservan los indicadores, gráficos y tabla de App 08.
 )
 ```
 
-Se agrega un acordeón dedicado al chat. `open = FALSE` lo mantiene cerrado al iniciar.
+Con clave, el acordeón muestra el chat. Sin clave, indica cómo activarlo y permite explorar el pronóstico.
 
 ## App 09 · `server` {auto-animate="true" auto-animate-id="server-app09" .codigo-animado}
 
@@ -341,7 +379,7 @@ server <- function(input, output, session) {
 }
 ```
 
-La primera función usa `session` para actualizar los sliders. Los argumentos omitidos conservan su valor.
+La primera función usa `updateSliderInput()` para cambiar el horizonte, el nivel o ambos.
 
 ## App 09 · `server` {auto-animate="true" auto-animate-id="server-app09" .codigo-animado}
 
@@ -391,78 +429,34 @@ server <- function(input, output, session) {
 
 Se crea el cliente de `ellmer` antes de registrar las herramientas. Cada sesión mantiene su conversación.
 
-## App 09 · `server` {auto-animate="true" auto-animate-id="server-app09" .codigo-animado}
+## App 09 · `server` {#app-09-server-4 auto-animate="true" auto-animate-id="server-app09" .codigo-animado}
 
-```{.r code-line-numbers="9-17"}
+```{.r code-line-numbers="4-14"}
 server <- function(input, output, session) {
-  pronostico <- reactive({ ... })
-  resumen <- reactive({ ... })
-
-  actualizar_controles <- function(...) { ... }
-  obtener_pronostico <- function() { ... }
-
+  # ...
   chat <- chat_openai(...)
-
   chat$register_tool(tool(
-    actualizar_controles,
-    description = "Modifica horizonte y nivel; conserva los argumentos omitidos.",
+    actualizar_controles, "Modifica horizonte y nivel de la app.",
     arguments = list(
       horizonte = type_integer("Meses: 6 a 48, en pasos de 6.", required = FALSE),
       nivel = type_integer("Nivel: 80, 85, 90 o 95.", required = FALSE)
     )
   ))
-
-  output$acumulado <- renderText({ ... })
-  output$mes_maximo <- renderText({ ... })
-  output$serie <- renderHighchart({ ... })
-  output$barras <- renderHighchart({ ... })
-  output$pronosticos <- renderDT({ ... })
-}
-```
-
-Se registra la función que modifica los controles y se describen sus argumentos permitidos.
-
-## App 09 · `server` {auto-animate="true" auto-animate-id="server-app09" .codigo-animado}
-
-```{.r code-line-numbers="11-15"}
-server <- function(input, output, session) {
-  pronostico <- reactive({ ... })
-  resumen <- reactive({ ... })
-
-  actualizar_controles <- function(...) { ... }
-  obtener_pronostico <- function() { ... }
-
-  chat <- chat_openai(...)
-
-  chat$register_tool(tool(actualizar_controles, ...))
-
   chat$register_tool(tool(
     obtener_pronostico,
-    description = "Devuelve el pronóstico actual: mes, pasajeros, inferior y superior."
+    "Devuelve el pronóstico mensual con los límites del intervalo."
   ))
-
-  output$acumulado <- renderText({ ... })
-  output$mes_maximo <- renderText({ ... })
-  output$serie <- renderHighchart({ ... })
-  output$barras <- renderHighchart({ ... })
-  output$pronosticos <- renderDT({ ... })
 }
 ```
 
-Se registra una segunda herramienta para consultar las cifras actuales. Después de cambiar los sliders, las cifras se consultan en el siguiente mensaje.
+`actualizar_controles` recibe dos argumentos opcionales. `obtener_pronostico` lee el pronóstico de la sesión sin pedir argumentos.
 
-## App 09 · `server` {auto-animate="true" auto-animate-id="server-app09" .codigo-animado}
+## App 09 · `server` {#app-09-server-6 auto-animate="true" auto-animate-id="server-app09" .codigo-animado}
 
-```{.r code-line-numbers="12-16"}
+```{.r code-line-numbers="7-10"}
 server <- function(input, output, session) {
-  pronostico <- reactive({ ... })
-  resumen <- reactive({ ... })
-
-  actualizar_controles <- function(...) { ... }
-  obtener_pronostico <- function() { ... }
-
+  # ...
   chat <- chat_openai(...)
-
   chat$register_tool(tool(actualizar_controles, ...))
   chat$register_tool(tool(obtener_pronostico, ...))
 
@@ -470,20 +464,10 @@ server <- function(input, output, session) {
     stream <- chat$stream_async(!!!input$chat_user_input, stream = "content")
     chat_append("chat", stream)
   })
-
-  output$acumulado <- renderText({ ... })
-  output$mes_maximo <- renderText({ ... })
-  output$serie <- renderHighchart({ ... })
-  output$barras <- renderHighchart({ ... })
-  output$pronosticos <- renderDT({ ... })
 }
 ```
 
-`!!!` pasa el mensaje al cliente. `stream = "content"` permite mostrar también las llamadas y los resultados de las herramientas en el chat.
-
-::: {.notes}
-El script del repaso comprueba `OPENAI_API_KEY` antes de crear el cliente. Si falta la clave, `chat_append()` muestra un aviso al recibir el primer mensaje.
-:::
+Cada mensaje activa `observeEvent()`. Con la clave configurada, `chat_append()` muestra la respuesta y las llamadas a herramientas a medida que llegan.
 
 ## App 09 {.demo-servidor data-app-url="http://127.0.0.1:8789/"}
 
@@ -494,13 +478,13 @@ El script del repaso comprueba `OPENAI_API_KEY` antes de crear el cliente. Si fa
 ## App 09 · Repaso {.repaso-codeblock}
 
 ::: {.codeblock file="apps/airpassengers-09-chat/app.R" marker="highlight" code_size="16"}
-- 33-43 En el sidebar se añade `flex: 0 0 auto` a los controles y `flex: 1 1 0` al acordeón para que el chat ocupe el alto disponible.
-- 52-64 Se inserta `chat_ui("chat", ...)` dentro de `accordion_panel("Chat", ...)`. Con `open = FALSE`, el panel empieza cerrado.
-- 103-107 Se define `actualizar_controles()` con dos llamadas a `updateSliderInput()` para modificar horizonte y nivel desde el chat.
-- 110-112 Se define `obtener_pronostico()`. Con `isolate(resumen())`, la herramienta devuelve el pronóstico mensual y los límites del intervalo.
-- 114-124 Si hay una clave en `OPENAI_API_KEY`, `chat_openai()` crea el cliente. El mensaje de sistema indica qué herramienta usar para cada tarea.
-- 125-136 `chat$register_tool()` registra `actualizar_controles()` con dos enteros opcionales y `obtener_pronostico()` sin argumentos.
-- 139-146 `observeEvent()` envía el mensaje a `chat$stream_async()`. `chat_append()` muestra la respuesta a medida que llega.
+- 32-39 Se agrega `fillable = TRUE` al sidebar y se distribuye el espacio libre entre el acordeón y el chat.
+- 43-58 Se agrega el panel Chat. `nzchar(Sys.getenv("OPENAI_API_KEY"))` decide si muestra `chat_ui()` o las instrucciones para activarlo.
+- 97-101 Se define `actualizar_controles()` con dos llamadas a `updateSliderInput()` para modificar el horizonte y el nivel.
+- 104-106 Se define `obtener_pronostico()` para leer el pronóstico mensual con `isolate(resumen())`.
+- 108-116 Se crea un cliente de OpenAI por sesión. El mensaje de sistema indica cuándo cambiar los controles y cuándo consultar las cifras.
+- 117-128 Se registran las dos funciones con `chat$register_tool()`. El modelo recibe sus descripciones y los tipos de argumentos.
+- 130-133 Se agrega `observeEvent()` para enviar cada mensaje con `stream_async()` y mostrar la respuesta con `chat_append()`.
 :::
 
 ## App 09 · Ejecución {.codigo-animado}

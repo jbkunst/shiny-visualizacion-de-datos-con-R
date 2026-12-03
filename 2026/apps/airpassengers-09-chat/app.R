@@ -30,35 +30,29 @@ ui <- page_sidebar(
   title = "La app de pasajeros",
   theme = tema_curso,
   tags$head(tags$style(HTML("
-    .chat-sidebar > .sidebar-content {
-      display: flex; flex-direction: column; height: 100%;
-    }
-    .chat-sidebar .shiny-input-container { flex: 0 0 auto; }
-    .chat-accordion, .chat-accordion > .accordion-item {
-      display: flex; flex-direction: column; flex: 1 1 0; min-height: 0;
-    }
-    .chat-accordion .accordion-header { flex: 0 0 auto; }
-    .chat-accordion .accordion-collapse.show,
-    .chat-accordion .accordion-body {
-      display: flex; flex-direction: column; flex: 1 1 0; min-height: 0;
+    .chat-accordion, .chat-accordion :is(.accordion-item, .accordion-collapse.show, .accordion-body, #chat) {
+      display: flex; flex-direction: column; flex: 1; min-height: 0;
     }
   "))),
   # Controles
   sidebar = sidebar(
-    class = "chat-sidebar",
+    fillable = TRUE, open = "desktop",
     sliderInput("horizonte", "Meses de pronóstico", 6, 48, 12, step = 6),
     sliderInput("nivel", "Nivel del intervalo", 80, 95, 95,
                 step = 5, post = "%"),
     accordion(
       accordion_panel(
         "Chat",
-        chat_ui(
-          "chat",
-          greeting = "Consulta el pronóstico o modifica horizonte y nivel.",
-          placeholder = "Mensaje...",
-          height = "100%", width = "100%", fill = TRUE,
-          show_history = FALSE, allow_attachments = FALSE
-        )
+        if (nzchar(Sys.getenv("OPENAI_API_KEY"))) {
+          chat_ui(
+            "chat",
+            greeting = "Consulta el pronóstico o modifica horizonte y nivel.",
+            placeholder = "Mensaje...",
+            show_history = FALSE, allow_attachments = FALSE
+          )
+        } else {
+          p("Para usar el chat, configura OPENAI_API_KEY en .Renviron y reinicia R.")
+        }
       ),
       open = FALSE, class = "chat-accordion"
     )
@@ -111,36 +105,29 @@ server <- function(input, output, session) {
     isolate(resumen())
   }
 
-  chat <- NULL
-  if (nzchar(Sys.getenv("OPENAI_API_KEY"))) {
-    chat <- chat_openai(
-      model = "gpt-5.6-luna",
-      system_prompt = paste(
-        "Responde brevemente en español sobre la app de pasajeros.",
-        "Usa actualizar_controles para cambiar los sliders y obtener_pronostico para consultar cifras.",
-        "Después de cambiar los controles, confirma el cambio y consulta las cifras en el siguiente mensaje del usuario.",
-        "No inventes cifras; conserva las fechas y las unidades de los datos."
-      )
+  chat <- chat_openai(
+    model = "gpt-5.6-luna",
+    system_prompt = paste(
+      "Responde brevemente en español sobre la app de pasajeros.",
+      "Usa actualizar_controles para cambiar los sliders y obtener_pronostico para consultar cifras.",
+      "Después de cambiar los controles, confirma el cambio y consulta las cifras en el siguiente mensaje del usuario.",
+      "No inventes cifras; conserva las fechas y las unidades de los datos."
     )
-    chat$register_tool(tool(
-      actualizar_controles,
-      description = "Modifica horizonte y nivel de la app; conserva los argumentos omitidos.",
-      arguments = list(
-        horizonte = type_integer("Meses: 6, 12, 18, 24, 30, 36, 42 o 48.", required = FALSE),
-        nivel = type_integer("Nivel porcentual: 80, 85, 90 o 95.", required = FALSE)
-      )
-    ))
-    chat$register_tool(tool(
-      obtener_pronostico,
-      description = "Devuelve el data frame actual: mes, pasajeros, inferior y superior."
-    ))
-  }
+  )
+  chat$register_tool(tool(
+    actualizar_controles,
+    description = "Modifica horizonte y nivel de la app; conserva los argumentos omitidos.",
+    arguments = list(
+      horizonte = type_integer("Meses: 6, 12, 18, 24, 30, 36, 42 o 48.", required = FALSE),
+      nivel = type_integer("Nivel porcentual: 80, 85, 90 o 95.", required = FALSE)
+    )
+  ))
+  chat$register_tool(tool(
+    obtener_pronostico,
+    description = "Devuelve el data frame actual: mes, pasajeros, inferior y superior."
+  ))
 
   observeEvent(input$chat_user_input, {
-    if (is.null(chat)) {
-      chat_append("chat", "La app funciona sin API key. Para activar el chat se configura OPENAI_API_KEY en .Renviron y se reinicia R.")
-      return()
-    }
     stream <- chat$stream_async(!!!input$chat_user_input, stream = "content")
     chat_append("chat", stream)
   })

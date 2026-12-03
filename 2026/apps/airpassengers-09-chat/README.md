@@ -16,7 +16,7 @@ shiny::runApp("apps/airpassengers-09-chat", port = 8789)
 
 Las dependencias son shiny, bslib, forecast, highcharter, DT, tibble, bsicons,
 ellmer y shinychat. highcharter se instala desde `https://jbkunst.r-universe.dev`.
-Este ejemplo utiliza OpenAI. Sin `OPENAI_API_KEY`, la app abre normalmente y permite usar todos los controles y salidas; el chat muestra un aviso. Para activar la conversación se configura la clave y se reinicia R.
+El pronóstico y los controles funcionan sin clave. Al abrir el acordeón, aparece una indicación para configurar `OPENAI_API_KEY` en `.Renviron` y reiniciar R. Con la clave configurada, el acordeón muestra el chat.
 ellmer admite otros proveedores; el cliente se define dentro de `server` y es
 propio de cada sesión.
 
@@ -53,5 +53,5 @@ configuración de publicación preexistente.
 - [Acordeones de bslib](https://rstudio.github.io/bslib/reference/accordion.html)
 - [Actualización de sliders](https://shiny.posit.co/r/reference/shiny/latest/updateSliderInput.html)
 
-El chat ocupa el alto disponible del sidebar al abrir el acordeón.
+Al abrir el acordeón, el chat ocupa el espacio que queda bajo los controles. En pantallas pequeñas, el sidebar se abre con el botón de la app.
 `stream = "content"` muestra también las llamadas a las herramientas y sus resultados.

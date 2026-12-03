@@ -280,6 +280,7 @@
     "app-09-modificar-controles": "app-09-server-1",
     "app-09-consultar-el-pronóstico": "app-09-server-2",
     "app-09-registrar-herramientas": "app-09-server-4",
+    "app-09-server-5": "app-09-server-4",
     "app-09-conversación": "app-09-server-6",
     "consultas-sql-sobre-ames": "origen-de-los-datos",
     "dashboard-conversacional": "consulta-de-datos-con-querychat",
