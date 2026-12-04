@@ -104,7 +104,7 @@
     code span.wa { color: #5e5e5e; font-style: italic; } /* Warning */
   </style>
   <link rel="stylesheet" href="libs/revealjs/dist/theme/quarto-de2933c0b99bc6dc2002b31e236be327.css">
-  <link rel="stylesheet" href="assets/curso.css?v=dea749549238500b5c1f9c8607db6b2f">
+  <link rel="stylesheet" href="assets/curso.css?v=c7f1d2f42cf149f326d816ed360ad875">
   <link rel="stylesheet" href="assets/portada-posicion.css">
   <link rel="stylesheet" href="assets/publicacion-ia.css">
   <link href="libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
@@ -235,7 +235,7 @@ Diplomado en Data Science, MatPUC
       <a href="slides-02.html">
         <span class="programa-numero">02</span>
         <span>
-          <span class="programa-titulo">Layouts, gráficos y mapas</span>
+          <span class="programa-titulo">Layouts, gr&lt;U+00E1&gt;ficos y mapas</span>
           <span class="programa-temas">Layouts con bslib, HTMLWidgets y buscador de viviendas con Ames</span>
         </span>
       </a>
@@ -245,7 +245,7 @@ Diplomado en Data Science, MatPUC
         <span class="programa-numero">03</span>
         <span>
           <span class="programa-titulo">Dashboards y temas visuales</span>
-          <span class="programa-temas">Tipos, componentes y planificación de dashboards; temas con bslib</span>
+          <span class="programa-temas">Tipos, componentes y planificaci&lt;U+00F3&gt;n de dashboards; temas con bslib</span>
         </span>
       </a>
     </li>
@@ -253,7 +253,7 @@ Diplomado en Data Science, MatPUC
       <a href="#programa" aria-current="step">
         <span class="programa-numero">04</span>
         <span>
-          <span class="programa-titulo">Publicación de apps e integración de IA</span>
+          <span class="programa-titulo">Publicaci&lt;U+00F3&gt;n de apps e integraci&lt;U+00F3&gt;n de IA</span>
           <span class="programa-temas">Connect Cloud, Posit Publisher, ellmer, shinychat y querychat</span>
         </span>
       </a>
@@ -647,16 +647,16 @@ Diplomado en Data Science, MatPUC
 <span id="cb6-80"><a href="" aria-label="80"></a>chat<span class="sc">$</span><span class="fu">chat</span>(solicitud)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
-<div class="cb-note" data-first="17" data-last="19">
+<div class="cb-note" data-last="19" data-first="17">
 Se pide el pronóstico de mañana para Renca con chat$chat(solicitud) antes de registrar la herramienta meteorológica.
 </div>
-<div class="cb-note" data-first="36" data-last="52">
+<div class="cb-note" data-last="52" data-first="36">
 consultar_tiempo() busca las coordenadas de la ciudad en Chile y las usa para pedir a Open-Meteo las temperaturas y la probabilidad de lluvia.
 </div>
-<div class="cb-note" data-first="65" data-last="67">
+<div class="cb-note" data-last="67" data-first="65">
 Se ejecuta consultar_tiempo("Renca", fecha) en R y se revisan los valores y sus unidades.
 </div>
-<div class="cb-note" data-first="70" data-last="80">
+<div class="cb-note" data-last="80" data-first="70">
 chat$register_tool() registra consultar_tiempo() con los argumentos ciudad y fecha. Al repetir chat$chat(solicitud), el modelo puede pedir esos datos.
 </div>
 </div>
@@ -1205,25 +1205,26 @@ Se agrega observeEvent() para enviar cada mensaje con stream_async() y mostrar l
 </section>
 <section id="integración-con-page_sidebar-1" class="slide level2 codigo-animado" data-auto-animate="true" data-auto-animate-id="querychat-ui">
 <h2 data-id="quarto-animate-title">Integración con <code>page_sidebar()</code></h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb21" data-code-line-numbers="3,9-14"><pre class="sourceCode numberSource r number-lines code-with-copy" data-id="quarto-animate-code"><code class="sourceCode r hljs"><span id="cb21-1" class="hljs-ln-code"><a href="" aria-label="1"></a>ui <span class="ot">&lt;-</span> <span class="fu">page_sidebar</span>(</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb21" data-code-line-numbers="3,7-8,10-15"><pre class="sourceCode numberSource r number-lines code-with-copy" data-id="quarto-animate-code"><code class="sourceCode r hljs"><span id="cb21-1" class="hljs-ln-code"><a href="" aria-label="1"></a>ui <span class="ot">&lt;-</span> <span class="fu">page_sidebar</span>(</span>
 <span id="cb21-2" class="hljs-ln-code"><a href="" aria-label="2"></a>  <span class="at">title =</span> <span class="st">"Viviendas de Ames"</span>,</span>
 <span id="cb21-3" class="hljs-ln-code"><a href="" aria-label="3"></a>  <span class="at">sidebar =</span> qc<span class="sc">$</span><span class="fu">sidebar</span>(<span class="at">width =</span> <span class="dv">350</span>),</span>
 <span id="cb21-4" class="hljs-ln-code"><a href="" aria-label="4"></a>  <span class="fu">layout_columns</span>(</span>
 <span id="cb21-5" class="hljs-ln-code"><a href="" aria-label="5"></a>    <span class="co"># Se conservan los tres indicadores.</span></span>
 <span id="cb21-6" class="hljs-ln-code"><a href="" aria-label="6"></a>    <span class="fu">card</span>(</span>
-<span id="cb21-7" class="hljs-ln-code"><a href="" aria-label="7"></a>      <span class="fu">card_header</span>(<span class="fu">textOutput</span>(<span class="st">"seleccion"</span>)),</span>
-<span id="cb21-8" class="hljs-ln-code"><a href="" aria-label="8"></a>      <span class="fu">leafletOutput</span>(<span class="st">"mapa"</span>, <span class="at">height =</span> <span class="st">"100%"</span>),</span>
-<span id="cb21-9" class="hljs-ln-code"><a href="" aria-label="9"></a>      <span class="fu">card_footer</span>(</span>
-<span id="cb21-10" class="hljs-ln-code"><a href="" aria-label="10"></a>        tags<span class="sc">$</span><span class="fu">details</span>(</span>
-<span id="cb21-11" class="hljs-ln-code"><a href="" aria-label="11"></a>          tags<span class="sc">$</span><span class="fu">summary</span>(<span class="st">"SQL de la selección"</span>),</span>
-<span id="cb21-12" class="hljs-ln-code"><a href="" aria-label="12"></a>          <span class="fu">verbatimTextOutput</span>(<span class="st">"sql"</span>)</span>
-<span id="cb21-13" class="hljs-ln-code"><a href="" aria-label="13"></a>        )</span>
-<span id="cb21-14" class="hljs-ln-code"><a href="" aria-label="14"></a>      )</span>
-<span id="cb21-15" class="hljs-ln-code"><a href="" aria-label="15"></a>    )</span>
-<span id="cb21-16" class="hljs-ln-code"><a href="" aria-label="16"></a>    <span class="co"># Se conservan los dos gráficos.</span></span>
-<span id="cb21-17" class="hljs-ln-code"><a href="" aria-label="17"></a>  )</span>
-<span id="cb21-18" class="hljs-ln-code"><a href="" aria-label="18"></a>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
-<p><code>qc$sidebar()</code> reemplaza el panel de filtros. En el pie del mapa se añade <code>verbatimTextOutput("sql")</code> para inspeccionar la consulta.</p>
+<span id="cb21-7" class="hljs-ln-code"><a href="" aria-label="7"></a>      <span class="fu">card_header</span>(tags<span class="sc">$</span><span class="fu">details</span>(tags<span class="sc">$</span><span class="fu">summary</span>(<span class="st">"Título de la selección"</span>),</span>
+<span id="cb21-8" class="hljs-ln-code"><a href="" aria-label="8"></a>                               <span class="fu">textOutput</span>(<span class="st">"seleccion"</span>))),</span>
+<span id="cb21-9" class="hljs-ln-code"><a href="" aria-label="9"></a>      <span class="fu">leafletOutput</span>(<span class="st">"mapa"</span>, <span class="at">height =</span> <span class="st">"100%"</span>),</span>
+<span id="cb21-10" class="hljs-ln-code"><a href="" aria-label="10"></a>      <span class="fu">card_footer</span>(</span>
+<span id="cb21-11" class="hljs-ln-code"><a href="" aria-label="11"></a>        tags<span class="sc">$</span><span class="fu">details</span>(</span>
+<span id="cb21-12" class="hljs-ln-code"><a href="" aria-label="12"></a>          tags<span class="sc">$</span><span class="fu">summary</span>(<span class="st">"SQL de la selección"</span>),</span>
+<span id="cb21-13" class="hljs-ln-code"><a href="" aria-label="13"></a>          <span class="fu">verbatimTextOutput</span>(<span class="st">"sql"</span>)</span>
+<span id="cb21-14" class="hljs-ln-code"><a href="" aria-label="14"></a>        )</span>
+<span id="cb21-15" class="hljs-ln-code"><a href="" aria-label="15"></a>      )</span>
+<span id="cb21-16" class="hljs-ln-code"><a href="" aria-label="16"></a>    )</span>
+<span id="cb21-17" class="hljs-ln-code"><a href="" aria-label="17"></a>    <span class="co"># Se conservan los dos gráficos.</span></span>
+<span id="cb21-18" class="hljs-ln-code"><a href="" aria-label="18"></a>  )</span>
+<span id="cb21-19" class="hljs-ln-code"><a href="" aria-label="19"></a>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<p><code>qc$sidebar()</code> reemplaza los filtros. El título se consulta en el desplegable del encabezado y el SQL en el pie del mapa.</p>
 </section>
 <section id="datos-reactivos-del-chat" class="slide level2 codigo-animado" data-auto-animate="true" data-auto-animate-id="querychat-server">
 <h2 data-id="quarto-animate-title">Datos reactivos del chat</h2>
@@ -1402,94 +1403,95 @@ Se agrega observeEvent() para enviar cada mensaje con stream_async() y mostrar l
 <span id="cb24-86"><a href="" aria-label="86"></a>              <span class="at">showcase =</span> bsicons<span class="sc">::</span><span class="fu">bs_icon</span>(<span class="st">"rulers"</span>), <span class="at">theme =</span> <span class="st">"text-primary"</span>),</span>
 <span id="cb24-87"><a href="" aria-label="87"></a>    <span class="fu">card</span>(</span>
 <span id="cb24-88"><a href="" aria-label="88"></a>      <span class="at">full_screen =</span> <span class="cn">TRUE</span>,</span>
-<span id="cb24-89"><a href="" aria-label="89"></a>      <span class="fu">card_header</span>(<span class="fu">textOutput</span>(<span class="st">"seleccion"</span>)),</span>
-<span id="cb24-90"><a href="" aria-label="90"></a>      <span class="fu">leafletOutput</span>(<span class="st">"mapa"</span>, <span class="at">height =</span> <span class="st">"100%"</span>),</span>
-<span id="cb24-91"><a href="" aria-label="91"></a>      <span class="fu">card_footer</span>(tags<span class="sc">$</span><span class="fu">details</span>(tags<span class="sc">$</span><span class="fu">summary</span>(<span class="st">"SQL de la selección"</span>),</span>
-<span id="cb24-92"><a href="" aria-label="92"></a>                               <span class="fu">verbatimTextOutput</span>(<span class="st">"sql"</span>)))</span>
-<span id="cb24-93"><a href="" aria-label="93"></a>    ),</span>
-<span id="cb24-94"><a href="" aria-label="94"></a>    <span class="fu">layout_columns</span>(</span>
-<span id="cb24-95"><a href="" aria-label="95"></a>      <span class="fu">card</span>(<span class="at">full_screen =</span> <span class="cn">TRUE</span>, <span class="fu">card_header</span>(<span class="st">"Distribución de precios"</span>),</span>
-<span id="cb24-96"><a href="" aria-label="96"></a>           <span class="fu">plotOutput</span>(<span class="st">"precios"</span>, <span class="at">height =</span> <span class="st">"100%"</span>)),</span>
-<span id="cb24-97"><a href="" aria-label="97"></a>      <span class="fu">card</span>(<span class="at">full_screen =</span> <span class="cn">TRUE</span>, <span class="fu">card_header</span>(<span class="st">"Barrios con más viviendas"</span>),</span>
-<span id="cb24-98"><a href="" aria-label="98"></a>           <span class="fu">plotOutput</span>(<span class="st">"barrios"</span>, <span class="at">height =</span> <span class="st">"100%"</span>)),</span>
-<span id="cb24-99"><a href="" aria-label="99"></a>      <span class="at">col_widths =</span> <span class="dv">12</span>,</span>
-<span id="cb24-100"><a href="" aria-label="100"></a>      <span class="at">row_heights =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">1</span>)</span>
-<span id="cb24-101"><a href="" aria-label="101"></a>    ),</span>
-<span id="cb24-102"><a href="" aria-label="102"></a>    <span class="at">col_widths =</span> <span class="fu">c</span>(<span class="dv">4</span>, <span class="dv">4</span>, <span class="dv">4</span>, <span class="dv">6</span>, <span class="dv">6</span>),</span>
-<span id="cb24-103"><a href="" aria-label="103"></a>    <span class="at">row_heights =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">4</span>)</span>
-<span id="cb24-104"><a href="" aria-label="104"></a>  )</span>
-<span id="cb24-105"><a href="" aria-label="105"></a>)</span>
-<span id="cb24-106"><a href="" aria-label="106"></a></span>
-<span id="cb24-107"><a href="" aria-label="107"></a>server <span class="ot">&lt;-</span> <span class="cf">function</span>(input, output, session) {</span>
-<span id="cb24-108"><a href="" aria-label="108"></a>  <span class="cf">if</span> (chat_activo) {</span>
-<span id="cb24-109"><a href="" aria-label="109"></a>    consulta <span class="ot">&lt;-</span> qc<span class="sc">$</span><span class="fu">server</span>(<span class="at">history =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb24-110"><a href="" aria-label="110"></a>    datos <span class="ot">&lt;-</span> <span class="fu">reactive</span>(consulta<span class="sc">$</span><span class="fu">df</span>())</span>
-<span id="cb24-111"><a href="" aria-label="111"></a>    sql <span class="ot">&lt;-</span> <span class="fu">reactive</span>(consulta<span class="sc">$</span><span class="fu">sql</span>())</span>
-<span id="cb24-112"><a href="" aria-label="112"></a>    titulo <span class="ot">&lt;-</span> <span class="fu">reactive</span>(consulta<span class="sc">$</span><span class="fu">title</span>())</span>
-<span id="cb24-113"><a href="" aria-label="113"></a>  } <span class="cf">else</span> {</span>
-<span id="cb24-114"><a href="" aria-label="114"></a>    datos <span class="ot">&lt;-</span> <span class="fu">reactive</span>(viviendas)</span>
-<span id="cb24-115"><a href="" aria-label="115"></a>    sql <span class="ot">&lt;-</span> <span class="fu">reactive</span>(<span class="cn">NULL</span>)</span>
-<span id="cb24-116"><a href="" aria-label="116"></a>    titulo <span class="ot">&lt;-</span> <span class="fu">reactive</span>(<span class="cn">NULL</span>)</span>
-<span id="cb24-117"><a href="" aria-label="117"></a>  }</span>
-<span id="cb24-118"><a href="" aria-label="118"></a></span>
-<span id="cb24-119"><a href="" aria-label="119"></a>  formato <span class="ot">&lt;-</span> <span class="cf">function</span>(x) {</span>
-<span id="cb24-120"><a href="" aria-label="120"></a>    <span class="cf">if</span> (<span class="sc">!</span><span class="fu">length</span>(x) <span class="sc">||</span> <span class="sc">!</span><span class="fu">is.finite</span>(x)) <span class="fu">return</span>(<span class="st">"—"</span>)</span>
-<span id="cb24-121"><a href="" aria-label="121"></a>    <span class="fu">format</span>(<span class="fu">round</span>(x), <span class="at">big.mark =</span> <span class="st">"."</span>, <span class="at">decimal.mark =</span> <span class="st">","</span>, <span class="at">trim =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb24-122"><a href="" aria-label="122"></a>  }</span>
-<span id="cb24-123"><a href="" aria-label="123"></a>  output<span class="sc">$</span>cantidad <span class="ot">&lt;-</span> <span class="fu">renderText</span>(<span class="fu">formato</span>(<span class="fu">nrow</span>(<span class="fu">datos</span>())))</span>
-<span id="cb24-124"><a href="" aria-label="124"></a>  output<span class="sc">$</span>precio <span class="ot">&lt;-</span> <span class="fu">renderText</span>(<span class="fu">formato</span>(<span class="fu">median</span>(<span class="fu">datos</span>()<span class="sc">$</span>precio, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)))</span>
-<span id="cb24-125"><a href="" aria-label="125"></a>  output<span class="sc">$</span>superficie <span class="ot">&lt;-</span> <span class="fu">renderText</span>(<span class="fu">formato</span>(<span class="fu">median</span>(<span class="fu">datos</span>()<span class="sc">$</span>superficie, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)))</span>
-<span id="cb24-126"><a href="" aria-label="126"></a>  output<span class="sc">$</span>seleccion <span class="ot">&lt;-</span> <span class="fu">renderText</span>({</span>
-<span id="cb24-127"><a href="" aria-label="127"></a>    <span class="cf">if</span> (<span class="fu">is.null</span>(<span class="fu">titulo</span>())) <span class="st">"Todas las viviendas"</span> <span class="cf">else</span> <span class="fu">titulo</span>()</span>
-<span id="cb24-128"><a href="" aria-label="128"></a>  })</span>
-<span id="cb24-129"><a href="" aria-label="129"></a>  output<span class="sc">$</span>sql <span class="ot">&lt;-</span> <span class="fu">renderText</span>({</span>
-<span id="cb24-130"><a href="" aria-label="130"></a>    <span class="cf">if</span> (<span class="fu">is.null</span>(<span class="fu">sql</span>())) <span class="st">"SELECT * FROM viviendas"</span> <span class="cf">else</span> <span class="fu">sql</span>()</span>
-<span id="cb24-131"><a href="" aria-label="131"></a>  })</span>
-<span id="cb24-132"><a href="" aria-label="132"></a></span>
-<span id="cb24-133"><a href="" aria-label="133"></a>  marcar_viviendas <span class="ot">&lt;-</span> <span class="cf">function</span>(mapa, casas) {</span>
-<span id="cb24-134"><a href="" aria-label="134"></a>    casas <span class="ot">&lt;-</span> <span class="fu">filter</span>(casas, <span class="fu">is.finite</span>(latitud), <span class="fu">is.finite</span>(longitud))</span>
-<span id="cb24-135"><a href="" aria-label="135"></a>    <span class="cf">if</span> (<span class="fu">nrow</span>(casas) <span class="sc">==</span> <span class="dv">0</span>) <span class="fu">return</span>(mapa)</span>
-<span id="cb24-136"><a href="" aria-label="136"></a>    <span class="fu">addCircleMarkers</span>(</span>
-<span id="cb24-137"><a href="" aria-label="137"></a>      mapa, <span class="at">data =</span> casas, <span class="at">lng =</span> <span class="sc">~</span>longitud, <span class="at">lat =</span> <span class="sc">~</span>latitud, <span class="at">radius =</span> <span class="dv">4</span>,</span>
-<span id="cb24-138"><a href="" aria-label="138"></a>      <span class="at">color =</span> <span class="st">"#0E4F5A"</span>, <span class="at">stroke =</span> <span class="cn">FALSE</span>, <span class="at">fillOpacity =</span> <span class="fl">0.65</span>,</span>
-<span id="cb24-139"><a href="" aria-label="139"></a>      <span class="at">popup =</span> <span class="sc">~</span><span class="fu">paste0</span>(htmltools<span class="sc">::</span><span class="fu">htmlEscape</span>(barrio), <span class="st">" · USD "</span>,</span>
-<span id="cb24-140"><a href="" aria-label="140"></a>                      <span class="fu">format</span>(precio, <span class="at">big.mark =</span> <span class="st">"."</span>, <span class="at">decimal.mark =</span> <span class="st">","</span>, <span class="at">trim =</span> <span class="cn">TRUE</span>))</span>
-<span id="cb24-141"><a href="" aria-label="141"></a>    )</span>
-<span id="cb24-142"><a href="" aria-label="142"></a>  }</span>
-<span id="cb24-143"><a href="" aria-label="143"></a></span>
-<span id="cb24-144"><a href="" aria-label="144"></a>  output<span class="sc">$</span>mapa <span class="ot">&lt;-</span> <span class="fu">renderLeaflet</span>({</span>
-<span id="cb24-145"><a href="" aria-label="145"></a>    <span class="fu">leaflet</span>() <span class="sc">|&gt;</span></span>
-<span id="cb24-146"><a href="" aria-label="146"></a>      <span class="fu">addProviderTiles</span>(providers<span class="sc">$</span>Esri.WorldGrayCanvas) <span class="sc">|&gt;</span></span>
-<span id="cb24-147"><a href="" aria-label="147"></a>      <span class="fu">setView</span>(<span class="at">lng =</span> <span class="sc">-</span><span class="fl">93.63</span>, <span class="at">lat =</span> <span class="fl">42.03</span>, <span class="at">zoom =</span> <span class="dv">12</span>) <span class="sc">|&gt;</span></span>
-<span id="cb24-148"><a href="" aria-label="148"></a>      <span class="fu">marcar_viviendas</span>(<span class="fu">isolate</span>(<span class="fu">datos</span>()))</span>
-<span id="cb24-149"><a href="" aria-label="149"></a>  })</span>
-<span id="cb24-150"><a href="" aria-label="150"></a>  <span class="fu">observeEvent</span>(<span class="fu">datos</span>(), {</span>
-<span id="cb24-151"><a href="" aria-label="151"></a>    <span class="fu">leafletProxy</span>(<span class="st">"mapa"</span>) <span class="sc">|&gt;</span> <span class="fu">clearMarkers</span>() <span class="sc">|&gt;</span> <span class="fu">marcar_viviendas</span>(<span class="fu">datos</span>())</span>
-<span id="cb24-152"><a href="" aria-label="152"></a>  }, <span class="at">ignoreInit =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb24-153"><a href="" aria-label="153"></a></span>
-<span id="cb24-154"><a href="" aria-label="154"></a>  output<span class="sc">$</span>precios <span class="ot">&lt;-</span> <span class="fu">renderPlot</span>({</span>
-<span id="cb24-155"><a href="" aria-label="155"></a>    <span class="fu">validate</span>(<span class="fu">need</span>(<span class="fu">nrow</span>(<span class="fu">datos</span>()), <span class="st">"La selección no contiene viviendas."</span>))</span>
-<span id="cb24-156"><a href="" aria-label="156"></a>    <span class="fu">ggplot</span>(<span class="fu">datos</span>(), <span class="fu">aes</span>(precio)) <span class="sc">+</span></span>
-<span id="cb24-157"><a href="" aria-label="157"></a>      <span class="fu">geom_histogram</span>(<span class="at">bins =</span> <span class="dv">25</span>, <span class="at">fill =</span> <span class="st">"#0E4F5A"</span>, <span class="at">color =</span> <span class="st">"white"</span>) <span class="sc">+</span></span>
-<span id="cb24-158"><a href="" aria-label="158"></a>      <span class="fu">scale_x_continuous</span>(<span class="at">labels =</span> scales<span class="sc">::</span><span class="fu">label_number</span>(<span class="at">scale =</span> .<span class="dv">001</span>),</span>
-<span id="cb24-159"><a href="" aria-label="159"></a>                         <span class="at">breaks =</span> scales<span class="sc">::</span><span class="fu">breaks_pretty</span>(<span class="at">n =</span> <span class="dv">4</span>)) <span class="sc">+</span></span>
-<span id="cb24-160"><a href="" aria-label="160"></a>      <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Precio · miles de USD"</span>, <span class="at">y =</span> <span class="st">"Viviendas"</span>) <span class="sc">+</span></span>
-<span id="cb24-161"><a href="" aria-label="161"></a>      <span class="fu">theme_minimal</span>(<span class="at">base_size =</span> <span class="dv">11</span>)</span>
-<span id="cb24-162"><a href="" aria-label="162"></a>  }, <span class="at">res =</span> <span class="dv">110</span>)</span>
-<span id="cb24-163"><a href="" aria-label="163"></a>  output<span class="sc">$</span>barrios <span class="ot">&lt;-</span> <span class="fu">renderPlot</span>({</span>
-<span id="cb24-164"><a href="" aria-label="164"></a>    <span class="fu">validate</span>(<span class="fu">need</span>(<span class="fu">nrow</span>(<span class="fu">datos</span>()), <span class="st">"La selección no contiene viviendas."</span>))</span>
-<span id="cb24-165"><a href="" aria-label="165"></a>    <span class="fu">datos</span>() <span class="sc">|&gt;</span></span>
-<span id="cb24-166"><a href="" aria-label="166"></a>      <span class="fu">count</span>(barrio, <span class="at">sort =</span> <span class="cn">TRUE</span>) <span class="sc">|&gt;</span></span>
-<span id="cb24-167"><a href="" aria-label="167"></a>      <span class="fu">slice_head</span>(<span class="at">n =</span> <span class="dv">6</span>) <span class="sc">|&gt;</span></span>
-<span id="cb24-168"><a href="" aria-label="168"></a>      <span class="fu">ggplot</span>(<span class="fu">aes</span>(n, <span class="fu">reorder</span>(barrio, n))) <span class="sc">+</span></span>
-<span id="cb24-169"><a href="" aria-label="169"></a>      <span class="fu">geom_col</span>(<span class="at">fill =</span> <span class="st">"#607D84"</span>, <span class="at">width =</span> .<span class="dv">65</span>) <span class="sc">+</span></span>
-<span id="cb24-170"><a href="" aria-label="170"></a>      <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Viviendas"</span>, <span class="at">y =</span> <span class="cn">NULL</span>) <span class="sc">+</span></span>
-<span id="cb24-171"><a href="" aria-label="171"></a>      <span class="fu">theme_minimal</span>(<span class="at">base_size =</span> <span class="dv">11</span>) <span class="sc">+</span></span>
-<span id="cb24-172"><a href="" aria-label="172"></a>      <span class="fu">theme</span>(<span class="at">axis.text.y =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="dv">8</span>))</span>
-<span id="cb24-173"><a href="" aria-label="173"></a>  }, <span class="at">res =</span> <span class="dv">110</span>)</span>
-<span id="cb24-174"><a href="" aria-label="174"></a>}</span>
-<span id="cb24-175"><a href="" aria-label="175"></a></span>
-<span id="cb24-176"><a href="" aria-label="176"></a><span class="fu">shinyApp</span>(ui, server)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb24-89"><a href="" aria-label="89"></a>      <span class="fu">card_header</span>(tags<span class="sc">$</span><span class="fu">details</span>(tags<span class="sc">$</span><span class="fu">summary</span>(<span class="st">"Título de la selección"</span>),</span>
+<span id="cb24-90"><a href="" aria-label="90"></a>                               <span class="fu">textOutput</span>(<span class="st">"seleccion"</span>))),</span>
+<span id="cb24-91"><a href="" aria-label="91"></a>      <span class="fu">leafletOutput</span>(<span class="st">"mapa"</span>, <span class="at">height =</span> <span class="st">"100%"</span>),</span>
+<span id="cb24-92"><a href="" aria-label="92"></a>      <span class="fu">card_footer</span>(tags<span class="sc">$</span><span class="fu">details</span>(tags<span class="sc">$</span><span class="fu">summary</span>(<span class="st">"SQL de la selección"</span>),</span>
+<span id="cb24-93"><a href="" aria-label="93"></a>                               <span class="fu">verbatimTextOutput</span>(<span class="st">"sql"</span>)))</span>
+<span id="cb24-94"><a href="" aria-label="94"></a>    ),</span>
+<span id="cb24-95"><a href="" aria-label="95"></a>    <span class="fu">layout_columns</span>(</span>
+<span id="cb24-96"><a href="" aria-label="96"></a>      <span class="fu">card</span>(<span class="at">full_screen =</span> <span class="cn">TRUE</span>, <span class="fu">card_header</span>(<span class="st">"Distribución de precios"</span>),</span>
+<span id="cb24-97"><a href="" aria-label="97"></a>           <span class="fu">plotOutput</span>(<span class="st">"precios"</span>, <span class="at">height =</span> <span class="st">"100%"</span>)),</span>
+<span id="cb24-98"><a href="" aria-label="98"></a>      <span class="fu">card</span>(<span class="at">full_screen =</span> <span class="cn">TRUE</span>, <span class="fu">card_header</span>(<span class="st">"Barrios con más viviendas"</span>),</span>
+<span id="cb24-99"><a href="" aria-label="99"></a>           <span class="fu">plotOutput</span>(<span class="st">"barrios"</span>, <span class="at">height =</span> <span class="st">"100%"</span>)),</span>
+<span id="cb24-100"><a href="" aria-label="100"></a>      <span class="at">col_widths =</span> <span class="dv">12</span>,</span>
+<span id="cb24-101"><a href="" aria-label="101"></a>      <span class="at">row_heights =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">1</span>)</span>
+<span id="cb24-102"><a href="" aria-label="102"></a>    ),</span>
+<span id="cb24-103"><a href="" aria-label="103"></a>    <span class="at">col_widths =</span> <span class="fu">c</span>(<span class="dv">4</span>, <span class="dv">4</span>, <span class="dv">4</span>, <span class="dv">6</span>, <span class="dv">6</span>),</span>
+<span id="cb24-104"><a href="" aria-label="104"></a>    <span class="at">row_heights =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">4</span>)</span>
+<span id="cb24-105"><a href="" aria-label="105"></a>  )</span>
+<span id="cb24-106"><a href="" aria-label="106"></a>)</span>
+<span id="cb24-107"><a href="" aria-label="107"></a></span>
+<span id="cb24-108"><a href="" aria-label="108"></a>server <span class="ot">&lt;-</span> <span class="cf">function</span>(input, output, session) {</span>
+<span id="cb24-109"><a href="" aria-label="109"></a>  <span class="cf">if</span> (chat_activo) {</span>
+<span id="cb24-110"><a href="" aria-label="110"></a>    consulta <span class="ot">&lt;-</span> qc<span class="sc">$</span><span class="fu">server</span>(<span class="at">history =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb24-111"><a href="" aria-label="111"></a>    datos <span class="ot">&lt;-</span> <span class="fu">reactive</span>(consulta<span class="sc">$</span><span class="fu">df</span>())</span>
+<span id="cb24-112"><a href="" aria-label="112"></a>    sql <span class="ot">&lt;-</span> <span class="fu">reactive</span>(consulta<span class="sc">$</span><span class="fu">sql</span>())</span>
+<span id="cb24-113"><a href="" aria-label="113"></a>    titulo <span class="ot">&lt;-</span> <span class="fu">reactive</span>(consulta<span class="sc">$</span><span class="fu">title</span>())</span>
+<span id="cb24-114"><a href="" aria-label="114"></a>  } <span class="cf">else</span> {</span>
+<span id="cb24-115"><a href="" aria-label="115"></a>    datos <span class="ot">&lt;-</span> <span class="fu">reactive</span>(viviendas)</span>
+<span id="cb24-116"><a href="" aria-label="116"></a>    sql <span class="ot">&lt;-</span> <span class="fu">reactive</span>(<span class="cn">NULL</span>)</span>
+<span id="cb24-117"><a href="" aria-label="117"></a>    titulo <span class="ot">&lt;-</span> <span class="fu">reactive</span>(<span class="cn">NULL</span>)</span>
+<span id="cb24-118"><a href="" aria-label="118"></a>  }</span>
+<span id="cb24-119"><a href="" aria-label="119"></a></span>
+<span id="cb24-120"><a href="" aria-label="120"></a>  formato <span class="ot">&lt;-</span> <span class="cf">function</span>(x) {</span>
+<span id="cb24-121"><a href="" aria-label="121"></a>    <span class="cf">if</span> (<span class="sc">!</span><span class="fu">length</span>(x) <span class="sc">||</span> <span class="sc">!</span><span class="fu">is.finite</span>(x)) <span class="fu">return</span>(<span class="st">"—"</span>)</span>
+<span id="cb24-122"><a href="" aria-label="122"></a>    <span class="fu">format</span>(<span class="fu">round</span>(x), <span class="at">big.mark =</span> <span class="st">"."</span>, <span class="at">decimal.mark =</span> <span class="st">","</span>, <span class="at">trim =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb24-123"><a href="" aria-label="123"></a>  }</span>
+<span id="cb24-124"><a href="" aria-label="124"></a>  output<span class="sc">$</span>cantidad <span class="ot">&lt;-</span> <span class="fu">renderText</span>(<span class="fu">formato</span>(<span class="fu">nrow</span>(<span class="fu">datos</span>())))</span>
+<span id="cb24-125"><a href="" aria-label="125"></a>  output<span class="sc">$</span>precio <span class="ot">&lt;-</span> <span class="fu">renderText</span>(<span class="fu">formato</span>(<span class="fu">median</span>(<span class="fu">datos</span>()<span class="sc">$</span>precio, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)))</span>
+<span id="cb24-126"><a href="" aria-label="126"></a>  output<span class="sc">$</span>superficie <span class="ot">&lt;-</span> <span class="fu">renderText</span>(<span class="fu">formato</span>(<span class="fu">median</span>(<span class="fu">datos</span>()<span class="sc">$</span>superficie, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)))</span>
+<span id="cb24-127"><a href="" aria-label="127"></a>  output<span class="sc">$</span>seleccion <span class="ot">&lt;-</span> <span class="fu">renderText</span>({</span>
+<span id="cb24-128"><a href="" aria-label="128"></a>    <span class="cf">if</span> (<span class="fu">is.null</span>(<span class="fu">titulo</span>())) <span class="st">"Todas las viviendas"</span> <span class="cf">else</span> <span class="fu">titulo</span>()</span>
+<span id="cb24-129"><a href="" aria-label="129"></a>  })</span>
+<span id="cb24-130"><a href="" aria-label="130"></a>  output<span class="sc">$</span>sql <span class="ot">&lt;-</span> <span class="fu">renderText</span>({</span>
+<span id="cb24-131"><a href="" aria-label="131"></a>    <span class="cf">if</span> (<span class="fu">is.null</span>(<span class="fu">sql</span>())) <span class="st">"SELECT * FROM viviendas"</span> <span class="cf">else</span> <span class="fu">sql</span>()</span>
+<span id="cb24-132"><a href="" aria-label="132"></a>  })</span>
+<span id="cb24-133"><a href="" aria-label="133"></a></span>
+<span id="cb24-134"><a href="" aria-label="134"></a>  marcar_viviendas <span class="ot">&lt;-</span> <span class="cf">function</span>(mapa, casas) {</span>
+<span id="cb24-135"><a href="" aria-label="135"></a>    casas <span class="ot">&lt;-</span> <span class="fu">filter</span>(casas, <span class="fu">is.finite</span>(latitud), <span class="fu">is.finite</span>(longitud))</span>
+<span id="cb24-136"><a href="" aria-label="136"></a>    <span class="cf">if</span> (<span class="fu">nrow</span>(casas) <span class="sc">==</span> <span class="dv">0</span>) <span class="fu">return</span>(mapa)</span>
+<span id="cb24-137"><a href="" aria-label="137"></a>    <span class="fu">addCircleMarkers</span>(</span>
+<span id="cb24-138"><a href="" aria-label="138"></a>      mapa, <span class="at">data =</span> casas, <span class="at">lng =</span> <span class="sc">~</span>longitud, <span class="at">lat =</span> <span class="sc">~</span>latitud, <span class="at">radius =</span> <span class="dv">4</span>,</span>
+<span id="cb24-139"><a href="" aria-label="139"></a>      <span class="at">color =</span> <span class="st">"#0E4F5A"</span>, <span class="at">stroke =</span> <span class="cn">FALSE</span>, <span class="at">fillOpacity =</span> <span class="fl">0.65</span>,</span>
+<span id="cb24-140"><a href="" aria-label="140"></a>      <span class="at">popup =</span> <span class="sc">~</span><span class="fu">paste0</span>(htmltools<span class="sc">::</span><span class="fu">htmlEscape</span>(barrio), <span class="st">" · USD "</span>,</span>
+<span id="cb24-141"><a href="" aria-label="141"></a>                      <span class="fu">format</span>(precio, <span class="at">big.mark =</span> <span class="st">"."</span>, <span class="at">decimal.mark =</span> <span class="st">","</span>, <span class="at">trim =</span> <span class="cn">TRUE</span>))</span>
+<span id="cb24-142"><a href="" aria-label="142"></a>    )</span>
+<span id="cb24-143"><a href="" aria-label="143"></a>  }</span>
+<span id="cb24-144"><a href="" aria-label="144"></a></span>
+<span id="cb24-145"><a href="" aria-label="145"></a>  output<span class="sc">$</span>mapa <span class="ot">&lt;-</span> <span class="fu">renderLeaflet</span>({</span>
+<span id="cb24-146"><a href="" aria-label="146"></a>    <span class="fu">leaflet</span>() <span class="sc">|&gt;</span></span>
+<span id="cb24-147"><a href="" aria-label="147"></a>      <span class="fu">addProviderTiles</span>(providers<span class="sc">$</span>Esri.WorldGrayCanvas) <span class="sc">|&gt;</span></span>
+<span id="cb24-148"><a href="" aria-label="148"></a>      <span class="fu">setView</span>(<span class="at">lng =</span> <span class="sc">-</span><span class="fl">93.63</span>, <span class="at">lat =</span> <span class="fl">42.03</span>, <span class="at">zoom =</span> <span class="dv">12</span>) <span class="sc">|&gt;</span></span>
+<span id="cb24-149"><a href="" aria-label="149"></a>      <span class="fu">marcar_viviendas</span>(<span class="fu">isolate</span>(<span class="fu">datos</span>()))</span>
+<span id="cb24-150"><a href="" aria-label="150"></a>  })</span>
+<span id="cb24-151"><a href="" aria-label="151"></a>  <span class="fu">observeEvent</span>(<span class="fu">datos</span>(), {</span>
+<span id="cb24-152"><a href="" aria-label="152"></a>    <span class="fu">leafletProxy</span>(<span class="st">"mapa"</span>) <span class="sc">|&gt;</span> <span class="fu">clearMarkers</span>() <span class="sc">|&gt;</span> <span class="fu">marcar_viviendas</span>(<span class="fu">datos</span>())</span>
+<span id="cb24-153"><a href="" aria-label="153"></a>  }, <span class="at">ignoreInit =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb24-154"><a href="" aria-label="154"></a></span>
+<span id="cb24-155"><a href="" aria-label="155"></a>  output<span class="sc">$</span>precios <span class="ot">&lt;-</span> <span class="fu">renderPlot</span>({</span>
+<span id="cb24-156"><a href="" aria-label="156"></a>    <span class="fu">validate</span>(<span class="fu">need</span>(<span class="fu">nrow</span>(<span class="fu">datos</span>()), <span class="st">"La selección no contiene viviendas."</span>))</span>
+<span id="cb24-157"><a href="" aria-label="157"></a>    <span class="fu">ggplot</span>(<span class="fu">datos</span>(), <span class="fu">aes</span>(precio)) <span class="sc">+</span></span>
+<span id="cb24-158"><a href="" aria-label="158"></a>      <span class="fu">geom_histogram</span>(<span class="at">bins =</span> <span class="dv">25</span>, <span class="at">fill =</span> <span class="st">"#0E4F5A"</span>, <span class="at">color =</span> <span class="st">"white"</span>) <span class="sc">+</span></span>
+<span id="cb24-159"><a href="" aria-label="159"></a>      <span class="fu">scale_x_continuous</span>(<span class="at">labels =</span> scales<span class="sc">::</span><span class="fu">label_number</span>(<span class="at">scale =</span> .<span class="dv">001</span>),</span>
+<span id="cb24-160"><a href="" aria-label="160"></a>                         <span class="at">breaks =</span> scales<span class="sc">::</span><span class="fu">breaks_pretty</span>(<span class="at">n =</span> <span class="dv">4</span>)) <span class="sc">+</span></span>
+<span id="cb24-161"><a href="" aria-label="161"></a>      <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Precio · miles de USD"</span>, <span class="at">y =</span> <span class="st">"Viviendas"</span>) <span class="sc">+</span></span>
+<span id="cb24-162"><a href="" aria-label="162"></a>      <span class="fu">theme_minimal</span>(<span class="at">base_size =</span> <span class="dv">11</span>)</span>
+<span id="cb24-163"><a href="" aria-label="163"></a>  }, <span class="at">res =</span> <span class="dv">110</span>)</span>
+<span id="cb24-164"><a href="" aria-label="164"></a>  output<span class="sc">$</span>barrios <span class="ot">&lt;-</span> <span class="fu">renderPlot</span>({</span>
+<span id="cb24-165"><a href="" aria-label="165"></a>    <span class="fu">validate</span>(<span class="fu">need</span>(<span class="fu">nrow</span>(<span class="fu">datos</span>()), <span class="st">"La selección no contiene viviendas."</span>))</span>
+<span id="cb24-166"><a href="" aria-label="166"></a>    <span class="fu">datos</span>() <span class="sc">|&gt;</span></span>
+<span id="cb24-167"><a href="" aria-label="167"></a>      <span class="fu">count</span>(barrio, <span class="at">sort =</span> <span class="cn">TRUE</span>) <span class="sc">|&gt;</span></span>
+<span id="cb24-168"><a href="" aria-label="168"></a>      <span class="fu">slice_head</span>(<span class="at">n =</span> <span class="dv">6</span>) <span class="sc">|&gt;</span></span>
+<span id="cb24-169"><a href="" aria-label="169"></a>      <span class="fu">ggplot</span>(<span class="fu">aes</span>(n, <span class="fu">reorder</span>(barrio, n))) <span class="sc">+</span></span>
+<span id="cb24-170"><a href="" aria-label="170"></a>      <span class="fu">geom_col</span>(<span class="at">fill =</span> <span class="st">"#607D84"</span>, <span class="at">width =</span> .<span class="dv">65</span>) <span class="sc">+</span></span>
+<span id="cb24-171"><a href="" aria-label="171"></a>      <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Viviendas"</span>, <span class="at">y =</span> <span class="cn">NULL</span>) <span class="sc">+</span></span>
+<span id="cb24-172"><a href="" aria-label="172"></a>      <span class="fu">theme_minimal</span>(<span class="at">base_size =</span> <span class="dv">11</span>) <span class="sc">+</span></span>
+<span id="cb24-173"><a href="" aria-label="173"></a>      <span class="fu">theme</span>(<span class="at">axis.text.y =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="dv">8</span>))</span>
+<span id="cb24-174"><a href="" aria-label="174"></a>  }, <span class="at">res =</span> <span class="dv">110</span>)</span>
+<span id="cb24-175"><a href="" aria-label="175"></a>}</span>
+<span id="cb24-176"><a href="" aria-label="176"></a></span>
+<span id="cb24-177"><a href="" aria-label="177"></a><span class="fu">shinyApp</span>(ui, server)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 <div class="cb-note" data-last="36" data-first="30">
@@ -1501,13 +1503,16 @@ En extra_instructions se indica usar update_dashboard para filtrar las vistas y 
 <div class="cb-note" data-last="79" data-first="71">
 Con el chat activo se usa qc$sidebar(). La demo pública muestra en el panel cómo activar las consultas en R.
 </div>
-<div class="cb-note" data-last="92" data-first="91">
+<div class="cb-note" data-last="90" data-first="89">
+Se muestra textOutput("seleccion") en el desplegable «Título de la selección» dentro de card_header().
+</div>
+<div class="cb-note" data-last="93" data-first="92">
 Se añade verbatimTextOutput("sql") al pie del mapa, dentro del desplegable «SQL de la selección».
 </div>
-<div class="cb-note" data-last="117" data-first="108">
+<div class="cb-note" data-last="118" data-first="109">
 Con el chat activo, datos() lee la selección de consulta$df(). En la demo pública, lee toda la tabla viviendas.
 </div>
-<div class="cb-note" data-last="131" data-first="129">
+<div class="cb-note" data-last="132" data-first="130">
 Se agrega output$sql con renderText() para mostrar la consulta aplicada. Antes del primer filtro se muestra SELECT * FROM viviendas.
 </div>
 </div>
@@ -1784,8 +1789,9 @@ Se agrega output$sql con renderText() para mostrar la consulta aplicada. Antes d
 
     <script defer="" src="assets/layout-demo.js?v=plain-native-table-4"></script>
     <script src="assets/widgets-highlights.js"></script>
-    <script src="assets/app-code.js?v=388eaf1985f0ed6d3525dc8803455c38"></script>
+    <script src="assets/app-code.js?v=6b822c2c40c1dd6b412c22b74d4507fc"></script>
     
+
     <script>
 
       // htmlwidgets need to know to resize themselves when slides are shown/hidden.
@@ -1857,6 +1863,8 @@ Se agrega output$sql con renderText() para mostrar la consulta aplicada. Antes d
       })();
 
     </script>
+
+    
 
     <script id="quarto-html-after-body" type="application/javascript">
       window.document.addEventListener("DOMContentLoaded", function (event) {

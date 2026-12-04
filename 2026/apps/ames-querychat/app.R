@@ -86,7 +86,8 @@ ui <- page_sidebar(
               showcase = bsicons::bs_icon("rulers"), theme = "text-primary"),
     card(
       full_screen = TRUE,
-      card_header(textOutput("seleccion")),
+      card_header(tags$details(tags$summary("Título de la selección"),
+                               textOutput("seleccion"))),
       leafletOutput("mapa", height = "100%"),
       card_footer(tags$details(tags$summary("SQL de la selección"),
                                verbatimTextOutput("sql")))

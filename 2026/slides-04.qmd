@@ -650,14 +650,15 @@ El `sidebar()` reúne los siete filtros manuales de Ames. Este es el bloque que 
 
 ## Integración con `page_sidebar()` {auto-animate="true" auto-animate-id="querychat-ui" .codigo-animado}
 
-```{.r code-line-numbers="3,9-14"}
+```{.r code-line-numbers="3,7-8,10-15"}
 ui <- page_sidebar(
   title = "Viviendas de Ames",
   sidebar = qc$sidebar(width = 350),
   layout_columns(
     # Se conservan los tres indicadores.
     card(
-      card_header(textOutput("seleccion")),
+      card_header(tags$details(tags$summary("Título de la selección"),
+                               textOutput("seleccion"))),
       leafletOutput("mapa", height = "100%"),
       card_footer(
         tags$details(
@@ -671,7 +672,7 @@ ui <- page_sidebar(
 )
 ```
 
-`qc$sidebar()` reemplaza el panel de filtros. En el pie del mapa se añade `verbatimTextOutput("sql")` para inspeccionar la consulta.
+`qc$sidebar()` reemplaza los filtros. El título se consulta en el desplegable del encabezado y el SQL en el pie del mapa.
 
 ## Datos reactivos del chat {auto-animate="true" auto-animate-id="querychat-server" .codigo-animado}
 
@@ -752,9 +753,10 @@ La base original se conserva. Una actualización del dashboard cambia la selecci
 - 30-36 Con el chat activo se crea `qc` para `viviendas`. Se elige `openai/gpt-5.6-luna` y se habilitan las herramientas `filter` y `query`.
 - 52-58 En `extra_instructions` se indica usar `update_dashboard` para filtrar las vistas y `query` para responder con un cálculo.
 - 71-79 Con el chat activo se usa `qc$sidebar()`. La demo pública muestra en el panel cómo activar las consultas en R.
-- 91-92 Se añade `verbatimTextOutput("sql")` al pie del mapa, dentro del desplegable «SQL de la selección».
-- 108-117 Con el chat activo, `datos()` lee la selección de `consulta$df()`. En la demo pública, lee toda la tabla `viviendas`.
-- 129-131 Se agrega `output$sql` con `renderText()` para mostrar la consulta aplicada. Antes del primer filtro se muestra `SELECT * FROM viviendas`.
+- 89-90 Se muestra `textOutput("seleccion")` en el desplegable «Título de la selección» dentro de `card_header()`.
+- 92-93 Se añade `verbatimTextOutput("sql")` al pie del mapa, dentro del desplegable «SQL de la selección».
+- 109-118 Con el chat activo, `datos()` lee la selección de `consulta$df()`. En la demo pública, lee toda la tabla `viviendas`.
+- 130-132 Se agrega `output$sql` con `renderText()` para mostrar la consulta aplicada. Antes del primer filtro se muestra `SELECT * FROM viviendas`.
 :::
 
 ## Integración de consultas y vistas {.ia-lista}
