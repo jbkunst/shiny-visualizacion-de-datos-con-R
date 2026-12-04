@@ -9,3 +9,5 @@ Ediciones publicadas por año:
 - [2024](https://jkunst.com/shiny-visualizacion-de-datos-con-R/2024/)
 - [2023](https://jkunst.com/shiny-visualizacion-de-datos-con-R/2023/)
 - [2022](https://jkunst.com/shiny-visualizacion-de-datos-con-R/2022/)
+
+[Generar el libro en PDF de una edición](herramientas/libro/README.md)
