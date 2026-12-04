@@ -1,5 +1,13 @@
 # Edición 2026
 
+1. [Interfaz, servidor y primera app](https://jkunst.com/shiny-visualizacion-de-datos-con-R/2026/slides-01.html)
+2. [Layouts, gráficos y mapas](https://jkunst.com/shiny-visualizacion-de-datos-con-R/2026/slides-02.html)
+3. [Dashboards y temas visuales](https://jkunst.com/shiny-visualizacion-de-datos-con-R/2026/slides-03.html)
+4. [Publicación de apps e integración de IA](https://jkunst.com/shiny-visualizacion-de-datos-con-R/2026/slides-04.html)
+5. [Reportes con Quarto](https://jkunst.com/shiny-visualizacion-de-datos-con-R/2026/slides-05.html)
+
+[Descargar las cinco presentaciones en PDF](https://jkunst.com/shiny-visualizacion-de-datos-con-R/2026/laminas-2026.pdf)
+
 Las cinco presentaciones de Quarto con RevealJS se distribuyen en dos clases.
 
 - **Dashboards interactivos con R/Shiny:** slides 1 y 2.
