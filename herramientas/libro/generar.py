@@ -1,4 +1,4 @@
-"""Genera el libro de una edición a partir de sus capítulos de Quarto."""
+"""Genera un PDF de lectura a partir de los capítulos de Quarto de una edición."""
 import argparse
 import base64
 import copy
@@ -236,7 +236,8 @@ def libro(archivos, edicion, base, temp, navegador):
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("edicion", type=Path, help="Carpeta de la edición, por ejemplo 2026.")
-    p.add_argument("--salida", type=Path, help="Ruta del PDF (predeterminado: libro-<edición>.pdf en el directorio actual).")
+    p.add_argument("--formato", choices=("libro", "laminas"), default="libro", help="Libro A4 o láminas horizontales 16:9.")
+    p.add_argument("--salida", type=Path, help="Ruta del PDF (predeterminado: <formato>-<edición>.pdf).")
     p.add_argument("--html", action="store_true", help="Conservar también el HTML autocontenido junto al PDF.")
     p.add_argument("--renderizar", action="store_true", help="Volver a renderizar todos los QMD con Quarto antes de armar el libro.")
     p.add_argument("--url-base", help="URL pública de la edición, para demos, enlaces e imágenes externas.")
@@ -244,7 +245,7 @@ def main():
     args = p.parse_args()
     edicion = args.edicion.resolve()
     archivos = capitulos(edicion, args.renderizar)
-    salida = (args.salida or Path(f"libro-{edicion.name}.pdf")).resolve()
+    salida = (args.salida or Path(f"{args.formato}-{edicion.name}.pdf")).resolve()
     if salida.suffix.lower() != ".pdf":
         p.error("--salida debe tener extensión .pdf")
     base = (args.url_base or SITIO + edicion.name).rstrip("/") + "/"
@@ -257,9 +258,7 @@ def main():
             browser.close()
         intermedio = temp / "libro.html"
         intermedio.write_text(resultado, encoding="utf-8")
-        imprimir(intermedio, salida, args.chromium)
-        if args.html:
-            salida.with_suffix(".html").write_text(resultado, encoding="utf-8")
+        imprimir(intermedio, salida, args.chromium, args.formato, salida.with_suffix(".html") if args.html else None)
     print(salida)
 
 
