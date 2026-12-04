@@ -1,0 +1,78 @@
+--- a/app.R
++++ b/app.R
+@@ -3,8 +3,6 @@
+ library(forecast)
+ library(highcharter)
+ library(DT)
+-library(ellmer)
+-library(shinychat)
+
+ url <- "https://jkunst.com/shiny-visualizacion-de-datos-con-R/2026/datos/passengers.csv"
+ pasajeros <- read.csv(url)
+@@ -43,12 +41,7 @@
+     accordion(
+       accordion_panel(
+         "Chat",
+-        chat_ui(
+-          "chat",
+-          greeting = "Consulta el pronóstico o modifica horizonte y nivel.",
+-          placeholder = "Mensaje...",
+-          show_history = FALSE, allow_attachments = FALSE
+-        )
++        p("El chat está disponible al ejecutar la app en R.")
+       ),
+       open = FALSE, class = "chat-accordion"
+     )
+@@ -89,18 +82,6 @@
+       setNames(c("mes", "pasajeros", "inferior", "superior"))
+   })
+
+-  # Herramienta 1: actualiza los sliders de esta sesión.
+-  actualizar_controles <- function(horizonte = NULL, nivel = NULL) {
+-    updateSliderInput(session, "horizonte", value = horizonte)
+-    updateSliderInput(session, "nivel", value = nivel)
+-    "Actualización enviada. El pronóstico se puede consultar en el siguiente mensaje."
+-  }
+-
+-  # Herramienta 2: devuelve el mismo data frame que usan las salidas.
+-  obtener_pronostico <- function() {
+-    isolate(resumen())
+-  }
+-
+   # Acumulado
+   output$acumulado <- renderText({
+     format(round(sum(resumen()$pasajeros) / 1e6, 1),
+@@ -129,33 +110,6 @@
+       formatRound(columns = 2:4, digits = 1) |>
+       formatStyle(columns = 1:4, padding = "2px 8px")
+   }, server = FALSE)
+-
+-  chat <- chat_openai(
+-    model = "gpt-5.6-luna",
+-    system_prompt = paste(
+-      "Responde brevemente en español sobre la app de pasajeros.",
+-      "Usa actualizar_controles para cambiar los sliders y obtener_pronostico para consultar cifras.",
+-      "Después de cambiar los controles, confirma el cambio y consulta las cifras en el siguiente mensaje del usuario.",
+-      "No inventes cifras; conserva las fechas y las unidades de los datos."
+-    )
+-  )
+-  chat$register_tool(tool(
+-    actualizar_controles,
+-    description = "Modifica horizonte y nivel de la app; conserva los argumentos omitidos.",
+-    arguments = list(
+-      horizonte = type_integer("Meses: 6, 12, 18, 24, 30, 36, 42 o 48.", required = FALSE),
+-      nivel = type_integer("Nivel porcentual: 80, 85, 90 o 95.", required = FALSE)
+-    )
+-  ))
+-  chat$register_tool(tool(
+-    obtener_pronostico,
+-    description = "Devuelve el data frame actual: mes, pasajeros, inferior y superior."
+-  ))
+-
+-  observeEvent(input$chat_user_input, {
+-    stream <- chat$stream_async(!!!input$chat_user_input, stream = "content")
+-    chat_append("chat", stream)
+-  })
+ }
+
+ shinyApp(ui, server)

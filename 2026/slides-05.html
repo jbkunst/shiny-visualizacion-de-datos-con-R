@@ -102,7 +102,7 @@
     code span.wa { color: #5e5e5e; font-style: italic; } /* Warning */
   </style>
   <link rel="stylesheet" href="libs/revealjs/dist/theme/quarto-de2933c0b99bc6dc2002b31e236be327.css">
-  <link rel="stylesheet" href="assets/curso.css">
+  <link rel="stylesheet" href="assets/curso.css?v=dea749549238500b5c1f9c8607db6b2f">
   <link rel="stylesheet" href="assets/portada-posicion.css">
   <link rel="stylesheet" href="assets/slides-05.css">
   <link href="libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
@@ -198,7 +198,6 @@
     }
   </style>
   <script src="assets/slide-anchors.js"></script>
-  <meta name="robots" content="noindex">
 </head>
 <body class="quarto-light">
   <div class="reveal">
@@ -234,7 +233,7 @@ Diplomado en Data Science, MatPUC
       <a href="slides-02.html">
         <span class="programa-numero">02</span>
         <span>
-          <span class="programa-titulo">Layouts, gr&lt;U+00E1&gt;ficos y mapas</span>
+          <span class="programa-titulo">Layouts, gráficos y mapas</span>
           <span class="programa-temas">Layouts con bslib, HTMLWidgets y buscador de viviendas con Ames</span>
         </span>
       </a>
@@ -244,7 +243,7 @@ Diplomado en Data Science, MatPUC
         <span class="programa-numero">03</span>
         <span>
           <span class="programa-titulo">Dashboards y temas visuales</span>
-          <span class="programa-temas">Tipos, componentes y planificaci&lt;U+00F3&gt;n de dashboards; temas con bslib</span>
+          <span class="programa-temas">Tipos, componentes y planificación de dashboards; temas con bslib</span>
         </span>
       </a>
     </li>
@@ -252,7 +251,7 @@ Diplomado en Data Science, MatPUC
       <a href="slides-04.html">
         <span class="programa-numero">04</span>
         <span>
-          <span class="programa-titulo">Publicaci&lt;U+00F3&gt;n de apps e integraci&lt;U+00F3&gt;n de IA</span>
+          <span class="programa-titulo">Publicación de apps e integración de IA</span>
           <span class="programa-temas">Connect Cloud, Posit Publisher, ellmer, shinychat y querychat</span>
         </span>
       </a>
@@ -262,7 +261,7 @@ Diplomado en Data Science, MatPUC
         <span class="programa-numero">05</span>
         <span>
           <span class="programa-titulo">Reportes con Quarto</span>
-          <span class="programa-temas">Markdown, bloques de c&lt;U+00F3&gt;digo, dashboards y reportes parametrizados</span>
+          <span class="programa-temas">Markdown, bloques de código, dashboards y reportes parametrizados</span>
         </span>
       </a>
     </li>
@@ -283,7 +282,7 @@ Diplomado en Data Science, MatPUC
 <span id="cb1-5"><a href="" aria-label="5"></a></span>
 <span id="cb1-6"><a href="" aria-label="6"></a><span class="fu">## Precio de venta</span></span>
 <span id="cb1-7"><a href="" aria-label="7"></a></span>
-<span id="cb1-8"><a href="" aria-label="8"></a>La **mediana** se expresa en d&lt;U+00F3&gt;lares.</span>
+<span id="cb1-8"><a href="" aria-label="8"></a>La **mediana** se expresa en dólares.</span>
 <span id="cb1-9"><a href="" aria-label="9"></a></span>
 <span id="cb1-10"><a href="" aria-label="10"></a><span class="in">```{r}</span></span>
 <span id="cb1-11"><a href="" aria-label="11"></a><span class="fu">median</span>(modeldata<span class="sc">::</span>ames<span class="sc">$</span>Sale_Price)</span>
@@ -365,7 +364,7 @@ Diplomado en Data Science, MatPUC
 <p>Contenido Markdown</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode numberSource markdown number-lines code-with-copy"><code class="sourceCode markdown"><span id="cb2-1"><a href="" aria-label="1"></a><span class="fu">### Precio de venta</span></span>
 <span id="cb2-2"><a href="" aria-label="2"></a></span>
-<span id="cb2-3"><a href="" aria-label="3"></a>El precio se expresa en **d&lt;U+00F3&gt;lares**.</span>
+<span id="cb2-3"><a href="" aria-label="3"></a>El precio se expresa en **dólares**.</span>
 <span id="cb2-4"><a href="" aria-label="4"></a></span>
 <span id="cb2-5"><a href="" aria-label="5"></a><span class="ss">- </span>Ventas registradas</span>
 <span id="cb2-6"><a href="" aria-label="6"></a><span class="ss">- </span>Precio mediano</span>
@@ -375,7 +374,7 @@ Diplomado en Data Science, MatPUC
 </div><div class="column" style="width:50%;">
 <div class="muestra-markdown">
 <h3 id="precio-de-venta">Precio de venta</h3>
-<p>El precio se expresa en <strong>d&lt;U+00F3&gt;lares</strong>.</p>
+<p>El precio se expresa en <strong>dólares</strong>.</p>
 <ul>
 <li>Ventas registradas</li>
 <li>Precio mediano</li>
@@ -424,7 +423,7 @@ Diplomado en Data Science, MatPUC
 <p>precios-r.qmd</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode numberSource markdown number-lines code-with-copy"><code class="sourceCode markdown"><span id="cb5-1"><a href="" aria-label="1"></a><span class="in">```{r}</span></span>
 <span id="cb5-2"><a href="" aria-label="2"></a><span class="co">#| echo: false</span></span>
-<span id="cb5-3"><a href="" aria-label="3"></a><span class="co"># Precios en miles de d&lt;U+00F3&gt;lares</span></span>
+<span id="cb5-3"><a href="" aria-label="3"></a><span class="co"># Precios en miles de dólares</span></span>
 <span id="cb5-4"><a href="" aria-label="4"></a><span class="fu">median</span>(<span class="fu">c</span>(<span class="dv">125</span>, <span class="dv">150</span>, <span class="dv">235</span>))</span>
 <span id="cb5-5"><a href="" aria-label="5"></a><span class="in">```</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
@@ -504,14 +503,14 @@ Diplomado en Data Science, MatPUC
 </div><div class="column" style="width:44%;">
 <p>El YAML define tres salidas. El código en línea inserta las cifras en la frase del reporte.</p>
 <div class="codewindow qmd" data-chrome="none">
-<p>ficha.qmd &lt;U+00B7&gt; YAML</p>
+<p>ficha.qmd · YAML</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode numberSource markdown number-lines code-with-copy"><code class="sourceCode markdown"><span id="cb7-1"><a href="" aria-label="1"></a><span class="an">format:</span></span>
 <span id="cb7-2"><a href="" aria-label="2"></a>  html: default</span>
 <span id="cb7-3"><a href="" aria-label="3"></a>  docx: default</span>
 <span id="cb7-4"><a href="" aria-label="4"></a>  typst: default</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div class="codewindow qmd" data-chrome="none">
-<p>ficha.qmd &lt;U+00B7&gt; Markdown</p>
+<p>ficha.qmd · Markdown</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode numberSource markdown number-lines code-with-copy"><code class="sourceCode markdown"><span id="cb8-1"><a href="" aria-label="1"></a>Entre 2006 y 2010 se registraron</span>
 <span id="cb8-2"><a href="" aria-label="2"></a>**`r nrow(ventas)` ventas**.</span>
 <span id="cb8-3"><a href="" aria-label="3"></a>El precio mediano fue de</span>
@@ -841,7 +840,7 @@ Presentación
 
     <script defer="" src="assets/layout-demo.js?v=plain-native-table-4"></script>
     <script src="assets/widgets-highlights.js"></script>
-    <script src="assets/app-code.js"></script>
+    <script src="assets/app-code.js?v=8532b20c2bc8f80eac4c2e97c467bda8"></script>
     
 
     <script>

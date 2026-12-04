@@ -19,11 +19,10 @@ local({
     "Markdown, bloques de código, dashboards y reportes parametrizados"
   )
   actual <- params$presentacion
-  visibles <- if (actual == 5) seq_along(titulos) else seq_len(4)
   tags <- htmltools::tags
   programa <- tags$nav(
     class = "programa-presentaciones", `aria-label` = "Presentaciones del curso",
-    tags$ol(style = "list-style: none;", lapply(visibles, function(i) {
+    tags$ol(style = "list-style: none;", lapply(seq_along(titulos), function(i) {
       tags$li(tags$a(
         href = if (i == actual) "#programa" else sprintf("slides-%02d.html", i),
         `aria-current` = if (i == actual) "step",

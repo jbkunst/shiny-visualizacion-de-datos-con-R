@@ -258,6 +258,15 @@ Diplomado en Data Science, MatPUC
         </span>
       </a>
     </li>
+    <li>
+      <a href="slides-05.html">
+        <span class="programa-numero">05</span>
+        <span>
+          <span class="programa-titulo">Reportes con Quarto</span>
+          <span class="programa-temas">Markdown, bloques de código, dashboards y reportes parametrizados</span>
+        </span>
+      </a>
+    </li>
   </ol>
 </nav>
 </section>
@@ -354,7 +363,7 @@ Diplomado en Data Science, MatPUC
 <p><a href="https://posit-dev.github.io/r-shinylive/#usage" target="_blank" rel="noopener">Shinylive para R · Exportación</a> · <a href="https://rstudio.github.io/httpuv/reference/runStaticServer.html" target="_blank" rel="noopener">httpuv · Servidor local</a></p>
 </div>
 <aside class="notes">
-<p>La app necesita paquetes compatibles con webR. Las tres demos públicas funcionan con Shinylive. Para conversar con el modelo, se ejecuta la misma app en R con la credencial del proveedor.</p>
+<p>La app necesita paquetes compatibles con webR. Las demos de la presentación se ejecutan en el navegador. Las conversaciones con el modelo se ejecutan en la app local, que lee la clave del proveedor.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -435,12 +444,11 @@ Diplomado en Data Science, MatPUC
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="va">OPENAI_API_KEY</span><span class="op">=</span><span class="st">"sk-proj-CLAVE_DE_EJEMPLO"</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Se reemplaza el valor ficticio por la clave personal, se guarda el archivo y se reinicia la sesión de R. <code>ellmer</code> usa esa variable al enviar una solicitud a OpenAI.</p>
-<p>La carga se comprueba con <code>nzchar(Sys.getenv("OPENAI_API_KEY"))</code>, que devuelve <code>TRUE</code> cuando la variable tiene un valor.</p>
 <div class="referencia">
 <p><a href="https://ellmer.tidyverse.org/reference/chat_openai.html" target="_blank" rel="noopener">ellmer · Configuración de la credencial de OpenAI</a></p>
 </div>
 <aside class="notes">
-<p>La composición retoma el ejemplo de configuración de shiny-chat-patterns. Se usa exclusivamente una clave ficticia en la lámina. .Renviron queda excluido de Git; la clave no se incorpora a app.R ni se distribuye con la app. El archivo se lee al iniciar R desde la raíz del repositorio. La prueba con nzchar confirma la presencia de la variable, no la validez de la credencial ni el acceso al proveedor. En Connect Cloud se configura la misma variable en Secrets del despliegue.</p>
+<p>La composición retoma el ejemplo de configuración de shiny-chat-patterns. Se usa exclusivamente una clave ficticia en la lámina. .Renviron queda excluido de Git; la clave no se incorpora a app.R ni se distribuye con la app. El archivo se lee al iniciar R desde la raíz del repositorio. En Connect Cloud se configura la misma variable en Secrets del despliegue.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -647,16 +655,16 @@ Diplomado en Data Science, MatPUC
 <span id="cb6-80"><a href="" aria-label="80"></a>chat<span class="sc">$</span><span class="fu">chat</span>(solicitud)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
-<div class="cb-note" data-first="17" data-last="19">
+<div class="cb-note" data-last="19" data-first="17">
 Se pide el pronóstico de mañana para Renca con chat$chat(solicitud) antes de registrar la herramienta meteorológica.
 </div>
-<div class="cb-note" data-first="36" data-last="52">
+<div class="cb-note" data-last="52" data-first="36">
 consultar_tiempo() busca las coordenadas de la ciudad en Chile y las usa para pedir a Open-Meteo las temperaturas y la probabilidad de lluvia.
 </div>
-<div class="cb-note" data-first="65" data-last="67">
+<div class="cb-note" data-last="67" data-first="65">
 Se ejecuta consultar_tiempo("Renca", fecha) en R y se revisan los valores y sus unidades.
 </div>
-<div class="cb-note" data-first="70" data-last="80">
+<div class="cb-note" data-last="80" data-first="70">
 chat$register_tool() registra consultar_tiempo() con los argumentos ciudad y fecha. Al repetir chat$chat(solicitud), el modelo puede pedir esos datos.
 </div>
 </div>
@@ -707,24 +715,18 @@ chat$register_tool() registra consultar_tiempo() con los argumentos ciudad y fec
 </section>
 <section id="app-09-chat-1" class="slide level2 codigo-animado" data-auto-animate="true" data-auto-animate-id="chat-app09">
 <h2 data-id="quarto-animate-title">App 09 · Chat</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8" data-code-line-numbers="4,6-15"><pre class="sourceCode numberSource r number-lines code-with-copy" data-id="quarto-animate-code"><code class="sourceCode r hljs"><span id="cb8-1" class="hljs-ln-code"><a href="" aria-label="1"></a>ui <span class="ot">&lt;-</span> <span class="fu">page_sidebar</span>(</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8" data-code-line-numbers="4,6-9"><pre class="sourceCode numberSource r number-lines code-with-copy" data-id="quarto-animate-code"><code class="sourceCode r hljs"><span id="cb8-1" class="hljs-ln-code"><a href="" aria-label="1"></a>ui <span class="ot">&lt;-</span> <span class="fu">page_sidebar</span>(</span>
 <span id="cb8-2" class="hljs-ln-code"><a href="" aria-label="2"></a>  <span class="at">theme =</span> tema_curso,</span>
 <span id="cb8-3" class="hljs-ln-code"><a href="" aria-label="3"></a>  <span class="at">sidebar =</span> <span class="fu">sidebar</span>(</span>
 <span id="cb8-4" class="hljs-ln-code"><a href="" aria-label="4"></a>    <span class="at">fillable =</span> <span class="cn">TRUE</span>, <span class="at">open =</span> <span class="st">"desktop"</span>,</span>
 <span id="cb8-5" class="hljs-ln-code"><a href="" aria-label="5"></a>    <span class="co"># ... sliders de horizonte y nivel</span></span>
 <span id="cb8-6" class="hljs-ln-code"><a href="" aria-label="6"></a>    <span class="fu">accordion</span>(</span>
-<span id="cb8-7" class="hljs-ln-code"><a href="" aria-label="7"></a>      <span class="fu">accordion_panel</span>(<span class="st">"Chat"</span>,</span>
-<span id="cb8-8" class="hljs-ln-code"><a href="" aria-label="8"></a>        <span class="cf">if</span> (chat_disponible) {</span>
-<span id="cb8-9" class="hljs-ln-code"><a href="" aria-label="9"></a>          <span class="fu">chat_ui</span>(<span class="st">"chat"</span>)</span>
-<span id="cb8-10" class="hljs-ln-code"><a href="" aria-label="10"></a>        } <span class="cf">else</span> {</span>
-<span id="cb8-11" class="hljs-ln-code"><a href="" aria-label="11"></a>          <span class="fu">p</span>(<span class="st">"Para usar el chat, configura OPENAI_API_KEY y ejecuta esta app en R."</span>)</span>
-<span id="cb8-12" class="hljs-ln-code"><a href="" aria-label="12"></a>        }</span>
-<span id="cb8-13" class="hljs-ln-code"><a href="" aria-label="13"></a>      ),</span>
-<span id="cb8-14" class="hljs-ln-code"><a href="" aria-label="14"></a>      <span class="at">open =</span> <span class="cn">FALSE</span>, <span class="at">class =</span> <span class="st">"chat-accordion"</span></span>
-<span id="cb8-15" class="hljs-ln-code"><a href="" aria-label="15"></a>    )</span>
-<span id="cb8-16" class="hljs-ln-code"><a href="" aria-label="16"></a>  )</span>
-<span id="cb8-17" class="hljs-ln-code"><a href="" aria-label="17"></a>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
-<p><code>chat_disponible</code> comprueba que la app corre en R con <code>OPENAI_API_KEY</code>. En el navegador, el acordeón indica cómo activar el chat en tu equipo.</p>
+<span id="cb8-7" class="hljs-ln-code"><a href="" aria-label="7"></a>      <span class="fu">accordion_panel</span>(<span class="st">"Chat"</span>, <span class="fu">chat_ui</span>(<span class="st">"chat"</span>)),</span>
+<span id="cb8-8" class="hljs-ln-code"><a href="" aria-label="8"></a>      <span class="at">open =</span> <span class="cn">FALSE</span>, <span class="at">class =</span> <span class="st">"chat-accordion"</span></span>
+<span id="cb8-9" class="hljs-ln-code"><a href="" aria-label="9"></a>    )</span>
+<span id="cb8-10" class="hljs-ln-code"><a href="" aria-label="10"></a>  )</span>
+<span id="cb8-11" class="hljs-ln-code"><a href="" aria-label="11"></a>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<p><code>accordion_panel()</code> añade la conversación bajo los controles. Con <code>open = FALSE</code>, el panel empieza plegado.</p>
 </section>
 <section id="app-09-server" class="slide level2 codigo-animado" data-auto-animate="true" data-auto-animate-id="server-app09">
 <h2 data-id="quarto-animate-title">App 09 · <code>server</code></h2>
@@ -851,12 +853,15 @@ chat$register_tool() registra consultar_tiempo() con los argumentos ciudad y fec
 <span id="cb14-19" class="hljs-ln-code"><a href="" aria-label="19"></a>  output<span class="sc">$</span>barras <span class="ot">&lt;-</span> <span class="fu">renderHighchart</span>({ ... })</span>
 <span id="cb14-20" class="hljs-ln-code"><a href="" aria-label="20"></a>  output<span class="sc">$</span>pronosticos <span class="ot">&lt;-</span> <span class="fu">renderDT</span>({ ... })</span>
 <span id="cb14-21" class="hljs-ln-code"><a href="" aria-label="21"></a>}</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Cada mensaje activa <code>observeEvent()</code>. Con la clave configurada, <code>chat_append()</code> muestra la respuesta y las llamadas a herramientas a medida que llegan.</p>
+<p>Cada mensaje activa <code>observeEvent()</code>. <code>chat_append()</code> muestra la respuesta y las llamadas a herramientas a medida que llegan.</p>
 </section>
 <section id="app-09" class="slide level2 demo-shinylive" data-app-url="live/09-airpassengers-chat/">
 <h2>App 09</h2>
 <iframe class="app-live" data-src="live/09-airpassengers-chat/" title="Pronóstico de pasajeros" allow="cross-origin-isolated">
 </iframe>
+<div class="comando-local">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="" aria-hidden="true" tabindex="-1"></a>shiny<span class="sc">::</span><span class="fu">runApp</span>(<span class="st">"2026/apps/airpassengers-09-chat"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
 </section>
 <section id="app-09-repaso" class="slide level2 repaso-codeblock">
 <h2>App 09 · Repaso</h2>
@@ -868,205 +873,196 @@ chat$register_tool() registra consultar_tiempo() con los argumentos ciudad y fec
 </div>
 </div>
 <div class="textarea">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15" data-code-copy="false"><pre class="sourceCode numberSource r numberLines number-lines code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="" aria-label="1"></a><span class="fu">library</span>(shiny)</span>
-<span id="cb15-2"><a href="" aria-label="2"></a><span class="fu">library</span>(bslib)</span>
-<span id="cb15-3"><a href="" aria-label="3"></a><span class="fu">library</span>(forecast)</span>
-<span id="cb15-4"><a href="" aria-label="4"></a><span class="fu">library</span>(highcharter)</span>
-<span id="cb15-5"><a href="" aria-label="5"></a><span class="fu">library</span>(DT)</span>
-<span id="cb15-6"><a href="" aria-label="6"></a></span>
-<span id="cb15-7"><a href="" aria-label="7"></a>url <span class="ot">&lt;-</span> <span class="st">"https://jkunst.com/shiny-visualizacion-de-datos-con-R/2026/datos/passengers.csv"</span></span>
-<span id="cb15-8"><a href="" aria-label="8"></a>pasajeros <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(url)</span>
-<span id="cb15-9"><a href="" aria-label="9"></a>serie <span class="ot">&lt;-</span> <span class="fu">ts</span>(pasajeros<span class="sc">$</span>internacional, <span class="at">start =</span> <span class="fu">c</span>(<span class="dv">2010</span>, <span class="dv">1</span>), <span class="at">frequency =</span> <span class="dv">12</span>)</span>
-<span id="cb15-10"><a href="" aria-label="10"></a></span>
-<span id="cb15-11"><a href="" aria-label="11"></a>tema_curso <span class="ot">&lt;-</span> <span class="fu">bs_theme</span>(</span>
-<span id="cb15-12"><a href="" aria-label="12"></a>  <span class="at">version =</span> <span class="dv">5</span>,</span>
-<span id="cb15-13"><a href="" aria-label="13"></a>  <span class="at">bg =</span> <span class="st">"#F4F4F1"</span>,</span>
-<span id="cb15-14"><a href="" aria-label="14"></a>  <span class="at">fg =</span> <span class="st">"#172B4D"</span>,</span>
-<span id="cb15-15"><a href="" aria-label="15"></a>  <span class="at">primary =</span> <span class="st">"#0E4F5A"</span>,</span>
-<span id="cb15-16"><a href="" aria-label="16"></a>  <span class="at">secondary =</span> <span class="st">"#607D84"</span>,</span>
-<span id="cb15-17"><a href="" aria-label="17"></a>  <span class="st">"navbar-bg"</span> <span class="ot">=</span> <span class="st">"#0E4F5A"</span>,</span>
-<span id="cb15-18"><a href="" aria-label="18"></a>  <span class="st">"card-bg"</span> <span class="ot">=</span> <span class="st">"#FFFFFF"</span>,</span>
-<span id="cb15-19"><a href="" aria-label="19"></a>  <span class="at">base_font =</span> <span class="fu">font_google</span>(<span class="st">"IBM Plex Sans"</span>, <span class="at">local =</span> <span class="cn">FALSE</span>),</span>
-<span id="cb15-20"><a href="" aria-label="20"></a>  <span class="at">heading_font =</span> <span class="st">"IBM Plex Sans"</span>,</span>
-<span id="cb15-21"><a href="" aria-label="21"></a>  <span class="st">"border-radius"</span> <span class="ot">=</span> <span class="st">"0.65rem"</span></span>
-<span id="cb15-22"><a href="" aria-label="22"></a>)</span>
-<span id="cb15-23"><a href="" aria-label="23"></a></span>
-<span id="cb15-24"><a href="" aria-label="24"></a><span class="fu">hc_set_theme</span>(<span class="st">"bslib"</span>)</span>
-<span id="cb15-25"><a href="" aria-label="25"></a></span>
-<span id="cb15-26"><a href="" aria-label="26"></a>chat_disponible <span class="ot">&lt;-</span> <span class="sc">!</span><span class="fu">grepl</span>(<span class="st">"emscripten"</span>, R.version<span class="sc">$</span>platform) <span class="sc">&amp;&amp;</span> <span class="fu">nzchar</span>(<span class="fu">Sys.getenv</span>(<span class="st">"OPENAI_API_KEY"</span>))</span>
-<span id="cb15-27"><a href="" aria-label="27"></a></span>
-<span id="cb15-28"><a href="" aria-label="28"></a><span class="co"># Layout</span></span>
-<span id="cb15-29"><a href="" aria-label="29"></a>ui <span class="ot">&lt;-</span> <span class="fu">page_sidebar</span>(</span>
-<span id="cb15-30"><a href="" aria-label="30"></a>  <span class="at">title =</span> <span class="st">"La app de pasajeros"</span>,</span>
-<span id="cb15-31"><a href="" aria-label="31"></a>  <span class="at">theme =</span> tema_curso,</span>
-<span id="cb15-32"><a href="" aria-label="32"></a>  tags<span class="sc">$</span><span class="fu">head</span>(tags<span class="sc">$</span><span class="fu">style</span>(<span class="fu">HTML</span>(<span class="st">"</span></span>
-<span id="cb15-33"><a href="" aria-label="33"></a><span class="st">    .chat-accordion, .chat-accordion :is(.accordion-item, .accordion-collapse.show, .accordion-body, #chat) {</span></span>
-<span id="cb15-34"><a href="" aria-label="34"></a><span class="st">      display: flex; flex-direction: column; flex: 1; min-height: 0;</span></span>
-<span id="cb15-35"><a href="" aria-label="35"></a><span class="st">    }</span></span>
-<span id="cb15-36"><a href="" aria-label="36"></a><span class="st">  "</span>))),</span>
-<span id="cb15-37"><a href="" aria-label="37"></a>  <span class="co"># Controles</span></span>
-<span id="cb15-38"><a href="" aria-label="38"></a>  <span class="at">sidebar =</span> <span class="fu">sidebar</span>(</span>
-<span id="cb15-39"><a href="" aria-label="39"></a>    <span class="at">fillable =</span> <span class="cn">TRUE</span>, <span class="at">open =</span> <span class="st">"desktop"</span>,</span>
-<span id="cb15-40"><a href="" aria-label="40"></a>    <span class="fu">sliderInput</span>(<span class="st">"horizonte"</span>, <span class="st">"Meses de pronóstico"</span>, <span class="dv">6</span>, <span class="dv">48</span>, <span class="dv">12</span>, <span class="at">step =</span> <span class="dv">6</span>),</span>
-<span id="cb15-41"><a href="" aria-label="41"></a>    <span class="fu">sliderInput</span>(<span class="st">"nivel"</span>, <span class="st">"Nivel del intervalo"</span>, <span class="dv">80</span>, <span class="dv">95</span>, <span class="dv">95</span>,</span>
-<span id="cb15-42"><a href="" aria-label="42"></a>                <span class="at">step =</span> <span class="dv">5</span>, <span class="at">post =</span> <span class="st">"%"</span>),</span>
-<span id="cb15-43"><a href="" aria-label="43"></a>    <span class="fu">accordion</span>(</span>
-<span id="cb15-44"><a href="" aria-label="44"></a>      <span class="fu">accordion_panel</span>(</span>
-<span id="cb15-45"><a href="" aria-label="45"></a>        <span class="st">"Chat"</span>,</span>
-<span id="cb15-46"><a href="" aria-label="46"></a>        <span class="cf">if</span> (chat_disponible) {</span>
-<span id="cb15-47"><a href="" aria-label="47"></a>          <span class="cf">for</span> (paquete <span class="cf">in</span> <span class="fu">c</span>(<span class="st">"ellmer"</span>, <span class="st">"shinychat"</span>)) {</span>
-<span id="cb15-48"><a href="" aria-label="48"></a>            <span class="fu">library</span>(paquete, <span class="at">character.only =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb15-49"><a href="" aria-label="49"></a>          }</span>
-<span id="cb15-50"><a href="" aria-label="50"></a>          <span class="fu">chat_ui</span>(</span>
-<span id="cb15-51"><a href="" aria-label="51"></a>            <span class="st">"chat"</span>,</span>
-<span id="cb15-52"><a href="" aria-label="52"></a>            <span class="at">greeting =</span> <span class="st">"Consulta el pronóstico o modifica horizonte y nivel."</span>,</span>
-<span id="cb15-53"><a href="" aria-label="53"></a>            <span class="at">placeholder =</span> <span class="st">"Mensaje..."</span>,</span>
-<span id="cb15-54"><a href="" aria-label="54"></a>            <span class="at">show_history =</span> <span class="cn">FALSE</span>, <span class="at">allow_attachments =</span> <span class="cn">FALSE</span></span>
-<span id="cb15-55"><a href="" aria-label="55"></a>          )</span>
-<span id="cb15-56"><a href="" aria-label="56"></a>        } <span class="cf">else</span> {</span>
-<span id="cb15-57"><a href="" aria-label="57"></a>          <span class="fu">p</span>(<span class="st">"Para usar el chat, configura OPENAI_API_KEY en .Renviron, reinicia R y ejecuta esta app en tu equipo."</span>)</span>
-<span id="cb15-58"><a href="" aria-label="58"></a>        }</span>
-<span id="cb15-59"><a href="" aria-label="59"></a>      ),</span>
-<span id="cb15-60"><a href="" aria-label="60"></a>      <span class="at">open =</span> <span class="cn">FALSE</span>, <span class="at">class =</span> <span class="st">"chat-accordion"</span></span>
-<span id="cb15-61"><a href="" aria-label="61"></a>    )</span>
-<span id="cb15-62"><a href="" aria-label="62"></a>  ),</span>
-<span id="cb15-63"><a href="" aria-label="63"></a>  <span class="co"># Indicadores</span></span>
-<span id="cb15-64"><a href="" aria-label="64"></a>  <span class="fu">layout_columns</span>(</span>
-<span id="cb15-65"><a href="" aria-label="65"></a>    <span class="fu">layout_columns</span>(</span>
-<span id="cb15-66"><a href="" aria-label="66"></a>      <span class="fu">value_box</span>(<span class="st">"Acumulado previsto · millones"</span>, <span class="fu">textOutput</span>(<span class="st">"acumulado"</span>),</span>
-<span id="cb15-67"><a href="" aria-label="67"></a>        <span class="at">showcase =</span> tags<span class="sc">$</span><span class="fu">span</span>(<span class="at">class =</span> <span class="st">"text-primary"</span>,</span>
-<span id="cb15-68"><a href="" aria-label="68"></a>          bsicons<span class="sc">::</span><span class="fu">bs_icon</span>(<span class="st">"people"</span>, <span class="at">size =</span> <span class="st">"2rem"</span>))),</span>
-<span id="cb15-69"><a href="" aria-label="69"></a>      <span class="fu">value_box</span>(<span class="st">"Mes del máximo esperado"</span>, <span class="fu">textOutput</span>(<span class="st">"mes_maximo"</span>),</span>
-<span id="cb15-70"><a href="" aria-label="70"></a>        <span class="at">showcase =</span> tags<span class="sc">$</span><span class="fu">span</span>(<span class="at">class =</span> <span class="st">"text-primary"</span>,</span>
-<span id="cb15-71"><a href="" aria-label="71"></a>          bsicons<span class="sc">::</span><span class="fu">bs_icon</span>(<span class="st">"calendar-event"</span>, <span class="at">size =</span> <span class="st">"2rem"</span>))),</span>
-<span id="cb15-72"><a href="" aria-label="72"></a>      <span class="at">col_widths =</span> <span class="fu">c</span>(<span class="dv">12</span>, <span class="dv">12</span>), <span class="at">gap =</span> <span class="dv">16</span></span>
-<span id="cb15-73"><a href="" aria-label="73"></a>    ),</span>
-<span id="cb15-74"><a href="" aria-label="74"></a>    <span class="co"># Tarjetas</span></span>
-<span id="cb15-75"><a href="" aria-label="75"></a>    <span class="fu">card</span>(<span class="fu">card_header</span>(<span class="st">"Pasajeros y pronóstico"</span>), <span class="fu">highchartOutput</span>(<span class="st">"serie"</span>, <span class="at">height =</span> <span class="st">"100%"</span>), <span class="at">full_screen =</span> <span class="cn">TRUE</span>),</span>
-<span id="cb15-76"><a href="" aria-label="76"></a>    <span class="at">col_widths =</span> <span class="fu">c</span>(<span class="dv">4</span>, <span class="dv">8</span>)</span>
-<span id="cb15-77"><a href="" aria-label="77"></a>  ),</span>
-<span id="cb15-78"><a href="" aria-label="78"></a>  <span class="fu">layout_columns</span>(</span>
-<span id="cb15-79"><a href="" aria-label="79"></a>    <span class="fu">card</span>(<span class="fu">card_header</span>(<span class="st">"Pronóstico por mes"</span>), <span class="fu">DTOutput</span>(<span class="st">"pronosticos"</span>), <span class="at">full_screen =</span> <span class="cn">TRUE</span>),</span>
-<span id="cb15-80"><a href="" aria-label="80"></a>    <span class="fu">card</span>(<span class="fu">card_header</span>(<span class="st">"Pasajeros previstos por mes"</span>), <span class="fu">highchartOutput</span>(<span class="st">"barras"</span>, <span class="at">height =</span> <span class="st">"100%"</span>), <span class="at">full_screen =</span> <span class="cn">TRUE</span>),</span>
-<span id="cb15-81"><a href="" aria-label="81"></a>    <span class="at">col_widths =</span> <span class="fu">c</span>(<span class="dv">6</span>, <span class="dv">6</span>)</span>
-<span id="cb15-82"><a href="" aria-label="82"></a>  )</span>
-<span id="cb15-83"><a href="" aria-label="83"></a>)</span>
-<span id="cb15-84"><a href="" aria-label="84"></a></span>
-<span id="cb15-85"><a href="" aria-label="85"></a><span class="co"># Servidor</span></span>
-<span id="cb15-86"><a href="" aria-label="86"></a>server <span class="ot">&lt;-</span> <span class="cf">function</span>(input, output, session) {</span>
-<span id="cb15-87"><a href="" aria-label="87"></a>  <span class="co"># Pronóstico</span></span>
-<span id="cb15-88"><a href="" aria-label="88"></a>  pronostico <span class="ot">&lt;-</span> <span class="fu">reactive</span>({</span>
-<span id="cb15-89"><a href="" aria-label="89"></a>    <span class="fu">forecast</span>(serie, <span class="at">h =</span> input<span class="sc">$</span>horizonte, <span class="at">level =</span> input<span class="sc">$</span>nivel)</span>
-<span id="cb15-90"><a href="" aria-label="90"></a>  })</span>
-<span id="cb15-91"><a href="" aria-label="91"></a></span>
-<span id="cb15-92"><a href="" aria-label="92"></a>  <span class="co"># Resumen</span></span>
-<span id="cb15-93"><a href="" aria-label="93"></a>  resumen <span class="ot">&lt;-</span> <span class="fu">reactive</span>({</span>
-<span id="cb15-94"><a href="" aria-label="94"></a>    <span class="fu">as.data.frame</span>(<span class="fu">pronostico</span>()) <span class="sc">|&gt;</span></span>
-<span id="cb15-95"><a href="" aria-label="95"></a>      tibble<span class="sc">::</span><span class="fu">as_tibble</span>(<span class="at">rownames =</span> <span class="st">"mes"</span>) <span class="sc">|&gt;</span></span>
-<span id="cb15-96"><a href="" aria-label="96"></a>      <span class="fu">setNames</span>(<span class="fu">c</span>(<span class="st">"mes"</span>, <span class="st">"pasajeros"</span>, <span class="st">"inferior"</span>, <span class="st">"superior"</span>))</span>
-<span id="cb15-97"><a href="" aria-label="97"></a>  })</span>
-<span id="cb15-98"><a href="" aria-label="98"></a></span>
-<span id="cb15-99"><a href="" aria-label="99"></a>  <span class="co"># Herramienta 1: actualiza los sliders de esta sesión.</span></span>
-<span id="cb15-100"><a href="" aria-label="100"></a>  actualizar_controles <span class="ot">&lt;-</span> <span class="cf">function</span>(<span class="at">horizonte =</span> <span class="cn">NULL</span>, <span class="at">nivel =</span> <span class="cn">NULL</span>) {</span>
-<span id="cb15-101"><a href="" aria-label="101"></a>    <span class="fu">updateSliderInput</span>(session, <span class="st">"horizonte"</span>, <span class="at">value =</span> horizonte)</span>
-<span id="cb15-102"><a href="" aria-label="102"></a>    <span class="fu">updateSliderInput</span>(session, <span class="st">"nivel"</span>, <span class="at">value =</span> nivel)</span>
-<span id="cb15-103"><a href="" aria-label="103"></a>    <span class="st">"Actualización enviada. El pronóstico se puede consultar en el siguiente mensaje."</span></span>
-<span id="cb15-104"><a href="" aria-label="104"></a>  }</span>
-<span id="cb15-105"><a href="" aria-label="105"></a></span>
-<span id="cb15-106"><a href="" aria-label="106"></a>  <span class="co"># Herramienta 2: devuelve el mismo data frame que usan las salidas.</span></span>
-<span id="cb15-107"><a href="" aria-label="107"></a>  obtener_pronostico <span class="ot">&lt;-</span> <span class="cf">function</span>() {</span>
-<span id="cb15-108"><a href="" aria-label="108"></a>    <span class="fu">isolate</span>(<span class="fu">resumen</span>())</span>
-<span id="cb15-109"><a href="" aria-label="109"></a>  }</span>
-<span id="cb15-110"><a href="" aria-label="110"></a></span>
-<span id="cb15-111"><a href="" aria-label="111"></a>  <span class="co"># Acumulado</span></span>
-<span id="cb15-112"><a href="" aria-label="112"></a>  output<span class="sc">$</span>acumulado <span class="ot">&lt;-</span> <span class="fu">renderText</span>({</span>
-<span id="cb15-113"><a href="" aria-label="113"></a>    <span class="fu">format</span>(<span class="fu">round</span>(<span class="fu">sum</span>(<span class="fu">resumen</span>()<span class="sc">$</span>pasajeros) <span class="sc">/</span> <span class="fl">1e6</span>, <span class="dv">1</span>),</span>
-<span id="cb15-114"><a href="" aria-label="114"></a>           <span class="at">big.mark =</span> <span class="st">"."</span>, <span class="at">decimal.mark =</span> <span class="st">","</span>, <span class="at">scientific =</span> <span class="cn">FALSE</span>, <span class="at">trim =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb15-115"><a href="" aria-label="115"></a>  })</span>
-<span id="cb15-116"><a href="" aria-label="116"></a></span>
-<span id="cb15-117"><a href="" aria-label="117"></a>  <span class="co"># Máximo</span></span>
-<span id="cb15-118"><a href="" aria-label="118"></a>  output<span class="sc">$</span>mes_maximo <span class="ot">&lt;-</span> <span class="fu">renderText</span>({</span>
-<span id="cb15-119"><a href="" aria-label="119"></a>    datos <span class="ot">&lt;-</span> <span class="fu">resumen</span>()</span>
-<span id="cb15-120"><a href="" aria-label="120"></a>    datos<span class="sc">$</span>mes[<span class="fu">which.max</span>(datos<span class="sc">$</span>pasajeros)]</span>
-<span id="cb15-121"><a href="" aria-label="121"></a>  })</span>
-<span id="cb15-122"><a href="" aria-label="122"></a></span>
-<span id="cb15-123"><a href="" aria-label="123"></a>  <span class="co"># Outputs del gráfico y la tabla</span></span>
-<span id="cb15-124"><a href="" aria-label="124"></a>  output<span class="sc">$</span>serie <span class="ot">&lt;-</span> <span class="fu">renderHighchart</span>({</span>
-<span id="cb15-125"><a href="" aria-label="125"></a>    <span class="fu">hchart</span>(<span class="fu">pronostico</span>())</span>
-<span id="cb15-126"><a href="" aria-label="126"></a>  })</span>
-<span id="cb15-127"><a href="" aria-label="127"></a></span>
-<span id="cb15-128"><a href="" aria-label="128"></a>  <span class="co"># Gráfico de barras</span></span>
-<span id="cb15-129"><a href="" aria-label="129"></a>  output<span class="sc">$</span>barras <span class="ot">&lt;-</span> <span class="fu">renderHighchart</span>({</span>
-<span id="cb15-130"><a href="" aria-label="130"></a>    <span class="fu">hchart</span>(<span class="fu">resumen</span>(), <span class="st">"column"</span>, <span class="fu">hcaes</span>(<span class="at">x =</span> mes, <span class="at">y =</span> pasajeros))</span>
-<span id="cb15-131"><a href="" aria-label="131"></a>  })</span>
-<span id="cb15-132"><a href="" aria-label="132"></a></span>
-<span id="cb15-133"><a href="" aria-label="133"></a>  <span class="co"># Tabla</span></span>
-<span id="cb15-134"><a href="" aria-label="134"></a>  output<span class="sc">$</span>pronosticos <span class="ot">&lt;-</span> <span class="fu">renderDT</span>({</span>
-<span id="cb15-135"><a href="" aria-label="135"></a>    <span class="fu">datatable</span>(<span class="fu">resumen</span>(), <span class="at">rownames =</span> <span class="cn">FALSE</span>, <span class="at">class =</span> <span class="st">"compact stripe hover"</span>, <span class="at">options =</span> <span class="fu">list</span>(<span class="at">pageLength =</span> <span class="dv">6</span>, <span class="at">dom =</span> <span class="st">"tp"</span>)) <span class="sc">|&gt;</span></span>
-<span id="cb15-136"><a href="" aria-label="136"></a>      <span class="fu">formatRound</span>(<span class="at">columns =</span> <span class="dv">2</span><span class="sc">:</span><span class="dv">4</span>, <span class="at">digits =</span> <span class="dv">1</span>) <span class="sc">|&gt;</span></span>
-<span id="cb15-137"><a href="" aria-label="137"></a>      <span class="fu">formatStyle</span>(<span class="at">columns =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>, <span class="at">padding =</span> <span class="st">"2px 8px"</span>)</span>
-<span id="cb15-138"><a href="" aria-label="138"></a>  }, <span class="at">server =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb15-139"><a href="" aria-label="139"></a></span>
-<span id="cb15-140"><a href="" aria-label="140"></a>  <span class="cf">if</span> (<span class="sc">!</span>chat_disponible) <span class="fu">return</span>()</span>
-<span id="cb15-141"><a href="" aria-label="141"></a></span>
-<span id="cb15-142"><a href="" aria-label="142"></a>  chat <span class="ot">&lt;-</span> <span class="fu">chat_openai</span>(</span>
-<span id="cb15-143"><a href="" aria-label="143"></a>    <span class="at">model =</span> <span class="st">"gpt-5.6-luna"</span>,</span>
-<span id="cb15-144"><a href="" aria-label="144"></a>    <span class="at">system_prompt =</span> <span class="fu">paste</span>(</span>
-<span id="cb15-145"><a href="" aria-label="145"></a>      <span class="st">"Responde brevemente en español sobre la app de pasajeros."</span>,</span>
-<span id="cb15-146"><a href="" aria-label="146"></a>      <span class="st">"Usa actualizar_controles para cambiar los sliders y obtener_pronostico para consultar cifras."</span>,</span>
-<span id="cb15-147"><a href="" aria-label="147"></a>      <span class="st">"Después de cambiar los controles, confirma el cambio y consulta las cifras en el siguiente mensaje del usuario."</span>,</span>
-<span id="cb15-148"><a href="" aria-label="148"></a>      <span class="st">"No inventes cifras; conserva las fechas y las unidades de los datos."</span></span>
-<span id="cb15-149"><a href="" aria-label="149"></a>    )</span>
-<span id="cb15-150"><a href="" aria-label="150"></a>  )</span>
-<span id="cb15-151"><a href="" aria-label="151"></a>  chat<span class="sc">$</span><span class="fu">register_tool</span>(<span class="fu">tool</span>(</span>
-<span id="cb15-152"><a href="" aria-label="152"></a>    actualizar_controles,</span>
-<span id="cb15-153"><a href="" aria-label="153"></a>    <span class="at">description =</span> <span class="st">"Modifica horizonte y nivel de la app; conserva los argumentos omitidos."</span>,</span>
-<span id="cb15-154"><a href="" aria-label="154"></a>    <span class="at">arguments =</span> <span class="fu">list</span>(</span>
-<span id="cb15-155"><a href="" aria-label="155"></a>      <span class="at">horizonte =</span> <span class="fu">type_integer</span>(<span class="st">"Meses: 6, 12, 18, 24, 30, 36, 42 o 48."</span>, <span class="at">required =</span> <span class="cn">FALSE</span>),</span>
-<span id="cb15-156"><a href="" aria-label="156"></a>      <span class="at">nivel =</span> <span class="fu">type_integer</span>(<span class="st">"Nivel porcentual: 80, 85, 90 o 95."</span>, <span class="at">required =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb15-157"><a href="" aria-label="157"></a>    )</span>
-<span id="cb15-158"><a href="" aria-label="158"></a>  ))</span>
-<span id="cb15-159"><a href="" aria-label="159"></a>  chat<span class="sc">$</span><span class="fu">register_tool</span>(<span class="fu">tool</span>(</span>
-<span id="cb15-160"><a href="" aria-label="160"></a>    obtener_pronostico,</span>
-<span id="cb15-161"><a href="" aria-label="161"></a>    <span class="at">description =</span> <span class="st">"Devuelve el data frame actual: mes, pasajeros, inferior y superior."</span></span>
-<span id="cb15-162"><a href="" aria-label="162"></a>  ))</span>
-<span id="cb15-163"><a href="" aria-label="163"></a></span>
-<span id="cb15-164"><a href="" aria-label="164"></a>  <span class="fu">observeEvent</span>(input<span class="sc">$</span>chat_user_input, {</span>
-<span id="cb15-165"><a href="" aria-label="165"></a>    stream <span class="ot">&lt;-</span> chat<span class="sc">$</span><span class="fu">stream_async</span>(<span class="sc">!!!</span>input<span class="sc">$</span>chat_user_input, <span class="at">stream =</span> <span class="st">"content"</span>)</span>
-<span id="cb15-166"><a href="" aria-label="166"></a>    <span class="fu">chat_append</span>(<span class="st">"chat"</span>, stream)</span>
-<span id="cb15-167"><a href="" aria-label="167"></a>  })</span>
-<span id="cb15-168"><a href="" aria-label="168"></a>}</span>
-<span id="cb15-169"><a href="" aria-label="169"></a></span>
-<span id="cb15-170"><a href="" aria-label="170"></a><span class="fu">shinyApp</span>(ui, server)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16" data-code-copy="false"><pre class="sourceCode numberSource r numberLines number-lines code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="" aria-label="1"></a><span class="fu">library</span>(shiny)</span>
+<span id="cb16-2"><a href="" aria-label="2"></a><span class="fu">library</span>(bslib)</span>
+<span id="cb16-3"><a href="" aria-label="3"></a><span class="fu">library</span>(forecast)</span>
+<span id="cb16-4"><a href="" aria-label="4"></a><span class="fu">library</span>(highcharter)</span>
+<span id="cb16-5"><a href="" aria-label="5"></a><span class="fu">library</span>(DT)</span>
+<span id="cb16-6"><a href="" aria-label="6"></a><span class="fu">library</span>(ellmer)</span>
+<span id="cb16-7"><a href="" aria-label="7"></a><span class="fu">library</span>(shinychat)</span>
+<span id="cb16-8"><a href="" aria-label="8"></a></span>
+<span id="cb16-9"><a href="" aria-label="9"></a>url <span class="ot">&lt;-</span> <span class="st">"https://jkunst.com/shiny-visualizacion-de-datos-con-R/2026/datos/passengers.csv"</span></span>
+<span id="cb16-10"><a href="" aria-label="10"></a>pasajeros <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(url)</span>
+<span id="cb16-11"><a href="" aria-label="11"></a>serie <span class="ot">&lt;-</span> <span class="fu">ts</span>(pasajeros<span class="sc">$</span>internacional, <span class="at">start =</span> <span class="fu">c</span>(<span class="dv">2010</span>, <span class="dv">1</span>), <span class="at">frequency =</span> <span class="dv">12</span>)</span>
+<span id="cb16-12"><a href="" aria-label="12"></a></span>
+<span id="cb16-13"><a href="" aria-label="13"></a>tema_curso <span class="ot">&lt;-</span> <span class="fu">bs_theme</span>(</span>
+<span id="cb16-14"><a href="" aria-label="14"></a>  <span class="at">version =</span> <span class="dv">5</span>,</span>
+<span id="cb16-15"><a href="" aria-label="15"></a>  <span class="at">bg =</span> <span class="st">"#F4F4F1"</span>,</span>
+<span id="cb16-16"><a href="" aria-label="16"></a>  <span class="at">fg =</span> <span class="st">"#172B4D"</span>,</span>
+<span id="cb16-17"><a href="" aria-label="17"></a>  <span class="at">primary =</span> <span class="st">"#0E4F5A"</span>,</span>
+<span id="cb16-18"><a href="" aria-label="18"></a>  <span class="at">secondary =</span> <span class="st">"#607D84"</span>,</span>
+<span id="cb16-19"><a href="" aria-label="19"></a>  <span class="st">"navbar-bg"</span> <span class="ot">=</span> <span class="st">"#0E4F5A"</span>,</span>
+<span id="cb16-20"><a href="" aria-label="20"></a>  <span class="st">"card-bg"</span> <span class="ot">=</span> <span class="st">"#FFFFFF"</span>,</span>
+<span id="cb16-21"><a href="" aria-label="21"></a>  <span class="at">base_font =</span> <span class="fu">font_google</span>(<span class="st">"IBM Plex Sans"</span>, <span class="at">local =</span> <span class="cn">FALSE</span>),</span>
+<span id="cb16-22"><a href="" aria-label="22"></a>  <span class="at">heading_font =</span> <span class="st">"IBM Plex Sans"</span>,</span>
+<span id="cb16-23"><a href="" aria-label="23"></a>  <span class="st">"border-radius"</span> <span class="ot">=</span> <span class="st">"0.65rem"</span></span>
+<span id="cb16-24"><a href="" aria-label="24"></a>)</span>
+<span id="cb16-25"><a href="" aria-label="25"></a></span>
+<span id="cb16-26"><a href="" aria-label="26"></a><span class="fu">hc_set_theme</span>(<span class="st">"bslib"</span>)</span>
+<span id="cb16-27"><a href="" aria-label="27"></a></span>
+<span id="cb16-28"><a href="" aria-label="28"></a><span class="co"># Layout</span></span>
+<span id="cb16-29"><a href="" aria-label="29"></a>ui <span class="ot">&lt;-</span> <span class="fu">page_sidebar</span>(</span>
+<span id="cb16-30"><a href="" aria-label="30"></a>  <span class="at">title =</span> <span class="st">"La app de pasajeros"</span>,</span>
+<span id="cb16-31"><a href="" aria-label="31"></a>  <span class="at">theme =</span> tema_curso,</span>
+<span id="cb16-32"><a href="" aria-label="32"></a>  tags<span class="sc">$</span><span class="fu">head</span>(tags<span class="sc">$</span><span class="fu">style</span>(<span class="fu">HTML</span>(<span class="st">"</span></span>
+<span id="cb16-33"><a href="" aria-label="33"></a><span class="st">    .chat-accordion, .chat-accordion :is(.accordion-item, .accordion-collapse.show, .accordion-body, #chat) {</span></span>
+<span id="cb16-34"><a href="" aria-label="34"></a><span class="st">      display: flex; flex-direction: column; flex: 1; min-height: 0;</span></span>
+<span id="cb16-35"><a href="" aria-label="35"></a><span class="st">    }</span></span>
+<span id="cb16-36"><a href="" aria-label="36"></a><span class="st">  "</span>))),</span>
+<span id="cb16-37"><a href="" aria-label="37"></a>  <span class="co"># Controles</span></span>
+<span id="cb16-38"><a href="" aria-label="38"></a>  <span class="at">sidebar =</span> <span class="fu">sidebar</span>(</span>
+<span id="cb16-39"><a href="" aria-label="39"></a>    <span class="at">fillable =</span> <span class="cn">TRUE</span>, <span class="at">open =</span> <span class="st">"desktop"</span>,</span>
+<span id="cb16-40"><a href="" aria-label="40"></a>    <span class="fu">sliderInput</span>(<span class="st">"horizonte"</span>, <span class="st">"Meses de pronóstico"</span>, <span class="dv">6</span>, <span class="dv">48</span>, <span class="dv">12</span>, <span class="at">step =</span> <span class="dv">6</span>),</span>
+<span id="cb16-41"><a href="" aria-label="41"></a>    <span class="fu">sliderInput</span>(<span class="st">"nivel"</span>, <span class="st">"Nivel del intervalo"</span>, <span class="dv">80</span>, <span class="dv">95</span>, <span class="dv">95</span>,</span>
+<span id="cb16-42"><a href="" aria-label="42"></a>                <span class="at">step =</span> <span class="dv">5</span>, <span class="at">post =</span> <span class="st">"%"</span>),</span>
+<span id="cb16-43"><a href="" aria-label="43"></a>    <span class="fu">accordion</span>(</span>
+<span id="cb16-44"><a href="" aria-label="44"></a>      <span class="fu">accordion_panel</span>(</span>
+<span id="cb16-45"><a href="" aria-label="45"></a>        <span class="st">"Chat"</span>,</span>
+<span id="cb16-46"><a href="" aria-label="46"></a>        <span class="fu">chat_ui</span>(</span>
+<span id="cb16-47"><a href="" aria-label="47"></a>          <span class="st">"chat"</span>,</span>
+<span id="cb16-48"><a href="" aria-label="48"></a>          <span class="at">greeting =</span> <span class="st">"Consulta el pronóstico o modifica horizonte y nivel."</span>,</span>
+<span id="cb16-49"><a href="" aria-label="49"></a>          <span class="at">placeholder =</span> <span class="st">"Mensaje..."</span>,</span>
+<span id="cb16-50"><a href="" aria-label="50"></a>          <span class="at">show_history =</span> <span class="cn">FALSE</span>, <span class="at">allow_attachments =</span> <span class="cn">FALSE</span></span>
+<span id="cb16-51"><a href="" aria-label="51"></a>        )</span>
+<span id="cb16-52"><a href="" aria-label="52"></a>      ),</span>
+<span id="cb16-53"><a href="" aria-label="53"></a>      <span class="at">open =</span> <span class="cn">FALSE</span>, <span class="at">class =</span> <span class="st">"chat-accordion"</span></span>
+<span id="cb16-54"><a href="" aria-label="54"></a>    )</span>
+<span id="cb16-55"><a href="" aria-label="55"></a>  ),</span>
+<span id="cb16-56"><a href="" aria-label="56"></a>  <span class="co"># Indicadores</span></span>
+<span id="cb16-57"><a href="" aria-label="57"></a>  <span class="fu">layout_columns</span>(</span>
+<span id="cb16-58"><a href="" aria-label="58"></a>    <span class="fu">layout_columns</span>(</span>
+<span id="cb16-59"><a href="" aria-label="59"></a>      <span class="fu">value_box</span>(<span class="st">"Acumulado previsto · millones"</span>, <span class="fu">textOutput</span>(<span class="st">"acumulado"</span>),</span>
+<span id="cb16-60"><a href="" aria-label="60"></a>        <span class="at">showcase =</span> tags<span class="sc">$</span><span class="fu">span</span>(<span class="at">class =</span> <span class="st">"text-primary"</span>,</span>
+<span id="cb16-61"><a href="" aria-label="61"></a>          bsicons<span class="sc">::</span><span class="fu">bs_icon</span>(<span class="st">"people"</span>, <span class="at">size =</span> <span class="st">"2rem"</span>))),</span>
+<span id="cb16-62"><a href="" aria-label="62"></a>      <span class="fu">value_box</span>(<span class="st">"Mes del máximo esperado"</span>, <span class="fu">textOutput</span>(<span class="st">"mes_maximo"</span>),</span>
+<span id="cb16-63"><a href="" aria-label="63"></a>        <span class="at">showcase =</span> tags<span class="sc">$</span><span class="fu">span</span>(<span class="at">class =</span> <span class="st">"text-primary"</span>,</span>
+<span id="cb16-64"><a href="" aria-label="64"></a>          bsicons<span class="sc">::</span><span class="fu">bs_icon</span>(<span class="st">"calendar-event"</span>, <span class="at">size =</span> <span class="st">"2rem"</span>))),</span>
+<span id="cb16-65"><a href="" aria-label="65"></a>      <span class="at">col_widths =</span> <span class="fu">c</span>(<span class="dv">12</span>, <span class="dv">12</span>), <span class="at">gap =</span> <span class="dv">16</span></span>
+<span id="cb16-66"><a href="" aria-label="66"></a>    ),</span>
+<span id="cb16-67"><a href="" aria-label="67"></a>    <span class="co"># Tarjetas</span></span>
+<span id="cb16-68"><a href="" aria-label="68"></a>    <span class="fu">card</span>(<span class="fu">card_header</span>(<span class="st">"Pasajeros y pronóstico"</span>), <span class="fu">highchartOutput</span>(<span class="st">"serie"</span>, <span class="at">height =</span> <span class="st">"100%"</span>), <span class="at">full_screen =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb16-69"><a href="" aria-label="69"></a>    <span class="at">col_widths =</span> <span class="fu">c</span>(<span class="dv">4</span>, <span class="dv">8</span>)</span>
+<span id="cb16-70"><a href="" aria-label="70"></a>  ),</span>
+<span id="cb16-71"><a href="" aria-label="71"></a>  <span class="fu">layout_columns</span>(</span>
+<span id="cb16-72"><a href="" aria-label="72"></a>    <span class="fu">card</span>(<span class="fu">card_header</span>(<span class="st">"Pronóstico por mes"</span>), <span class="fu">DTOutput</span>(<span class="st">"pronosticos"</span>), <span class="at">full_screen =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb16-73"><a href="" aria-label="73"></a>    <span class="fu">card</span>(<span class="fu">card_header</span>(<span class="st">"Pasajeros previstos por mes"</span>), <span class="fu">highchartOutput</span>(<span class="st">"barras"</span>, <span class="at">height =</span> <span class="st">"100%"</span>), <span class="at">full_screen =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb16-74"><a href="" aria-label="74"></a>    <span class="at">col_widths =</span> <span class="fu">c</span>(<span class="dv">6</span>, <span class="dv">6</span>)</span>
+<span id="cb16-75"><a href="" aria-label="75"></a>  )</span>
+<span id="cb16-76"><a href="" aria-label="76"></a>)</span>
+<span id="cb16-77"><a href="" aria-label="77"></a></span>
+<span id="cb16-78"><a href="" aria-label="78"></a><span class="co"># Servidor</span></span>
+<span id="cb16-79"><a href="" aria-label="79"></a>server <span class="ot">&lt;-</span> <span class="cf">function</span>(input, output, session) {</span>
+<span id="cb16-80"><a href="" aria-label="80"></a>  <span class="co"># Pronóstico</span></span>
+<span id="cb16-81"><a href="" aria-label="81"></a>  pronostico <span class="ot">&lt;-</span> <span class="fu">reactive</span>({</span>
+<span id="cb16-82"><a href="" aria-label="82"></a>    <span class="fu">forecast</span>(serie, <span class="at">h =</span> input<span class="sc">$</span>horizonte, <span class="at">level =</span> input<span class="sc">$</span>nivel)</span>
+<span id="cb16-83"><a href="" aria-label="83"></a>  })</span>
+<span id="cb16-84"><a href="" aria-label="84"></a></span>
+<span id="cb16-85"><a href="" aria-label="85"></a>  <span class="co"># Resumen</span></span>
+<span id="cb16-86"><a href="" aria-label="86"></a>  resumen <span class="ot">&lt;-</span> <span class="fu">reactive</span>({</span>
+<span id="cb16-87"><a href="" aria-label="87"></a>    <span class="fu">as.data.frame</span>(<span class="fu">pronostico</span>()) <span class="sc">|&gt;</span></span>
+<span id="cb16-88"><a href="" aria-label="88"></a>      tibble<span class="sc">::</span><span class="fu">as_tibble</span>(<span class="at">rownames =</span> <span class="st">"mes"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb16-89"><a href="" aria-label="89"></a>      <span class="fu">setNames</span>(<span class="fu">c</span>(<span class="st">"mes"</span>, <span class="st">"pasajeros"</span>, <span class="st">"inferior"</span>, <span class="st">"superior"</span>))</span>
+<span id="cb16-90"><a href="" aria-label="90"></a>  })</span>
+<span id="cb16-91"><a href="" aria-label="91"></a></span>
+<span id="cb16-92"><a href="" aria-label="92"></a>  <span class="co"># Herramienta 1: actualiza los sliders de esta sesión.</span></span>
+<span id="cb16-93"><a href="" aria-label="93"></a>  actualizar_controles <span class="ot">&lt;-</span> <span class="cf">function</span>(<span class="at">horizonte =</span> <span class="cn">NULL</span>, <span class="at">nivel =</span> <span class="cn">NULL</span>) {</span>
+<span id="cb16-94"><a href="" aria-label="94"></a>    <span class="fu">updateSliderInput</span>(session, <span class="st">"horizonte"</span>, <span class="at">value =</span> horizonte)</span>
+<span id="cb16-95"><a href="" aria-label="95"></a>    <span class="fu">updateSliderInput</span>(session, <span class="st">"nivel"</span>, <span class="at">value =</span> nivel)</span>
+<span id="cb16-96"><a href="" aria-label="96"></a>    <span class="st">"Actualización enviada. El pronóstico se puede consultar en el siguiente mensaje."</span></span>
+<span id="cb16-97"><a href="" aria-label="97"></a>  }</span>
+<span id="cb16-98"><a href="" aria-label="98"></a></span>
+<span id="cb16-99"><a href="" aria-label="99"></a>  <span class="co"># Herramienta 2: devuelve el mismo data frame que usan las salidas.</span></span>
+<span id="cb16-100"><a href="" aria-label="100"></a>  obtener_pronostico <span class="ot">&lt;-</span> <span class="cf">function</span>() {</span>
+<span id="cb16-101"><a href="" aria-label="101"></a>    <span class="fu">isolate</span>(<span class="fu">resumen</span>())</span>
+<span id="cb16-102"><a href="" aria-label="102"></a>  }</span>
+<span id="cb16-103"><a href="" aria-label="103"></a></span>
+<span id="cb16-104"><a href="" aria-label="104"></a>  <span class="co"># Acumulado</span></span>
+<span id="cb16-105"><a href="" aria-label="105"></a>  output<span class="sc">$</span>acumulado <span class="ot">&lt;-</span> <span class="fu">renderText</span>({</span>
+<span id="cb16-106"><a href="" aria-label="106"></a>    <span class="fu">format</span>(<span class="fu">round</span>(<span class="fu">sum</span>(<span class="fu">resumen</span>()<span class="sc">$</span>pasajeros) <span class="sc">/</span> <span class="fl">1e6</span>, <span class="dv">1</span>),</span>
+<span id="cb16-107"><a href="" aria-label="107"></a>           <span class="at">big.mark =</span> <span class="st">"."</span>, <span class="at">decimal.mark =</span> <span class="st">","</span>, <span class="at">scientific =</span> <span class="cn">FALSE</span>, <span class="at">trim =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb16-108"><a href="" aria-label="108"></a>  })</span>
+<span id="cb16-109"><a href="" aria-label="109"></a></span>
+<span id="cb16-110"><a href="" aria-label="110"></a>  <span class="co"># Máximo</span></span>
+<span id="cb16-111"><a href="" aria-label="111"></a>  output<span class="sc">$</span>mes_maximo <span class="ot">&lt;-</span> <span class="fu">renderText</span>({</span>
+<span id="cb16-112"><a href="" aria-label="112"></a>    datos <span class="ot">&lt;-</span> <span class="fu">resumen</span>()</span>
+<span id="cb16-113"><a href="" aria-label="113"></a>    datos<span class="sc">$</span>mes[<span class="fu">which.max</span>(datos<span class="sc">$</span>pasajeros)]</span>
+<span id="cb16-114"><a href="" aria-label="114"></a>  })</span>
+<span id="cb16-115"><a href="" aria-label="115"></a></span>
+<span id="cb16-116"><a href="" aria-label="116"></a>  <span class="co"># Outputs del gráfico y la tabla</span></span>
+<span id="cb16-117"><a href="" aria-label="117"></a>  output<span class="sc">$</span>serie <span class="ot">&lt;-</span> <span class="fu">renderHighchart</span>({</span>
+<span id="cb16-118"><a href="" aria-label="118"></a>    <span class="fu">hchart</span>(<span class="fu">pronostico</span>())</span>
+<span id="cb16-119"><a href="" aria-label="119"></a>  })</span>
+<span id="cb16-120"><a href="" aria-label="120"></a></span>
+<span id="cb16-121"><a href="" aria-label="121"></a>  <span class="co"># Gráfico de barras</span></span>
+<span id="cb16-122"><a href="" aria-label="122"></a>  output<span class="sc">$</span>barras <span class="ot">&lt;-</span> <span class="fu">renderHighchart</span>({</span>
+<span id="cb16-123"><a href="" aria-label="123"></a>    <span class="fu">hchart</span>(<span class="fu">resumen</span>(), <span class="st">"column"</span>, <span class="fu">hcaes</span>(<span class="at">x =</span> mes, <span class="at">y =</span> pasajeros))</span>
+<span id="cb16-124"><a href="" aria-label="124"></a>  })</span>
+<span id="cb16-125"><a href="" aria-label="125"></a></span>
+<span id="cb16-126"><a href="" aria-label="126"></a>  <span class="co"># Tabla</span></span>
+<span id="cb16-127"><a href="" aria-label="127"></a>  output<span class="sc">$</span>pronosticos <span class="ot">&lt;-</span> <span class="fu">renderDT</span>({</span>
+<span id="cb16-128"><a href="" aria-label="128"></a>    <span class="fu">datatable</span>(<span class="fu">resumen</span>(), <span class="at">rownames =</span> <span class="cn">FALSE</span>, <span class="at">class =</span> <span class="st">"compact stripe hover"</span>, <span class="at">options =</span> <span class="fu">list</span>(<span class="at">pageLength =</span> <span class="dv">6</span>, <span class="at">dom =</span> <span class="st">"tp"</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb16-129"><a href="" aria-label="129"></a>      <span class="fu">formatRound</span>(<span class="at">columns =</span> <span class="dv">2</span><span class="sc">:</span><span class="dv">4</span>, <span class="at">digits =</span> <span class="dv">1</span>) <span class="sc">|&gt;</span></span>
+<span id="cb16-130"><a href="" aria-label="130"></a>      <span class="fu">formatStyle</span>(<span class="at">columns =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>, <span class="at">padding =</span> <span class="st">"2px 8px"</span>)</span>
+<span id="cb16-131"><a href="" aria-label="131"></a>  }, <span class="at">server =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb16-132"><a href="" aria-label="132"></a></span>
+<span id="cb16-133"><a href="" aria-label="133"></a>  chat <span class="ot">&lt;-</span> <span class="fu">chat_openai</span>(</span>
+<span id="cb16-134"><a href="" aria-label="134"></a>    <span class="at">model =</span> <span class="st">"gpt-5.6-luna"</span>,</span>
+<span id="cb16-135"><a href="" aria-label="135"></a>    <span class="at">system_prompt =</span> <span class="fu">paste</span>(</span>
+<span id="cb16-136"><a href="" aria-label="136"></a>      <span class="st">"Responde brevemente en español sobre la app de pasajeros."</span>,</span>
+<span id="cb16-137"><a href="" aria-label="137"></a>      <span class="st">"Usa actualizar_controles para cambiar los sliders y obtener_pronostico para consultar cifras."</span>,</span>
+<span id="cb16-138"><a href="" aria-label="138"></a>      <span class="st">"Después de cambiar los controles, confirma el cambio y consulta las cifras en el siguiente mensaje del usuario."</span>,</span>
+<span id="cb16-139"><a href="" aria-label="139"></a>      <span class="st">"No inventes cifras; conserva las fechas y las unidades de los datos."</span></span>
+<span id="cb16-140"><a href="" aria-label="140"></a>    )</span>
+<span id="cb16-141"><a href="" aria-label="141"></a>  )</span>
+<span id="cb16-142"><a href="" aria-label="142"></a>  chat<span class="sc">$</span><span class="fu">register_tool</span>(<span class="fu">tool</span>(</span>
+<span id="cb16-143"><a href="" aria-label="143"></a>    actualizar_controles,</span>
+<span id="cb16-144"><a href="" aria-label="144"></a>    <span class="at">description =</span> <span class="st">"Modifica horizonte y nivel de la app; conserva los argumentos omitidos."</span>,</span>
+<span id="cb16-145"><a href="" aria-label="145"></a>    <span class="at">arguments =</span> <span class="fu">list</span>(</span>
+<span id="cb16-146"><a href="" aria-label="146"></a>      <span class="at">horizonte =</span> <span class="fu">type_integer</span>(<span class="st">"Meses: 6, 12, 18, 24, 30, 36, 42 o 48."</span>, <span class="at">required =</span> <span class="cn">FALSE</span>),</span>
+<span id="cb16-147"><a href="" aria-label="147"></a>      <span class="at">nivel =</span> <span class="fu">type_integer</span>(<span class="st">"Nivel porcentual: 80, 85, 90 o 95."</span>, <span class="at">required =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb16-148"><a href="" aria-label="148"></a>    )</span>
+<span id="cb16-149"><a href="" aria-label="149"></a>  ))</span>
+<span id="cb16-150"><a href="" aria-label="150"></a>  chat<span class="sc">$</span><span class="fu">register_tool</span>(<span class="fu">tool</span>(</span>
+<span id="cb16-151"><a href="" aria-label="151"></a>    obtener_pronostico,</span>
+<span id="cb16-152"><a href="" aria-label="152"></a>    <span class="at">description =</span> <span class="st">"Devuelve el data frame actual: mes, pasajeros, inferior y superior."</span></span>
+<span id="cb16-153"><a href="" aria-label="153"></a>  ))</span>
+<span id="cb16-154"><a href="" aria-label="154"></a></span>
+<span id="cb16-155"><a href="" aria-label="155"></a>  <span class="fu">observeEvent</span>(input<span class="sc">$</span>chat_user_input, {</span>
+<span id="cb16-156"><a href="" aria-label="156"></a>    stream <span class="ot">&lt;-</span> chat<span class="sc">$</span><span class="fu">stream_async</span>(<span class="sc">!!!</span>input<span class="sc">$</span>chat_user_input, <span class="at">stream =</span> <span class="st">"content"</span>)</span>
+<span id="cb16-157"><a href="" aria-label="157"></a>    <span class="fu">chat_append</span>(<span class="st">"chat"</span>, stream)</span>
+<span id="cb16-158"><a href="" aria-label="158"></a>  })</span>
+<span id="cb16-159"><a href="" aria-label="159"></a>}</span>
+<span id="cb16-160"><a href="" aria-label="160"></a></span>
+<span id="cb16-161"><a href="" aria-label="161"></a><span class="fu">shinyApp</span>(ui, server)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 <div class="cb-note" data-last="39" data-first="32">
-Se agrega fillable = TRUE al sidebar y se distribuye el espacio libre entre el acordeón y el chat.
+Se activa fillable = TRUE y se asigna al chat el espacio libre del sidebar.
 </div>
-<div class="cb-note" data-last="61" data-first="43">
-Se añade el panel Chat al acordeón. chat_disponible decide si muestra chat_ui() o las instrucciones para activarlo en R.
+<div class="cb-note" data-last="54" data-first="43">
+Se añade un acordeón con chat_ui("chat", ...) para recibir los mensajes.
 </div>
-<div class="cb-note" data-last="104" data-first="100">
+<div class="cb-note" data-last="97" data-first="93">
 Se define actualizar_controles() con dos llamadas a updateSliderInput() para modificar el horizonte y el nivel.
 </div>
-<div class="cb-note" data-last="109" data-first="107">
+<div class="cb-note" data-last="102" data-first="100">
 Se define obtener_pronostico() para leer el pronóstico mensual con isolate(resumen()).
 </div>
-<div class="cb-note" data-last="150" data-first="140">
-Se crea un cliente de OpenAI por sesión cuando el chat está habilitado. El mensaje de sistema indica cuándo cambiar los controles y cuándo consultar las cifras.
+<div class="cb-note" data-last="141" data-first="133">
+Se crea un cliente de OpenAI por sesión. El mensaje de sistema indica cuándo cambiar los controles y cuándo consultar las cifras.
 </div>
-<div class="cb-note" data-last="162" data-first="151">
+<div class="cb-note" data-last="153" data-first="142">
 Se registran las dos funciones con chat$register_tool(). El modelo recibe sus descripciones y los tipos de argumentos.
 </div>
-<div class="cb-note" data-last="167" data-first="164">
+<div class="cb-note" data-last="158" data-first="155">
 Se agrega observeEvent() para enviar cada mensaje con stream_async() y mostrar la respuesta con chat_append().
 </div>
 </div>
 </section>
 <section id="app-09-ejecución" class="slide level2 codigo-animado">
 <h2>App 09 · Ejecución</h2>
-<p>En la demo pública puedes cambiar el horizonte y el nivel del pronóstico. Para usar también el chat, configura <code>OPENAI_API_KEY</code> en <code>.Renviron</code>, reinicia R y ejecuta la app desde la raíz del repositorio.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="" aria-label="1"></a>shiny<span class="sc">::</span><span class="fu">runApp</span>(<span class="st">"2026/apps/airpassengers-09-chat"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Con <code>OPENAI_API_KEY</code> configurada en <code>.Renviron</code>, la app se ejecuta desde una sesión de R iniciada en la raíz del repositorio.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="" aria-label="1"></a>shiny<span class="sc">::</span><span class="fu">runApp</span>(<span class="st">"2026/apps/airpassengers-09-chat"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Se abre el chat, se solicita «Usa 24 meses y un nivel de 90 por ciento» y luego se consulta el pronóstico mensual.</p>
 <div class="referencia">
 <p><a href="assets/publicacion/apps-sesion-04.zip" target="_blank" rel="noopener">Apps y scripts de la sesión</a></p>
@@ -1081,6 +1077,9 @@ Se agrega observeEvent() para enviar cada mensaje con stream_async() y mostrar l
 <h2>Ames · Filtros manuales</h2>
 <iframe class="app-live" data-src="live/ames-dashboard/" title="Viviendas de Ames con filtros manuales" allow="cross-origin-isolated">
 </iframe>
+<div class="comando-local">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="" aria-hidden="true" tabindex="-1"></a>shiny<span class="sc">::</span><span class="fu">runApp</span>(<span class="st">"2026/apps/ames-dashboard"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
 <aside class="notes">
 <p>En la demo pública, activa el filtro de garaje y observa el recuento de viviendas, el precio mediano y las marcas del mapa.</p>
 <p>El dashboard inicial ofrece siete controles: precio, barrios, dormitorios, superficie, años de construcción, garaje y chimenea; conserva los tres indicadores, el mapa y los dos gráficos. Todas las salidas utilizan datos(). Se reemplazará el origen de esta variable reactiva para integrar querychat, conservando las salidas.</p>
@@ -1100,8 +1099,11 @@ Se agrega observeEvent() para enviar cada mensaje con stream_async() y mostrar l
 <h2>Ames · Consultas con <code>querychat</code></h2>
 <iframe class="app-live" data-src="live/ames-querychat/" title="Viviendas de Ames con querychat" allow="cross-origin-isolated">
 </iframe>
+<div class="comando-local">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="" aria-hidden="true" tabindex="-1"></a>shiny<span class="sc">::</span><span class="fu">runApp</span>(<span class="st">"2026/apps/ames-querychat"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
 <aside class="notes">
-<p>En la demo pública, explora el mapa y abre «SQL de la selección». Para usar el chat, configura <code>OPENAI_API_KEY</code> en <code>.Renviron</code>, reinicia R y ejecuta <code>shiny::runApp("2026/apps/ames-querychat")</code> desde la raíz del repositorio.</p>
+<p>La vista del navegador permite explorar el mapa y abrir «SQL de la selección». El comando bajo la demo abre la app con chat en una sesión de R iniciada desde la raíz del repositorio con su clave en <code>.Renviron</code>.</p>
 <p>En el chat se solicita «Muestra viviendas con dos baños completos y aire acondicionado». Los indicadores, el mapa y los gráficos muestran la selección. En «SQL de la selección» se pueden revisar las dos condiciones.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
@@ -1132,32 +1134,32 @@ Se agrega observeEvent() para enviar cada mensaje con stream_async() y mostrar l
 <section id="los-datos-de-viviendas" class="slide level2 codigo-animado">
 <h2>Los datos de viviendas</h2>
 <p>Se conservan las 74 columnas de Ames para permitir filtros más complejos que los controles iniciales. Se estandarizan nombres, categorías y unidades; se agregan tres superficies en m².</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="" aria-label="1"></a>viviendas <span class="ot">&lt;-</span> modeldata<span class="sc">::</span>ames <span class="sc">|&gt;</span></span>
-<span id="cb17-2"><a href="" aria-label="2"></a>  <span class="fu">rename</span>(</span>
-<span id="cb17-3"><a href="" aria-label="3"></a>    <span class="at">barrio =</span> Neighborhood, <span class="at">precio =</span> Sale_Price,</span>
-<span id="cb17-4"><a href="" aria-label="4"></a>    <span class="at">superficie_pies2 =</span> Gr_Liv_Area, <span class="at">garaje =</span> Garage_Cars,</span>
-<span id="cb17-5"><a href="" aria-label="5"></a>    <span class="at">chimeneas =</span> Fireplaces, <span class="at">dormitorios =</span> Bedroom_AbvGr,</span>
-<span id="cb17-6"><a href="" aria-label="6"></a>    <span class="at">anio_construccion =</span> Year_Built,</span>
-<span id="cb17-7"><a href="" aria-label="7"></a>    <span class="at">latitud =</span> Latitude, <span class="at">longitud =</span> Longitude</span>
-<span id="cb17-8"><a href="" aria-label="8"></a>  ) <span class="sc">|&gt;</span></span>
-<span id="cb17-9"><a href="" aria-label="9"></a>  <span class="fu">rename_with</span>(tolower) <span class="sc">|&gt;</span></span>
-<span id="cb17-10"><a href="" aria-label="10"></a>  <span class="fu">mutate</span>(</span>
-<span id="cb17-11"><a href="" aria-label="11"></a>    <span class="fu">across</span>(<span class="fu">where</span>(is.factor), as.character),</span>
-<span id="cb17-12"><a href="" aria-label="12"></a>    <span class="at">superficie =</span> <span class="fu">round</span>(superficie_pies2 <span class="sc">*</span> <span class="fl">0.092903</span>, <span class="dv">1</span>),</span>
-<span id="cb17-13"><a href="" aria-label="13"></a>    <span class="at">superficie_terreno =</span> <span class="fu">round</span>(lot_area <span class="sc">*</span> <span class="fl">0.092903</span>, <span class="dv">1</span>),</span>
-<span id="cb17-14"><a href="" aria-label="14"></a>    <span class="at">superficie_sotano =</span> <span class="fu">round</span>(total_bsmt_sf <span class="sc">*</span> <span class="fl">0.092903</span>, <span class="dv">1</span>)</span>
-<span id="cb17-15"><a href="" aria-label="15"></a>  )</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="" aria-label="1"></a>viviendas <span class="ot">&lt;-</span> modeldata<span class="sc">::</span>ames <span class="sc">|&gt;</span></span>
+<span id="cb20-2"><a href="" aria-label="2"></a>  <span class="fu">rename</span>(</span>
+<span id="cb20-3"><a href="" aria-label="3"></a>    <span class="at">barrio =</span> Neighborhood, <span class="at">precio =</span> Sale_Price,</span>
+<span id="cb20-4"><a href="" aria-label="4"></a>    <span class="at">superficie_pies2 =</span> Gr_Liv_Area, <span class="at">garaje =</span> Garage_Cars,</span>
+<span id="cb20-5"><a href="" aria-label="5"></a>    <span class="at">chimeneas =</span> Fireplaces, <span class="at">dormitorios =</span> Bedroom_AbvGr,</span>
+<span id="cb20-6"><a href="" aria-label="6"></a>    <span class="at">anio_construccion =</span> Year_Built,</span>
+<span id="cb20-7"><a href="" aria-label="7"></a>    <span class="at">latitud =</span> Latitude, <span class="at">longitud =</span> Longitude</span>
+<span id="cb20-8"><a href="" aria-label="8"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb20-9"><a href="" aria-label="9"></a>  <span class="fu">rename_with</span>(tolower) <span class="sc">|&gt;</span></span>
+<span id="cb20-10"><a href="" aria-label="10"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb20-11"><a href="" aria-label="11"></a>    <span class="fu">across</span>(<span class="fu">where</span>(is.factor), as.character),</span>
+<span id="cb20-12"><a href="" aria-label="12"></a>    <span class="at">superficie =</span> <span class="fu">round</span>(superficie_pies2 <span class="sc">*</span> <span class="fl">0.092903</span>, <span class="dv">1</span>),</span>
+<span id="cb20-13"><a href="" aria-label="13"></a>    <span class="at">superficie_terreno =</span> <span class="fu">round</span>(lot_area <span class="sc">*</span> <span class="fl">0.092903</span>, <span class="dv">1</span>),</span>
+<span id="cb20-14"><a href="" aria-label="14"></a>    <span class="at">superficie_sotano =</span> <span class="fu">round</span>(total_bsmt_sf <span class="sc">*</span> <span class="fl">0.092903</span>, <span class="dv">1</span>)</span>
+<span id="cb20-15"><a href="" aria-label="15"></a>  )</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 <p>El resultado tiene 77 columnas: baños, calidad, estado, climatización y otras características. Los precios siguen en USD nominales; Ames contiene ventas históricas.</p>
 </section>
 <section id="origen-de-los-datos" class="slide level2 codigo-animado">
 <h2>Origen de los datos</h2>
 <p>Con un data frame, <code>querychat</code> crea internamente una base DuckDB en memoria. También puede utilizar una tabla existente mediante una conexión DBI.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="" aria-label="1"></a><span class="co"># Data frame precargado</span></span>
-<span id="cb18-2"><a href="" aria-label="2"></a>qc <span class="ot">&lt;-</span> QueryChat<span class="sc">$</span><span class="fu">new</span>(viviendas, <span class="at">table_name =</span> <span class="st">"viviendas"</span>)</span>
-<span id="cb18-3"><a href="" aria-label="3"></a></span>
-<span id="cb18-4"><a href="" aria-label="4"></a><span class="co"># Tabla existente en una base de datos</span></span>
-<span id="cb18-5"><a href="" aria-label="5"></a>con <span class="ot">&lt;-</span> DBI<span class="sc">::</span><span class="fu">dbConnect</span>(duckdb<span class="sc">::</span><span class="fu">duckdb</span>(), <span class="at">dbdir =</span> <span class="st">"viviendas.duckdb"</span>)</span>
-<span id="cb18-6"><a href="" aria-label="6"></a>qc <span class="ot">&lt;-</span> QueryChat<span class="sc">$</span><span class="fu">new</span>(con, <span class="at">table_name =</span> <span class="st">"viviendas"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb21"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="" aria-label="1"></a><span class="co"># Data frame precargado</span></span>
+<span id="cb21-2"><a href="" aria-label="2"></a>qc <span class="ot">&lt;-</span> QueryChat<span class="sc">$</span><span class="fu">new</span>(viviendas, <span class="at">table_name =</span> <span class="st">"viviendas"</span>)</span>
+<span id="cb21-3"><a href="" aria-label="3"></a></span>
+<span id="cb21-4"><a href="" aria-label="4"></a><span class="co"># Tabla existente en una base de datos</span></span>
+<span id="cb21-5"><a href="" aria-label="5"></a>con <span class="ot">&lt;-</span> DBI<span class="sc">::</span><span class="fu">dbConnect</span>(duckdb<span class="sc">::</span><span class="fu">duckdb</span>(), <span class="at">dbdir =</span> <span class="st">"viviendas.duckdb"</span>)</span>
+<span id="cb21-6"><a href="" aria-label="6"></a>qc <span class="ot">&lt;-</span> QueryChat<span class="sc">$</span><span class="fu">new</span>(con, <span class="at">table_name =</span> <span class="st">"viviendas"</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Son dos alternativas para definir el mismo origen consultable. En este caso se utiliza el data frame preparado con Ames.</p>
 <div class="referencia">
 <p><a href="https://posit-dev.github.io/querychat/r/articles/data-sources.html" target="_blank" rel="noopener">querychat · Data frames y conexiones DBI</a></p>
@@ -1166,110 +1168,110 @@ Se agrega observeEvent() para enviar cada mensaje con stream_async() y mostrar l
 <section id="configuración-de-querychat" class="slide level2 codigo-animado">
 <h2>Configuración de <code>QueryChat</code></h2>
 <p>Se entrega la tabla de 77 columnas y se describen sus unidades. El chat puede combinar características que no tienen un control en el sidebar inicial.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="" aria-label="1"></a><span class="fu">library</span>(querychat)</span>
-<span id="cb19-2"><a href="" aria-label="2"></a></span>
-<span id="cb19-3"><a href="" aria-label="3"></a>qc <span class="ot">&lt;-</span> QueryChat<span class="sc">$</span><span class="fu">new</span>(</span>
-<span id="cb19-4"><a href="" aria-label="4"></a>  viviendas,</span>
-<span id="cb19-5"><a href="" aria-label="5"></a>  <span class="at">table_name =</span> <span class="st">"viviendas"</span>,</span>
-<span id="cb19-6"><a href="" aria-label="6"></a>  <span class="at">client =</span> <span class="st">"openai/gpt-5.6-luna"</span>,</span>
-<span id="cb19-7"><a href="" aria-label="7"></a>  <span class="at">tools =</span> <span class="fu">c</span>(<span class="st">"filter"</span>, <span class="st">"query"</span>),</span>
-<span id="cb19-8"><a href="" aria-label="8"></a>  <span class="at">greeting =</span> <span class="st">"Se puede filtrar por precio, barrio, garaje o chimeneas."</span>,</span>
-<span id="cb19-9"><a href="" aria-label="9"></a>  <span class="at">data_description =</span> <span class="st">"Ventas históricas de Ames; precio en USD nominales."</span></span>
-<span id="cb19-10"><a href="" aria-label="10"></a>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb22"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="" aria-label="1"></a><span class="fu">library</span>(querychat)</span>
+<span id="cb22-2"><a href="" aria-label="2"></a></span>
+<span id="cb22-3"><a href="" aria-label="3"></a>qc <span class="ot">&lt;-</span> QueryChat<span class="sc">$</span><span class="fu">new</span>(</span>
+<span id="cb22-4"><a href="" aria-label="4"></a>  viviendas,</span>
+<span id="cb22-5"><a href="" aria-label="5"></a>  <span class="at">table_name =</span> <span class="st">"viviendas"</span>,</span>
+<span id="cb22-6"><a href="" aria-label="6"></a>  <span class="at">client =</span> <span class="st">"openai/gpt-5.6-luna"</span>,</span>
+<span id="cb22-7"><a href="" aria-label="7"></a>  <span class="at">tools =</span> <span class="fu">c</span>(<span class="st">"filter"</span>, <span class="st">"query"</span>),</span>
+<span id="cb22-8"><a href="" aria-label="8"></a>  <span class="at">greeting =</span> <span class="st">"Se puede filtrar por precio, barrio, garaje o chimeneas."</span>,</span>
+<span id="cb22-9"><a href="" aria-label="9"></a>  <span class="at">data_description =</span> <span class="st">"Ventas históricas de Ames; precio en USD nominales."</span></span>
+<span id="cb22-10"><a href="" aria-label="10"></a>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Se habilitan las herramientas de selección y consulta. La descripción aporta el significado de los datos y sus unidades.</p>
 </section>
 <section id="integración-con-page_sidebar" class="slide level2 codigo-animado" data-auto-animate="true" data-auto-animate-id="querychat-ui">
 <h2 data-id="quarto-animate-title">Integración con <code>page_sidebar()</code></h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20"><pre class="sourceCode numberSource r number-lines code-with-copy" data-id="quarto-animate-code"><code class="sourceCode r hljs"><span id="cb20-1" class="hljs-ln-code"><a href="" aria-label="1"></a>ui <span class="ot">&lt;-</span> <span class="fu">page_sidebar</span>(</span>
-<span id="cb20-2" class="hljs-ln-code"><a href="" aria-label="2"></a>  <span class="at">title =</span> <span class="st">"Viviendas de Ames"</span>,</span>
-<span id="cb20-3" class="hljs-ln-code"><a href="" aria-label="3"></a>  <span class="at">sidebar =</span> <span class="fu">sidebar</span>(</span>
-<span id="cb20-4" class="hljs-ln-code"><a href="" aria-label="4"></a>    <span class="at">width =</span> <span class="dv">350</span>,</span>
-<span id="cb20-5" class="hljs-ln-code"><a href="" aria-label="5"></a>    <span class="fu">sliderInput</span>(<span class="st">"rango_precio"</span>, <span class="st">"Rango de precio · USD"</span>, ...),</span>
-<span id="cb20-6" class="hljs-ln-code"><a href="" aria-label="6"></a>    <span class="fu">selectizeInput</span>(<span class="st">"filtro_barrios"</span>, <span class="st">"Barrios"</span>, ..., <span class="at">multiple =</span> <span class="cn">TRUE</span>),</span>
-<span id="cb20-7" class="hljs-ln-code"><a href="" aria-label="7"></a>    <span class="fu">layout_columns</span>(<span class="fu">numericInput</span>(<span class="st">"dormitorios_min"</span>, ...),</span>
-<span id="cb20-8" class="hljs-ln-code"><a href="" aria-label="8"></a>                   <span class="fu">numericInput</span>(<span class="st">"superficie_min"</span>, ...)),</span>
-<span id="cb20-9" class="hljs-ln-code"><a href="" aria-label="9"></a>    <span class="fu">sliderInput</span>(<span class="st">"anio"</span>, <span class="st">"Año de construcción"</span>, ...),</span>
-<span id="cb20-10" class="hljs-ln-code"><a href="" aria-label="10"></a>    <span class="fu">layout_columns</span>(<span class="fu">checkboxInput</span>(<span class="st">"garaje"</span>, ...),</span>
-<span id="cb20-11" class="hljs-ln-code"><a href="" aria-label="11"></a>                   <span class="fu">checkboxInput</span>(<span class="st">"chimenea"</span>, ...))</span>
-<span id="cb20-12" class="hljs-ln-code"><a href="" aria-label="12"></a>  ),</span>
-<span id="cb20-13" class="hljs-ln-code"><a href="" aria-label="13"></a>  <span class="fu">layout_columns</span>(</span>
-<span id="cb20-14" class="hljs-ln-code"><a href="" aria-label="14"></a>    <span class="co"># Se conservan los tres indicadores.</span></span>
-<span id="cb20-15" class="hljs-ln-code"><a href="" aria-label="15"></a>    <span class="fu">card</span>(</span>
-<span id="cb20-16" class="hljs-ln-code"><a href="" aria-label="16"></a>      <span class="fu">card_header</span>(<span class="fu">textOutput</span>(<span class="st">"seleccion"</span>)),</span>
-<span id="cb20-17" class="hljs-ln-code"><a href="" aria-label="17"></a>      <span class="fu">leafletOutput</span>(<span class="st">"mapa"</span>, <span class="at">height =</span> <span class="st">"100%"</span>)</span>
-<span id="cb20-18" class="hljs-ln-code"><a href="" aria-label="18"></a>    )</span>
-<span id="cb20-19" class="hljs-ln-code"><a href="" aria-label="19"></a>    <span class="co"># Se conservan los dos gráficos.</span></span>
-<span id="cb20-20" class="hljs-ln-code"><a href="" aria-label="20"></a>  )</span>
-<span id="cb20-21" class="hljs-ln-code"><a href="" aria-label="21"></a>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb23"><pre class="sourceCode numberSource r number-lines code-with-copy" data-id="quarto-animate-code"><code class="sourceCode r hljs"><span id="cb23-1" class="hljs-ln-code"><a href="" aria-label="1"></a>ui <span class="ot">&lt;-</span> <span class="fu">page_sidebar</span>(</span>
+<span id="cb23-2" class="hljs-ln-code"><a href="" aria-label="2"></a>  <span class="at">title =</span> <span class="st">"Viviendas de Ames"</span>,</span>
+<span id="cb23-3" class="hljs-ln-code"><a href="" aria-label="3"></a>  <span class="at">sidebar =</span> <span class="fu">sidebar</span>(</span>
+<span id="cb23-4" class="hljs-ln-code"><a href="" aria-label="4"></a>    <span class="at">width =</span> <span class="dv">350</span>,</span>
+<span id="cb23-5" class="hljs-ln-code"><a href="" aria-label="5"></a>    <span class="fu">sliderInput</span>(<span class="st">"rango_precio"</span>, <span class="st">"Rango de precio · USD"</span>, ...),</span>
+<span id="cb23-6" class="hljs-ln-code"><a href="" aria-label="6"></a>    <span class="fu">selectizeInput</span>(<span class="st">"filtro_barrios"</span>, <span class="st">"Barrios"</span>, ..., <span class="at">multiple =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb23-7" class="hljs-ln-code"><a href="" aria-label="7"></a>    <span class="fu">layout_columns</span>(<span class="fu">numericInput</span>(<span class="st">"dormitorios_min"</span>, ...),</span>
+<span id="cb23-8" class="hljs-ln-code"><a href="" aria-label="8"></a>                   <span class="fu">numericInput</span>(<span class="st">"superficie_min"</span>, ...)),</span>
+<span id="cb23-9" class="hljs-ln-code"><a href="" aria-label="9"></a>    <span class="fu">sliderInput</span>(<span class="st">"anio"</span>, <span class="st">"Año de construcción"</span>, ...),</span>
+<span id="cb23-10" class="hljs-ln-code"><a href="" aria-label="10"></a>    <span class="fu">layout_columns</span>(<span class="fu">checkboxInput</span>(<span class="st">"garaje"</span>, ...),</span>
+<span id="cb23-11" class="hljs-ln-code"><a href="" aria-label="11"></a>                   <span class="fu">checkboxInput</span>(<span class="st">"chimenea"</span>, ...))</span>
+<span id="cb23-12" class="hljs-ln-code"><a href="" aria-label="12"></a>  ),</span>
+<span id="cb23-13" class="hljs-ln-code"><a href="" aria-label="13"></a>  <span class="fu">layout_columns</span>(</span>
+<span id="cb23-14" class="hljs-ln-code"><a href="" aria-label="14"></a>    <span class="co"># ... tres value_box()</span></span>
+<span id="cb23-15" class="hljs-ln-code"><a href="" aria-label="15"></a>    <span class="fu">card</span>(</span>
+<span id="cb23-16" class="hljs-ln-code"><a href="" aria-label="16"></a>      <span class="fu">card_header</span>(<span class="fu">textOutput</span>(<span class="st">"seleccion"</span>)),</span>
+<span id="cb23-17" class="hljs-ln-code"><a href="" aria-label="17"></a>      <span class="fu">leafletOutput</span>(<span class="st">"mapa"</span>, <span class="at">height =</span> <span class="st">"100%"</span>)</span>
+<span id="cb23-18" class="hljs-ln-code"><a href="" aria-label="18"></a>    )</span>
+<span id="cb23-19" class="hljs-ln-code"><a href="" aria-label="19"></a>    <span class="co"># ... dos tarjetas con gráficos</span></span>
+<span id="cb23-20" class="hljs-ln-code"><a href="" aria-label="20"></a>  )</span>
+<span id="cb23-21" class="hljs-ln-code"><a href="" aria-label="21"></a>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 <p>El <code>sidebar()</code> reúne los siete filtros manuales de Ames. Este es el bloque que reemplazará <code>qc$sidebar()</code>.</p>
 </section>
 <section id="integración-con-page_sidebar-1" class="slide level2 codigo-animado" data-auto-animate="true" data-auto-animate-id="querychat-ui">
 <h2 data-id="quarto-animate-title">Integración con <code>page_sidebar()</code></h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb21" data-code-line-numbers="3,7-8,10-15"><pre class="sourceCode numberSource r number-lines code-with-copy" data-id="quarto-animate-code"><code class="sourceCode r hljs"><span id="cb21-1" class="hljs-ln-code"><a href="" aria-label="1"></a>ui <span class="ot">&lt;-</span> <span class="fu">page_sidebar</span>(</span>
-<span id="cb21-2" class="hljs-ln-code"><a href="" aria-label="2"></a>  <span class="at">title =</span> <span class="st">"Viviendas de Ames"</span>,</span>
-<span id="cb21-3" class="hljs-ln-code"><a href="" aria-label="3"></a>  <span class="at">sidebar =</span> qc<span class="sc">$</span><span class="fu">sidebar</span>(<span class="at">width =</span> <span class="dv">350</span>),</span>
-<span id="cb21-4" class="hljs-ln-code"><a href="" aria-label="4"></a>  <span class="fu">layout_columns</span>(</span>
-<span id="cb21-5" class="hljs-ln-code"><a href="" aria-label="5"></a>    <span class="co"># Se conservan los tres indicadores.</span></span>
-<span id="cb21-6" class="hljs-ln-code"><a href="" aria-label="6"></a>    <span class="fu">card</span>(</span>
-<span id="cb21-7" class="hljs-ln-code"><a href="" aria-label="7"></a>      <span class="fu">card_header</span>(tags<span class="sc">$</span><span class="fu">details</span>(tags<span class="sc">$</span><span class="fu">summary</span>(<span class="st">"Título de la selección"</span>),</span>
-<span id="cb21-8" class="hljs-ln-code"><a href="" aria-label="8"></a>                               <span class="fu">textOutput</span>(<span class="st">"seleccion"</span>))),</span>
-<span id="cb21-9" class="hljs-ln-code"><a href="" aria-label="9"></a>      <span class="fu">leafletOutput</span>(<span class="st">"mapa"</span>, <span class="at">height =</span> <span class="st">"100%"</span>),</span>
-<span id="cb21-10" class="hljs-ln-code"><a href="" aria-label="10"></a>      <span class="fu">card_footer</span>(</span>
-<span id="cb21-11" class="hljs-ln-code"><a href="" aria-label="11"></a>        tags<span class="sc">$</span><span class="fu">details</span>(</span>
-<span id="cb21-12" class="hljs-ln-code"><a href="" aria-label="12"></a>          tags<span class="sc">$</span><span class="fu">summary</span>(<span class="st">"SQL de la selección"</span>),</span>
-<span id="cb21-13" class="hljs-ln-code"><a href="" aria-label="13"></a>          <span class="fu">verbatimTextOutput</span>(<span class="st">"sql"</span>)</span>
-<span id="cb21-14" class="hljs-ln-code"><a href="" aria-label="14"></a>        )</span>
-<span id="cb21-15" class="hljs-ln-code"><a href="" aria-label="15"></a>      )</span>
-<span id="cb21-16" class="hljs-ln-code"><a href="" aria-label="16"></a>    )</span>
-<span id="cb21-17" class="hljs-ln-code"><a href="" aria-label="17"></a>    <span class="co"># Se conservan los dos gráficos.</span></span>
-<span id="cb21-18" class="hljs-ln-code"><a href="" aria-label="18"></a>  )</span>
-<span id="cb21-19" class="hljs-ln-code"><a href="" aria-label="19"></a>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb24" data-code-line-numbers="3,7-8,10-15"><pre class="sourceCode numberSource r number-lines code-with-copy" data-id="quarto-animate-code"><code class="sourceCode r hljs"><span id="cb24-1" class="hljs-ln-code"><a href="" aria-label="1"></a>ui <span class="ot">&lt;-</span> <span class="fu">page_sidebar</span>(</span>
+<span id="cb24-2" class="hljs-ln-code"><a href="" aria-label="2"></a>  <span class="at">title =</span> <span class="st">"Viviendas de Ames"</span>,</span>
+<span id="cb24-3" class="hljs-ln-code"><a href="" aria-label="3"></a>  <span class="at">sidebar =</span> qc<span class="sc">$</span><span class="fu">sidebar</span>(<span class="at">width =</span> <span class="dv">350</span>),</span>
+<span id="cb24-4" class="hljs-ln-code"><a href="" aria-label="4"></a>  <span class="fu">layout_columns</span>(</span>
+<span id="cb24-5" class="hljs-ln-code"><a href="" aria-label="5"></a>    <span class="co"># ... tres value_box()</span></span>
+<span id="cb24-6" class="hljs-ln-code"><a href="" aria-label="6"></a>    <span class="fu">card</span>(</span>
+<span id="cb24-7" class="hljs-ln-code"><a href="" aria-label="7"></a>      <span class="fu">card_header</span>(tags<span class="sc">$</span><span class="fu">details</span>(tags<span class="sc">$</span><span class="fu">summary</span>(<span class="st">"Título de la selección"</span>),</span>
+<span id="cb24-8" class="hljs-ln-code"><a href="" aria-label="8"></a>                               <span class="fu">textOutput</span>(<span class="st">"seleccion"</span>))),</span>
+<span id="cb24-9" class="hljs-ln-code"><a href="" aria-label="9"></a>      <span class="fu">leafletOutput</span>(<span class="st">"mapa"</span>, <span class="at">height =</span> <span class="st">"100%"</span>),</span>
+<span id="cb24-10" class="hljs-ln-code"><a href="" aria-label="10"></a>      <span class="fu">card_footer</span>(</span>
+<span id="cb24-11" class="hljs-ln-code"><a href="" aria-label="11"></a>        tags<span class="sc">$</span><span class="fu">details</span>(</span>
+<span id="cb24-12" class="hljs-ln-code"><a href="" aria-label="12"></a>          tags<span class="sc">$</span><span class="fu">summary</span>(<span class="st">"SQL de la selección"</span>),</span>
+<span id="cb24-13" class="hljs-ln-code"><a href="" aria-label="13"></a>          <span class="fu">verbatimTextOutput</span>(<span class="st">"sql"</span>)</span>
+<span id="cb24-14" class="hljs-ln-code"><a href="" aria-label="14"></a>        )</span>
+<span id="cb24-15" class="hljs-ln-code"><a href="" aria-label="15"></a>      )</span>
+<span id="cb24-16" class="hljs-ln-code"><a href="" aria-label="16"></a>    )</span>
+<span id="cb24-17" class="hljs-ln-code"><a href="" aria-label="17"></a>    <span class="co"># ... dos tarjetas con gráficos</span></span>
+<span id="cb24-18" class="hljs-ln-code"><a href="" aria-label="18"></a>  )</span>
+<span id="cb24-19" class="hljs-ln-code"><a href="" aria-label="19"></a>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 <p><code>qc$sidebar()</code> reemplaza los filtros. El título se consulta en el desplegable del encabezado y el SQL en el pie del mapa.</p>
 </section>
 <section id="datos-reactivos-del-chat" class="slide level2 codigo-animado" data-auto-animate="true" data-auto-animate-id="querychat-server">
 <h2 data-id="quarto-animate-title">Datos reactivos del chat</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb22"><pre class="sourceCode numberSource r number-lines code-with-copy" data-id="quarto-animate-code"><code class="sourceCode r hljs"><span id="cb22-1" class="hljs-ln-code"><a href="" aria-label="1"></a>server <span class="ot">&lt;-</span> <span class="cf">function</span>(input, output, session) {</span>
-<span id="cb22-2" class="hljs-ln-code"><a href="" aria-label="2"></a>  datos <span class="ot">&lt;-</span> <span class="fu">reactive</span>({</span>
-<span id="cb22-3" class="hljs-ln-code"><a href="" aria-label="3"></a>    viviendas <span class="sc">|&gt;</span></span>
-<span id="cb22-4" class="hljs-ln-code"><a href="" aria-label="4"></a>      <span class="fu">filter</span>(</span>
-<span id="cb22-5" class="hljs-ln-code"><a href="" aria-label="5"></a>        <span class="fu">between</span>(precio, input<span class="sc">$</span>rango_precio[<span class="dv">1</span>], input<span class="sc">$</span>rango_precio[<span class="dv">2</span>]),</span>
-<span id="cb22-6" class="hljs-ln-code"><a href="" aria-label="6"></a>        <span class="fu">length</span>(input<span class="sc">$</span>filtro_barrios) <span class="sc">==</span> <span class="dv">0</span> <span class="sc">|</span> barrio <span class="sc">%in%</span> input<span class="sc">$</span>filtro_barrios,</span>
-<span id="cb22-7" class="hljs-ln-code"><a href="" aria-label="7"></a>        dormitorios <span class="sc">&gt;=</span> input<span class="sc">$</span>dormitorios_min,</span>
-<span id="cb22-8" class="hljs-ln-code"><a href="" aria-label="8"></a>        superficie <span class="sc">&gt;=</span> input<span class="sc">$</span>superficie_min,</span>
-<span id="cb22-9" class="hljs-ln-code"><a href="" aria-label="9"></a>        <span class="fu">between</span>(anio_construccion, input<span class="sc">$</span>anio[<span class="dv">1</span>], input<span class="sc">$</span>anio[<span class="dv">2</span>]),</span>
-<span id="cb22-10" class="hljs-ln-code"><a href="" aria-label="10"></a>        <span class="sc">!</span>input<span class="sc">$</span>garaje <span class="sc">|</span> garaje <span class="sc">&gt;</span> <span class="dv">0</span>,</span>
-<span id="cb22-11" class="hljs-ln-code"><a href="" aria-label="11"></a>        <span class="sc">!</span>input<span class="sc">$</span>chimenea <span class="sc">|</span> chimeneas <span class="sc">&gt;</span> <span class="dv">0</span></span>
-<span id="cb22-12" class="hljs-ln-code"><a href="" aria-label="12"></a>      )</span>
-<span id="cb22-13" class="hljs-ln-code"><a href="" aria-label="13"></a>  })</span>
-<span id="cb22-14" class="hljs-ln-code"><a href="" aria-label="14"></a>  titulo <span class="ot">&lt;-</span> <span class="fu">reactive</span>(<span class="st">"Viviendas seleccionadas"</span>)</span>
-<span id="cb22-15" class="hljs-ln-code"><a href="" aria-label="15"></a></span>
-<span id="cb22-16" class="hljs-ln-code"><a href="" aria-label="16"></a>  output<span class="sc">$</span>cantidad <span class="ot">&lt;-</span> <span class="fu">renderText</span>(<span class="fu">formato</span>(<span class="fu">nrow</span>(<span class="fu">datos</span>())))</span>
-<span id="cb22-17" class="hljs-ln-code"><a href="" aria-label="17"></a>  output<span class="sc">$</span>precio <span class="ot">&lt;-</span> <span class="fu">renderText</span>({ ... })</span>
-<span id="cb22-18" class="hljs-ln-code"><a href="" aria-label="18"></a>  output<span class="sc">$</span>superficie <span class="ot">&lt;-</span> <span class="fu">renderText</span>({ ... })</span>
-<span id="cb22-19" class="hljs-ln-code"><a href="" aria-label="19"></a>  output<span class="sc">$</span>seleccion <span class="ot">&lt;-</span> <span class="fu">renderText</span>(<span class="fu">titulo</span>())</span>
-<span id="cb22-20" class="hljs-ln-code"><a href="" aria-label="20"></a>  <span class="co"># Se conservan el mapa, los gráficos y las otras salidas.</span></span>
-<span id="cb22-21" class="hljs-ln-code"><a href="" aria-label="21"></a>}</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Los indicadores, el mapa y los gráficos utilizan datos(), que inicialmente depende de los siete controles. Esta versión no muestra SQL.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb25"><pre class="sourceCode numberSource r number-lines code-with-copy" data-id="quarto-animate-code"><code class="sourceCode r hljs"><span id="cb25-1" class="hljs-ln-code"><a href="" aria-label="1"></a>server <span class="ot">&lt;-</span> <span class="cf">function</span>(input, output, session) {</span>
+<span id="cb25-2" class="hljs-ln-code"><a href="" aria-label="2"></a>  datos <span class="ot">&lt;-</span> <span class="fu">reactive</span>({</span>
+<span id="cb25-3" class="hljs-ln-code"><a href="" aria-label="3"></a>    viviendas <span class="sc">|&gt;</span></span>
+<span id="cb25-4" class="hljs-ln-code"><a href="" aria-label="4"></a>      <span class="fu">filter</span>(</span>
+<span id="cb25-5" class="hljs-ln-code"><a href="" aria-label="5"></a>        <span class="fu">between</span>(precio, input<span class="sc">$</span>rango_precio[<span class="dv">1</span>], input<span class="sc">$</span>rango_precio[<span class="dv">2</span>]),</span>
+<span id="cb25-6" class="hljs-ln-code"><a href="" aria-label="6"></a>        <span class="fu">length</span>(input<span class="sc">$</span>filtro_barrios) <span class="sc">==</span> <span class="dv">0</span> <span class="sc">|</span> barrio <span class="sc">%in%</span> input<span class="sc">$</span>filtro_barrios,</span>
+<span id="cb25-7" class="hljs-ln-code"><a href="" aria-label="7"></a>        dormitorios <span class="sc">&gt;=</span> input<span class="sc">$</span>dormitorios_min,</span>
+<span id="cb25-8" class="hljs-ln-code"><a href="" aria-label="8"></a>        superficie <span class="sc">&gt;=</span> input<span class="sc">$</span>superficie_min,</span>
+<span id="cb25-9" class="hljs-ln-code"><a href="" aria-label="9"></a>        <span class="fu">between</span>(anio_construccion, input<span class="sc">$</span>anio[<span class="dv">1</span>], input<span class="sc">$</span>anio[<span class="dv">2</span>]),</span>
+<span id="cb25-10" class="hljs-ln-code"><a href="" aria-label="10"></a>        <span class="sc">!</span>input<span class="sc">$</span>garaje <span class="sc">|</span> garaje <span class="sc">&gt;</span> <span class="dv">0</span>,</span>
+<span id="cb25-11" class="hljs-ln-code"><a href="" aria-label="11"></a>        <span class="sc">!</span>input<span class="sc">$</span>chimenea <span class="sc">|</span> chimeneas <span class="sc">&gt;</span> <span class="dv">0</span></span>
+<span id="cb25-12" class="hljs-ln-code"><a href="" aria-label="12"></a>      )</span>
+<span id="cb25-13" class="hljs-ln-code"><a href="" aria-label="13"></a>  })</span>
+<span id="cb25-14" class="hljs-ln-code"><a href="" aria-label="14"></a>  titulo <span class="ot">&lt;-</span> <span class="fu">reactive</span>(<span class="st">"Viviendas seleccionadas"</span>)</span>
+<span id="cb25-15" class="hljs-ln-code"><a href="" aria-label="15"></a></span>
+<span id="cb25-16" class="hljs-ln-code"><a href="" aria-label="16"></a>  output<span class="sc">$</span>cantidad <span class="ot">&lt;-</span> <span class="fu">renderText</span>(<span class="fu">formato</span>(<span class="fu">nrow</span>(<span class="fu">datos</span>())))</span>
+<span id="cb25-17" class="hljs-ln-code"><a href="" aria-label="17"></a>  output<span class="sc">$</span>precio <span class="ot">&lt;-</span> <span class="fu">renderText</span>({ ... })</span>
+<span id="cb25-18" class="hljs-ln-code"><a href="" aria-label="18"></a>  output<span class="sc">$</span>superficie <span class="ot">&lt;-</span> <span class="fu">renderText</span>({ ... })</span>
+<span id="cb25-19" class="hljs-ln-code"><a href="" aria-label="19"></a>  output<span class="sc">$</span>seleccion <span class="ot">&lt;-</span> <span class="fu">renderText</span>(<span class="fu">titulo</span>())</span>
+<span id="cb25-20" class="hljs-ln-code"><a href="" aria-label="20"></a>  <span class="co"># ... mapa y gráficos</span></span>
+<span id="cb25-21" class="hljs-ln-code"><a href="" aria-label="21"></a>}</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Los siete controles filtran <code>viviendas</code> dentro de <code>datos()</code>. Esa selección alimenta los indicadores, el mapa y los gráficos.</p>
 </section>
 <section id="datos-reactivos-del-chat-1" class="slide level2 codigo-animado" data-auto-animate="true" data-auto-animate-id="querychat-server">
 <h2 data-id="quarto-animate-title">Datos reactivos del chat</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb23" data-code-line-numbers="2-5,13-15"><pre class="sourceCode numberSource r number-lines code-with-copy" data-id="quarto-animate-code"><code class="sourceCode r hljs"><span id="cb23-1" class="hljs-ln-code"><a href="" aria-label="1"></a>server <span class="ot">&lt;-</span> <span class="cf">function</span>(input, output, session) {</span>
-<span id="cb23-2" class="hljs-ln-code"><a href="" aria-label="2"></a>  consulta <span class="ot">&lt;-</span> qc<span class="sc">$</span><span class="fu">server</span>(<span class="at">history =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb23-3" class="hljs-ln-code"><a href="" aria-label="3"></a>  datos <span class="ot">&lt;-</span> <span class="fu">reactive</span>(consulta<span class="sc">$</span><span class="fu">df</span>())</span>
-<span id="cb23-4" class="hljs-ln-code"><a href="" aria-label="4"></a>  sql <span class="ot">&lt;-</span> <span class="fu">reactive</span>(consulta<span class="sc">$</span><span class="fu">sql</span>())</span>
-<span id="cb23-5" class="hljs-ln-code"><a href="" aria-label="5"></a>  titulo <span class="ot">&lt;-</span> <span class="fu">reactive</span>(consulta<span class="sc">$</span><span class="fu">title</span>())</span>
-<span id="cb23-6" class="hljs-ln-code"><a href="" aria-label="6"></a></span>
-<span id="cb23-7" class="hljs-ln-code"><a href="" aria-label="7"></a>  output<span class="sc">$</span>cantidad <span class="ot">&lt;-</span> <span class="fu">renderText</span>(<span class="fu">formato</span>(<span class="fu">nrow</span>(<span class="fu">datos</span>())))</span>
-<span id="cb23-8" class="hljs-ln-code"><a href="" aria-label="8"></a>  output<span class="sc">$</span>precio <span class="ot">&lt;-</span> <span class="fu">renderText</span>({ ... })</span>
-<span id="cb23-9" class="hljs-ln-code"><a href="" aria-label="9"></a>  output<span class="sc">$</span>superficie <span class="ot">&lt;-</span> <span class="fu">renderText</span>({ ... })</span>
-<span id="cb23-10" class="hljs-ln-code"><a href="" aria-label="10"></a>  output<span class="sc">$</span>seleccion <span class="ot">&lt;-</span> <span class="fu">renderText</span>({</span>
-<span id="cb23-11" class="hljs-ln-code"><a href="" aria-label="11"></a>    <span class="cf">if</span> (<span class="fu">is.null</span>(<span class="fu">titulo</span>())) <span class="st">"Todas las viviendas"</span> <span class="cf">else</span> <span class="fu">titulo</span>()</span>
-<span id="cb23-12" class="hljs-ln-code"><a href="" aria-label="12"></a>  })</span>
-<span id="cb23-13" class="hljs-ln-code"><a href="" aria-label="13"></a>  output<span class="sc">$</span>sql <span class="ot">&lt;-</span> <span class="fu">renderText</span>({</span>
-<span id="cb23-14" class="hljs-ln-code"><a href="" aria-label="14"></a>    <span class="cf">if</span> (<span class="fu">is.null</span>(<span class="fu">sql</span>())) <span class="st">"SELECT * FROM viviendas"</span> <span class="cf">else</span> <span class="fu">sql</span>()</span>
-<span id="cb23-15" class="hljs-ln-code"><a href="" aria-label="15"></a>  })</span>
-<span id="cb23-16" class="hljs-ln-code"><a href="" aria-label="16"></a>  <span class="co"># Se conservan el mapa, los gráficos y las otras salidas.</span></span>
-<span id="cb23-17" class="hljs-ln-code"><a href="" aria-label="17"></a>}</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb26" data-code-line-numbers="2-5,13-15"><pre class="sourceCode numberSource r number-lines code-with-copy" data-id="quarto-animate-code"><code class="sourceCode r hljs"><span id="cb26-1" class="hljs-ln-code"><a href="" aria-label="1"></a>server <span class="ot">&lt;-</span> <span class="cf">function</span>(input, output, session) {</span>
+<span id="cb26-2" class="hljs-ln-code"><a href="" aria-label="2"></a>  consulta <span class="ot">&lt;-</span> qc<span class="sc">$</span><span class="fu">server</span>(<span class="at">history =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb26-3" class="hljs-ln-code"><a href="" aria-label="3"></a>  datos <span class="ot">&lt;-</span> <span class="fu">reactive</span>(consulta<span class="sc">$</span><span class="fu">df</span>())</span>
+<span id="cb26-4" class="hljs-ln-code"><a href="" aria-label="4"></a>  sql <span class="ot">&lt;-</span> <span class="fu">reactive</span>(consulta<span class="sc">$</span><span class="fu">sql</span>())</span>
+<span id="cb26-5" class="hljs-ln-code"><a href="" aria-label="5"></a>  titulo <span class="ot">&lt;-</span> <span class="fu">reactive</span>(consulta<span class="sc">$</span><span class="fu">title</span>())</span>
+<span id="cb26-6" class="hljs-ln-code"><a href="" aria-label="6"></a></span>
+<span id="cb26-7" class="hljs-ln-code"><a href="" aria-label="7"></a>  output<span class="sc">$</span>cantidad <span class="ot">&lt;-</span> <span class="fu">renderText</span>(<span class="fu">formato</span>(<span class="fu">nrow</span>(<span class="fu">datos</span>())))</span>
+<span id="cb26-8" class="hljs-ln-code"><a href="" aria-label="8"></a>  output<span class="sc">$</span>precio <span class="ot">&lt;-</span> <span class="fu">renderText</span>({ ... })</span>
+<span id="cb26-9" class="hljs-ln-code"><a href="" aria-label="9"></a>  output<span class="sc">$</span>superficie <span class="ot">&lt;-</span> <span class="fu">renderText</span>({ ... })</span>
+<span id="cb26-10" class="hljs-ln-code"><a href="" aria-label="10"></a>  output<span class="sc">$</span>seleccion <span class="ot">&lt;-</span> <span class="fu">renderText</span>({</span>
+<span id="cb26-11" class="hljs-ln-code"><a href="" aria-label="11"></a>    <span class="cf">if</span> (<span class="fu">is.null</span>(<span class="fu">titulo</span>())) <span class="st">"Todas las viviendas"</span> <span class="cf">else</span> <span class="fu">titulo</span>()</span>
+<span id="cb26-12" class="hljs-ln-code"><a href="" aria-label="12"></a>  })</span>
+<span id="cb26-13" class="hljs-ln-code"><a href="" aria-label="13"></a>  output<span class="sc">$</span>sql <span class="ot">&lt;-</span> <span class="fu">renderText</span>({</span>
+<span id="cb26-14" class="hljs-ln-code"><a href="" aria-label="14"></a>    <span class="cf">if</span> (<span class="fu">is.null</span>(<span class="fu">sql</span>())) <span class="st">"SELECT * FROM viviendas"</span> <span class="cf">else</span> <span class="fu">sql</span>()</span>
+<span id="cb26-15" class="hljs-ln-code"><a href="" aria-label="15"></a>  })</span>
+<span id="cb26-16" class="hljs-ln-code"><a href="" aria-label="16"></a>  <span class="co"># ... mapa y gráficos</span></span>
+<span id="cb26-17" class="hljs-ln-code"><a href="" aria-label="17"></a>}</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 <p><code>consulta$df()</code> reemplaza el bloque <code>filter()</code> en <code>datos()</code>. El título y el SQL de la selección se leen con <code>consulta$title()</code> y <code>consulta$sql()</code>.</p>
 </section>
 <section id="herramientas-de-consulta-y-selección" class="slide level2 ia-lista">
@@ -1315,205 +1317,186 @@ Se agrega observeEvent() para enviar cada mensaje con stream_async() y mostrar l
 </div>
 </div>
 <div class="textarea">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb24" data-code-copy="false"><pre class="sourceCode numberSource r numberLines number-lines code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="" aria-label="1"></a><span class="fu">library</span>(shiny)</span>
-<span id="cb24-2"><a href="" aria-label="2"></a><span class="fu">library</span>(bslib)</span>
-<span id="cb24-3"><a href="" aria-label="3"></a><span class="fu">library</span>(dplyr)</span>
-<span id="cb24-4"><a href="" aria-label="4"></a><span class="fu">library</span>(leaflet)</span>
-<span id="cb24-5"><a href="" aria-label="5"></a><span class="fu">library</span>(ggplot2)</span>
-<span id="cb24-6"><a href="" aria-label="6"></a></span>
-<span id="cb24-7"><a href="" aria-label="7"></a>viviendas <span class="ot">&lt;-</span> modeldata<span class="sc">::</span>ames <span class="sc">|&gt;</span></span>
-<span id="cb24-8"><a href="" aria-label="8"></a>  <span class="fu">rename</span>(</span>
-<span id="cb24-9"><a href="" aria-label="9"></a>    <span class="at">barrio =</span> Neighborhood,</span>
-<span id="cb24-10"><a href="" aria-label="10"></a>    <span class="at">precio =</span> Sale_Price,</span>
-<span id="cb24-11"><a href="" aria-label="11"></a>    <span class="at">superficie_pies2 =</span> Gr_Liv_Area,</span>
-<span id="cb24-12"><a href="" aria-label="12"></a>    <span class="at">garaje =</span> Garage_Cars,</span>
-<span id="cb24-13"><a href="" aria-label="13"></a>    <span class="at">chimeneas =</span> Fireplaces,</span>
-<span id="cb24-14"><a href="" aria-label="14"></a>    <span class="at">dormitorios =</span> Bedroom_AbvGr,</span>
-<span id="cb24-15"><a href="" aria-label="15"></a>    <span class="at">anio_construccion =</span> Year_Built,</span>
-<span id="cb24-16"><a href="" aria-label="16"></a>    <span class="at">latitud =</span> Latitude,</span>
-<span id="cb24-17"><a href="" aria-label="17"></a>    <span class="at">longitud =</span> Longitude</span>
-<span id="cb24-18"><a href="" aria-label="18"></a>  ) <span class="sc">|&gt;</span></span>
-<span id="cb24-19"><a href="" aria-label="19"></a>  <span class="fu">rename_with</span>(tolower) <span class="sc">|&gt;</span></span>
-<span id="cb24-20"><a href="" aria-label="20"></a>  <span class="fu">mutate</span>(</span>
-<span id="cb24-21"><a href="" aria-label="21"></a>    <span class="fu">across</span>(<span class="fu">where</span>(is.factor), as.character),</span>
-<span id="cb24-22"><a href="" aria-label="22"></a>    <span class="at">superficie =</span> <span class="fu">round</span>(superficie_pies2 <span class="sc">*</span> <span class="fl">0.092903</span>, <span class="dv">1</span>),</span>
-<span id="cb24-23"><a href="" aria-label="23"></a>    <span class="at">superficie_terreno =</span> <span class="fu">round</span>(lot_area <span class="sc">*</span> <span class="fl">0.092903</span>, <span class="dv">1</span>),</span>
-<span id="cb24-24"><a href="" aria-label="24"></a>    <span class="at">superficie_sotano =</span> <span class="fu">round</span>(total_bsmt_sf <span class="sc">*</span> <span class="fl">0.092903</span>, <span class="dv">1</span>)</span>
-<span id="cb24-25"><a href="" aria-label="25"></a>  )</span>
-<span id="cb24-26"><a href="" aria-label="26"></a></span>
-<span id="cb24-27"><a href="" aria-label="27"></a><span class="co"># El chat se ejecuta solo en un servidor R que tiene la credencial.</span></span>
-<span id="cb24-28"><a href="" aria-label="28"></a>en_navegador <span class="ot">&lt;-</span> <span class="fu">identical</span>(R.version<span class="sc">$</span>platform, <span class="st">"wasm32-unknown-emscripten"</span>)</span>
-<span id="cb24-29"><a href="" aria-label="29"></a>chat_activo <span class="ot">&lt;-</span> <span class="sc">!</span>en_navegador <span class="sc">&amp;&amp;</span> <span class="fu">nzchar</span>(<span class="fu">Sys.getenv</span>(<span class="st">"OPENAI_API_KEY"</span>))</span>
-<span id="cb24-30"><a href="" aria-label="30"></a>qc <span class="ot">&lt;-</span> <span class="cf">if</span> (chat_activo) {</span>
-<span id="cb24-31"><a href="" aria-label="31"></a>  QueryChat <span class="ot">&lt;-</span> <span class="fu">getExportedValue</span>(<span class="st">"querychat"</span>, <span class="st">"QueryChat"</span>)</span>
-<span id="cb24-32"><a href="" aria-label="32"></a>  QueryChat<span class="sc">$</span><span class="fu">new</span>(</span>
-<span id="cb24-33"><a href="" aria-label="33"></a>    viviendas,</span>
-<span id="cb24-34"><a href="" aria-label="34"></a>    <span class="at">table_name =</span> <span class="st">"viviendas"</span>,</span>
-<span id="cb24-35"><a href="" aria-label="35"></a>    <span class="at">client =</span> <span class="st">"openai/gpt-5.6-luna"</span>,</span>
-<span id="cb24-36"><a href="" aria-label="36"></a>    <span class="at">tools =</span> <span class="fu">c</span>(<span class="st">"filter"</span>, <span class="st">"query"</span>),</span>
-<span id="cb24-37"><a href="" aria-label="37"></a>    <span class="at">greeting =</span> <span class="fu">paste</span>(</span>
-<span id="cb24-38"><a href="" aria-label="38"></a>      <span class="st">"Exploramos ventas de viviendas en Ames."</span>,</span>
-<span id="cb24-39"><a href="" aria-label="39"></a>      <span class="st">"Se puede filtrar por precio, barrio, superficie, construcción, dormitorios y otras características."</span>,</span>
-<span id="cb24-40"><a href="" aria-label="40"></a>      <span class="st">"Por ejemplo: muestra viviendas de menos de 200000 USD con garaje."</span></span>
-<span id="cb24-41"><a href="" aria-label="41"></a>    ),</span>
-<span id="cb24-42"><a href="" aria-label="42"></a>    <span class="at">data_description =</span> <span class="fu">paste</span>(</span>
-<span id="cb24-43"><a href="" aria-label="43"></a>      <span class="st">"Ventas históricas de modeldata::ames; no son anuncios vigentes."</span>,</span>
-<span id="cb24-44"><a href="" aria-label="44"></a>      <span class="st">"precio está en USD nominales; superficie, en metros cuadrados."</span>,</span>
-<span id="cb24-45"><a href="" aria-label="45"></a>      <span class="st">"garaje es la cantidad de plazas; chimeneas, su cantidad."</span>,</span>
-<span id="cb24-46"><a href="" aria-label="46"></a>      <span class="st">"dormitorios cuenta los dormitorios sobre el nivel del suelo; anio_construccion es el año de construcción."</span>,</span>
-<span id="cb24-47"><a href="" aria-label="47"></a>      <span class="st">"Se conservan todas las columnas de Ames, con nombres en minúsculas y categorías como texto."</span>,</span>
-<span id="cb24-48"><a href="" aria-label="48"></a>      <span class="st">"superficie_terreno y superficie_sotano están en m²; superficie_pies2, lot_area y las columnas originales _sf están en pies cuadrados."</span>,</span>
-<span id="cb24-49"><a href="" aria-label="49"></a>      <span class="st">"Las otras columnas incluyen baños, calidad, estado, climatización, materiales y condiciones de venta."</span>,</span>
-<span id="cb24-50"><a href="" aria-label="50"></a>      <span class="st">"latitud y longitud ubican cada vivienda."</span></span>
-<span id="cb24-51"><a href="" aria-label="51"></a>    ),</span>
-<span id="cb24-52"><a href="" aria-label="52"></a>    <span class="at">extra_instructions =</span> <span class="fu">paste</span>(</span>
-<span id="cb24-53"><a href="" aria-label="53"></a>      <span class="st">"Responde en español. Para modificar las vistas usa update_dashboard."</span>,</span>
-<span id="cb24-54"><a href="" aria-label="54"></a>      <span class="st">"Conserva todas las columnas al filtrar o ordenar viviendas."</span>,</span>
-<span id="cb24-55"><a href="" aria-label="55"></a>      <span class="st">"Para responder con un cálculo utiliza query."</span>,</span>
-<span id="cb24-56"><a href="" aria-label="56"></a>      <span class="st">"No presentes las ventas históricas como viviendas en oferta."</span></span>
-<span id="cb24-57"><a href="" aria-label="57"></a>    )</span>
-<span id="cb24-58"><a href="" aria-label="58"></a>  )</span>
-<span id="cb24-59"><a href="" aria-label="59"></a>}</span>
-<span id="cb24-60"><a href="" aria-label="60"></a></span>
-<span id="cb24-61"><a href="" aria-label="61"></a>tema <span class="ot">&lt;-</span> <span class="fu">bs_theme</span>(</span>
-<span id="cb24-62"><a href="" aria-label="62"></a>  <span class="at">version =</span> <span class="dv">5</span>, <span class="at">bg =</span> <span class="st">"#F4F4F1"</span>, <span class="at">fg =</span> <span class="st">"#172B4D"</span>,</span>
-<span id="cb24-63"><a href="" aria-label="63"></a>  <span class="at">primary =</span> <span class="st">"#0E4F5A"</span>, <span class="at">secondary =</span> <span class="st">"#607D84"</span>,</span>
-<span id="cb24-64"><a href="" aria-label="64"></a>  <span class="at">base_font =</span> <span class="fu">font_google</span>(<span class="st">"IBM Plex Sans"</span>, <span class="at">local =</span> <span class="cn">FALSE</span>),</span>
-<span id="cb24-65"><a href="" aria-label="65"></a>  <span class="st">"card-bg"</span> <span class="ot">=</span> <span class="st">"#FFFFFF"</span>, <span class="st">"border-radius"</span> <span class="ot">=</span> <span class="st">".65rem"</span></span>
-<span id="cb24-66"><a href="" aria-label="66"></a>)</span>
-<span id="cb24-67"><a href="" aria-label="67"></a></span>
-<span id="cb24-68"><a href="" aria-label="68"></a>ui <span class="ot">&lt;-</span> <span class="fu">page_sidebar</span>(</span>
-<span id="cb24-69"><a href="" aria-label="69"></a>  <span class="at">title =</span> <span class="st">"Viviendas de Ames"</span>,</span>
-<span id="cb24-70"><a href="" aria-label="70"></a>  <span class="at">theme =</span> tema,</span>
-<span id="cb24-71"><a href="" aria-label="71"></a>  <span class="at">sidebar =</span> <span class="cf">if</span> (chat_activo) {</span>
-<span id="cb24-72"><a href="" aria-label="72"></a>    qc<span class="sc">$</span><span class="fu">sidebar</span>(<span class="at">width =</span> <span class="dv">350</span>)</span>
-<span id="cb24-73"><a href="" aria-label="73"></a>  } <span class="cf">else</span> {</span>
-<span id="cb24-74"><a href="" aria-label="74"></a>    <span class="fu">sidebar</span>(</span>
-<span id="cb24-75"><a href="" aria-label="75"></a>      <span class="at">width =</span> <span class="dv">350</span>, <span class="at">title =</span> <span class="st">"Consultas sobre viviendas"</span>,</span>
-<span id="cb24-76"><a href="" aria-label="76"></a>      <span class="fu">p</span>(<span class="st">"El mapa y los gráficos muestran las 2.930 ventas de Ames."</span>),</span>
-<span id="cb24-77"><a href="" aria-label="77"></a>      <span class="fu">p</span>(<span class="st">"Para consultar los datos con el chat, abre la app en R y configura OPENAI_API_KEY antes de iniciar la sesión."</span>)</span>
-<span id="cb24-78"><a href="" aria-label="78"></a>    )</span>
-<span id="cb24-79"><a href="" aria-label="79"></a>  },</span>
-<span id="cb24-80"><a href="" aria-label="80"></a>  <span class="fu">layout_columns</span>(</span>
-<span id="cb24-81"><a href="" aria-label="81"></a>    <span class="fu">value_box</span>(<span class="st">"Viviendas"</span>, <span class="fu">textOutput</span>(<span class="st">"cantidad"</span>),</span>
-<span id="cb24-82"><a href="" aria-label="82"></a>              <span class="at">showcase =</span> bsicons<span class="sc">::</span><span class="fu">bs_icon</span>(<span class="st">"houses"</span>), <span class="at">theme =</span> <span class="st">"text-primary"</span>),</span>
-<span id="cb24-83"><a href="" aria-label="83"></a>    <span class="fu">value_box</span>(<span class="st">"Precio mediano · USD"</span>, <span class="fu">textOutput</span>(<span class="st">"precio"</span>),</span>
-<span id="cb24-84"><a href="" aria-label="84"></a>              <span class="at">showcase =</span> bsicons<span class="sc">::</span><span class="fu">bs_icon</span>(<span class="st">"currency-dollar"</span>), <span class="at">theme =</span> <span class="st">"text-primary"</span>),</span>
-<span id="cb24-85"><a href="" aria-label="85"></a>    <span class="fu">value_box</span>(<span class="st">"Superficie mediana · m²"</span>, <span class="fu">textOutput</span>(<span class="st">"superficie"</span>),</span>
-<span id="cb24-86"><a href="" aria-label="86"></a>              <span class="at">showcase =</span> bsicons<span class="sc">::</span><span class="fu">bs_icon</span>(<span class="st">"rulers"</span>), <span class="at">theme =</span> <span class="st">"text-primary"</span>),</span>
-<span id="cb24-87"><a href="" aria-label="87"></a>    <span class="fu">card</span>(</span>
-<span id="cb24-88"><a href="" aria-label="88"></a>      <span class="at">full_screen =</span> <span class="cn">TRUE</span>,</span>
-<span id="cb24-89"><a href="" aria-label="89"></a>      <span class="fu">card_header</span>(tags<span class="sc">$</span><span class="fu">details</span>(tags<span class="sc">$</span><span class="fu">summary</span>(<span class="st">"Título de la selección"</span>),</span>
-<span id="cb24-90"><a href="" aria-label="90"></a>                               <span class="fu">textOutput</span>(<span class="st">"seleccion"</span>))),</span>
-<span id="cb24-91"><a href="" aria-label="91"></a>      <span class="fu">leafletOutput</span>(<span class="st">"mapa"</span>, <span class="at">height =</span> <span class="st">"100%"</span>),</span>
-<span id="cb24-92"><a href="" aria-label="92"></a>      <span class="fu">card_footer</span>(tags<span class="sc">$</span><span class="fu">details</span>(tags<span class="sc">$</span><span class="fu">summary</span>(<span class="st">"SQL de la selección"</span>),</span>
-<span id="cb24-93"><a href="" aria-label="93"></a>                               <span class="fu">verbatimTextOutput</span>(<span class="st">"sql"</span>)))</span>
-<span id="cb24-94"><a href="" aria-label="94"></a>    ),</span>
-<span id="cb24-95"><a href="" aria-label="95"></a>    <span class="fu">layout_columns</span>(</span>
-<span id="cb24-96"><a href="" aria-label="96"></a>      <span class="fu">card</span>(<span class="at">full_screen =</span> <span class="cn">TRUE</span>, <span class="fu">card_header</span>(<span class="st">"Distribución de precios"</span>),</span>
-<span id="cb24-97"><a href="" aria-label="97"></a>           <span class="fu">plotOutput</span>(<span class="st">"precios"</span>, <span class="at">height =</span> <span class="st">"100%"</span>)),</span>
-<span id="cb24-98"><a href="" aria-label="98"></a>      <span class="fu">card</span>(<span class="at">full_screen =</span> <span class="cn">TRUE</span>, <span class="fu">card_header</span>(<span class="st">"Barrios con más viviendas"</span>),</span>
-<span id="cb24-99"><a href="" aria-label="99"></a>           <span class="fu">plotOutput</span>(<span class="st">"barrios"</span>, <span class="at">height =</span> <span class="st">"100%"</span>)),</span>
-<span id="cb24-100"><a href="" aria-label="100"></a>      <span class="at">col_widths =</span> <span class="dv">12</span>,</span>
-<span id="cb24-101"><a href="" aria-label="101"></a>      <span class="at">row_heights =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">1</span>)</span>
-<span id="cb24-102"><a href="" aria-label="102"></a>    ),</span>
-<span id="cb24-103"><a href="" aria-label="103"></a>    <span class="at">col_widths =</span> <span class="fu">c</span>(<span class="dv">4</span>, <span class="dv">4</span>, <span class="dv">4</span>, <span class="dv">6</span>, <span class="dv">6</span>),</span>
-<span id="cb24-104"><a href="" aria-label="104"></a>    <span class="at">row_heights =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">4</span>)</span>
-<span id="cb24-105"><a href="" aria-label="105"></a>  )</span>
-<span id="cb24-106"><a href="" aria-label="106"></a>)</span>
-<span id="cb24-107"><a href="" aria-label="107"></a></span>
-<span id="cb24-108"><a href="" aria-label="108"></a>server <span class="ot">&lt;-</span> <span class="cf">function</span>(input, output, session) {</span>
-<span id="cb24-109"><a href="" aria-label="109"></a>  <span class="cf">if</span> (chat_activo) {</span>
-<span id="cb24-110"><a href="" aria-label="110"></a>    consulta <span class="ot">&lt;-</span> qc<span class="sc">$</span><span class="fu">server</span>(<span class="at">history =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb24-111"><a href="" aria-label="111"></a>    datos <span class="ot">&lt;-</span> <span class="fu">reactive</span>(consulta<span class="sc">$</span><span class="fu">df</span>())</span>
-<span id="cb24-112"><a href="" aria-label="112"></a>    sql <span class="ot">&lt;-</span> <span class="fu">reactive</span>(consulta<span class="sc">$</span><span class="fu">sql</span>())</span>
-<span id="cb24-113"><a href="" aria-label="113"></a>    titulo <span class="ot">&lt;-</span> <span class="fu">reactive</span>(consulta<span class="sc">$</span><span class="fu">title</span>())</span>
-<span id="cb24-114"><a href="" aria-label="114"></a>  } <span class="cf">else</span> {</span>
-<span id="cb24-115"><a href="" aria-label="115"></a>    datos <span class="ot">&lt;-</span> <span class="fu">reactive</span>(viviendas)</span>
-<span id="cb24-116"><a href="" aria-label="116"></a>    sql <span class="ot">&lt;-</span> <span class="fu">reactive</span>(<span class="cn">NULL</span>)</span>
-<span id="cb24-117"><a href="" aria-label="117"></a>    titulo <span class="ot">&lt;-</span> <span class="fu">reactive</span>(<span class="cn">NULL</span>)</span>
-<span id="cb24-118"><a href="" aria-label="118"></a>  }</span>
-<span id="cb24-119"><a href="" aria-label="119"></a></span>
-<span id="cb24-120"><a href="" aria-label="120"></a>  formato <span class="ot">&lt;-</span> <span class="cf">function</span>(x) {</span>
-<span id="cb24-121"><a href="" aria-label="121"></a>    <span class="cf">if</span> (<span class="sc">!</span><span class="fu">length</span>(x) <span class="sc">||</span> <span class="sc">!</span><span class="fu">is.finite</span>(x)) <span class="fu">return</span>(<span class="st">"—"</span>)</span>
-<span id="cb24-122"><a href="" aria-label="122"></a>    <span class="fu">format</span>(<span class="fu">round</span>(x), <span class="at">big.mark =</span> <span class="st">"."</span>, <span class="at">decimal.mark =</span> <span class="st">","</span>, <span class="at">trim =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb24-123"><a href="" aria-label="123"></a>  }</span>
-<span id="cb24-124"><a href="" aria-label="124"></a>  output<span class="sc">$</span>cantidad <span class="ot">&lt;-</span> <span class="fu">renderText</span>(<span class="fu">formato</span>(<span class="fu">nrow</span>(<span class="fu">datos</span>())))</span>
-<span id="cb24-125"><a href="" aria-label="125"></a>  output<span class="sc">$</span>precio <span class="ot">&lt;-</span> <span class="fu">renderText</span>(<span class="fu">formato</span>(<span class="fu">median</span>(<span class="fu">datos</span>()<span class="sc">$</span>precio, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)))</span>
-<span id="cb24-126"><a href="" aria-label="126"></a>  output<span class="sc">$</span>superficie <span class="ot">&lt;-</span> <span class="fu">renderText</span>(<span class="fu">formato</span>(<span class="fu">median</span>(<span class="fu">datos</span>()<span class="sc">$</span>superficie, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)))</span>
-<span id="cb24-127"><a href="" aria-label="127"></a>  output<span class="sc">$</span>seleccion <span class="ot">&lt;-</span> <span class="fu">renderText</span>({</span>
-<span id="cb24-128"><a href="" aria-label="128"></a>    <span class="cf">if</span> (<span class="fu">is.null</span>(<span class="fu">titulo</span>())) <span class="st">"Todas las viviendas"</span> <span class="cf">else</span> <span class="fu">titulo</span>()</span>
-<span id="cb24-129"><a href="" aria-label="129"></a>  })</span>
-<span id="cb24-130"><a href="" aria-label="130"></a>  output<span class="sc">$</span>sql <span class="ot">&lt;-</span> <span class="fu">renderText</span>({</span>
-<span id="cb24-131"><a href="" aria-label="131"></a>    <span class="cf">if</span> (<span class="fu">is.null</span>(<span class="fu">sql</span>())) <span class="st">"SELECT * FROM viviendas"</span> <span class="cf">else</span> <span class="fu">sql</span>()</span>
-<span id="cb24-132"><a href="" aria-label="132"></a>  })</span>
-<span id="cb24-133"><a href="" aria-label="133"></a></span>
-<span id="cb24-134"><a href="" aria-label="134"></a>  marcar_viviendas <span class="ot">&lt;-</span> <span class="cf">function</span>(mapa, casas) {</span>
-<span id="cb24-135"><a href="" aria-label="135"></a>    casas <span class="ot">&lt;-</span> <span class="fu">filter</span>(casas, <span class="fu">is.finite</span>(latitud), <span class="fu">is.finite</span>(longitud))</span>
-<span id="cb24-136"><a href="" aria-label="136"></a>    <span class="cf">if</span> (<span class="fu">nrow</span>(casas) <span class="sc">==</span> <span class="dv">0</span>) <span class="fu">return</span>(mapa)</span>
-<span id="cb24-137"><a href="" aria-label="137"></a>    <span class="fu">addCircleMarkers</span>(</span>
-<span id="cb24-138"><a href="" aria-label="138"></a>      mapa, <span class="at">data =</span> casas, <span class="at">lng =</span> <span class="sc">~</span>longitud, <span class="at">lat =</span> <span class="sc">~</span>latitud, <span class="at">radius =</span> <span class="dv">4</span>,</span>
-<span id="cb24-139"><a href="" aria-label="139"></a>      <span class="at">color =</span> <span class="st">"#0E4F5A"</span>, <span class="at">stroke =</span> <span class="cn">FALSE</span>, <span class="at">fillOpacity =</span> <span class="fl">0.65</span>,</span>
-<span id="cb24-140"><a href="" aria-label="140"></a>      <span class="at">popup =</span> <span class="sc">~</span><span class="fu">paste0</span>(htmltools<span class="sc">::</span><span class="fu">htmlEscape</span>(barrio), <span class="st">" · USD "</span>,</span>
-<span id="cb24-141"><a href="" aria-label="141"></a>                      <span class="fu">format</span>(precio, <span class="at">big.mark =</span> <span class="st">"."</span>, <span class="at">decimal.mark =</span> <span class="st">","</span>, <span class="at">trim =</span> <span class="cn">TRUE</span>))</span>
-<span id="cb24-142"><a href="" aria-label="142"></a>    )</span>
-<span id="cb24-143"><a href="" aria-label="143"></a>  }</span>
-<span id="cb24-144"><a href="" aria-label="144"></a></span>
-<span id="cb24-145"><a href="" aria-label="145"></a>  output<span class="sc">$</span>mapa <span class="ot">&lt;-</span> <span class="fu">renderLeaflet</span>({</span>
-<span id="cb24-146"><a href="" aria-label="146"></a>    <span class="fu">leaflet</span>() <span class="sc">|&gt;</span></span>
-<span id="cb24-147"><a href="" aria-label="147"></a>      <span class="fu">addProviderTiles</span>(providers<span class="sc">$</span>Esri.WorldGrayCanvas) <span class="sc">|&gt;</span></span>
-<span id="cb24-148"><a href="" aria-label="148"></a>      <span class="fu">setView</span>(<span class="at">lng =</span> <span class="sc">-</span><span class="fl">93.63</span>, <span class="at">lat =</span> <span class="fl">42.03</span>, <span class="at">zoom =</span> <span class="dv">12</span>) <span class="sc">|&gt;</span></span>
-<span id="cb24-149"><a href="" aria-label="149"></a>      <span class="fu">marcar_viviendas</span>(<span class="fu">isolate</span>(<span class="fu">datos</span>()))</span>
-<span id="cb24-150"><a href="" aria-label="150"></a>  })</span>
-<span id="cb24-151"><a href="" aria-label="151"></a>  <span class="fu">observeEvent</span>(<span class="fu">datos</span>(), {</span>
-<span id="cb24-152"><a href="" aria-label="152"></a>    <span class="fu">leafletProxy</span>(<span class="st">"mapa"</span>) <span class="sc">|&gt;</span> <span class="fu">clearMarkers</span>() <span class="sc">|&gt;</span> <span class="fu">marcar_viviendas</span>(<span class="fu">datos</span>())</span>
-<span id="cb24-153"><a href="" aria-label="153"></a>  }, <span class="at">ignoreInit =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb24-154"><a href="" aria-label="154"></a></span>
-<span id="cb24-155"><a href="" aria-label="155"></a>  output<span class="sc">$</span>precios <span class="ot">&lt;-</span> <span class="fu">renderPlot</span>({</span>
-<span id="cb24-156"><a href="" aria-label="156"></a>    <span class="fu">validate</span>(<span class="fu">need</span>(<span class="fu">nrow</span>(<span class="fu">datos</span>()), <span class="st">"La selección no contiene viviendas."</span>))</span>
-<span id="cb24-157"><a href="" aria-label="157"></a>    <span class="fu">ggplot</span>(<span class="fu">datos</span>(), <span class="fu">aes</span>(precio)) <span class="sc">+</span></span>
-<span id="cb24-158"><a href="" aria-label="158"></a>      <span class="fu">geom_histogram</span>(<span class="at">bins =</span> <span class="dv">25</span>, <span class="at">fill =</span> <span class="st">"#0E4F5A"</span>, <span class="at">color =</span> <span class="st">"white"</span>) <span class="sc">+</span></span>
-<span id="cb24-159"><a href="" aria-label="159"></a>      <span class="fu">scale_x_continuous</span>(<span class="at">labels =</span> scales<span class="sc">::</span><span class="fu">label_number</span>(<span class="at">scale =</span> .<span class="dv">001</span>),</span>
-<span id="cb24-160"><a href="" aria-label="160"></a>                         <span class="at">breaks =</span> scales<span class="sc">::</span><span class="fu">breaks_pretty</span>(<span class="at">n =</span> <span class="dv">4</span>)) <span class="sc">+</span></span>
-<span id="cb24-161"><a href="" aria-label="161"></a>      <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Precio · miles de USD"</span>, <span class="at">y =</span> <span class="st">"Viviendas"</span>) <span class="sc">+</span></span>
-<span id="cb24-162"><a href="" aria-label="162"></a>      <span class="fu">theme_minimal</span>(<span class="at">base_size =</span> <span class="dv">11</span>)</span>
-<span id="cb24-163"><a href="" aria-label="163"></a>  }, <span class="at">res =</span> <span class="dv">110</span>)</span>
-<span id="cb24-164"><a href="" aria-label="164"></a>  output<span class="sc">$</span>barrios <span class="ot">&lt;-</span> <span class="fu">renderPlot</span>({</span>
-<span id="cb24-165"><a href="" aria-label="165"></a>    <span class="fu">validate</span>(<span class="fu">need</span>(<span class="fu">nrow</span>(<span class="fu">datos</span>()), <span class="st">"La selección no contiene viviendas."</span>))</span>
-<span id="cb24-166"><a href="" aria-label="166"></a>    <span class="fu">datos</span>() <span class="sc">|&gt;</span></span>
-<span id="cb24-167"><a href="" aria-label="167"></a>      <span class="fu">count</span>(barrio, <span class="at">sort =</span> <span class="cn">TRUE</span>) <span class="sc">|&gt;</span></span>
-<span id="cb24-168"><a href="" aria-label="168"></a>      <span class="fu">slice_head</span>(<span class="at">n =</span> <span class="dv">6</span>) <span class="sc">|&gt;</span></span>
-<span id="cb24-169"><a href="" aria-label="169"></a>      <span class="fu">ggplot</span>(<span class="fu">aes</span>(n, <span class="fu">reorder</span>(barrio, n))) <span class="sc">+</span></span>
-<span id="cb24-170"><a href="" aria-label="170"></a>      <span class="fu">geom_col</span>(<span class="at">fill =</span> <span class="st">"#607D84"</span>, <span class="at">width =</span> .<span class="dv">65</span>) <span class="sc">+</span></span>
-<span id="cb24-171"><a href="" aria-label="171"></a>      <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Viviendas"</span>, <span class="at">y =</span> <span class="cn">NULL</span>) <span class="sc">+</span></span>
-<span id="cb24-172"><a href="" aria-label="172"></a>      <span class="fu">theme_minimal</span>(<span class="at">base_size =</span> <span class="dv">11</span>) <span class="sc">+</span></span>
-<span id="cb24-173"><a href="" aria-label="173"></a>      <span class="fu">theme</span>(<span class="at">axis.text.y =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="dv">8</span>))</span>
-<span id="cb24-174"><a href="" aria-label="174"></a>  }, <span class="at">res =</span> <span class="dv">110</span>)</span>
-<span id="cb24-175"><a href="" aria-label="175"></a>}</span>
-<span id="cb24-176"><a href="" aria-label="176"></a></span>
-<span id="cb24-177"><a href="" aria-label="177"></a><span class="fu">shinyApp</span>(ui, server)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb27" data-code-copy="false"><pre class="sourceCode numberSource r numberLines number-lines code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="" aria-label="1"></a><span class="fu">library</span>(shiny)</span>
+<span id="cb27-2"><a href="" aria-label="2"></a><span class="fu">library</span>(bslib)</span>
+<span id="cb27-3"><a href="" aria-label="3"></a><span class="fu">library</span>(dplyr)</span>
+<span id="cb27-4"><a href="" aria-label="4"></a><span class="fu">library</span>(leaflet)</span>
+<span id="cb27-5"><a href="" aria-label="5"></a><span class="fu">library</span>(ggplot2)</span>
+<span id="cb27-6"><a href="" aria-label="6"></a><span class="fu">library</span>(querychat)</span>
+<span id="cb27-7"><a href="" aria-label="7"></a></span>
+<span id="cb27-8"><a href="" aria-label="8"></a>viviendas <span class="ot">&lt;-</span> modeldata<span class="sc">::</span>ames <span class="sc">|&gt;</span></span>
+<span id="cb27-9"><a href="" aria-label="9"></a>  <span class="fu">rename</span>(</span>
+<span id="cb27-10"><a href="" aria-label="10"></a>    <span class="at">barrio =</span> Neighborhood,</span>
+<span id="cb27-11"><a href="" aria-label="11"></a>    <span class="at">precio =</span> Sale_Price,</span>
+<span id="cb27-12"><a href="" aria-label="12"></a>    <span class="at">superficie_pies2 =</span> Gr_Liv_Area,</span>
+<span id="cb27-13"><a href="" aria-label="13"></a>    <span class="at">garaje =</span> Garage_Cars,</span>
+<span id="cb27-14"><a href="" aria-label="14"></a>    <span class="at">chimeneas =</span> Fireplaces,</span>
+<span id="cb27-15"><a href="" aria-label="15"></a>    <span class="at">dormitorios =</span> Bedroom_AbvGr,</span>
+<span id="cb27-16"><a href="" aria-label="16"></a>    <span class="at">anio_construccion =</span> Year_Built,</span>
+<span id="cb27-17"><a href="" aria-label="17"></a>    <span class="at">latitud =</span> Latitude,</span>
+<span id="cb27-18"><a href="" aria-label="18"></a>    <span class="at">longitud =</span> Longitude</span>
+<span id="cb27-19"><a href="" aria-label="19"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb27-20"><a href="" aria-label="20"></a>  <span class="fu">rename_with</span>(tolower) <span class="sc">|&gt;</span></span>
+<span id="cb27-21"><a href="" aria-label="21"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb27-22"><a href="" aria-label="22"></a>    <span class="fu">across</span>(<span class="fu">where</span>(is.factor), as.character),</span>
+<span id="cb27-23"><a href="" aria-label="23"></a>    <span class="at">superficie =</span> <span class="fu">round</span>(superficie_pies2 <span class="sc">*</span> <span class="fl">0.092903</span>, <span class="dv">1</span>),</span>
+<span id="cb27-24"><a href="" aria-label="24"></a>    <span class="at">superficie_terreno =</span> <span class="fu">round</span>(lot_area <span class="sc">*</span> <span class="fl">0.092903</span>, <span class="dv">1</span>),</span>
+<span id="cb27-25"><a href="" aria-label="25"></a>    <span class="at">superficie_sotano =</span> <span class="fu">round</span>(total_bsmt_sf <span class="sc">*</span> <span class="fl">0.092903</span>, <span class="dv">1</span>)</span>
+<span id="cb27-26"><a href="" aria-label="26"></a>  )</span>
+<span id="cb27-27"><a href="" aria-label="27"></a></span>
+<span id="cb27-28"><a href="" aria-label="28"></a>qc <span class="ot">&lt;-</span> QueryChat<span class="sc">$</span><span class="fu">new</span>(</span>
+<span id="cb27-29"><a href="" aria-label="29"></a>  viviendas,</span>
+<span id="cb27-30"><a href="" aria-label="30"></a>  <span class="at">table_name =</span> <span class="st">"viviendas"</span>,</span>
+<span id="cb27-31"><a href="" aria-label="31"></a>  <span class="at">client =</span> <span class="st">"openai/gpt-5.6-luna"</span>,</span>
+<span id="cb27-32"><a href="" aria-label="32"></a>  <span class="at">tools =</span> <span class="fu">c</span>(<span class="st">"filter"</span>, <span class="st">"query"</span>),</span>
+<span id="cb27-33"><a href="" aria-label="33"></a>  <span class="at">greeting =</span> <span class="fu">paste</span>(</span>
+<span id="cb27-34"><a href="" aria-label="34"></a>    <span class="st">"Exploramos ventas de viviendas en Ames."</span>,</span>
+<span id="cb27-35"><a href="" aria-label="35"></a>    <span class="st">"Se puede filtrar por precio, barrio, superficie, construcción, dormitorios y otras características."</span>,</span>
+<span id="cb27-36"><a href="" aria-label="36"></a>    <span class="st">"Por ejemplo: muestra viviendas de menos de 200000 USD con garaje."</span></span>
+<span id="cb27-37"><a href="" aria-label="37"></a>  ),</span>
+<span id="cb27-38"><a href="" aria-label="38"></a>  <span class="at">data_description =</span> <span class="fu">paste</span>(</span>
+<span id="cb27-39"><a href="" aria-label="39"></a>    <span class="st">"Ventas históricas de modeldata::ames; no son anuncios vigentes."</span>,</span>
+<span id="cb27-40"><a href="" aria-label="40"></a>    <span class="st">"precio está en USD nominales; superficie, en metros cuadrados."</span>,</span>
+<span id="cb27-41"><a href="" aria-label="41"></a>    <span class="st">"garaje es la cantidad de plazas; chimeneas, su cantidad."</span>,</span>
+<span id="cb27-42"><a href="" aria-label="42"></a>    <span class="st">"dormitorios cuenta los dormitorios sobre el nivel del suelo; anio_construccion es el año de construcción."</span>,</span>
+<span id="cb27-43"><a href="" aria-label="43"></a>    <span class="st">"Se conservan todas las columnas de Ames, con nombres en minúsculas y categorías como texto."</span>,</span>
+<span id="cb27-44"><a href="" aria-label="44"></a>    <span class="st">"superficie_terreno y superficie_sotano están en m²; superficie_pies2, lot_area y las columnas originales _sf están en pies cuadrados."</span>,</span>
+<span id="cb27-45"><a href="" aria-label="45"></a>    <span class="st">"Las otras columnas incluyen baños, calidad, estado, climatización, materiales y condiciones de venta."</span>,</span>
+<span id="cb27-46"><a href="" aria-label="46"></a>    <span class="st">"latitud y longitud ubican cada vivienda."</span></span>
+<span id="cb27-47"><a href="" aria-label="47"></a>  ),</span>
+<span id="cb27-48"><a href="" aria-label="48"></a>  <span class="at">extra_instructions =</span> <span class="fu">paste</span>(</span>
+<span id="cb27-49"><a href="" aria-label="49"></a>    <span class="st">"Responde en español. Para modificar las vistas usa update_dashboard."</span>,</span>
+<span id="cb27-50"><a href="" aria-label="50"></a>    <span class="st">"Conserva todas las columnas al filtrar o ordenar viviendas."</span>,</span>
+<span id="cb27-51"><a href="" aria-label="51"></a>    <span class="st">"Para responder con un cálculo utiliza query."</span>,</span>
+<span id="cb27-52"><a href="" aria-label="52"></a>    <span class="st">"No presentes las ventas históricas como viviendas en oferta."</span></span>
+<span id="cb27-53"><a href="" aria-label="53"></a>  )</span>
+<span id="cb27-54"><a href="" aria-label="54"></a>)</span>
+<span id="cb27-55"><a href="" aria-label="55"></a></span>
+<span id="cb27-56"><a href="" aria-label="56"></a>tema <span class="ot">&lt;-</span> <span class="fu">bs_theme</span>(</span>
+<span id="cb27-57"><a href="" aria-label="57"></a>  <span class="at">version =</span> <span class="dv">5</span>, <span class="at">bg =</span> <span class="st">"#F4F4F1"</span>, <span class="at">fg =</span> <span class="st">"#172B4D"</span>,</span>
+<span id="cb27-58"><a href="" aria-label="58"></a>  <span class="at">primary =</span> <span class="st">"#0E4F5A"</span>, <span class="at">secondary =</span> <span class="st">"#607D84"</span>,</span>
+<span id="cb27-59"><a href="" aria-label="59"></a>  <span class="at">base_font =</span> <span class="fu">font_google</span>(<span class="st">"IBM Plex Sans"</span>, <span class="at">local =</span> <span class="cn">FALSE</span>),</span>
+<span id="cb27-60"><a href="" aria-label="60"></a>  <span class="st">"card-bg"</span> <span class="ot">=</span> <span class="st">"#FFFFFF"</span>, <span class="st">"border-radius"</span> <span class="ot">=</span> <span class="st">".65rem"</span></span>
+<span id="cb27-61"><a href="" aria-label="61"></a>)</span>
+<span id="cb27-62"><a href="" aria-label="62"></a></span>
+<span id="cb27-63"><a href="" aria-label="63"></a>ui <span class="ot">&lt;-</span> <span class="fu">page_sidebar</span>(</span>
+<span id="cb27-64"><a href="" aria-label="64"></a>  <span class="at">title =</span> <span class="st">"Viviendas de Ames"</span>,</span>
+<span id="cb27-65"><a href="" aria-label="65"></a>  <span class="at">theme =</span> tema,</span>
+<span id="cb27-66"><a href="" aria-label="66"></a>  <span class="at">sidebar =</span> qc<span class="sc">$</span><span class="fu">sidebar</span>(<span class="at">width =</span> <span class="dv">350</span>),</span>
+<span id="cb27-67"><a href="" aria-label="67"></a>  <span class="fu">layout_columns</span>(</span>
+<span id="cb27-68"><a href="" aria-label="68"></a>    <span class="fu">value_box</span>(<span class="st">"Viviendas"</span>, <span class="fu">textOutput</span>(<span class="st">"cantidad"</span>),</span>
+<span id="cb27-69"><a href="" aria-label="69"></a>              <span class="at">showcase =</span> bsicons<span class="sc">::</span><span class="fu">bs_icon</span>(<span class="st">"houses"</span>), <span class="at">theme =</span> <span class="st">"text-primary"</span>),</span>
+<span id="cb27-70"><a href="" aria-label="70"></a>    <span class="fu">value_box</span>(<span class="st">"Precio mediano · USD"</span>, <span class="fu">textOutput</span>(<span class="st">"precio"</span>),</span>
+<span id="cb27-71"><a href="" aria-label="71"></a>              <span class="at">showcase =</span> bsicons<span class="sc">::</span><span class="fu">bs_icon</span>(<span class="st">"currency-dollar"</span>), <span class="at">theme =</span> <span class="st">"text-primary"</span>),</span>
+<span id="cb27-72"><a href="" aria-label="72"></a>    <span class="fu">value_box</span>(<span class="st">"Superficie mediana · m²"</span>, <span class="fu">textOutput</span>(<span class="st">"superficie"</span>),</span>
+<span id="cb27-73"><a href="" aria-label="73"></a>              <span class="at">showcase =</span> bsicons<span class="sc">::</span><span class="fu">bs_icon</span>(<span class="st">"rulers"</span>), <span class="at">theme =</span> <span class="st">"text-primary"</span>),</span>
+<span id="cb27-74"><a href="" aria-label="74"></a>    <span class="fu">card</span>(</span>
+<span id="cb27-75"><a href="" aria-label="75"></a>      <span class="at">full_screen =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb27-76"><a href="" aria-label="76"></a>      <span class="fu">card_header</span>(tags<span class="sc">$</span><span class="fu">details</span>(tags<span class="sc">$</span><span class="fu">summary</span>(<span class="st">"Título de la selección"</span>),</span>
+<span id="cb27-77"><a href="" aria-label="77"></a>                               <span class="fu">textOutput</span>(<span class="st">"seleccion"</span>))),</span>
+<span id="cb27-78"><a href="" aria-label="78"></a>      <span class="fu">leafletOutput</span>(<span class="st">"mapa"</span>, <span class="at">height =</span> <span class="st">"100%"</span>),</span>
+<span id="cb27-79"><a href="" aria-label="79"></a>      <span class="fu">card_footer</span>(tags<span class="sc">$</span><span class="fu">details</span>(tags<span class="sc">$</span><span class="fu">summary</span>(<span class="st">"SQL de la selección"</span>),</span>
+<span id="cb27-80"><a href="" aria-label="80"></a>                               <span class="fu">verbatimTextOutput</span>(<span class="st">"sql"</span>)))</span>
+<span id="cb27-81"><a href="" aria-label="81"></a>    ),</span>
+<span id="cb27-82"><a href="" aria-label="82"></a>    <span class="fu">layout_columns</span>(</span>
+<span id="cb27-83"><a href="" aria-label="83"></a>      <span class="fu">card</span>(<span class="at">full_screen =</span> <span class="cn">TRUE</span>, <span class="fu">card_header</span>(<span class="st">"Distribución de precios"</span>),</span>
+<span id="cb27-84"><a href="" aria-label="84"></a>           <span class="fu">plotOutput</span>(<span class="st">"precios"</span>, <span class="at">height =</span> <span class="st">"100%"</span>)),</span>
+<span id="cb27-85"><a href="" aria-label="85"></a>      <span class="fu">card</span>(<span class="at">full_screen =</span> <span class="cn">TRUE</span>, <span class="fu">card_header</span>(<span class="st">"Barrios con más viviendas"</span>),</span>
+<span id="cb27-86"><a href="" aria-label="86"></a>           <span class="fu">plotOutput</span>(<span class="st">"barrios"</span>, <span class="at">height =</span> <span class="st">"100%"</span>)),</span>
+<span id="cb27-87"><a href="" aria-label="87"></a>      <span class="at">col_widths =</span> <span class="dv">12</span>,</span>
+<span id="cb27-88"><a href="" aria-label="88"></a>      <span class="at">row_heights =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">1</span>)</span>
+<span id="cb27-89"><a href="" aria-label="89"></a>    ),</span>
+<span id="cb27-90"><a href="" aria-label="90"></a>    <span class="at">col_widths =</span> <span class="fu">c</span>(<span class="dv">4</span>, <span class="dv">4</span>, <span class="dv">4</span>, <span class="dv">6</span>, <span class="dv">6</span>),</span>
+<span id="cb27-91"><a href="" aria-label="91"></a>    <span class="at">row_heights =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">4</span>)</span>
+<span id="cb27-92"><a href="" aria-label="92"></a>  )</span>
+<span id="cb27-93"><a href="" aria-label="93"></a>)</span>
+<span id="cb27-94"><a href="" aria-label="94"></a></span>
+<span id="cb27-95"><a href="" aria-label="95"></a>server <span class="ot">&lt;-</span> <span class="cf">function</span>(input, output, session) {</span>
+<span id="cb27-96"><a href="" aria-label="96"></a>  consulta <span class="ot">&lt;-</span> qc<span class="sc">$</span><span class="fu">server</span>(<span class="at">history =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb27-97"><a href="" aria-label="97"></a>  datos <span class="ot">&lt;-</span> <span class="fu">reactive</span>(consulta<span class="sc">$</span><span class="fu">df</span>())</span>
+<span id="cb27-98"><a href="" aria-label="98"></a>  sql <span class="ot">&lt;-</span> <span class="fu">reactive</span>(consulta<span class="sc">$</span><span class="fu">sql</span>())</span>
+<span id="cb27-99"><a href="" aria-label="99"></a>  titulo <span class="ot">&lt;-</span> <span class="fu">reactive</span>(consulta<span class="sc">$</span><span class="fu">title</span>())</span>
+<span id="cb27-100"><a href="" aria-label="100"></a></span>
+<span id="cb27-101"><a href="" aria-label="101"></a>  formato <span class="ot">&lt;-</span> <span class="cf">function</span>(x) {</span>
+<span id="cb27-102"><a href="" aria-label="102"></a>    <span class="cf">if</span> (<span class="sc">!</span><span class="fu">length</span>(x) <span class="sc">||</span> <span class="sc">!</span><span class="fu">is.finite</span>(x)) <span class="fu">return</span>(<span class="st">"—"</span>)</span>
+<span id="cb27-103"><a href="" aria-label="103"></a>    <span class="fu">format</span>(<span class="fu">round</span>(x), <span class="at">big.mark =</span> <span class="st">"."</span>, <span class="at">decimal.mark =</span> <span class="st">","</span>, <span class="at">trim =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb27-104"><a href="" aria-label="104"></a>  }</span>
+<span id="cb27-105"><a href="" aria-label="105"></a>  output<span class="sc">$</span>cantidad <span class="ot">&lt;-</span> <span class="fu">renderText</span>(<span class="fu">formato</span>(<span class="fu">nrow</span>(<span class="fu">datos</span>())))</span>
+<span id="cb27-106"><a href="" aria-label="106"></a>  output<span class="sc">$</span>precio <span class="ot">&lt;-</span> <span class="fu">renderText</span>(<span class="fu">formato</span>(<span class="fu">median</span>(<span class="fu">datos</span>()<span class="sc">$</span>precio, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)))</span>
+<span id="cb27-107"><a href="" aria-label="107"></a>  output<span class="sc">$</span>superficie <span class="ot">&lt;-</span> <span class="fu">renderText</span>(<span class="fu">formato</span>(<span class="fu">median</span>(<span class="fu">datos</span>()<span class="sc">$</span>superficie, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)))</span>
+<span id="cb27-108"><a href="" aria-label="108"></a>  output<span class="sc">$</span>seleccion <span class="ot">&lt;-</span> <span class="fu">renderText</span>({</span>
+<span id="cb27-109"><a href="" aria-label="109"></a>    <span class="cf">if</span> (<span class="fu">is.null</span>(<span class="fu">titulo</span>())) <span class="st">"Todas las viviendas"</span> <span class="cf">else</span> <span class="fu">titulo</span>()</span>
+<span id="cb27-110"><a href="" aria-label="110"></a>  })</span>
+<span id="cb27-111"><a href="" aria-label="111"></a>  output<span class="sc">$</span>sql <span class="ot">&lt;-</span> <span class="fu">renderText</span>({</span>
+<span id="cb27-112"><a href="" aria-label="112"></a>    <span class="cf">if</span> (<span class="fu">is.null</span>(<span class="fu">sql</span>())) <span class="st">"SELECT * FROM viviendas"</span> <span class="cf">else</span> <span class="fu">sql</span>()</span>
+<span id="cb27-113"><a href="" aria-label="113"></a>  })</span>
+<span id="cb27-114"><a href="" aria-label="114"></a></span>
+<span id="cb27-115"><a href="" aria-label="115"></a>  marcar_viviendas <span class="ot">&lt;-</span> <span class="cf">function</span>(mapa, casas) {</span>
+<span id="cb27-116"><a href="" aria-label="116"></a>    casas <span class="ot">&lt;-</span> <span class="fu">filter</span>(casas, <span class="fu">is.finite</span>(latitud), <span class="fu">is.finite</span>(longitud))</span>
+<span id="cb27-117"><a href="" aria-label="117"></a>    <span class="cf">if</span> (<span class="fu">nrow</span>(casas) <span class="sc">==</span> <span class="dv">0</span>) <span class="fu">return</span>(mapa)</span>
+<span id="cb27-118"><a href="" aria-label="118"></a>    <span class="fu">addCircleMarkers</span>(</span>
+<span id="cb27-119"><a href="" aria-label="119"></a>      mapa, <span class="at">data =</span> casas, <span class="at">lng =</span> <span class="sc">~</span>longitud, <span class="at">lat =</span> <span class="sc">~</span>latitud, <span class="at">radius =</span> <span class="dv">4</span>,</span>
+<span id="cb27-120"><a href="" aria-label="120"></a>      <span class="at">color =</span> <span class="st">"#0E4F5A"</span>, <span class="at">stroke =</span> <span class="cn">FALSE</span>, <span class="at">fillOpacity =</span> <span class="fl">0.65</span>,</span>
+<span id="cb27-121"><a href="" aria-label="121"></a>      <span class="at">popup =</span> <span class="sc">~</span><span class="fu">paste0</span>(htmltools<span class="sc">::</span><span class="fu">htmlEscape</span>(barrio), <span class="st">" · USD "</span>,</span>
+<span id="cb27-122"><a href="" aria-label="122"></a>                      <span class="fu">format</span>(precio, <span class="at">big.mark =</span> <span class="st">"."</span>, <span class="at">decimal.mark =</span> <span class="st">","</span>, <span class="at">trim =</span> <span class="cn">TRUE</span>))</span>
+<span id="cb27-123"><a href="" aria-label="123"></a>    )</span>
+<span id="cb27-124"><a href="" aria-label="124"></a>  }</span>
+<span id="cb27-125"><a href="" aria-label="125"></a></span>
+<span id="cb27-126"><a href="" aria-label="126"></a>  output<span class="sc">$</span>mapa <span class="ot">&lt;-</span> <span class="fu">renderLeaflet</span>({</span>
+<span id="cb27-127"><a href="" aria-label="127"></a>    <span class="fu">leaflet</span>() <span class="sc">|&gt;</span></span>
+<span id="cb27-128"><a href="" aria-label="128"></a>      <span class="fu">addProviderTiles</span>(providers<span class="sc">$</span>Esri.WorldGrayCanvas) <span class="sc">|&gt;</span></span>
+<span id="cb27-129"><a href="" aria-label="129"></a>      <span class="fu">setView</span>(<span class="at">lng =</span> <span class="sc">-</span><span class="fl">93.63</span>, <span class="at">lat =</span> <span class="fl">42.03</span>, <span class="at">zoom =</span> <span class="dv">12</span>) <span class="sc">|&gt;</span></span>
+<span id="cb27-130"><a href="" aria-label="130"></a>      <span class="fu">marcar_viviendas</span>(<span class="fu">isolate</span>(<span class="fu">datos</span>()))</span>
+<span id="cb27-131"><a href="" aria-label="131"></a>  })</span>
+<span id="cb27-132"><a href="" aria-label="132"></a>  <span class="fu">observeEvent</span>(<span class="fu">datos</span>(), {</span>
+<span id="cb27-133"><a href="" aria-label="133"></a>    <span class="fu">leafletProxy</span>(<span class="st">"mapa"</span>) <span class="sc">|&gt;</span> <span class="fu">clearMarkers</span>() <span class="sc">|&gt;</span> <span class="fu">marcar_viviendas</span>(<span class="fu">datos</span>())</span>
+<span id="cb27-134"><a href="" aria-label="134"></a>  }, <span class="at">ignoreInit =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb27-135"><a href="" aria-label="135"></a></span>
+<span id="cb27-136"><a href="" aria-label="136"></a>  output<span class="sc">$</span>precios <span class="ot">&lt;-</span> <span class="fu">renderPlot</span>({</span>
+<span id="cb27-137"><a href="" aria-label="137"></a>    <span class="fu">validate</span>(<span class="fu">need</span>(<span class="fu">nrow</span>(<span class="fu">datos</span>()), <span class="st">"La selección no contiene viviendas."</span>))</span>
+<span id="cb27-138"><a href="" aria-label="138"></a>    <span class="fu">ggplot</span>(<span class="fu">datos</span>(), <span class="fu">aes</span>(precio)) <span class="sc">+</span></span>
+<span id="cb27-139"><a href="" aria-label="139"></a>      <span class="fu">geom_histogram</span>(<span class="at">bins =</span> <span class="dv">25</span>, <span class="at">fill =</span> <span class="st">"#0E4F5A"</span>, <span class="at">color =</span> <span class="st">"white"</span>) <span class="sc">+</span></span>
+<span id="cb27-140"><a href="" aria-label="140"></a>      <span class="fu">scale_x_continuous</span>(<span class="at">labels =</span> scales<span class="sc">::</span><span class="fu">label_number</span>(<span class="at">scale =</span> .<span class="dv">001</span>),</span>
+<span id="cb27-141"><a href="" aria-label="141"></a>                         <span class="at">breaks =</span> scales<span class="sc">::</span><span class="fu">breaks_pretty</span>(<span class="at">n =</span> <span class="dv">4</span>)) <span class="sc">+</span></span>
+<span id="cb27-142"><a href="" aria-label="142"></a>      <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Precio · miles de USD"</span>, <span class="at">y =</span> <span class="st">"Viviendas"</span>) <span class="sc">+</span></span>
+<span id="cb27-143"><a href="" aria-label="143"></a>      <span class="fu">theme_minimal</span>(<span class="at">base_size =</span> <span class="dv">11</span>)</span>
+<span id="cb27-144"><a href="" aria-label="144"></a>  }, <span class="at">res =</span> <span class="dv">110</span>)</span>
+<span id="cb27-145"><a href="" aria-label="145"></a>  output<span class="sc">$</span>barrios <span class="ot">&lt;-</span> <span class="fu">renderPlot</span>({</span>
+<span id="cb27-146"><a href="" aria-label="146"></a>    <span class="fu">validate</span>(<span class="fu">need</span>(<span class="fu">nrow</span>(<span class="fu">datos</span>()), <span class="st">"La selección no contiene viviendas."</span>))</span>
+<span id="cb27-147"><a href="" aria-label="147"></a>    <span class="fu">datos</span>() <span class="sc">|&gt;</span></span>
+<span id="cb27-148"><a href="" aria-label="148"></a>      <span class="fu">count</span>(barrio, <span class="at">sort =</span> <span class="cn">TRUE</span>) <span class="sc">|&gt;</span></span>
+<span id="cb27-149"><a href="" aria-label="149"></a>      <span class="fu">slice_head</span>(<span class="at">n =</span> <span class="dv">6</span>) <span class="sc">|&gt;</span></span>
+<span id="cb27-150"><a href="" aria-label="150"></a>      <span class="fu">ggplot</span>(<span class="fu">aes</span>(n, <span class="fu">reorder</span>(barrio, n))) <span class="sc">+</span></span>
+<span id="cb27-151"><a href="" aria-label="151"></a>      <span class="fu">geom_col</span>(<span class="at">fill =</span> <span class="st">"#607D84"</span>, <span class="at">width =</span> .<span class="dv">65</span>) <span class="sc">+</span></span>
+<span id="cb27-152"><a href="" aria-label="152"></a>      <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Viviendas"</span>, <span class="at">y =</span> <span class="cn">NULL</span>) <span class="sc">+</span></span>
+<span id="cb27-153"><a href="" aria-label="153"></a>      <span class="fu">theme_minimal</span>(<span class="at">base_size =</span> <span class="dv">11</span>) <span class="sc">+</span></span>
+<span id="cb27-154"><a href="" aria-label="154"></a>      <span class="fu">theme</span>(<span class="at">axis.text.y =</span> <span class="fu">element_text</span>(<span class="at">size =</span> <span class="dv">8</span>))</span>
+<span id="cb27-155"><a href="" aria-label="155"></a>  }, <span class="at">res =</span> <span class="dv">110</span>)</span>
+<span id="cb27-156"><a href="" aria-label="156"></a>}</span>
+<span id="cb27-157"><a href="" aria-label="157"></a></span>
+<span id="cb27-158"><a href="" aria-label="158"></a><span class="fu">shinyApp</span>(ui, server)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
-<div class="cb-note" data-last="36" data-first="30">
-Con el chat activo se crea qc para viviendas. Se elige openai/gpt-5.6-luna y se habilitan las herramientas filter y query.
+<div class="cb-note" data-last="32" data-first="28">
+Se crea qc para la tabla viviendas, con el modelo openai/gpt-5.6-luna y las herramientas filter y query.
 </div>
-<div class="cb-note" data-last="58" data-first="52">
+<div class="cb-note" data-last="53" data-first="48">
 En extra_instructions se indica usar update_dashboard para filtrar las vistas y query para responder con un cálculo.
 </div>
-<div class="cb-note" data-last="79" data-first="71">
-Con el chat activo se usa qc$sidebar(). La demo pública muestra en el panel cómo activar las consultas en R.
+<div class="cb-note" data-last="66" data-first="66">
+qc$sidebar(width = 350) reemplaza el panel de los siete filtros manuales.
 </div>
-<div class="cb-note" data-last="90" data-first="89">
-Se muestra textOutput("seleccion") en el desplegable «Título de la selección» dentro de card_header().
+<div class="cb-note" data-last="77" data-first="76">
+Se añade textOutput("seleccion") al desplegable «Título de la selección» del encabezado.
 </div>
-<div class="cb-note" data-last="93" data-first="92">
-Se añade verbatimTextOutput("sql") al pie del mapa, dentro del desplegable «SQL de la selección».
+<div class="cb-note" data-last="80" data-first="79">
+Se añade verbatimTextOutput("sql") al desplegable «SQL de la selección» del pie del mapa.
 </div>
-<div class="cb-note" data-last="118" data-first="109">
-Con el chat activo, datos() lee la selección de consulta$df(). En la demo pública, lee toda la tabla viviendas.
+<div class="cb-note" data-last="99" data-first="96">
+consulta$df() reemplaza el bloque de filtros de datos(). El SQL y el título se leen de la misma sesión.
 </div>
-<div class="cb-note" data-last="132" data-first="130">
-Se agrega output$sql con renderText() para mostrar la consulta aplicada. Antes del primer filtro se muestra SELECT * FROM viviendas.
+<div class="cb-note" data-last="113" data-first="111">
+Se añade output$sql para mostrar la consulta aplicada. Antes del primer filtro se muestra SELECT * FROM viviendas.
 </div>
 </div>
 </section>
@@ -1527,6 +1510,33 @@ Se agrega output$sql con renderText() para mostrar la consulta aplicada. Antes d
 <div class="referencia">
 <p><a href="assets/publicacion/apps-sesion-04.zip" target="_blank" rel="noopener">Apps y scripts del cierre del curso</a></p>
 </div>
+</section>
+<section id="ames-en-r-y-python" class="slide level2">
+<h2>Ames en R y Python</h2>
+<p>Las cuatro apps usan las mismas 2.930 ventas. El mapa y los gráficos se actualizan con las viviendas seleccionadas.</p>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Selección</th>
+<th style="text-align: left;">Código en R</th>
+<th style="text-align: left;">Código en Python</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Filtros manuales</td>
+<td style="text-align: left;"><a href="https://github.com/jbkunst/shiny-visualizacion-de-datos-con-R/blob/main/2026/apps/ames-dashboard/app.R" target="_blank" rel="noopener"><code>reactive()</code> y <code>filter()</code></a></td>
+<td style="text-align: left;"><a href="https://github.com/jbkunst/shiny-visualizacion-de-datos-con-R/blob/main/2026/apps/ames-dashboard-python/app.py" target="_blank" rel="noopener"><code>@reactive.calc</code> y pandas</a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Consulta con chat</td>
+<td style="text-align: left;"><a href="https://github.com/jbkunst/shiny-visualizacion-de-datos-con-R/blob/main/2026/apps/ames-querychat/app.R" target="_blank" rel="noopener"><code>consulta$df()</code></a></td>
+<td style="text-align: left;"><a href="https://github.com/jbkunst/shiny-visualizacion-de-datos-con-R/blob/main/2026/apps/ames-querychat-python/app.py" target="_blank" rel="noopener"><code>consulta.df()</code></a></td>
+</tr>
+</tbody>
+</table>
+<p>En la app manual se marcan <strong>Con garaje</strong> y <strong>Con chimenea</strong>. En el chat se pide «Muestra las viviendas con garaje y chimenea».</p>
+<p><strong>1.493 viviendas</strong> · Precio mediano <strong>USD 195.000</strong>.</p>
 </section>
 <section id="material-de-consulta" class="slide level2 referencias">
 <h2>Material de consulta</h2>

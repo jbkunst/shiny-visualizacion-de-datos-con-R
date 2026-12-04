@@ -4,11 +4,11 @@ Diplomado en Data Science UC. Clases online con demostraciones en vivo sobre la 
 
 ## Martes 1 de diciembre · Dashboards interactivos con R/Shiny
 
-### 1. De un script de R a una app Shiny
+### 1. Interfaz, servidor y primera app
 
 Mostrar dos apps de referencia. Graficar la serie internacional de Passengers en consola, ajustar un modelo y comparar plot(pronostico) con autoplot(pronostico) y theme_minimal(). Llevar el mismo gráfico a renderPlot() y conectar horizonte y color. Seguir el recorrido de un input desde la interfaz al servidor.
 
-### 2. De la app al dashboard interactivo
+### 2. Layouts, gráficos y mapas
 
 Distribuir controles, gráfico y tabla con bslib. Pasar de autoplot() a hchart() para consultar meses individuales. Compartir el pronóstico entre gráfico y tabla con reactive(). Mostrar qué se recalcula al cambiar el horizonte y al cambiar el color.
 
@@ -21,6 +21,10 @@ Se comparan cuatro dashboards con ventas de viviendas de Ames. En cada uno cambi
 ### 4. Publicación de apps e integración de IA
 
 Se publica una app con Posit Connect Cloud o Shinylive. En la app de pasajeros, el chat consulta el pronóstico y cambia los controles. En el dashboard de Ames, `querychat` permite filtrar las ventas y consultar sus resultados.
+
+### 5. Reportes con Quarto
+
+El archivo `.qmd` combina YAML, Markdown y código. Con las ventas de Ames se construyen un dashboard HTML y una ficha por barrio que se puede descargar en Word y PDF.
 
 ## Mapa de revisión del material de 2025
 

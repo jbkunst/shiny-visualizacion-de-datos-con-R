@@ -12,7 +12,7 @@ stopifnot(file.copy(fuentes, destino, recursive = TRUE, overwrite = TRUE))
 recursos <- c(file.path(destino, "codeblock.js"), file.path(destino, "codeblock.css"),
               "assets/curso.css", "assets/app-code.js")
 versiones <- unname(tools::md5sum(recursos))
-for (html in list.files(pattern = "^slides-0[1-4][.]html$")) {
+for (html in list.files(pattern = "^slides-[0-9]{2}[.]html$")) {
   contenido <- paste(readLines(html, encoding = "UTF-8", warn = FALSE), collapse = "\n")
   for (i in seq_along(recursos)) {
     ruta <- gsub(".", "[.]", recursos[i], fixed = TRUE)

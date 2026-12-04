@@ -1,9 +1,9 @@
 # Edición 2026
 
-Las cuatro presentaciones de Quarto/reveal.js cubren dos sesiones:
+Las cinco presentaciones de Quarto con RevealJS se distribuyen en dos clases.
 
 - **Dashboards interactivos con R/Shiny:** slides 1 y 2.
-- **Dashboards y diseño de reportes:** slides 3 y 4.
+- **Dashboards y diseño de reportes:** slides 3, 4 y 5.
 
 ## Mapa de las presentaciones
 
@@ -40,7 +40,12 @@ Uso interno. ✅ indica contenido de 2025 que se mantiene o se actualizó. Los p
 - ellmer, proveedores y configuración de la credencial del proveedor elegido en `.Renviron`.
 - Una conversación y una herramienta meteorológica con Open-Meteo, adaptadas de shiny-chat-patterns.
 - App 09 de pasajeros: shinychat en un acordeón cerrado, una tool modifica controles y otra devuelve el data frame del pronóstico.
-- Dashboard de Ames: primero filtros convencionales; luego querychat, conservando los tres indicadores, el mapa y los dos gráficos. `datos()`, `sql()` y `titulo()` cambian de origen para conectar la selección del chat sin reescribir las salidas.
+- Dashboard de Ames con filtros manuales y con querychat. Las versiones en R y Python comparten indicadores, mapa, histograma y gráfico de barrios. La comparación final incluye el código de las cuatro apps.
+
+### [Slide 05 · Reportes con Quarto](slides-05.qmd)
+
+- Anatomía de un archivo `.qmd`, sintaxis de Markdown, bloques de R y Python y opciones de ejecución.
+- Dashboard HTML y ficha de ventas de Ames en HTML, Word y PDF. El parámetro `barrio` selecciona las viviendas para cada ficha.
 
 ### Material de 2025 que salió o cambió de lugar
 
@@ -56,7 +61,7 @@ Uso interno. ✅ indica contenido de 2025 que se mantiene o se actualizó. Los p
 
 ## Preparación de los ejemplos
 
-Los repasos de las App 01 a 06 y «La estructura de una ShinyApp» usan la extensión pública [quarto-codeblock](https://jkunst.com/quarto-codeblock/), incluida en `_extensions/codeblock/`. Se actualizó desde el commit `3bf8f4cea72bfc960a93eeb46576d4730b9b4d0a` (versión declarada `0.1.0`), con sus fuentes y licencias. El filtro se configura en `_quarto.yml` para las cuatro presentaciones. Las presentaciones 03 y 04 no contienen usos del visor actualmente.
+Los repasos de las App 01 a 06 y «La estructura de una ShinyApp» usan la extensión pública [quarto-codeblock](https://jkunst.com/quarto-codeblock/), incluida en `_extensions/codeblock/`. Se actualizó desde el commit `3bf8f4cea72bfc960a93eeb46576d4730b9b4d0a` (versión declarada `0.1.0`), con sus fuentes y licencias. El filtro se configura en `_quarto.yml` para las presentaciones de la edición.
 
 Cada visor declara `.codeblock`, `file` y una lista de rangos con sus notas. Se usan los valores predeterminados de la extensión: Codewindow, numeración visible, desplazamiento suave al rango activo y tooltip blanco con texto oscuro y aparición gradual. Las animaciones respetan la preferencia de movimiento reducido. Se puede avanzar y retroceder con las flechas o pulsar los marcadores numerados. Los QMD solo añaden `marker="highlight"` y el tamaño de código del curso. La composición compartida en `assets/curso.css` mantiene el amarillo `#FFF2B8` para todo el rango, incluidas sus líneas vacías, y el gris `#A5AFB2` para los números. La copia de la extensión se conserva sin parches locales.
 
@@ -92,13 +97,13 @@ remotes::install_github("jbkunst/highcharter")
 
 `janitor` no se utiliza en los ejemplos actuales. Se instalan `dplyr` y `ggplot2` cuando corresponde, sin exigir el conjunto completo `tidyverse`. Las dependencias internas de los paquetes se resuelven durante la instalación.
 
-En Python, `shinywidgets` permite integrar los gráficos de Plotly y los mapas de ipyleaflet; `shinychat` aporta la interfaz de chat y `chatlas` la conexión con el modelo. Parquet y las consultas con DuckDB no se usan en las apps actuales, por lo que `pyarrow` y `duckdb` quedan fuera de la instalación inicial. Positron incluye Quarto CLI y Posit Publisher; las llamadas explícitas a `quarto::quarto_render()` y `rsconnect::deployApp()` siguen requiriendo sus respectivos paquetes de R cuando se utilizan.
+En Python, `shinywidgets` permite integrar los gráficos de Plotly y los mapas de ipyleaflet; `shinychat` aporta la interfaz de chat y `chatlas` la conexión con el modelo. Las dos apps finales de Ames usan `ipyleaflet` y `plotnine`. La versión conversacional añade `querychat` y utiliza DuckDB para aplicar la consulta. Cada versión incluye un `requirements.txt`. Positron incluye Quarto CLI y Posit Publisher; las llamadas explícitas a `quarto::quarto_render()` y `rsconnect::deployApp()` siguen requiriendo sus respectivos paquetes de R cuando se utilizan.
 
 ## Notas para preparar las clases
 
-En `apps/`, las carpetas `airpassengers-01-start` a `airpassengers-09-chat` siguen el recorrido numerado de las láminas. Las carpetas `ames-*` reúnen el ejercicio inmobiliario y los ejemplos de chat y filtros. Las cuatro carpetas `app-dash-*` ilustran los tipos de dashboard. Cada carpeta de ejemplo incluye instrucciones de ejecución. Las demos de navegador reutilizan su código con Shinylive. La App 09 y las dos demos de Ames se pueden usar directamente en las láminas de la sesión 04 con Shinylive. El chat se habilita al ejecutar la app en R con `OPENAI_API_KEY`. Reactlog también se ejecuta en R local.
+En `apps/`, las carpetas `airpassengers-01-start` a `airpassengers-09-chat` siguen el recorrido numerado de las láminas. Las carpetas `ames-*` reúnen el ejercicio inmobiliario y los ejemplos de chat y filtros. Las cuatro carpetas `app-dash-*` ilustran los tipos de dashboard. Cada carpeta de ejemplo incluye instrucciones de ejecución. Las demos de navegador reutilizan su código con Shinylive. La App 09 y las dos demos de Ames se pueden usar directamente en las láminas de la sesión 04 con Shinylive. Los comandos bajo las demos ejecutan las apps en R desde la raíz del repositorio. Los ejemplos locales con chat requieren `OPENAI_API_KEY` en el entorno de R o Python. Reactlog también se ejecuta en R local.
 
-Las demos Shinylive embebidas tienen un enlace junto al título para abrirlas en otra pestaña. Sus versiones independientes se generan desde `2026/` con `Rscript R/exportar-apps.R`: cada app conserva su URL en `live/<id-publicado>/` y todas comparten el runtime y los paquetes en `live/shinylive/`. El script asocia el identificador publicado con su carpeta fuente en `apps/`. El atributo `data-app-url` del encabezado de la demo define el destino del icono. Se debe volver a exportar al cambiar el código de una app. [Exportación de varias apps con recursos compartidos](https://posit-dev.github.io/r-shinylive/#multiple-applications).
+Las demos Shinylive embebidas tienen un enlace junto al título para abrirlas en otra pestaña. Sus versiones independientes se generan desde `2026/` con `Rscript R/exportar-apps.R`: cada app conserva su URL en `live/<id-publicado>/` y todas comparten el runtime y los paquetes en `live/shinylive/`. El script asocia la URL pública con su carpeta en `apps/`. Para la App 09 y Ames con querychat, usa Git para aplicar los ajustes de `R/shinylive/` a una copia temporal y publicar las vistas sin inicializar el cliente de IA. El atributo `data-app-url` del encabezado de la demo define el destino del icono. Se debe volver a exportar al cambiar el código de una app. [Exportación de varias apps con recursos compartidos](https://posit-dev.github.io/r-shinylive/#multiple-applications).
 
 Las apps 06–09 utilizan highcharter instalado desde `https://jbkunst.r-universe.dev`. Esa fuente conserva los metadatos de procedencia para Posit Publisher y ofrece el binario WebAssembly de la misma versión para Shinylive. Ya no se necesitan los manifiestos de dependencias antiguos ni `R/compat-highcharter.R`. Las instrucciones de instalación y publicación están en `apps/airpassengers-08-custom-theme/README.md`. Las nueve carpetas numeradas de pasajeros contienen solo `app.R` y `README.md`, sin helpers, lockfiles ni configuraciones previas de Publisher.
 

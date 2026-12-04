@@ -8,10 +8,10 @@ Se incluyen dormitorios y año de construcción para las consultas posteriores.
 
 Prueba los siete filtros en [la demo de Shinylive](https://jkunst.com/shiny-visualizacion-de-datos-con-R/2026/live/ames-dashboard/).
 
-Para ejecutar la app localmente, abre R en `2026/` o en la carpeta extraída del ZIP de la sesión 04.
+Para ejecutar la app localmente, abre R en la raíz del repositorio o en la carpeta extraída que contiene `2026/`.
 
 ```r
-shiny::runApp("apps/ames-dashboard", port = 8793)
+shiny::runApp("2026/apps/ames-dashboard")
 ```
 
 Esta versión no necesita API key. `datos()` filtra las viviendas en R y

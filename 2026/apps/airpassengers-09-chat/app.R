@@ -3,6 +3,8 @@ library(bslib)
 library(forecast)
 library(highcharter)
 library(DT)
+library(ellmer)
+library(shinychat)
 
 url <- "https://jkunst.com/shiny-visualizacion-de-datos-con-R/2026/datos/passengers.csv"
 pasajeros <- read.csv(url)
@@ -23,8 +25,6 @@ tema_curso <- bs_theme(
 
 hc_set_theme("bslib")
 
-chat_disponible <- !grepl("emscripten", R.version$platform) && nzchar(Sys.getenv("OPENAI_API_KEY"))
-
 # Layout
 ui <- page_sidebar(
   title = "La app de pasajeros",
@@ -43,19 +43,12 @@ ui <- page_sidebar(
     accordion(
       accordion_panel(
         "Chat",
-        if (chat_disponible) {
-          for (paquete in c("ellmer", "shinychat")) {
-            library(paquete, character.only = TRUE)
-          }
-          chat_ui(
-            "chat",
-            greeting = "Consulta el pronóstico o modifica horizonte y nivel.",
-            placeholder = "Mensaje...",
-            show_history = FALSE, allow_attachments = FALSE
-          )
-        } else {
-          p("Para usar el chat, configura OPENAI_API_KEY en .Renviron, reinicia R y ejecuta esta app en tu equipo.")
-        }
+        chat_ui(
+          "chat",
+          greeting = "Consulta el pronóstico o modifica horizonte y nivel.",
+          placeholder = "Mensaje...",
+          show_history = FALSE, allow_attachments = FALSE
+        )
       ),
       open = FALSE, class = "chat-accordion"
     )
@@ -136,8 +129,6 @@ server <- function(input, output, session) {
       formatRound(columns = 2:4, digits = 1) |>
       formatStyle(columns = 1:4, padding = "2px 8px")
   }, server = FALSE)
-
-  if (!chat_disponible) return()
 
   chat <- chat_openai(
     model = "gpt-5.6-luna",

@@ -47,13 +47,27 @@ if (length(seleccion)) {
   apps <- apps[seleccion]
 }
 
-for (app in names(apps)) {
+exportar_app <- function(app) {
   carpeta <- if (app %in% names(fuentes)) fuentes[[app]] else app
+  fuente <- file.path("apps", carpeta)
+  # El navegador muestra las vistas sin iniciar un cliente de IA.
+  if (app %in% c("09-airpassengers-chat", "ames-querychat")) {
+    parche <- normalizePath(file.path("R", "shinylive", paste0(carpeta, ".patch")), mustWork = TRUE)
+    temporal <- tempfile("shinylive-")
+    dir.create(temporal)
+    on.exit(unlink(temporal, recursive = TRUE))
+    stopifnot(file.copy(fuente, temporal, recursive = TRUE))
+    fuente <- file.path(temporal, carpeta)
+    estado <- system2("git", c("-C", shQuote(fuente), "apply", "--", shQuote(parche)))
+    if (estado != 0L) stop("Revisa el parche de la demo ", app, ": ", parche)
+  }
   message("Exportando ", app)
   shinylive::export(
-    appdir = file.path("apps", carpeta),
+    appdir = fuente,
     destdir = "live",
     subdir = app,
     template_params = list(title = unname(apps[app]))
   )
 }
+
+for (app in names(apps)) exportar_app(app)

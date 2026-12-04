@@ -7,20 +7,15 @@ ofertas actuales. La superficie se convierte de pies cuadrados a m².
 
 ## Ejecución
 
-Abre R en `2026/` o en la carpeta extraída del ZIP de la sesión 04. El siguiente comando inicia el dashboard en tu computador.
+Configura `OPENAI_API_KEY` en `.Renviron`, reinicia R y ejecuta la app desde la raíz del repositorio:
 
 ```r
-source("R/preparar-sesion-04.R")
-shiny::runApp("apps/ames-querychat", port = 8784)
+shiny::runApp("2026/apps/ames-querychat")
 ```
 
-Para conversar, configura `OPENAI_API_KEY` en el entorno antes de iniciar R.
-La app crea un cliente de querychat con `client = "openai/gpt-5.6-luna"`.
-
-En [la demo de Shinylive](https://jkunst.com/shiny-visualizacion-de-datos-con-R/2026/live/ames-querychat/) y en R sin credencial, el
-dashboard muestra las 2.930 ventas, los tres indicadores, el mapa y los dos gráficos.
-En «SQL de la selección» aparece la consulta inicial `SELECT * FROM viviendas`.
-El panel lateral explica cómo activar el chat en R.
+El cliente usa `openai/gpt-5.6-luna`. Al abrir la app, el mapa y los gráficos
+muestran las 2.930 ventas. En «SQL de la selección» aparece la consulta inicial
+`SELECT * FROM viviendas`.
 
 ## Recorrido
 
@@ -36,7 +31,7 @@ conserva las columnas originales y actualiza `consulta$df()`, `consulta$sql()` y
 interpretación. Ninguna de estas acciones modifica los registros originales.
 La selección es propia de cada sesión; el historial está desactivado en este ejemplo.
 
-Al activar el chat, querychat registra los datos en DuckDB en memoria. No es necesaria una
+querychat registra los datos en DuckDB en memoria. No es necesaria una
 base externa ni se guardan cambios de precios. La cartografía utiliza
 `Esri.WorldGrayCanvas` y conserva su atribución. Una selección vacía limpia las marcas
 y presenta un mensaje en los gráficos.
@@ -58,7 +53,7 @@ en Secrets. El servidor R utiliza la credencial al recibir las preguntas.
 
 `apps/ames-dashboard/app.R` contiene la versión sin chat. Se conservan el
 tema, las dimensiones, los tres indicadores, el mapa y los dos gráficos.
-Con el chat activo, se reemplaza el sidebar de filtros por `qc$sidebar()` y se inicializa
+Se reemplaza el sidebar de filtros por `qc$sidebar()` y se inicializa
 `consulta <- qc$server(history = FALSE)`. Las variables reactivas `datos()`,
 `sql()` y `titulo()` toman los valores de esa consulta. Los indicadores, los gráficos
 y el observer del mapa son idénticos en las dos versiones. El detalle del SQL y
